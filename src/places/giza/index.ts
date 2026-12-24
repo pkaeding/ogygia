@@ -115,7 +115,7 @@ export const build: Build = (kit) => {
   const cargo: Spot[] = []; for (let i = 0; i < 26; i++) cargo.push({ x: BASIN.x - BASIN.w / 2 - 8 - (i % 5) * 4, z: 470 + Math.floor(i / 5) * 21 + between(r, -3, 3), y: AT.flood + 0.05, turn: between(r, -14, 14), size: between(r, 0.85, 1.15) }); for (const c of cargo) c.y = h(c.x, c.z) - 0.05; kit.add(many(block(2.6, 1.3, 1.5, r, { round: 0.05, rough: 0.01 }), stone({ colour: '#e2d6bd', contrast: 0.15, size: 2, bump: 0.01 }), cargo, { shade: 0.06 }));
 
   // ---- palms, boulders, people ----
-  kit.add(trees(spots(quality.amount * 900, [470, -900, 1500, 1500], r, (x, z) => { const y = h(x, z), b = basin(x, z); return y > AT.flood - 0.7 && y < AT.flood + 1.2 && b < 0.02 && Math.sin(x * 0.012) * Math.sin(z * 0.017 + 1) > 0.35 && Math.abs(z - 590) > 55 ? y - 0.2 : null; }), 'palm'));
+  kit.add(trees(spots(quality.amount * 900, [470, -900, 1500, 1500], r, (x, z) => { const y = h(x, z), b = basin(x, z); return y > AT.flood - 0.7 && y < AT.flood + 1.2 && b < 0.02 && Math.sin(x * 0.012) * Math.sin(z * 0.017 + 1) > 0.35 && Math.abs(z - 590) > 55 && Math.hypot(x - 625, z - 705) > 45 ? y - 0.2 : null; }), 'palm'));
   kit.add(trees([[498, 628], [506, 641], [515, 652], [806, 470], [816, 452], [800, 436], [844, 640], [838, 655], [560, 690], [577, 700]].map(([x, z], i) => ({ x: x!, z: z!, y: h(x!, z!) - 0.3, turn: i * 77, size: 0.9 + (i % 4) * 0.13 })), 'palm'));
   kit.add(grass(spots(quality.amount * 5000, [500, 640, 840, 676], r, (x, z) => { const y = h(x, z); return y > AT.water - 0.45 && y < AT.water + 0.55 && !(x > 588 && x < 606) ? y - 0.05 : null; }), { height: 2.1, colour: '#6f8a43' }));
   const rubble: Spot[] = spots(low ? 700 : 2200, [-760, -190, 440, 930], r, (x, z) => { const near = [khufu, khafre, menkaure].some((p) => { const e = Math.max(Math.abs(x - p.x), Math.abs(z - p.z)) - p.base / 2; return e > 1 && e < 15 && r() < 0.8; }); return near || r() < 0.02 ? h(x, z) - 0.15 : null; }).filter((s) => !(s.x > 270 && s.z > 405 && s.z < 480)); for (const s of rubble) s.size = 0.25 + r() ** 3 * 1.5;
@@ -159,6 +159,9 @@ export const build: Build = (kit) => {
     else [BELT.alnitak, BELT.alnilam, BELT.mintaka].forEach(([ra, dec], i) => face(rings3[i]!, dir(starOfDate(ra, dec, y)), 75));
   };
 
+  // A little moonlight, so that the night stops have shapes in them. It is always there, at zero by day, so no shader is built again.
+  const moon = new THREE.DirectionalLight('#9db8e8', 0); moon.position.set(-900, 700, -300); kit.add(moon);
+
   // ---- the belt laid on the plan ----
   const plan = new THREE.Group(), starM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying vec2 vP; void main(){ float d = length(vP); float a = exp(-d * d * 26.) * 1.6 + .5 * smoothstep(.035, .0, abs(d - .55)) + .10 * smoothstep(1., .2, d); gl_FragColor = vec4(vec3(1., .74, .36) * a, 1.); }' });
   const discs = [1.05, 1.1, 0.9].map((s) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2).rotateX(Math.PI / 2), starM); m.rotation.x = -Math.PI / 2; m.scale.setScalar(105 * s); m.renderOrder = 8; return m; }), beads = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 5), new THREE.MeshBasicMaterial({ color: '#ffbe62', transparent: true, opacity: 0.55, depthTest: false, depthWrite: false })); m.material.userData.plain = true; m.renderOrder = 7; return m; });
@@ -196,6 +199,7 @@ export const build: Build = (kit) => {
     if (stop === where) return; where = stop;
     const cutting = stop === 'inside' || stop === 'beams';
     turn('age', (stop === 'harbour' ? 'merer' : stop === 'belt' ? 'done' : 'now') as never); turn('casing', 0 as never); turn('cut', cutting as never); turn('muons', false as never); turn('claim', (stop === 'beneath') as never); turn('read', 'plain' as never);
+    moon.intensity = stop === 'belt' ? 0.5 : stop === 'north' ? 0.12 : 0;
     frame.visible = stop === 'numbers'; plan.visible = stop === 'belt'; marks.visible = stop === 'north' || stop === 'belt';
     sky.showFigures(stop === 'lion' ? ['Leo'] : stop === 'belt' ? ['Ori'] : []); if (stop === 'belt') { epoch = -10499; (toys.find((t) => t.id === 'epoch') as { value: number }).value = epoch; lay(); }
   });

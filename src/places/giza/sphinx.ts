@@ -81,12 +81,13 @@ export function pit(r: Rng, read: { value: number }, floorAt: (x: number, z: num
   for (let i = 0; i <= n; i++) {
     const u = i / n; curve.getPointAt(u, p); curve.getTangentAt(u, t); const H = p.y, ox = t.z, oz = -t.x, l = Math.hypot(ox, oz), X = -ox / l, Z = -oz / l, s = u * L; // X, Z points away from the pit
     const put = (d: number, y: number, c: number, g: number, b: number) => { pos.push(p.x + X * d, y, p.z + Z * d); col.push(c, c * 0.985, c * 0.94); tell.push(b, g); };
+    let edge = 0;
     for (let j = 0; j <= rows; j++) {
       const k = j / rows, y = k * H - (j ? 0 : 0.4), hard = hardness(y + 0.6), g = gully(s, k) * Math.min(1, H / 5);
-      const d = 0.25 + k * 0.9 + (0.62 - hard) * 1.7 * smooth(0, 0.1, k) + (Math.sin(s * 5.1 + y * 3) * Math.sin(s * 1.7 - y * 5.3) + Math.sin(s * 9.7 + y * 7.1) * 0.5) * 0.06 + smooth(0.8, 1, k) * 1.1 + g + Math.sin(s * 0.9 + y) * 0.12 + Math.sin(s * 2.7) * 0.07; put(d, y, (0.66 + 0.5 * hard) * (1 - Math.min(0.68, g * 0.5)), Math.min(1, g * 1.1), hard);
+      const d = 0.25 + k * 0.9 + (0.62 - hard) * 1.7 * smooth(0, 0.1, k) + (Math.sin(s * 5.1 + y * 3) * Math.sin(s * 1.7 - y * 5.3) + Math.sin(s * 9.7 + y * 7.1) * 0.5) * 0.06 + smooth(0.8, 1, k) * 1.1 + g + Math.sin(s * 0.9 + y) * 0.12 + Math.sin(s * 2.7) * 0.07; edge = d; put(d, y, (0.66 + 0.5 * hard) * (1 - Math.min(0.68, g * 0.5)), Math.min(1, g * 1.1), hard);
     }
     const g = gully(s, 1) * Math.min(1, H / 5);
-    back.forEach((b0, j) => { const b = b0 * (Z > 0.3 ? 0.2 : 1), x = p.x + X * (b + 2.4), z = p.z + Z * (b + 2.4), far = b0 / 46, gr = floorAt(x, z), y = H + (gr - H) * smooth(0, 1, far) + (j ? 0.1 : -0.05) - (j === back.length - 1 ? 1.2 : 0) + Math.sin(s * 0.5 + b) * 0.08; put(2.4 + b + g * (j < 2 ? 0.6 : 0), y - (j < 2 ? g * 0.22 : 0), 1.06, g * (j < 1 ? 0.5 : 0), 0.5); });
+    back.forEach((b0, j) => { const b = Math.max(b0 * (Z > 0.3 ? 0.2 : 1), edge - 2.0), x = p.x + X * (b + 2.4), z = p.z + Z * (b + 2.4), far = b0 / 46, gr = floorAt(x, z), y = H + (gr - H) * smooth(0, 1, far) + (j ? 0.1 : -0.05) - (j === back.length - 1 ? 1.2 : 0) + Math.sin(s * 0.5 + b) * 0.08; edge = 2.4 + b; put(edge, y - (j < 2 ? g * 0.22 : 0), 1.06, g * (j < 1 ? 0.5 : 0), 0.5); });
   }
   let split = 0; for (const [from, to] of [[0, rows + 2], [rows + 2, all - 1]] as const) { split ||= idx.length; for (let i = 0; i < n; i++) for (let j = from; j < to; j++) { const a = i * all + j, b = a + all; idx.push(a, a + 1, b, b, a + 1, b + 1); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aTell', new THREE.Float32BufferAttribute(tell, 2)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();

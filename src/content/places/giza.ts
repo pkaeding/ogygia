@@ -76,7 +76,7 @@ const place: Place = {
       claims: ['north', 'spence', 'gnomon'],
     },
     {
-      id: 'numbers', title: 'Pi in the stones', eye: [-262, 9, 226], look: [12, 52, 0], when: { hour: 16.4, day: 40 },
+      id: 'numbers', title: 'Pi in the stones', eye: [-296, 9, 158], look: [12, 52, 0], when: { hour: 16.4, day: 40 },
       text: [
         'Walk once round the foot, divide by the height, and you get twice pi, to within one part in two thousand. Take the slope against half the base and you get the golden ratio too.',
         'Either somebody knew something, or one number is hiding behind both. The Egyptians wrote a slope as the palms you go in for every cubit you go up.',
@@ -104,7 +104,7 @@ const place: Place = {
     {
       id: 'beneath', title: 'What the radar claimed', eye: [470, 150, 1540], look: [-300, -215, 350], when: { hour: 18.55, day: 80 },
       text: [
-        'In March 2025 three Italian researchers said that satellite radar had shown them something under Khafre’s pyramid: eight shafts wound with spirals, going down 648 metres to two cubes, each 80 metres across.',
+        'In March 2025 three Italian researchers said that satellite radar had shown them something under Khafre’s pyramid: eight shafts wound with spirals, going down 648 metres to two cubes, each 80 or 90 metres across.',
         'Here it is, drawn to that size. If it were real it would be the greatest find in history. Look at it for a minute, and enjoy it.',
         'Then ask what a radar beam can do. It bounces off the ground. The team say they read tiny tremors in the echo instead.',
       ],
@@ -138,7 +138,7 @@ const place: Place = {
       claims: ['leo', 'lion-first'],
     },
     {
-      id: 'belt', title: 'The belt on the ground', eye: [-150, 480, -1150], look: [-200, 386, 0], when: { hour: 0, day: 93.834, year: -10499 },
+      id: 'belt', title: 'The belt on the ground', eye: [-140, 390, -960], look: [-200, 322, 0], when: { hour: 0, day: 93.834, year: -10499 },
       text: [
         'Look south. Three pyramids, the third one smaller and a little out of line. Above them, three stars, the third one fainter and a little out of line. Robert Bauval saw it on a night in the desert in 1983.',
         'We have laid the belt of Orion over the plan, its first star pinned to Khufu’s. Now move the years and let the sky turn.',
