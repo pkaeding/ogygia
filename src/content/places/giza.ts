@@ -36,7 +36,7 @@ const ramps = { title: 'Egyptian pyramid construction techniques', by: 'Wikipedi
 const ours = { title: 'Worked out for this site, from Petrie’s plan and the published turn of the sky; the code is tested', by: 'Ogygia' };
 
 const place: Place = {
-  id: 'giza', name: 'Giza', where: 'Egypt', lat: 29.9792, lon: 31.1342, people: 'Old Kingdom Egyptians', from: -2600, to: -2500,
+  id: 'giza', name: 'Giza', where: 'Egypt', lat: 29.9792, lon: 31.1342, people: 'Old Kingdom Egyptians', from: -2599, to: -2499,
   hook: 'Its sides are 230 metres long and point north to within a fifteenth of a degree. We are still arguing about how.',
   question: 'What did the people who built this know that we have forgotten to ask about?',
   when: { hour: 15.6, day: 20, year: 2026 },
@@ -191,7 +191,7 @@ const place: Place = {
       'Suppose you wanted to leave a date for people thousands of years away who did not share your language or your calendar. You could use the sky. The stars drift in a circle that takes about 26,000 years, so every arrangement of them is a date.',
       'Then you would build something that nobody could move. Three great markers for the three stars of the belt, beside a river that matches the river in the sky. A lion, facing the sunrise.',
       'Now turn the sky back and look for the moment when everything clicks. Orion sinks to the lowest point of its long swing. On the spring equinox the lion on the ground faces a lion in the sky. Both happen near 10,500 BC, at the end of the ice age, as the seas were rising.',
-      'And the walls round the lion look as if they have stood in the rain. The last great rains here ended before the first pharaoh.',
+      'And the walls round the lion look as if they have stood in the rain. The long wet age of the Sahara was already fading before the first pharaoh.',
       'On this view Khufu’s people were not beginning something. They were finishing it, on ground that had been holy for longer than anybody could remember.',
     ],
     claims: ['when', 'orion', 'lean', 'fit', 'leo', 'rain', 'mortar'],

@@ -37,3 +37,6 @@ describe('inside Khufu’s', () => {
   it('shafts from the King’s Chamber reach the outside, and those from the Queen’s do not', () => { const nearFace = ([z, y]: readonly [number, number]) => 1 - y / khufu.height - Math.abs(z) / (khufu.base / 2); for (const id of ['kings-north', 'kings-south']) expect(Math.abs(nearFace(s(id).b)), id).toBeLessThan(0.06); for (const id of ['queens-north', 'queens-south']) { expect(within(s(id).b), id).toBe(true); expect(nearFace(s(id).b), id).toBeGreaterThan(0.08); } });
   it('the voids lie inside, the big one above the gallery and at least 30 m long', () => { const v = UNSEEN.void; expect(within(v.a)).toBe(true); expect(within(v.b)).toBe(true); expect(Math.hypot(v.b[0] - v.a[0], v.b[1] - v.a[1])).toBeGreaterThanOrEqual(30); expect(v.a[1]).toBeGreaterThan(s('gallery').b[1] - 3); expect(PASSAGE_X).toBeCloseTo(7.3); });
 });
+describe('the long swing of Orion', () => {
+  it('has its lowest point within a few centuries of 10,500 BC, as the bold idea says', () => { let low = 0, least = 99; for (let y = -14000; y <= 2000; y += 50) { const a = beltHeight(y, 29.979); if (a < least) { least = a; low = y; } } console.log('lowest', low, least.toFixed(1)); expect(Math.abs(low + 10499)).toBeLessThan(700); });
+});
