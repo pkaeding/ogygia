@@ -207,7 +207,7 @@ export const build: Build = (kit) => {
   
   const verdict = () => {
     const need = handsNeeded(tonnes, slope, surf().mu), v = speed(), km = QUARRIES[quarry]; if (v <= 0) return `It does not move. This stone needs ${say(need)} people, and you have ${say(crowd)}.`;
-    const d = daysFor(km, v), pace = v * 60; return `${tried ? 'It moves!' : 'It will move.'} ${say(need)} people are just enough. Yours manage ${pace < 10 ? pace.toFixed(1) : Math.round(pace)} m a minute, so ${km} km like this would take ${d < 1.5 ? 'about a day' : `${Math.round(d)} days`}. (Shown five times faster.)`;
+    const d = daysFor(km, v), pace = v * 60; return `${tried ? 'It moves!' : 'It will move.'} ${say(need)} people are just enough. Yours manage ${pace < 10 ? pace.toFixed(1) : Math.round(pace)} m a minute, so ${km} km like this would take ${d < 1.5 ? 'about a day' : `${Math.round(d)} days`}, if they haul six hours a day, which is our guess. (Shown five times faster.)`;
   };
   toys.push(
     { kind: 'toggle', id: 'trace', label: 'Light the zigzag', stops: ['plaza', 'throne'], value: false, set: (v) => { lit = v; show(); }, note: () => (lit ? 'Illapa, the thunder, was one of the great powers of the Inca sky.' : '') },
