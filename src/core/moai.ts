@@ -68,7 +68,7 @@ export class Walker {
   private land(from: number): void {
     const deg = this.peak / DEG; this.last = deg; this.peak = 0; this.rate *= LOSS;
     if (deg < 1.5) return;
-    if (this.lean > faceDeg(this.f) - deg * 0.12) { this.fate = 'face'; this.pitch = 0; this.drop = 0.12; this.rope = [0, 0]; return; }
+    if (this.lean > faceDeg(this.f) - deg * 0.08) { this.fate = 'face'; this.pitch = 0; this.drop = 0.12; this.rope = [0, 0]; return; }
     const turn = TURN * DEG * clamp(deg / 7, 0, 1.3) * stride(this.lean); this.want = from * turn;
     if (from !== this.side) { const d = this.f.half * Math.sin(turn); this.gone += d; if (d > 0.01) this.steps++; } this.side = from;
   }
