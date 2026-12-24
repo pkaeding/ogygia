@@ -1,14 +1,186 @@
 [
- { "id": "plateau", "place": "giza", "stop": "plateau", "title": "File:Sphinx and pyramids of Giza panorama.jpg", "caption": "The plateau today: the Sphinx, with the pyramids of Khafre, on the left, and Khufu behind it.", "alt": "A wide desert view with the Sphinx at the left and two pyramids on the skyline" },
- { "id": "casing", "place": "giza", "stop": "blocks", "title": "File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg", "caption": "One of the Great Pyramid’s own casing stones, now in the British Museum. The sloping face was once the outside of the pyramid.", "alt": "A large broken block of limestone with one flat sloping face, in a museum case" },
- { "id": "ship", "place": "giza", "stop": "harbour", "title": "File:GEM Khufus Boat front 2025.jpg", "caption": "Khufu’s own ship, found in pieces in a pit beside the Great Pyramid in 1954 and put together again. It is now in the Grand Egyptian Museum.", "alt": "A long wooden ship with a cabin and crossed oars, standing in a tall museum hall" },
- { "id": "gallery", "place": "giza", "stop": "inside", "title": "File:Looking upwards, along the Grand Gallery, inside the Great Pyramid 1984 (50535456558).jpg", "caption": "Looking up the Grand Gallery in 1984. Each course of stone leans in a little over the one below.", "alt": "A steep, narrow, very tall passage of pale stone with a wooden stair and rails running up it" },
- { "id": "sphinx", "place": "giza", "stop": "sphinx", "title": "File:The Great Sphinx, Giza, GG, EGY (47902658481).jpg", "caption": "The Sphinx in its hollow. The body is soft and hard layers of the same rock, and it has worn like a stack of plates.", "alt": "The Sphinx from the side, its body worn into deep horizontal ridges, with a pyramid behind" },
- { "id": "hill", "place": "gobekli-tepe", "stop": "hill", "title": "File:Göbeklitepe.jpg", "caption": "The enclosures under their modern roof. Wooden props hold the two tall pillars upright.", "alt": "T-shaped stone pillars standing in a dug-out ring of rough walls, braced with timber" },
- { "id": "fox", "place": "gobekli-tepe", "stop": "twins", "title": "File:Göbekli Tepe Pilar Arm and Fox.JPG", "caption": "A pillar with a bent arm carved along its side, and a fox in the crook of it.", "alt": "The narrow side of a T-shaped pillar, with a faint carved arm and a leaping fox" },
- { "id": "vulture", "place": "gobekli-tepe", "stop": "vulture-stone", "title": "File:Vulture Stone, Gobekli Tepe, Sanliurfa, South-east Anatolia, Turkey.jpg", "caption": "The real Vulture Stone. Look for the bird with its wing out, and the disc above the wing.", "alt": "A carved stone slab with a vulture, a round disc, other birds and three handbag shapes along the top" },
- { "id": "replica", "place": "gobekli-tepe", "stop": "two-skies", "title": "File:Urfa museum Gobeklitepe Temple D replica sept 2019 4839.jpg", "caption": "A full-size copy of the enclosure in the museum at Şanlıurfa, where you can stand where they stood.", "alt": "A dim museum hall with a copy of the Vulture Stone beside a tall lit pillar" },
- { "id": "tenon", "place": "stonehenge", "stop": "joints", "title": "File:Stonehenge stone with tenon.jpg", "caption": "Stone 56, the tallest still standing. The knob on top is a tenon, which once held its lintel.", "alt": "A tall single standing stone with a small rounded peg on its top, in short grass" },
- { "id": "heel", "place": "stonehenge", "stop": "midsummer", "title": "File:Sun behind the Heel Stone.jpg", "caption": "21 June 2005, shortly after sunrise: the Sun behind the Heel Stone, seen from the circle.", "alt": "A crowd in shadow facing a dark standing stone with the rising Sun behind it" },
- { "id": "torreon", "place": "machu-picchu", "stop": "sun-temple", "title": "File:Machu Picchu Torreón.jpg", "caption": "The Temple of the Sun from above. The curved wall is built round a lump of living rock.", "alt": "A curved wall of finely cut stone wrapped round bare rock, with terraces behind" }
+ {
+  "id": "plateau",
+  "place": "giza",
+  "stop": "plateau",
+  "title": "File:Sphinx and pyramids of Giza panorama.jpg",
+  "caption": "The plateau today: the Sphinx, with the pyramids of Khafre, on the left, and Khufu behind it.",
+  "alt": "A wide desert view with the Sphinx at the left and two pyramids on the skyline"
+ },
+ {
+  "id": "casing",
+  "place": "giza",
+  "stop": "blocks",
+  "title": "File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg",
+  "caption": "One of the Great Pyramid’s own casing stones, now in the British Museum. The sloping face was once the outside of the pyramid.",
+  "alt": "A large broken block of limestone with one flat sloping face, in a museum case"
+ },
+ {
+  "id": "ship",
+  "place": "giza",
+  "stop": "harbour",
+  "title": "File:GEM Khufus Boat front 2025.jpg",
+  "caption": "Khufu’s own ship, found in pieces in a pit beside the Great Pyramid in 1954 and put together again. It is now in the Grand Egyptian Museum.",
+  "alt": "A long wooden ship with a cabin and crossed oars, standing in a tall museum hall"
+ },
+ {
+  "id": "gallery",
+  "place": "giza",
+  "stop": "inside",
+  "title": "File:Looking upwards, along the Grand Gallery, inside the Great Pyramid 1984 (50535456558).jpg",
+  "caption": "Looking up the Grand Gallery in 1984. Each course of stone leans in a little over the one below.",
+  "alt": "A steep, narrow, very tall passage of pale stone with a wooden stair and rails running up it"
+ },
+ {
+  "id": "sphinx",
+  "place": "giza",
+  "stop": "sphinx",
+  "title": "File:The Great Sphinx, Giza, GG, EGY (47902658481).jpg",
+  "caption": "The Sphinx in its hollow. The body is soft and hard layers of the same rock, and it has worn like a stack of plates.",
+  "alt": "The Sphinx from the side, its body worn into deep horizontal ridges, with a pyramid behind"
+ },
+ {
+  "id": "hill",
+  "place": "gobekli-tepe",
+  "stop": "hill",
+  "title": "File:Göbeklitepe.jpg",
+  "caption": "The enclosures under their modern roof. Wooden props hold the two tall pillars upright.",
+  "alt": "T-shaped stone pillars standing in a dug-out ring of rough walls, braced with timber"
+ },
+ {
+  "id": "fox",
+  "place": "gobekli-tepe",
+  "stop": "twins",
+  "title": "File:Göbekli Tepe Pilar Arm and Fox.JPG",
+  "caption": "A pillar with a bent arm carved along its side, and a fox in the crook of it.",
+  "alt": "The narrow side of a T-shaped pillar, with a faint carved arm and a leaping fox"
+ },
+ {
+  "id": "vulture",
+  "place": "gobekli-tepe",
+  "stop": "vulture-stone",
+  "title": "File:Vulture Stone, Gobekli Tepe, Sanliurfa, South-east Anatolia, Turkey.jpg",
+  "caption": "The real Vulture Stone. Look for the bird with its wing out, and the disc above the wing.",
+  "alt": "A carved stone slab with a vulture, a round disc, other birds and three handbag shapes along the top"
+ },
+ {
+  "id": "replica",
+  "place": "gobekli-tepe",
+  "stop": "two-skies",
+  "title": "File:Urfa museum Gobeklitepe Temple D replica sept 2019 4839.jpg",
+  "caption": "A full-size copy of the enclosure in the museum at Şanlıurfa, where you can stand where they stood.",
+  "alt": "A dim museum hall with a copy of the Vulture Stone beside a tall lit pillar"
+ },
+ {
+  "id": "tenon",
+  "place": "stonehenge",
+  "stop": "joints",
+  "title": "File:Stonehenge stone with tenon.jpg",
+  "caption": "Stone 56, the tallest still standing. The knob on top is a tenon, which once held its lintel.",
+  "alt": "A tall single standing stone with a small rounded peg on its top, in short grass"
+ },
+ {
+  "id": "heel",
+  "place": "stonehenge",
+  "stop": "midsummer",
+  "title": "File:Sun behind the Heel Stone.jpg",
+  "caption": "21 June 2005, shortly after sunrise: the Sun behind the Heel Stone, seen from the circle.",
+  "alt": "A crowd in shadow facing a dark standing stone with the rising Sun behind it"
+ },
+ {
+  "id": "torreon",
+  "place": "machu-picchu",
+  "stop": "sun-temple",
+  "title": "File:Machu Picchu Torreón.jpg",
+  "caption": "The Temple of the Sun from above. The curved wall is built round a lump of living rock.",
+  "alt": "A curved wall of finely cut stone wrapped round bare rock, with terraces behind"
+ },
+ {
+  "id": "ring",
+  "place": "stonehenge",
+  "stop": "ring",
+  "title": "File:Stonehenge stones.jpg",
+  "caption": "A trilithon on the left, two posts and a lintel. The tall stone on the right has lost its partner and its lintel.",
+  "alt": "Huge grey standing stones on grass, two of them carrying a third across their tops"
+ },
+ {
+  "id": "walls",
+  "place": "sacsayhuaman",
+  "stop": "plaza",
+  "title": "File:Fortaleza de Sacsayhuaman.jpg",
+  "caption": "The lowest wall today. No two stones are the same shape, and there is no mortar.",
+  "alt": "A zigzag wall of enormous rounded, close-fitting stones under a cloudy sky"
+ },
+ {
+  "id": "fifteen",
+  "place": "rapa-nui",
+  "stop": "fifteen",
+  "title": "File:Ahu-Tongariki-2013.jpg",
+  "caption": "The fifteen at Tongariki, set up again in the 1990s after the great wave of 1960.",
+  "alt": "Fifteen stone statues of different heights in a long row on a platform, one with a red topknot"
+ },
+ {
+  "id": "quarry",
+  "place": "rapa-nui",
+  "stop": "quarry",
+  "title": "File:Rano Raraku quarry.jpg",
+  "caption": "The slope of Rano Raraku. Each head has a whole body under the grass.",
+  "alt": "Dark stone heads scattered at odd angles down a steep green hillside, with the sea beyond"
+ },
+ {
+  "id": "vinapu",
+  "place": "rapa-nui",
+  "stop": "vinapu",
+  "title": "File:Ahu Vinapu.JPG",
+  "caption": "The wall at Vinapu, close up. Look for the small stone let into the corner.",
+  "alt": "Smooth dark stone slabs meeting in hair-thin joints, with one small block fitted between them"
+ },
+ {
+  "id": "tablet",
+  "place": "rapa-nui",
+  "stop": "tablet",
+  "title": "File:Tablette rongo-rongo - musée Champollion.JPG",
+  "caption": "A rongorongo board on show at the Champollion museum in Figeac, France. Museums often show copies, and the photo’s own page does not say which this is.",
+  "alt": "A long reddish-brown wooden board covered with rows of small carved signs"
+ },
+ {
+  "id": "hummingbird",
+  "place": "nazca",
+  "stop": "ground",
+  "title": "File:Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 52.JPG",
+  "caption": "The hummingbird from a small aeroplane, in July 2015.",
+  "alt": "A huge line drawing of a bird with a long beak and fanned wings, in pale lines on desert ground"
+ },
+ {
+  "id": "monkey",
+  "place": "nazca",
+  "stop": "walk",
+  "title": "File:Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 49.JPG",
+  "caption": "The monkey, with its spiral tail. Straight lines run through and past it.",
+  "alt": "A line drawing of a monkey with a big spiral tail, seen from the air"
+ },
+ {
+  "id": "spider",
+  "place": "nazca",
+  "stop": "spider",
+  "title": "File:Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 54.JPG",
+  "caption": "The spider from the air. Other lines cross it and run on.",
+  "alt": "A line drawing of a spider with eight long legs, seen from the air"
+ },
+ {
+  "id": "blocks",
+  "place": "puma-punku",
+  "stop": "stones",
+  "title": "File:Puma Punku H profile walls.JPG",
+  "caption": "The real H-blocks. Look at the flat faces and the sharp inner corners.",
+  "alt": "A row of grey stone blocks cut in the shape of a capital H, with crisp square recesses"
+ },
+ {
+  "id": "gate",
+  "place": "puma-punku",
+  "stop": "sun-gate",
+  "title": "File:Tiwanaku-Puerta del sol.jpg",
+  "caption": "The Gate of the Sun lit up at night, from the plain side. The crack runs down through the lintel to the doorway.",
+  "alt": "A pale stone gateway with a crack over its door, lit from below against a black sky"
+ }
 ]
