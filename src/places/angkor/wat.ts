@@ -108,7 +108,7 @@ export function wat(m: Stuff, low: boolean): { group: THREE.Group; heads: number
   // ---- libraries, and the stone lips of the ponds and the moat ----
   for (const v of [-62, 62]) { wall.push(...base(-352, -318, v - 9, v + 9, 3, 1)); add(place(crossing(5.6, 5, 3.4, [6, 14, 6, 14]), -335, 3, v)); for (const [q, d] of [[0, 9], [180, -9]] as const) wall.push(put(stairs(3, 3, 3.4, 7), -335, 0, v + d + Math.sign(d) * 4.2, q)); }
   const steps = (u0: number, u1: number, v0: number, v1: number, out: number, n: number, y0: number) => { const o = (i: number) => out * (0.4 + i * 0.7); for (let i = 0; i < n; i++) { const k = o(i), y = y0 - (i + 1) * 0.42, h = 0.42 + 0.3; for (const [a, b, e, f] of [[u0 - k, u1 + k, v0 - k, v0 - k], [u0 - k, u1 + k, v1 + k, v1 + k], [u0 - k, u0 - k, v0 - k, v1 + k], [u1 + k, u1 + k, v0 - k, v1 + k]] as const) wall.push(box(Math.max(0.9, b - a), h, Math.max(0.9, f - e), (a + b) / 2, y, (e + f) / 2, 0.8 + (i % 2) * 0.12)); } };
-  for (const p of PONDS) steps(p.u - p.w / 2, p.u + p.w / 2, p.v - p.d / 2, p.v + p.d / 2, -1, 4, 0.5); steps(MOAT.u0, MOAT.u1, MOAT.v0, MOAT.v1, -1, 4, 0.5); steps(ISLE.u0, ISLE.u1, ISLE.v0, ISLE.v1, 1, 4, 0.5);
+  for (const p of PONDS) steps(p.u - p.w / 2, p.u + p.w / 2, p.v - p.d / 2, p.v + p.d / 2, -1, 4, 0.1); steps(MOAT.u0, MOAT.u1, MOAT.v0, MOAT.v1, -1, 4, 0.1); steps(ISLE.u0, ISLE.u1, ISLE.v0, ISLE.v1, 1, 4, 0.1);
 
   g.add(solid(merge(wall), m.wall), solid(merge(roof), m.roof), solid(merge(gilt), m.gilt)); void copy; void parts; return { group: g, heads: heads.length };
 }

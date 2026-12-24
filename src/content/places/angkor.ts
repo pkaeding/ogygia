@@ -51,7 +51,7 @@ const place: Place = {
   when: { hour: 16.6, day: 270, year: 2026 },
   stops: [
     {
-      id: 'mountain', title: 'The mountain in the sea', eye: [-291, 2.2, -101], look: [-8, 27, -4], when: { hour: 16.7, day: 262 },
+      id: 'mountain', title: 'The mountain in the sea', eye: [-283.6, 1.7, -72], look: [0, 17, -13], when: { hour: 16.7, day: 262 },
       text: [
         'Five towers, shaped like lotus buds: the five peaks of Mount Meru, where the gods live. Round them, a moat for the ocean. You are looking at a model of the universe, and it is 1.5 kilometres wide.',
         'It was made in the 1100s, for the king Suryavarman II and the god Vishnu. There is no mortar in it. The stone came by water, in millions of blocks.',
@@ -60,7 +60,7 @@ const place: Place = {
       claims: ['built', 'meru', 'canal', 'paint'],
     },
     {
-      id: 'equinox', title: 'The Sun on the tip', eye: [-541, 3.2, -7.1], look: [0, 33, 0], when: { hour: 6.62, day: 2 },
+      id: 'equinox', title: 'The Sun on the tip', eye: [-526, 3.2, -6.9], look: [0, 33, 0], when: { hour: 6.62, day: 2 },
       text: [
         'You are at the western gate, soon after sunrise, a day or two past the spring equinox. Walk your eye along the serpent rails to the middle tower.',
         'The Sun has just come up behind it and is standing on the very tip. It does this twice a year, and only for someone standing about here.',
@@ -78,7 +78,7 @@ const place: Place = {
       claims: ['yugas', 'ratio'],
     },
     {
-      id: 'milk', title: 'The great tug of war', eye: [91.1, 1.75, 35.8], look: [85.9, 2.35, 33.6], when: { hour: 6.95, day: 20 },
+      id: 'milk', title: 'The great tug of war', eye: [88.0, 5.0, 38.6], look: [85.6, 4.75, 33.2], when: { hour: 6.95, day: 20 },
       text: [
         'Forty-nine metres of carving. Eighty-eight demons and ninety-two gods hold a serpent wound round a mountain, and pull in turn. The mountain spins, the sea turns to milk, and out of it comes the drink of never dying.',
         'Two teams, one axle, back and forth for a thousand years. Graham Hancock, following the authors of Hamlet’s Mill, saw the sky in it: the axis of the Earth, slowly turning.',
@@ -87,7 +87,7 @@ const place: Place = {
       claims: ['relief', 'mill', 'gates'],
     },
     {
-      id: 'paintings', title: 'Two hundred ghosts', eye: [91.6, 1.75, -34.6], look: [85.9, 1.85, -34.1], when: { hour: 6.95, day: 20 },
+      id: 'paintings', title: 'Two hundred ghosts', eye: [88.0, 5.0, -38.6], look: [85.6, 5.0, -33.2], when: { hour: 6.95, day: 20 },
       text: [
         'A bare wall. Look as long as you like.',
         'In 2010 the archaeologist Noel Hidalgo Tan noticed faint red smudges on the stone, and took photographs. Then he ran them through a trick made for rock art, which stretches small differences of colour until they shout.',
@@ -96,7 +96,7 @@ const place: Place = {
       claims: ['hidden', 'when-painted'],
     },
     {
-      id: 'bakheng', title: 'One hundred and eight', eye: [-1262, 24, -1362], look: [-1178, 8, -1276], when: { hour: 17.1, day: 250 },
+      id: 'bakheng', title: 'One hundred and eight', eye: [-1258, 27, -1352], look: [-1160, 3, -1262], when: { hour: 17.1, day: 250 },
       text: [
         'The hill of Bakheng is older than Angkor Wat by more than 200 years. The king Yasovarman put his temple on top of it, and his city round it. Look past it, and Angkor Wat is on the skyline.',
         'Count the towers round the middle one: 108. It is a holy number in India, and four turns of the Moon at 27 days each. It is also 72 and half of 72, and 72 years is how long the stars take to slip by one degree.',
@@ -114,7 +114,7 @@ const place: Place = {
       claims: ['draco', 'draco-test', 'draco-year', 'giza72'],
     },
     {
-      id: 'faces', title: 'The ones who smile', eye: [-893.9, 9.1, -3167.6], look: [-898.6, 11.2, -3174.6], when: { hour: 8.6, day: 285 },
+      id: 'faces', title: 'The ones who smile', eye: [-896.0, 7.8, -3166.4], look: [-898.4, 11.6, -3174.8], when: { hour: 8.6, day: 285 },
       text: [
         'We have moved. This is the Bayon, three kilometres north, in the middle of the later walled city of Angkor Thom. It has 37 towers left, and nearly all of them have faces, looking all ways at once.',
         'Eyes shut, or nearly. The same slow smile, about 200 times. Nobody wrote down whose it is.',
@@ -150,7 +150,7 @@ const place: Place = {
       claims: ['grid', 'spirals', 'sprawl', 'population'],
     },
     {
-      id: 'water', title: 'The city that ran on water', eye: [-806, 2.4, 262], look: [-60, 25, -5], when: { hour: 17.35, day: 262 },
+      id: 'water', title: 'The city that ran on water', eye: [-788, 2.3, 88], look: [-300, 24, 22], when: { hour: 17.35, day: 262 },
       text: [
         'A thousand square kilometres of canals, banks and basins, some of them kilometres long, caught the monsoon and saved it for the dry months. It worked for five centuries.',
         'Tree rings in Vietnam remember what came next. Thirty years of drought in the middle of the 1300s. Then floods. Then drought again, worse, in the early 1400s.',

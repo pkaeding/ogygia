@@ -32,9 +32,9 @@ export const build: Build = async (kit) => {
   const inside = (q: { u0: number; u1: number; v0: number; v1: number }, u: number, v: number) => Math.min(u - q.u0, q.u1 - u, v - q.v0, q.v1 - v);
   const bank = (u: number, v: number) => u > 505 && Math.abs(v) < 26 - smooth(8, 20, Math.abs(v)) * 6;
   kit.land({
-    core: 1640, near: ['#4f6428', '#7b7340'], rock: '#7d6a50', gain: 1.75, cover: 0.8,
+    core: 1640, near: ['#5c7a2c', '#86823f'], rock: '#7d6a50', gain: 1.75, cover: 0.8,
     shape: (x, z, y) => {
-      const far = Math.max(Math.abs(x), Math.abs(z)), rough = G + Math.max(0, y - G - 15), k = smooth(2800, 4200, far); let h = G + (rough - G) * k + hill(x, z); if (far > 1200) return h;
+      const far = Math.max(Math.abs(x), Math.abs(z)), rough = G + Math.max(0, y - G - 15), k = smooth(2800, 4200, far) * smooth(200, 700, Math.hypot(x - BX, z - BZ)); let h = G + (rough - G) * k + hill(x, z); if (far > 1200) return h;
       const [u, v] = into(x, z), a = inside(MOAT, u, v), b = inside(ISLE, u, v); if (a > 0 && !bank(u, v)) h -= 4.6 * smooth(-1, 7, a) * smooth(1, -7, b);
       for (const p of PONDS) h -= 3.2 * smooth(-1, 5, Math.min(p.w / 2 - Math.abs(u - p.u), p.d / 2 - Math.abs(v - p.v))); return h;
     },
@@ -50,15 +50,20 @@ export const build: Build = async (kit) => {
   const wetland = new THREE.Group(); wetland.rotation.y = -AXIS * DEG;
   const mirror = mirrorWater(sheets([...PONDS.map((p) => [p.u - p.w / 2, p.u + p.w / 2, p.v - p.d / 2, p.v + p.d / 2] as [number, number, number, number]), [MOAT.u0, ISLE.u0 + 2, MOAT.v0, MOAT.v1], [ISLE.u1 - 2, MOAT.u1, MOAT.v0, MOAT.v1], [ISLE.u0, ISLE.u1, MOAT.v0, ISLE.v0 + 2], [ISLE.u0, ISLE.u1, ISLE.v1 - 2, MOAT.v1]]), WET, low ? 512 : 1024); wetland.add(mirror.mesh); kit.add(wetland);
 
+  // The land's own mesh is too coarse for a sharp shore, so a flat margin in the same ground lies along each edge.
+  { const pos: number[] = [], uv: number[] = [], rim = (u0: number, u1: number, v0: number, v1: number, inner: boolean) => { const w = 17, e = -0.1, [a, b] = inner ? [e, w] : [w, e], R = (x0: number, x1: number, y0: number, y1: number) => { for (const [u, v] of [[x0, y0], [x0, y1], [x1, y1], [x0, y0], [x1, y1], [x1, y0]]) { const [x, z] = out(u!, v!); pos.push(x, G + 0.05, z); uv.push(x / 6000 + 0.5, 0.5 - z / 6000); } }; if (inner) { R(u0 + a, u0 + b, v0 + a, v1 - a); R(u1 - b, u1 - a, v0 + a, v1 - a); R(u0 + b, u1 - b, v0 + a, v0 + b); R(u0 + b, u1 - b, v1 - b, v1 - a); } else { R(u0 - a, u0 - b, v0 - a, v1 + a); R(u1 + b, u1 + a, v0 - a, v1 + a); R(u0 - b, u1 + b, v0 - a, v0 - b); R(u0 - b, u1 + b, v1 + b, v1 + a); } };
+    for (const p of PONDS) rim(p.u - p.w / 2, p.u + p.w / 2, p.v - p.d / 2, p.v + p.d / 2, false); rim(MOAT.u0, MOAT.u1, MOAT.v0, MOAT.v1, false); rim(ISLE.u0, ISLE.u1, ISLE.v0, ISLE.v1, true);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); const q = new THREE.Mesh(g, (kit.ground.group.children[0] as THREE.Mesh).material as THREE.Material); q.receiveShadow = true; kit.scene.add(q); }
+
   // ---- forest: two weaves, fine near by and coarse far off ----
   const yard: Spot[] = [], wild: Spot[] = [], tr = rng('trees'), sow = (reach: number, from: number, gap: number, size: number) => { for (let x = -reach; x < reach; x += gap) for (let z = -reach; z < reach; z += gap) {
-    if (Math.max(Math.abs(x), Math.abs(z)) < from) continue; const X = x + tr() * gap, Z = z + tr() * gap, [u, v] = into(X, Z); if (!wooded(X, Z)) continue; const isle = inside(WALL, u, v); if (inside(MOAT, u, v) > -9 && isle < 5) continue; if (isle >= 5 && ((u > -172 && u < 132 && Math.abs(v) < 130) || (u < -150 && Math.abs(v) < 112))) continue; if (Math.hypot(X - HILL.x, Z - HILL.z) < 82 || Math.hypot(X - TX, Z - TZ) < 60) continue;
+    if (Math.max(Math.abs(x), Math.abs(z)) < from) continue; const X = x + tr() * gap, Z = z + tr() * gap, [u, v] = into(X, Z); if (!wooded(X, Z) || tr() < smooth(2100, 3000, Math.hypot(X, Z))) continue; const isle = inside(WALL, u, v); if (inside(MOAT, u, v) > -9 && isle < 5) continue; if (isle >= 5 && ((u > -172 && u < 132 && Math.abs(v) < 130) || (u < -150 && Math.abs(v) < 112))) continue; if (Math.hypot(X - HILL.x, Z - HILL.z) < 118 || Math.hypot(X - TX, Z - TZ) < 60) continue;
     (isle >= 5 ? yard : wild).push({ x: X, z: Z, y: h(X, Z) - between(tr, 0, 2.5) * size, turn: tr() * 360, size: size * between(tr, 0.75, 1.35) }); } };
   sow(1500, 0, low ? 20 : quality.tier === 'medium' ? 15 : 12, low ? 1.55 : 1.15); sow(2920, 1500, low ? 50 : 30, low ? 3.1 : 2.1);
   const yardTrees = canopy(yard), wildTrees = canopy(wild); kit.add(yardTrees, wildTrees);
   const edge = spots(low ? 90 : 220, 700, rng('edge'), (x, z) => { const [u, v] = into(x, z), q = inside(WALL, u, v); return q > 6 && u < 140 && u > -540 && Math.abs(v) > 118 && Math.abs(v) < 150 ? h(x, z) - 0.3 : null; }), giant = giants(edge.map((s) => ({ ...s, size: (s.size ?? 1) * 0.95 }))); kit.add(giant);
   const palms = trees([[-282, -98], [-296, -92], [-262, -101], [-228, -96], [-206, -100], [-300, 96], [-270, 101], [-236, 97], [-205, 104], [-400, -52], [-412, -60], [-436, 48], [-470, -44], [-478, -52], [-500, 55], [-388, 62], [-352, -92], [-364, 88], [-824, -60], [-832, 70], [-820, 210], [-830, -180], [-826, 330], [-818, -300]].map(([u, v], i) => ({ ...at(u!, v!, i * 71, 1.1 + (i % 5) * 0.16) })), 'palm', '#56702f'); kit.add(palms);
-  const turf = new THREE.Group(); turf.add(grass(spots(quality.amount * 9000, [-330, -108, -190, 20], r, (x, z) => { const [u, v] = into(x, z); return PONDS.some((p) => Math.abs(u - p.u) < p.w / 2 + 2.5 && Math.abs(v - p.v) < p.d / 2 + 2.5) || Math.abs(v) < 9.5 || (Math.abs(u + 335) < 24 && Math.abs(v) > 48) ? null : h(x, z) - 0.03; }), { colour: '#7f9a45', height: 0.3 }), grass(spots(quality.amount * 5000, [-545, -50, -400, 50], r, (x, z) => (Math.abs(into(x, z)[1]) < 9.5 ? null : h(x, z) - 0.03)), { colour: '#8a9a4a', height: 0.32 })); kit.add(turf);
+  const turf = new THREE.Group(); turf.add(grass(spots(quality.amount * 16000, [-330, -108, -190, 20], r, (x, z) => { const [u, v] = into(x, z); return PONDS.some((p) => Math.abs(u - p.u) < p.w / 2 + 2.5 && Math.abs(v - p.v) < p.d / 2 + 2.5) || Math.abs(v) < 9.5 || (Math.abs(u + 335) < 24 && Math.abs(v) > 48) ? null : h(x, z) - 0.03; }), { colour: '#7f9a45', height: 0.3 }), grass(spots(quality.amount * 5000, [-545, -50, -400, 50], r, (x, z) => (Math.abs(into(x, z)[1]) < 9.5 ? null : h(x, z) - 0.03)), { colour: '#8a9a4a', height: 0.32 })); kit.add(turf);
 
   // ---- the town of wood and thatch that stood inside the walls ----
   const town = new THREE.Group(), spec: HouseSpec = { width: 7.5, depth: 5, height: 2.1, gable: 2.4, stone: 2.4, thick: 0.12, door: 1.4, lean: true }, tr2 = rng('town'), lots = plots().filter((p) => !p.pond && (!low || Math.abs(p.v) < 300)), stilts = merge([house(tr2, { ...spec, style: 'coursed' }).translate(0, 1.7, 0), ...[-3.2, 0, 3.2].flatMap((x) => [-2.1, 2.1].map((z) => box(0.24, 1.8, 0.24, x, 0, z, 0.7)))]), wood = dress(new THREE.MeshStandardMaterial({ color: '#7a5636', roughness: 1, vertexColors: true }), { grain: { contrast: 0.6, size: 0.6, bump: 0.02 } }), straw = dress(new THREE.MeshStandardMaterial({ color: '#a58a55', roughness: 1, vertexColors: true }), { grain: { contrast: 0.7, size: 0.5, bump: 0.05 } });
@@ -80,11 +85,11 @@ export const build: Build = async (kit) => {
     const list = [...base(-34, 28, -48, 14, 6, 1.5), ...[[-6, 5.2, 8, 1.2, 0], [5.6, 4.6, 7, 1, 0], [-13, 1, 1, 9, 0]].map(([x, z, w, d]) => box(w!, 0.9, d!, x!, 6, z!, 0.9))], p = join(place(hall(3.4, 3.4, 2.4, 5), -5, 6, -10, 0), place(hall(3.2, 3.2, 2.2, 5), 9, 6, -3.5, 90), place(crossing(3.4, 3.6, 2.4, [3, 3, 3, 3], 1), -13, 6, -20)); const br = rng('bayon'); for (let i = 0; i < 22; i++) list.push(put(block(between(br, 0.6, 1.3), between(br, 0.4, 0.6), between(br, 0.5, 0.8), br, { round: 0.12, rough: 0.02, parts: 3 }), between(br, -12, 12), 6 + (i % 5 === 0 ? 0.5 : 0), between(br, 3.5, 11), br() * 360)); bayon.add(solid(merge([...list, ...p.wall]), m.wall), solid(merge(p.roof), m.roof)); } kit.add(bayon);
 
   // ---- Ta Prohm: the fig on the gallery, and the beast by the door ----
-  const prohm = new THREE.Group(); prohm.position.set(TX, h(TX, TZ), TZ); const mossy = { wall: khmer({ colour: '#8d8b78', growth: '#5f7a4a', grown: 0.62, streaks: 0.9 }), roof: khmer({ colour: '#7c7a68', course: 0, rib: 0.52, growth: '#58733f', grown: 0.75, streaks: 0.6 }), gilt: m.gilt };
+  const prohm = new THREE.Group(); prohm.position.set(TX, h(TX, TZ), TZ); const mossy = { wall: khmer({ colour: '#8d8b78', growth: '#5f7049', grown: 0.5, streaks: 0.9 }), roof: khmer({ colour: '#7c7a68', course: 0, rib: 0.52, growth: '#5a6c40', grown: 0.62, streaks: 0.6 }), gilt: m.gilt };
   { const fr = rng('fig'), slots = Array.from({ length: 15 }, (_, i) => ({ u: (i - 7) * 3.1, v: 0, y: 1.1, turn: 0 })).filter((s) => Math.abs(s.u + 4.65) > 1.6 && Math.abs(s.u - 15.5) > 1.2); prohm.add(crowd(bay(3.1, { open: false }), mossy, slots)); const door = join(place(crossing(3.6, 4.1, 2.8, [2.5, 0, 3.2, 0], 1), -4.9, 1.1, 0), place(crossing(4, 5, 3.2, [3, 0, 3.4, 0], 2), 15.5, 1.1, 0)), list = [...door.wall, ...base(-24, 24, -4, 4, 1.1, 0.6)];
     for (let i = 0; i < 46; i++) { const x = between(fr, -22, 22), z = between(fr, 5, 15); if (Math.abs(x + 1) < 6 && z < 13) continue; list.push(put(block(between(fr, 0.7, 1.6), between(fr, 0.4, 0.7), between(fr, 0.5, 0.9), fr, { round: 0.15, rough: 0.03, parts: 3 }), x, fr() < 0.2 ? 0.45 : -0.1, z, fr() * 360, between(fr, -14, 14), between(fr, -14, 14))); }
-    prohm.add(solid(merge(list), mossy.wall), solid(merge(door.roof), mossy.roof)); const root = solid(strangler(fr, 6, (y) => (y < 1 ? 4.15 : y > 5.6 ? 1.3 : 1.22), [[-6.6, -3.1, 4.6]], low), dress(new THREE.MeshStandardMaterial({ color: '#b3a68e', roughness: 0.9, vertexColors: true }), { grain: { contrast: 0.55, size: 0.9, bump: 0.02, growth: '#6f7f52', grown: 0.2, streaks: 0.2 } })); prohm.add(root); const crownOf = head(fr, 29); prohm.add(crownOf);
-    const wild2 = giants(spots(low ? 34 : 70, 75, fr, (x, z) => (Math.abs(x) < 26 && z > -5 && z < 26 ? null : Math.hypot(x, z) < 11 ? null : -0.3))); prohm.add(wild2); }
+    prohm.add(solid(merge(list), mossy.wall), solid(merge(door.roof), mossy.roof)); const root = solid(strangler(fr, 6, (y) => (y < 1 ? 4.75 : y > 5.6 ? 1.3 : 1.22), [[-6.6, -3.1, 4.6]], low), dress(new THREE.MeshStandardMaterial({ color: '#b3a68e', roughness: 0.9, vertexColors: true }), { grain: { contrast: 0.55, size: 0.9, bump: 0.02, growth: '#6f7f52', grown: 0.2, streaks: 0.2 } })); prohm.add(root); const crownOf = head(fr, 29); prohm.add(crownOf);
+    const wild2 = giants(spots(low ? 44 : 80, 75, fr, (x, z) => (Math.abs(x) < 26 && z > -5 && z < 26 ? null : Math.hypot(x, z) < 11 ? null : -0.3))); prohm.add(wild2); }
   const creature = beast(rng('beast')); creature.group.position.set(17.9, 1.1, 5.3); prohm.add(creature.group); kit.add(prohm);
 
   // ---- what the laser saw ----
@@ -116,7 +121,7 @@ export const build: Build = async (kit) => {
   // ---- the pull ----
   let pulls = 0, seen = 0; kit.tick((dt) => { if (seen === pulls) return; const gap = pulls - seen; seen = quality.calm || Math.abs(gap) < 0.02 ? pulls : seen + gap * Math.min(1, dt * 2.2); milk.pull(Math.sin(seen * Math.PI * 0.5), seen * DEG); });
   // ---- the equinox ----
-  let day = 0, late = 0; const GATE = 541, EYE = 3.2; const dawn = () => { const s = sunAtTip(day, sky.moment.year, GATE, 90 + AXIS, EYE); kit.setMoment({ day, hour: s.hour + late / 60 }); return s; };
+  let day = 0, late = 0; const GATE = 526, EYE = 3.2; const dawn = () => { const s = sunAtTip(day, sky.moment.year, GATE, 90 + AXIS, EYE); kit.setMoment({ day, hour: s.hour + late / 60 }); return s; };
   let level = 0; const flood = () => { wetland.position.y = level; mirror.level = WET + level; };
 
   let where = ''; const toys: Toy[] = [
@@ -142,7 +147,7 @@ export const build: Build = async (kit) => {
     if (stop === 'dragon') { epoch = -10499; how = 'free'; show = 'dragon'; turn('year', epoch as never); turn('hold', how as never); turn('sky', show as never); }
     if (stop === 'equinox') { late = 0; turn('climb', 0 as never); turn('day', 2 as never); }
     rulers.visible = stop === 'ages'; chart.visible = high; temple.group.visible = !away; bayon.visible = stop === 'faces'; prohm.visible = away && stop !== 'faces'; inner.visible = stop === 'milk' || stop === 'paintings'; turf.visible = !away && !high; mirror.on = ['mountain', 'water', 'equinox'].includes(stop); wildTrees.visible = !high; if (high) yardTrees.visible = false;
-    kit.haze(high ? 60000 : stop === 'lidar' || stop === 'ages' ? 16000 : 7000, 260, G); kit.clouds(high ? 0 : 0.5); kit.rig.clearance = high ? 20 : 1.5;
+    kit.haze(high ? 60000 : stop === 'lidar' || stop === 'ages' ? 16000 : 7000, 260, G); kit.clouds(high ? 0 : 0.5);
   });
   mirror.skip.push(turf, monks, scan, inner, rulers);
   return toys;
