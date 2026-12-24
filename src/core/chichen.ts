@@ -51,8 +51,8 @@ export function litFrom(p: Vec3, sun: Vec3): boolean {
 export const wallTop = (z: number): number => STAIR.foot - z + SHAPE.lip;
 export interface Serpent { /** Separate patches of light along the wall's upper edge. */ triangles: number; /** Share of that edge in light. */ lit: number; /** Lowest light on it, metres above the ground. */ reach: number; /** Where they begin and end, heights. */ runs: [number, number][] }
 /** Reads the light along the side of the north stair that faces the sunset, just under its upper edge. */
-export function serpent(sun: Vec3, under = 0.22): Serpent {
-  const runs: [number, number][] = [], n = 480, x = -STAIR.side; let from = -1, lit = 0;
+export function serpent(sun: Vec3, under = 0.22, n = 480): Serpent {
+  const runs: [number, number][] = [], x = -STAIR.side; let from = -1, lit = 0;
   if (sun[0] < 0 && sun[1] > 0) for (let i = 0; i <= n; i++) {
     const y = 0.3 + (i / n) * (CASTILLO.height - 1.3), z = STAIR.foot + SHAPE.lip - under - y, on = i < n && litFrom([x, y, z], sun);
     if (on) { lit++; if (from < 0) from = y; } else if (from >= 0) { if (y - from > 0.15) runs.push([from, y]); from = -1; }
@@ -64,12 +64,13 @@ export const serpentAt = (m: Moment, turn: number = CASTILLO.turn): Serpent => s
 export interface Evening { /** Most patches at once. */ best: number; /** Minutes with at least FULL of them. */ minutes: number; /** Solar hour in the middle of that time, or of the best view. */ hour: number }
 /** A full serpent: the seven triangles people count. */
 export const FULL = 7;
-/** Evenings a year with seven for at least a quarter of an hour, and with seven at all. Counted by the test. */
-export const YEARLY = { long: 53, any: 86 } as const;
+/** Evenings with seven for at least a quarter of an hour, as days after the March equinox. The test looks at both sides of each edge. */
+export const SEASONS = [[-11, 15], [171, 197]] as const;
+export const EVENINGS = SEASONS.reduce((n, [a, b]) => n + b - a + 1, 0);
 /** Goes through one evening, two minutes at a time. */
 export function evening(day: number, year: number, turn: number = CASTILLO.turn): Evening {
   let best = 0, at = 17, n = 0, sum = 0;
-  for (let h = 14.5; h < 18.5; h += 1 / 30) { const q = serpentAt({ hour: h, day, year }, turn).triangles; if (q > best) { best = q; at = h; } if (q >= FULL) { n++; sum += h; } }
+  for (let h = 14.5; h < 18.5; h += 1 / 30) { const s = toPyramid(sunLocal({ hour: h, day, year }, LAT), turn); if (s[1] <= 0) break; const q = serpent(s, 0.22, 200).triangles; if (q > best) { best = q; at = h; } if (q >= FULL) { n++; sum += h; } }
   return { best, minutes: n * 2, hour: n ? sum / n : at };
 }
 

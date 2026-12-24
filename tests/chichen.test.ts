@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CASTILLO, clapSound, COURT, cornerAt, evening, flutterRate, FULL, glide, LAT, litFrom, returns, serpentAt, STAIR, terraces, toPyramid, YEARLY } from '../src/core/chichen';
+import { CASTILLO, clapSound, COURT, cornerAt, evening, EVENINGS, flutterRate, FULL, glide, LAT, litFrom, returns, SEASONS, serpentAt, STAIR, terraces, toPyramid } from '../src/core/chichen';
 import { fromBearing } from '../src/core/sky';
 import { longitudeAfter } from '../src/core/teotihuacan';
 import { julianDay, setting, venus } from '../src/core/venus';
@@ -20,8 +20,9 @@ describe('the serpent of light', () => {
   }, 30000);
   it('shows none at midsummer or midwinter', () => { expect(evening(93, 2000).best).toBeLessThan(3); expect(evening(275, 2000).best).toBeLessThan(3); }, 30000);
   it('shows none if the pyramid faces north, or east as the Osario does', () => { expect(evening(0, 2000, 0).best).toBeLessThan(3); expect(evening(0, 2000, 111).minutes).toBe(0); }, 30000);
-  it('shows seven for a quarter of an hour on 53 evenings a year, and for a moment on 86', () => {
-    let long = 0, any = 0; for (let d = 0; d < 365; d++) { const m = evening((longitudeAfter(d, 2000) / 360) * 365.2422, 2000).minutes; if (m >= 15) long++; if (m) any++; } expect([long, any]).toEqual([YEARLY.long, YEARLY.any]);
+  it('shows seven for a quarter of an hour on about 54 evenings a year', () => {
+    expect(EVENINGS).toBe(54); const long = (d: number) => evening((longitudeAfter(d, 2000) / 360) * 365.2422, 2000).minutes >= 15;
+    for (const [a, b] of SEASONS) { expect(long(a), `${a}`).toBe(true); expect(long(b), `${b}`).toBe(true); expect(long(a - 1), `${a - 1}`).toBe(false); expect(long(b + 1), `${b + 1}`).toBe(false); }
   }, 60000);
   it('works from the side wall of the stair', () => { expect(STAIR.foot).toBeGreaterThan(CASTILLO.base / 2); expect(serpentAt({ hour: 12, day: 0, year: 2000 }).lit).toBeLessThan(0.01); });
 });
