@@ -41,3 +41,4 @@ test('the way onward stays on a small phone, however many stops there are', asyn
     for (const c of ['.steps .prev', '.steps .next']) { const b = (await page.locator(c).boundingBox())!; expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(360); }
   }
 });
+test('the about page says how to say the name', async ({ page }) => { await open(page, '#/about'); await expect(page.locator('main')).toContainText('Say it oh-JIJ-ee-uh.'); });
