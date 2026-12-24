@@ -14,3 +14,5 @@
 | Lettering | [IM Fell](https://fonts.google.com/specimen/IM+Fell+English) by Igino Marini, from type cut in the 1600s; [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Juan Pablo del Peral | [OFL 1.1](https://openfontlicense.org/) |
 
 Sources for what we say about each place and thread are listed with the claims themselves.
+
+Photographs in the popups are listed with their authors and licences in [PHOTOS.md](PHOTOS.md).

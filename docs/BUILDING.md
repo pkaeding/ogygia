@@ -33,7 +33,7 @@ Do not cast shadows from things that shine. Never write a colour or normal that 
 
 ### Limits
 - Under 1.5 million triangles drawn at any stop on low quality, 5 million on high (`theatre.renderer.info`). Use `InstancedMesh` for anything repeated, `lean: true` for stones seen from afar, and `quality.amount` to scale plants.
-- Under 1 MB of files per place beyond the four ground files. No photographs. No text or data copied from elsewhere without a licence, noted in `docs/CREDITS.md`.
+- Under 1 MB of files per place beyond the four ground files. No photographs in the scenes. Real photographs for the popups come only through `scripts/data/photos.mjs`, which keeps their credits in `docs/PHOTOS.md`. No text or data copied from elsewhere without a licence, noted in `docs/CREDITS.md`.
 - Must work with `quality.calm` (no shaking or drifting camera).
 
 ### Looking at it
