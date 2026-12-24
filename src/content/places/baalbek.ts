@@ -95,7 +95,7 @@ const place: Place = {
       id: 'order', title: 'Which came first?', eye: S(-135, 88, 40), look: S(-2, 4, 4), when: { hour: 14.6 },
       text: [
         'Here is the whole argument in one picture. Both sides agree that Rome finished a temple here. They disagree about what Rome found.',
-        'Daniel Lohmann, who measured it for years, puts the wall of giants late. It wraps round an older podium, and was never finished. Graham Hancock puts the wall first, by ten thousand years.',
+        'Daniel Lohmann, an architect who has studied it closely, puts the wall of giants late. It wraps round an older podium, and was never finished. Graham Hancock puts the wall first, by ten thousand years.',
         'Pick a storyteller, then slide from the first step to the last.',
       ],
       claims: ['mound', 'podium-one', 'hancock', 'drum', 'sitchin'],
