@@ -120,25 +120,27 @@ export function chacmool(step: number): THREE.BufferGeometry {
   };
   return sculpt(f, [-0.85, -0.04, -0.4], [0.86, 1.26, 0.4], step, (_, y) => (y > 1.1 ? BLUE : y < 0.13 ? RED : '#b98a5c'));
 }
-/** The jaguar that is a seat: flat back, long flat head held forward (+z), jaws open on its fangs. About 1.05 long, 0.66 high. */
+/** The jaguar that is a seat: a thin slab on two broad pairs of legs, on a plinth, its side to the door (+z) and its square head turned to face you. About 0.82 long, 0.63 high, before the room scales it. */
 export function jaguar(step: number): THREE.BufferGeometry {
-  const f: Field = (x0, y, z) => {
-    const x = Math.abs(x0), p = [x, y, z] as const; let d = box(x0, y - 0.385, z + 0.05, 0.165, 0.1, 0.4, 0.055); d = blend(d, ball(x, y - 0.34, z - 0.22, 0.185, 0.14, 0.17), 0.06); d = blend(d, ball(x, y - 0.35, z + 0.33, 0.185, 0.13, 0.16), 0.06);
-    // Haunch and shoulder, short thick legs, broad paws with toes.
-    for (const q of [0.25, -0.34]) { d = blend(d, rod(p, [0.125, 0.33, q], [0.135, 0.07, q + 0.02], 0.072, 0.055), 0.04); d = blend(d, box(x - 0.135, y - 0.035, z - q - 0.07, 0.062, 0.036, 0.1, 0.028), 0.02); for (const t of [-0.032, 0, 0.032]) d = blend(d, ball(x - 0.135 - t, y - 0.03, z - q - 0.17, 0.019, 0.028, 0.03), 0.008); }
-    d = blend(d, rod(p, [0, 0.42, 0.28], [0, 0.5, 0.42], 0.125, 0.11), 0.05); d = blend(d, box(x0, y - 0.555, z - 0.48, 0.118, 0.066, 0.115, 0.05), 0.04); d = blend(d, box(x0, y - 0.55 + (z - 0.6) * 0.18, z - 0.63, 0.084, 0.046, 0.1, 0.034), 0.025); d = blend(d, ball(x - 0.045, y - 0.53, z - 0.71, 0.048, 0.034, 0.035), 0.012);
-    d = blend(d, box(x0, y - 0.415 + (z - 0.6) * 0.12, z - 0.58, 0.072, 0.022, 0.125, 0.02), 0.02); d = carve(d, box(x0, y - 0.47, z - 0.68, 0.2, 0.021, 0.13, 0.012), 0.012);
-    d = blend(d, ball(x0, y - 0.578, z - 0.735, 0.03, 0.018, 0.018), 0.008); d = blend(d, ball(x - 0.085, y - 0.615, z - 0.52, 0.045, 0.02, 0.05), 0.015); d = carve(d, ball(x - 0.098, y - 0.57, z - 0.56, 0.03, 0.026, 0.04), 0.01);
-    d = Math.min(d, ball(x - 0.1, y - 0.635, z - 0.4, 0.038, 0.048, 0.02)); for (const [q, w] of [[0.055, 0.735], [0.066, 0.66], [0.066, 0.62]] as const) d = Math.min(d, rod(p, [q, 0.51, w], [q, w > 0.7 ? 0.432 : 0.46, w], w > 0.7 ? 0.014 : 0.012, 0.005)); d = Math.min(d, rod(p, [0.04, 0.42, 0.69], [0.04, 0.475, 0.7], 0.011, 0.004));
-    return blend(d, rod(p, [0, 0.4, -0.44], [0.0, 0.1, -0.5], 0.034, 0.028), 0.03);
+  const f: Field = (x, y, z0) => {
+    const z = Math.abs(z0); let d = box(x - 0.01, y - 0.03, z0, 0.42, 0.03, 0.17, 0.02);
+    // The seat, a little hollow, and the legs: shoulder and haunch swell, the shins draw in, the paws spread.
+    d = blend(d, box(x - 0.02, y - 0.405, z0, 0.41, 0.04, 0.155, 0.03), 0.02);
+    d = blend(d, box(x + 0.32, y - 0.24, z0, 0.075, 0.18, 0.13, 0.05), 0.035); d = blend(d, ball(x + 0.325, y - 0.33, z - 0.07, 0.095, 0.09, 0.09), 0.04); d = blend(d, box(x + 0.325, y - 0.085, z - 0.09, 0.085, 0.035, 0.075, 0.03), 0.02);
+    const lean = x - 0.33 - (0.24 - y) * 0.12; d = blend(d, box(lean, y - 0.24, z0, 0.08, 0.18, 0.13, 0.05), 0.035); d = blend(d, ball(x - 0.34, y - 0.33, z - 0.07, 0.105, 0.1, 0.09), 0.04); d = blend(d, box(x - 0.335, y - 0.085, z - 0.09, 0.085, 0.035, 0.075, 0.03), 0.02); d = blend(d, ball(x - 0.2, y - 0.1, z0, 0.045, 0.05, 0.04), 0.03);
+    // The head: a block with a heavy brow, round ears, a snout, and a wide open mouth.
+    const u = x + 0.3, m = Math.abs(u); d = blend(d, box(u, y - 0.44, z0 - 0.02, 0.1, 0.06, 0.12, 0.05), 0.04); d = blend(d, box(u, y - 0.535, z0 - 0.05, 0.118, 0.088, 0.13, 0.045), 0.03);
+    d = blend(d, ball(m - 0.055, y - 0.6, z0 - 0.165, 0.05, 0.022, 0.03), 0.015); d = blend(d, ball(u, y - 0.553, z0 - 0.185, 0.05, 0.026, 0.035), 0.015); d = blend(d, ball(m - 0.095, y - 0.625, z0 - 0.02, 0.03, 0.03, 0.035), 0.012);
+    d = carve(d, box(u, y - 0.503, z0 - 0.19, 0.078, 0.022, 0.05, 0.015), 0.012); d = blend(d, box(u, y - 0.468, z0 - 0.165, 0.08, 0.014, 0.03, 0.012), 0.01);
+    for (const [q, a, b] of [[0.055, 0.528, 0.482], [0.066, 0.478, 0.52]] as const) d = Math.min(d, rod([m, y, z0], [q, a, 0.183], [q - 0.006, b, 0.19], 0.012, 0.005)); return Math.min(d, box(u, y - 0.519, z0 - 0.182, 0.03, 0.008, 0.008, 0.003));
   };
-  return sculpt(f, [-0.26, -0.03, -0.58], [0.26, 0.74, 0.8], step, (x, y, z) => (y < 0.5 && y > 0.432 && z > 0.6 && Math.abs(x) > 0.03 && Math.abs(x) < 0.082 ? WHITE : y < 0.5 && y > 0.43 && z > 0.5 ? '#3a0a08' : '#8d1a12'));
+  return sculpt(f, [-0.5, -0.03, -0.26], [0.5, 0.7, 0.28], step, (x, y, z) => { const m = Math.abs(x + 0.3); return y > 0.474 && y < 0.533 && z > 0.166 && m < 0.082 && (m > 0.044 || (m < 0.033 && y > 0.509)) ? WHITE : y > 0.478 && y < 0.53 && z > 0.12 && m < 0.085 ? '#3a0a08' : '#8d1a12'; });
 }
-/** The jaguar's spots: discs set flat on its sides, back and brow; and its eyes. */
+/** The jaguar's spots: discs set flat on the seat and legs, one on its chin, and its eyes. */
 export function spots(r: Rng, skinAt: THREE.BufferGeometry, n: number): THREE.BufferGeometry {
   const p = skinAt.getAttribute('position'), q = skinAt.getAttribute('normal'), v = new THREE.Vector3(), m = new THREE.Vector3(), took: THREE.Vector3[] = [], list: THREE.BufferGeometry[] = [], up = new THREE.Vector3(0, 1, 0);
-  for (let k = 0; k < 9000 && took.length < n; k++) { const i = Math.floor(r() * p.count); v.fromBufferAttribute(p, i); m.fromBufferAttribute(q, i); if (v.y < 0.2 || m.y < -0.25 || v.z > 0.4 || (v.y > 0.57 && v.z > 0.34) || (v.y > 0.47 && v.z < 0.2 && Math.hypot(v.x, v.z + 0.04) < 0.17) || took.some((o) => o.distanceTo(v) < 0.078)) continue; took.push(v.clone()); const s = between(r, 0.02, 0.028); list.push(new THREE.CylinderGeometry(s, s, 0.012, 10).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, m)).translate(v.x, v.y, v.z)); }
-  for (const s of [-1, 1]) list.push(new THREE.SphereGeometry(0.027, 14, 10).translate(s * 0.111, 0.576, 0.572)); return merge(list);
+  for (let k = 0; k < 9000 && took.length < n; k++) { const i = Math.floor(r() * p.count); v.fromBufferAttribute(p, i); m.fromBufferAttribute(q, i); if (v.y < 0.11 || m.y < -0.25 || (v.x < -0.14 && v.y > 0.42) || (v.y > 0.42 && Math.hypot(v.x - 0.1, v.z) < 0.17) || took.some((o) => o.distanceTo(v) < 0.1)) continue; took.push(v.clone()); const s = between(r, 0.019, 0.025); list.push(new THREE.CylinderGeometry(s, s, 0.006, 14).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, m)).translate(v.x, v.y, v.z)); }
+  list.push(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 14).rotateX(Math.PI / 2).translate(-0.3, 0.44, 0.15)); for (const s of [-1, 1]) list.push(new THREE.SphereGeometry(0.02, 14, 10).scale(1.15, 0.9, 0.7).translate(-0.3 + s * 0.058, 0.576, 0.18)); return merge(list);
 }
 /** One stone ring of the ball court, its hole facing along the wall, with two snakes wound round it. Fixed to a wall behind (-z). */
 export function ring(): THREE.BufferGeometry {

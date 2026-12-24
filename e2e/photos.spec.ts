@@ -15,3 +15,6 @@ test('a photograph fits a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 }); const p = PHOTOS[0]!; await open(page, `#/place/${p.place}/${p.stop}`); await page.locator('.photos button').first().click();
   const b = (await page.locator('dialog.photo').boundingBox())!; expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(360); expect(b.height).toBeLessThanOrEqual(740); await expect(page.locator('dialog.photo .close')).toBeInViewport();
 });
+test('a pin finds its picture in a room under the ground', async ({ page }) => {
+  await open(page, '#/place/chichen-itza/throne'); await expect(page.locator('.pin')).toHaveCount(1); await expect(page.locator('.pin')).not.toHaveClass(/away/); await page.locator('.pin').click(); await expect(page.locator('dialog.photo')).toContainText('Robert Nyman');
+});
