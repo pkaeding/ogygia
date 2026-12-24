@@ -38,7 +38,7 @@ test('sound is off until asked for', async ({ page }) => {
 
 test('the way onward stays on a small phone, however many stops there are', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  for (const id of ['gobekli-tepe', 'stonehenge']) {
+  for (const id of ['giza', 'stonehenge']) {
     await open(page, `#/place/${id}`); const stops = await page.locator('.dots a').count(); expect(stops).toBeGreaterThan(6);
     await page.locator('.dots a').nth(1).click();
     for (const c of ['.steps .prev', '.steps .next']) { const b = (await page.locator(c).boundingBox())!; expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(360); }
