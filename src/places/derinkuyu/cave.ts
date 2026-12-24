@@ -7,7 +7,7 @@ export type P3 = [number, number, number];
 export interface Lamp { at: P3; /** Strength: 1 is one small oil lamp. */ power: number; /** Draws a flame. */ flame?: boolean }
 export const MAX = 8;
 export interface Lights { uL: { value: THREE.Vector4[] }; uT: { value: number }; uNoise: { value: THREE.Texture }; uAmb: { value: THREE.Color }; uTint: { value: THREE.Color }; uCold: { value: THREE.Vector4 } }
-export const lights = (lamps: readonly Lamp[], amb = '#0d0a0b'): Lights => ({ uL: { value: Array.from({ length: MAX }, (_, i) => { const l = lamps[i]; return l ? new THREE.Vector4(...l.at, l.power) : new THREE.Vector4(0, 0, 0, 0); }) }, uT: { value: 0 }, uNoise: { value: noise() }, uAmb: { value: new THREE.Color(amb) }, uTint: { value: new THREE.Color(1, 0.56, 0.25) }, /** Daylight falling from a spot: place and strength. */ uCold: { value: new THREE.Vector4(0, 0, 0, 0) } });
+export const lights = (lamps: readonly Lamp[], amb = '#0d0a0b'): Lights => ({ uL: { value: Array.from({ length: MAX }, (_, i) => { const l = lamps[i]; return l ? new THREE.Vector4(...l.at, l.power) : new THREE.Vector4(0, 0, 0, 0); }) }, uT: { value: 0 }, uNoise: { value: noise() }, uAmb: { value: new THREE.Color(amb) }, uTint: { value: new THREE.Color(1, 0.61, 0.31) }, /** Daylight falling from a spot: place and strength. */ uCold: { value: new THREE.Vector4(0, 0, 0, 0) } });
 const VERT = (baked: boolean) => /* glsl */ `varying vec3 vP, vN, vC, vE; varying vec4 vA, vB; varying float vO; attribute vec3 color; ${baked ? 'attribute vec4 aSeeA, aSeeB; attribute float aOpen;' : ''}
 void main(){ vec3 p = position, n = normal;
 #ifdef USE_INSTANCING
