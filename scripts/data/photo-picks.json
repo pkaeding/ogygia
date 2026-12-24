@@ -270,5 +270,29 @@
   "title": "File:Teotihuacan, Citadel, Temple of the Feathered Serpent (20686669345).jpg",
   "caption": "The real heads and masks, on the part of the front that is still in place.",
   "alt": "Rows of carved stone serpent heads and square goggle-eyed masks on a stepped wall"
+ },
+ {
+  "id": "mound",
+  "place": "newgrange",
+  "stop": "front",
+  "title": "File:Newgrange mound tomb.jpg",
+  "caption": "The mound today, with the white front as Michael O’Kelly put it back.",
+  "alt": "A broad grassy mound with a curved white stone wall along its front, on a green hillside"
+ },
+ {
+  "id": "door",
+  "place": "newgrange",
+  "stop": "entrance-stone",
+  "title": "File:NewgrangeTombEntrance.jpg",
+  "caption": "The door, with the roof box above it and the carved stone in front.",
+  "alt": "A dark doorway in a stone wall with a second small opening above it, behind a long stone covered in spirals"
+ },
+ {
+  "id": "spirals",
+  "place": "newgrange",
+  "stop": "triple",
+  "title": "File:Triskele pattern on orthostat C10 at Newgrange.jpg",
+  "caption": "The real three spirals, on a stone in the end recess.",
+  "alt": "Three joined spirals carved on a pale upright stone"
  }
 ]

@@ -37,3 +37,6 @@ From Wikimedia Commons, made smaller. Written by `scripts/data/photos.mjs`. Each
 | [View from Pyramide de la luna.jpg](https://commons.wikimedia.org/wiki/File:View_from_Pyramide_de_la_luna.jpg) | Jackhynes | Public domain |
 | [Pirámide del Sol, Teotihuacan..jpg](https://commons.wikimedia.org/wiki/File:Pir%C3%A1mide_del_Sol,_Teotihuacan..jpg) | ProtoplasmaKid | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Teotihuacan, Citadel, Temple of the Feathered Serpent (20686669345).jpg](https://commons.wikimedia.org/wiki/File:Teotihuacan,_Citadel,_Temple_of_the_Feathered_Serpent_(20686669345).jpg) | Arian Zwegers from Brussels, Belgium | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Newgrange mound tomb.jpg](https://commons.wikimedia.org/wiki/File:Newgrange_mound_tomb.jpg) | David Brossard | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [NewgrangeTombEntrance.jpg](https://commons.wikimedia.org/wiki/File:NewgrangeTombEntrance.jpg) | Allen Karsina | Public domain |
+| [Triskele pattern on orthostat C10 at Newgrange.jpg](https://commons.wikimedia.org/wiki/File:Triskele_pattern_on_orthostat_C10_at_Newgrange.jpg) | O'Dea | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

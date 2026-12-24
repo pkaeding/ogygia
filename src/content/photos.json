@@ -507,5 +507,49 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Teotihuacan,_Citadel,_Temple_of_the_Feathered_Serpent_(20686669345).jpg"
+ },
+ {
+  "id": "mound",
+  "place": "newgrange",
+  "stop": "front",
+  "caption": "The mound today, with the white front as Michael O’Kelly put it back.",
+  "alt": "A broad grassy mound with a curved white stone wall along its front, on a green hillside",
+  "file": "data/photos/newgrange/mound.jpg",
+  "w": 1280,
+  "h": 720,
+  "title": "Newgrange mound tomb.jpg",
+  "by": "David Brossard",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Newgrange_mound_tomb.jpg"
+ },
+ {
+  "id": "door",
+  "place": "newgrange",
+  "stop": "entrance-stone",
+  "caption": "The door, with the roof box above it and the carved stone in front.",
+  "alt": "A dark doorway in a stone wall with a second small opening above it, behind a long stone covered in spirals",
+  "file": "data/photos/newgrange/door.jpg",
+  "w": 1280,
+  "h": 600,
+  "title": "NewgrangeTombEntrance.jpg",
+  "by": "Allen Karsina",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:NewgrangeTombEntrance.jpg"
+ },
+ {
+  "id": "spirals",
+  "place": "newgrange",
+  "stop": "triple",
+  "caption": "The real three spirals, on a stone in the end recess.",
+  "alt": "Three joined spirals carved on a pale upright stone",
+  "file": "data/photos/newgrange/spirals.jpg",
+  "w": 1280,
+  "h": 909,
+  "title": "Triskele pattern on orthostat C10 at Newgrange.jpg",
+  "by": "O'Dea",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Triskele_pattern_on_orthostat_C10_at_Newgrange.jpg"
  }
 ]

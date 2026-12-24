@@ -50,7 +50,7 @@ const drifted = { title: 'Discover How Newgrange’s 5,000-Year-Old Tomb Capture
 
 const place: Place = {
   id: 'newgrange', name: 'Newgrange', where: 'Boyne valley, Ireland', lat: 53.6947, lon: -6.4755, people: 'Farmers of Neolithic Ireland', from: -3199, to: -2499,
-  hook: 'Once a year, for seventeen minutes, a blade of sunlight crosses the dark at the heart of this hill. The appointment was made five thousand years ago.',
+  hook: 'At midwinter, for seventeen minutes, a blade of sunlight crosses the dark at the heart of this hill. The appointment was made five thousand years ago.',
   question: 'Who did they build it for, if the only people inside were the dead?',
   when: { hour: 9.3, day: 276, year: -3199 }, threads: ['sky-watchers'],
   stops: [
@@ -103,7 +103,7 @@ const place: Place = {
     {
       id: 'triple', title: 'Three spirals', eye: T(20.55, -0.18, 3.62), look: T(20.72, 0.77, 3.52), stay: true,
       text: [
-        'This is on a side wall of the innermost recess, about 30 centimetres across. You may have seen it on jewellery and pub signs. This is where it comes from, and there was only ever one.',
+        'This is on a side wall of the innermost recess, about 30 centimetres across. You may have seen it on jewellery and pub signs. It comes from this hill: here, and on the stone outside the door.',
         'Move the lamp. The lines are shallow, and they come and go with the light.',
         'In the recess on your right as you walk in, the richest of the three, lay a piece of a man’s skull. In 2020 his DNA was read. His parents were brother and sister, or parent and child.',
       ],
@@ -155,7 +155,7 @@ const place: Place = {
     { id: 'god-king', label: 'debated', text: 'Ireland was ruled by a dynasty that built the tombs, and whose kings, like the pharaohs, married their own sisters.', why: 'That was the first reading, helped by finding distant relatives of this man in tombs on the other side of the island.', by: 'Lara Cassidy and others', sources: [cassidy] },
     { id: 'not-king', label: 'debated', text: 'There was no king. One case of incest is one case, and we do not know when or how that bone reached the chamber.', why: 'Remains of only five people have been identified here, and the tomb stood open for centuries. The authors read the wider links as a loose network, not a line of rulers.', by: 'Jessica Smyth, Neil Carlin and others', sources: [king, kin] },
     { id: 'tale-dna', label: 'speculative', text: 'The Dowth tale, of a king who slept with his sister to start the Sun again, remembers something real.', why: 'The DNA team pointed it out themselves. An old name for Dowth can be read as Hill of Sin, or of Incest. One man and one story make a shiver, and do not yet make a proof.', by: 'Lara Cassidy and others', sources: [cassidy, metrical] },
-    { id: 'roof', label: 'measured', text: 'The chamber roof is a dry stone vault nearly six metres high, closed by one slab. It is the builders’ own work.', why: 'The front was rebuilt in the 1970s. The vault did not need it.', sources: [corbel, plans] },
+    { id: 'roof', label: 'measured', text: 'The chamber roof is a dry stone vault nearly six metres high, closed by one slab. It is the builders’ own work.', why: 'The front was rebuilt in the 1970s. The vault was found standing.', sources: [corbel, plans] },
     { id: 'caulked', label: 'measured', text: 'The passage roof was made watertight with grooves cut in the slabs, and with sea sand and burnt soil in the joints.', why: 'Found in the digging. The sand matches the shore some 20 kilometres downriver.', sources: [dates] },
     { id: 'resonance', label: 'measured', text: 'The chamber rings at about 110 hertz, a low note that a deep voice can reach.', why: 'Robert Jahn and Paul Devereux tested six ancient chambers here and in Britain. All answered strongly between 95 and 120.', by: 'Robert Jahn, Paul Devereux and Michael Ibison', sources: [jahn, brain] },
     { id: 'sound-meant', label: 'speculative', text: 'The room was tuned, so that chanting would shake the body and shift the mind.', why: 'A small study found that sound near 110 hertz changed brain activity. But almost any stone room of this size rings somewhere near there. A tomb tuned on purpose looks the same as one that is simply that big.', by: 'Paul Devereux and others', sources: [brain, rhythm] },
