@@ -10,6 +10,7 @@
 | Constellation figures | [Stellarium](https://github.com/Stellarium/stellarium) "modern" sky culture | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Turn of the pole | [Vondrák, Capitaine & Wallace 2011](https://doi.org/10.1051/0004-6361/201117274), A&A 534, A22 | published formula |
 | Sea level since the ice age | after [Lambeck et al. 2014](https://doi.org/10.1073/pnas.1411762111) | published figures |
+| Which places are in the great-circle test, and most of their positions | chosen from UNESCO's [World Heritage List](https://whc.unesco.org/en/list/86); positions compared with the list by way of an [npm snapshot](https://www.npmjs.com/package/@worldwideview/wwv-plugin-unesco-sites), and moved to the monument itself where the listing covers a wide area. No text or files copied | facts |
 | Lettering | [IM Fell](https://fonts.google.com/specimen/IM+Fell+English) by Igino Marini, from type cut in the 1600s; [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Juan Pablo del Peral | [OFL 1.1](https://openfontlicense.org/) |
 
 Sources for what we say about each place and thread are listed with the claims themselves.

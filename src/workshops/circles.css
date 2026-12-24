@@ -1,0 +1,21 @@
+/* The line through the ancient world. */
+.own-marks #marks { display: none; }
+#sites { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#sites button { position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; margin: -.75rem 0 0 -.75rem; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; color: var(--bone); font: 400 1rem/1 var(--text); }
+#sites button::before { content: ''; position: absolute; inset: .55rem; border-radius: 50%; background: #ece4d2b0; box-shadow: 0 0 0 2px #0a1216aa; }
+#sites .on::before { inset: .42rem; background: #ffcf74; box-shadow: 0 0 0 2px #0a1216, 0 0 12px 3px #e3b56699; }
+#sites .end::before { inset: .3rem; background: #0a1216; box-shadow: 0 0 0 3px #ffcf74, 0 0 14px 5px #e3b56688; }
+#sites .back { visibility: hidden; }
+#sites span { position: absolute; left: 1.35rem; top: .2rem; padding: .1rem .3rem; white-space: nowrap; opacity: 0; pointer-events: none; text-shadow: 0 0 6px var(--ink), 0 0 2px var(--ink); }
+#sites .named span { opacity: 1; background: #0a121699; border-radius: 2px; } #sites .up span { left: 50%; top: -1.05rem; transform: translateX(-50%); } #sites button:hover { z-index: 2; } #sites button:hover span { opacity: 1; color: var(--ink); background: var(--gold); text-shadow: none; border-radius: 2px; }
+#sites.dream button { pointer-events: none; } #sites.dream button::before { background: #a5c8e4; } #sites.dream .on::before { background: #ffcf74; } #sites.dream span { opacity: 0; }
+
+.ends2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; } .ends2 label { color: var(--dim); font-size: .95rem; min-width: 0; }
+.pick { display: block; width: 100%; font: inherit; font-size: 1.05rem; color: var(--bone); background: #0a1216; border: 1px solid var(--line); border-radius: 3px; padding: .4rem .5rem; margin-top: .2rem; }
+.acts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; } .acts .act { font-size: 1rem; padding: .5rem .8rem; }
+.tally { font: 400 1.45rem/1.25 var(--display); margin: 1rem 0 .4rem; } .tally b { font-weight: 400; color: var(--gold); }
+.chart { display: block; width: 100%; height: auto; overflow: visible; margin: .4rem 0; } .chart text { fill: var(--dim); font: 400 13px var(--text); } .chart .key { fill: var(--bone); }
+.chart .hit { fill: transparent; cursor: pointer; } .chart g:hover > .mark, .chart g:focus-visible > .mark { filter: brightness(1.3); }
+.onway { list-style: none; padding: 0; margin: .4rem 0; } .onway li { margin: 0; border-top: 1px solid var(--line); } .onway button { width: 100%; display: flex; justify-content: space-between; gap: 1rem; font: inherit; color: var(--bone); background: none; border: 0; padding: .32rem 0; cursor: pointer; text-align: left; } .onway button:hover strong, .onway [aria-current] strong { color: var(--gold); } .onway strong { font-weight: 400; } .onway span { color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.verdict { min-height: 5.4em; } .verdict strong { color: var(--gold); }
+.more summary { cursor: pointer; color: var(--dim); padding: .3rem 0; } .more table { width: 100%; } .more th, .more td { min-width: 0; padding: .3rem .8rem .3rem 0; }
