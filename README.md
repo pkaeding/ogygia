@@ -1,5 +1,7 @@
 # Ogygia: voyages to the ancient world
 
+**[Set sail: pkaeding.github.io/ogygia](https://pkaeding.github.io/ogygia/)**
+
 > Named after the far-off island where Calypso, "the concealer", keeps Odysseus.
 > Plutarch later placed it out in the ocean, on the way to a great unknown mainland.
 > Kepler translated that essay, and it was published in the same 1634 volume as his
