@@ -47,7 +47,7 @@ export class Ground {
     this.group.add(this.sheet(core, cells, 0, inner), this.sheet(this.near.size, q.tier === 'low' ? 128 : 256, core, inner), this.sheet(this.far.size, q.tier === 'low' ? 192 : 384, this.near.size, outer));
   }
   private sheet(size: number, cells: number, hole: number, m: THREE.Material): THREE.Mesh {
-    const n = cells + 1, step = size / cells, pos = new Float32Array(n * n * 3), nor = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), hs = new Float32Array((n + 2) * (n + 2));
+    const n = cells + 1, step = size / cells, hem = size < this.far.size ? 4 * n : 0, pos = new Float32Array((n * n + hem) * 3), nor = new Float32Array((n * n + hem) * 3), uv = new Float32Array((n * n + hem) * 2), hs = new Float32Array((n + 2) * (n + 2));
     // Sink the overlap under the finer sheet so the two never fight.
     const sink = (x: number, z: number) => { const e = Math.max(Math.abs(x), Math.abs(z)); return hole && e < hole / 2 ? Math.min(step * 0.6, (hole / 2 - e) * 0.5) : 0; };
     for (let j = -1; j <= n; j++) for (let i = -1; i <= n; i++) hs[(j + 1) * (n + 2) + i + 1] = this.height(-size / 2 + i * step, -size / 2 + j * step);
@@ -58,6 +58,12 @@ export class Ground {
     }
     const idx: number[] = [], inside = (i: number, j: number) => { const x = -size / 2 + i * step, z = -size / 2 + j * step; return hole && Math.max(Math.abs(x), Math.abs(x + step), Math.abs(z), Math.abs(z + step)) < hole / 2 - step * 0.5; };
     for (let j = 0; j < cells; j++) for (let i = 0; i < cells; i++) { if (inside(i, j)) continue; const a = j * n + i, b = a + 1, c = a + n, d = c + 1; if ((i + j) % 2) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); }
+    // A hem hangs from the edge of the finer sheets, so that no sky shows through the seam.
+    for (let e = 0; e < hem; e++) {
+      const side = Math.floor(e / n), q = e % n, top = side === 0 ? q : side === 1 ? (n - 1) * n + q : side === 2 ? q * n : q * n + n - 1, o = n * n + e;
+      pos.set([pos[top * 3]!, pos[top * 3 + 1]! - this.near.size / 300, pos[top * 3 + 2]!], o * 3); nor.set(nor.subarray(top * 3, top * 3 + 3), o * 3); uv.set(uv.subarray(top * 2, top * 2 + 2), o * 2);
+      if (q < n - 1) { const next = top + (side < 2 ? 1 : n); if (side === 1 || side === 2) idx.push(top, o, next, next, o, o + 1); else idx.push(top, next, o, next, o + 1, o); }
+    }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
     const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.castShadow = size < this.near.size; mesh.name = 'ground';
