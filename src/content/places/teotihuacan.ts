@@ -24,7 +24,7 @@ const place: Place = {
   when: { hour: 16.3, day: 40, year: 400 },
   stops: [
     {
-      id: 'street', title: 'The street that leans', eye: [-13.9, 96, -952.6], look: [-116.5, 0, -244.3], when: { hour: 16.4 },
+      id: 'street', title: 'The street that leans', eye: [-17.2, 74, -880.8], look: [-135.8, 0, -249.6], when: { hour: 16.4 },
       text: [
         'You are above the Pyramid of the Moon, looking south down the Street of the Dead. The great mass on the left is the Pyramid of the Sun.',
         'On this side of the glowing line it is about AD 400: painted plaster, smoke, perhaps 125,000 people. On the far side it is today. Pull the line down the street.',
@@ -42,7 +42,7 @@ const place: Place = {
       claims: ['size', 'cave', 'mica', 'mica-brazil', 'mica-why', 'unit'],
     },
     {
-      id: 'sunset', title: 'Two evenings a year', eye: [18, 68.5, 9], look: [-150, 58, -40], when: { hour: 18, year: 200 },
+      id: 'sunset', title: 'Two evenings a year', eye: [-9.8, 66.8, 0], look: [-421, 62, -119], when: { hour: 18, year: 200 },
       text: [
         'Stand on the summit, your back to the hills, and wait. On two evenings a year the Sun goes down square to the street, straight out from the stair.',
         'We worked it out with this site’s own sky: 29 April and about 14 August in AD 200, a little earlier in August today. One gap is about 108 days. The other is close to 260.',
@@ -51,7 +51,7 @@ const place: Place = {
       claims: ['square', 'calendar', 'creation'],
     },
     {
-      id: 'serpent', title: 'The Feathered Serpent', eye: [-338, 3.6, 1225], look: [-312.5, 5.6, 1206.5], when: { hour: 15.6 },
+      id: 'serpent', title: 'The Feathered Serpent', eye: [-338.8, 2.6, 1215], look: [-314, 5.4, 1212], when: { hour: 15.6 },
       text: [
         'Snakes burst out of collars of feathers, again and again, up the front of the temple. Between them is a square, scaled mask with rings on it. Nobody is sure what it is: a crocodile of creation, a war serpent, a headdress.',
         'Before this was built, people were killed and buried beneath it and around it. Archaeologists have found 137 of them, and think there were more than 200. Many were dressed as soldiers.',
@@ -69,7 +69,7 @@ const place: Place = {
       claims: ['tunnel', 'underworld', 'tomb'],
     },
     {
-      id: 'planets', title: 'The solar system in the street', eye: [-586, 205, 1588], look: [-300, 6, 180], when: { hour: 9.4 },
+      id: 'planets', title: 'The solar system in the street', eye: [-1000, 330, 1440], look: [-300, 6, 440], when: { hour: 9.4 },
       text: [
         'In the 1970s the engineer Hugh Harleston Jr. measured the city and saw the solar system. Put the Sun at the Feathered Serpent, walk north, and the planets fall on the buildings, all the way out past the Moon pyramid.',
         'It would mean somebody here knew of Uranus, Neptune and Pluto, which nobody saw through a telescope until 1781, 1846 and 1930.',
@@ -78,7 +78,7 @@ const place: Place = {
       claims: ['solar-street', 'orion', 'unit'],
     },
     {
-      id: 'fire', title: 'The burning', eye: [-354, 7.5, 421], look: [-240, 13, -60], when: { hour: 19.25, day: 20, year: 550 },
+      id: 'fire', title: 'The burning', eye: [-364.4, 5.5, 392.7], look: [-192.4, 16, -120], when: { hour: 19.25, day: 20, year: 550 },
       text: [
         'About AD 550 the temples of this street burned. Somebody went from shrine to shrine, smashed the images and set the roofs alight. Statues were broken and the pieces scattered.',
         'It was not everywhere. About half of the temples that were checked had burned, against one in seven of the homes. That does not look like an accident.',
