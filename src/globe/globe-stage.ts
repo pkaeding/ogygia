@@ -25,11 +25,12 @@ void main() {
   float deep = clamp(-h / 6000.0, 0.0, 1.0);
   vec3 sea = mix(vec3(.035, .145, .16), vec3(.006, .025, .05), pow(deep, .45)); sea += vec3(.03, .09, .08) * exp(h / 90.0) * (1.0 - land); sea *= .75 + (dot(b, uLight) - sun) * 2.4 + .25;
   vec3 day = texture2D(uDay, uv).rgb; float grey = dot(day, vec3(.3, .55, .15)); vec3 ground = mix(vec3(grey), day, .82) * vec3(1.08, 1.0, .88) * 1.25;
+  float lake = smoothstep(.015, .09, day.b - max(day.r, day.g)); ground = mix(ground, vec3(.03, .12, .14), lake); // inland water in the photograph, in the sea's own colour
   vec3 newLand = mix(vec3(.36, .33, .17), vec3(.2, .25, .1), smoothstep(-40.0, 60.0, h)); ground = mix(ground, newLand * 1.1, bared);
   vec3 col = mix(sea, ground * (.25 + 1.15 * shade), land);
   float ice = texture2D(uIceMap, uv).r, there = smoothstep(1.02 - uIce * .94 - .03, 1.02 - uIce * .94 + .05, ice) * step(.02, ice); col = mix(col, vec3(.82, .88, .93) * (.35 + .8 * shade), there * .94);
   float edge = exp(-abs(h) / (3.0 + 8.0 * fwidth(h) * .1)) * (1.0 - there); col += vec3(.5, .4, .2) * edge * .16 * step(uSea, -8.0);
-  vec3 hv = normalize(uLight + v); col += vec3(1.0, .85, .6) * pow(max(dot(n, hv), 0.0), 60.0) * .07 * (1.0 - land) * (1.0 - there);
+  vec3 hv = normalize(uLight + v); col += vec3(.45, .75, .8) * pow(max(dot(b, hv), 0.0), 40.0) * .035 * (1.0 - land) * (1.0 - there);
   vec2 deg = vec2(uv.x * 360.0, uv.y * 180.0) / 15.0, f = abs(fract(deg - .5) - .5) / fwidth(deg); float line = (1.0 - min(min(f.x, f.y), 1.0)) * smoothstep(.0, .25, c); col += vec3(.75, .65, .42) * line * .13 * uChart;
   float rim = pow(1.0 - max(dot(n, v), 0.0), 3.2); col = mix(col, vec3(.2, .42, .6), rim * .6);
   col *= mix(.055, 1.0, lit); gl_FragColor = vec4(col, 1.0);
