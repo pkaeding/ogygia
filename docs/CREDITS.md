@@ -2,7 +2,7 @@
 | What | Source | Licence |
 |---|---|---|
 | Heights around each place (`near.bin`, `far.bin`) | [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | free to use with this notice |
-| Colour of the ground around each place (`near.jpg`, `far.jpg`) | Contains modified [Copernicus Sentinel-2](https://registry.opendata.aws/sentinel-2-l2a-cogs/) data, 2019 and 2023 to 2024. At Stonehenge, modern roads and fields are painted out | free to use with this notice |
+| Colour of the ground around each place (`near.jpg`, `far.jpg`) | Contains modified [Copernicus Sentinel-2](https://registry.opendata.aws/sentinel-2-l2a-cogs/) data, 2019 and 2023 to 2024. At Stonehenge, modern roads and fields are painted out; round Gunung Padang, clouds are | free to use with this notice |
 | Land and sea floor on the globe | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), from SRTM, GMTED2010, ETOPO1 and [others](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) | open, with notice |
 | Ice sheets at their greatest | Shao et al. (2024), [doi:10.5281/zenodo.14506525](https://doi.org/10.5281/zenodo.14506525), reduced and smoothed in Somnium, edge softened again here | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Earth's colour and clouds on the globe | [Solar System Scope](https://www.solarsystemscope.com/textures/), based on NASA imagery | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

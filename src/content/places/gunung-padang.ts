@@ -31,13 +31,13 @@ const santos = { title: 'Indonesia, the lost Atlantis', by: 'The Jakarta Post, o
 const sea = { title: 'Sea level and global ice volumes from the Last Glacial Maximum to the Holocene', by: 'Lambeck and others, PNAS', url: 'https://doi.org/10.1073/pnas.1411762111', year: 2014 };
 
 const place: Place = {
-  id: 'gunung-padang', name: 'Gunung Padang', where: 'West Java, Indonesia', lat: -6.9937, lon: 107.0563, people: 'Megalith builders of West Java', from: -200, to: 100,
+  id: 'gunung-padang', name: 'Gunung Padang', where: 'West Java, Indonesia', lat: -6.9937, lon: 107.0563, people: 'Megalith builders of West Java', from: -199, to: 100,
   hook: 'Five terraces on a jungle hill, built from thousands of ready-made stone columns. One team says the hill underneath is a pyramid, begun in the ice age.',
   question: 'If you drilled into a hill and found soil 27,000 years old, what else would you need to find?',
   when: { hour: 7.4, day: 200, year: 2024 }, threads: ['drowned-lands', 'floods', 'pyramids'],
   stops: [
     {
-      id: 'hill', title: 'A hill of ready-made stones', eye: P(-34, 52, 46), look: P(56, -2, -1), when: { hour: 7.3 },
+      id: 'hill', title: 'A hill of ready-made stones', eye: P(143, 13, 19), look: P(60, -3, 4), when: { hour: 6.9 },
       text: [
         'A steep green hill in the mountains of West Java. Its top has been stepped into five terraces, and every one is strewn with long dark stones.',
         'Nobody carved them. Each is a column that cracked out of cooling lava, with flat sides and sharp edges, as if a workshop had delivered them.',
@@ -54,7 +54,7 @@ const place: Place = {
       claims: ['stair', 'neck'],
     },
     {
-      id: 'lava', title: 'A volcano makes bricks', eye: P(-196.8, 21.8, 4.6), look: P(-203, 15.3, 1.3), when: { hour: 6.5 }, stay: true,
+      id: 'lava', title: 'A volcano makes bricks', eye: P(-196.8, 21.8, 4.6), look: P(-203, 15.3, 1.3), when: { hour: 6.5 },
       text: [
         'Here is where such stones come from. Lava shrinks as it cools. It cannot shrink sideways without tearing, so it cracks, and the cracks march inwards from the cold side and leave columns behind them.',
         'Fast cooling gives thin columns, slow cooling gives fat ones. Try it. Then take the block apart and build something.',
@@ -98,7 +98,7 @@ const place: Place = {
       claims: ['soil', 'jumbled', 'charcoal', 'retraction'],
     },
     {
-      id: 'gede', title: 'The mountain they face', eye: P(124, 1, 3.6), look: P(10, 0, 9), when: { hour: 6.35 },
+      id: 'gede', title: 'The mountain they face', eye: P(124, 1, 3.6), look: P(10, 0, 9), when: { hour: 6.35 }, stay: true,
       text: [
         'From the top terrace, turn round. The whole line of terraces points down the hill and across the valleys at Mount Gede, a volcano 24 kilometres away and three kilometres high.',
         'North of those mountains the land once went on. When the ice was at its greatest you could have walked from here to Borneo and to mainland Asia. The sea took that country, half a continent of it, while people watched.',
