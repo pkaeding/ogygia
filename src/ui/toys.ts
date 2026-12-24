@@ -1,6 +1,9 @@
 import type { Toy } from '../engine/kit';
 import { h } from './dom';
 let n = 0;
+/** Notes on show: one control can change what another has to say, so all are read again after any change. */
+const notes = new Map<HTMLElement, () => string>();
+const reread = () => { for (const [el, say] of notes) if (!el.isConnected) notes.delete(el); else { const t = say(); if (el.textContent !== t) el.textContent = t; } };
 export function slider(o: { label: string; min: number; max: number; step: number; value: number; show: (v: number) => string; set: (v: number) => void; id?: string }): HTMLElement & { put: (v: number) => void } {
   const id = `r${++n}`, out = h('output', { htmlFor: id }, o.show(o.value));
   const input = h('input', { type: 'range', id, min: String(o.min), max: String(o.max), step: String(o.step), 'data-toy': o.id, 'aria-valuetext': o.show(o.value) }); input.value = String(o.value);
@@ -10,7 +13,7 @@ export function slider(o: { label: string; min: number; max: number; step: numbe
 }
 /** One control for one toy, with its running note. */
 export function toy(t: Toy): HTMLElement {
-  const note = t.note ? h('p.note', { 'aria-live': 'polite' }, t.note()) : null, after = () => { if (note) note.textContent = t.note!(); };
+  const note = t.note ? h('p.note', { 'aria-live': 'polite' }, t.note()) : null, after = () => reread(); if (note) notes.set(note, t.note!);
   let control: HTMLElement;
   if (t.kind === 'slider') control = slider({ ...t, set: (v) => { t.value = v; t.set(v); after(); } });
   else if (t.kind === 'choice') {
