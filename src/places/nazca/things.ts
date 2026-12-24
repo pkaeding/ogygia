@@ -18,21 +18,21 @@ export function pole(a: THREE.Vector3, b: THREE.Vector3, r0: number, r1 = r0, si
 export function tower(high = 12): THREE.Object3D {
   const parts: THREE.BufferGeometry[] = [], w = 1.7, leg = (y: number, i: number) => { const k = w * (1.25 - 0.25 * (y / high)); return V((i & 1 ? 1 : -1) * k, y, (i & 2 ? 1 : -1) * k); }, steel = new THREE.Color('#8d8f8c'), deck = new THREE.Color('#6f685c');
   const add = (g: THREE.BufferGeometry, c = steel) => parts.push(tint(g, c)), pairs = [[0, 1], [1, 3], [3, 2], [2, 0]] as const, bay = high / 4;
-  for (let i = 0; i < 4; i++) add(pole(leg(0, i), leg(high + 2.6, i), 0.075));
+  for (let i = 0; i < 4; i++) add(pole(leg(0, i), leg(high + 1.1, i), 0.075));
   for (let k = 0; k < 4; k++) for (const [a, b] of pairs) { add(pole(leg(k * bay, a), leg((k + 1) * bay, b), 0.03)); add(pole(leg(k * bay, b), leg((k + 1) * bay, a), 0.03)); add(pole(leg((k + 1) * bay, a), leg((k + 1) * bay, b), 0.05)); }
   for (const y of [0.55, 1.05]) for (const [a, b] of pairs) add(pole(leg(high + y, a), leg(high + y, b), 0.03));
-  add(new THREE.BoxGeometry(2 * w + 0.3, 0.1, 2 * w + 0.3).translate(0, high, 0).toNonIndexed(), deck); add(new THREE.BoxGeometry(2 * w + 0.9, 0.08, 2 * w + 0.9).translate(0, high + 2.6, 0).toNonIndexed(), new THREE.Color('#9a8a6a'));
+  add(new THREE.BoxGeometry(2 * w + 0.3, 0.1, 2 * w + 0.3).translate(0, high, 0).toNonIndexed(), deck);
   for (let k = 0; k < 4; k++) for (let i = 0; i < 12; i++) { const t = (i + 0.5) / 12, s = k % 2 ? 1 : -1; add(new THREE.BoxGeometry(0.24, 0.05, 0.75).translate(s * (t * 2.4 - 1.2), (k + t) * bay, s * 0.55).toNonIndexed(), deck); }
   return solid(merge(parts), dress(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.25 })));
 }
 /** Condor I, 1975: a four-cornered bag of cotton standing on its point, and a boat of reeds beneath. */
 export function balloon(r: Rng): THREE.Group {
   const g = new THREE.Group(), S = 13, top = 24, n = 22, corner = [0, 1, 2].map((i) => { const a = (i / 3) * Math.PI * 2; return V(Math.cos(a) * S, top, Math.sin(a) * S); }), foot = V(0, 1.5, 0), pos: number[] = [], col: number[] = [], mid = V(0, 15, 0);
-  const face = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3) => { const at = (u: number, v: number) => { const w = 1 - u - v, p = a.clone().multiplyScalar(w).addScaledVector(b, u).addScaledVector(c, v), k = 27 * u * v * w, out = p.clone().sub(mid).normalize(), edge = Math.min(u, v, w); return p.addScaledVector(out, 5.2 * Math.max(0, k) ** 0.7 + 0.25 * Math.sin((u - v) * 34) * Math.min(1, edge * 9)); };
-    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) { const q = (x: number, y: number) => at(x / n, y / n), t: THREE.Vector3[][] = [[q(i, j), q(i + 1, j), q(i, j + 1)]]; if (i + j < n - 1) t.push([q(i + 1, j), q(i + 1, j + 1), q(i, j + 1)]); for (const tri of t) for (const p of tri) { pos.push(...p.toArray()); const s = (0.8 + 0.2 * ((i + j) % 4 === 0 ? 0.7 : 1)) * (0.55 + 0.45 * smooth(2, 14, p.y)); col.push(s, s * 0.95, s * 0.86); } } };
+  const face = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3) => { const at = (u: number, v: number) => { const w = 1 - u - v, p = a.clone().multiplyScalar(w).addScaledVector(b, u).addScaledVector(c, v), k = 27 * u * v * w, out = p.clone().sub(mid).normalize(), edge = Math.min(u, v, w); return p.addScaledVector(out, 2.7 * Math.max(0, k) ** 0.6 + 0.13 * Math.sin((u - v) * 40) * Math.min(1, edge * 9)); };
+    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) { const q = (x: number, y: number) => at(x / n, y / n), t: THREE.Vector3[][] = [[q(i, j), q(i + 1, j), q(i, j + 1)]]; if (i + j < n - 1) t.push([q(i + 1, j), q(i + 1, j + 1), q(i, j + 1)]); for (const tri of t) for (const p of tri) { pos.push(...p.toArray()); const s = (0.8 + 0.2 * ((i + j) % 4 === 0 ? 0.7 : 1)) * (0.7 + 0.3 * smooth(2, 14, p.y)); col.push(s, s * 0.95, s * 0.86); } } };
   face(corner[0]!, corner[2]!, corner[1]!); for (let i = 0; i < 3; i++) face(foot, corner[i]!, corner[(i + 1) % 3]!);
   const bag = new THREE.BufferGeometry(); bag.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); bag.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); bag.computeVertexNormals();
-  g.add(solid(bag, dress(new THREE.MeshStandardMaterial({ color: '#d8c7a2', vertexColors: true, roughness: 1, side: THREE.DoubleSide }), { grain: { contrast: 0.2, size: 2, bump: 0.01 } })));
+  g.add(solid(bag, dress(new THREE.MeshStandardMaterial({ color: '#f0dfbb', vertexColors: true, roughness: 1, side: THREE.DoubleSide }), { grain: { contrast: 0.2, size: 2, bump: 0.01 } })));
   const reed = new THREE.Color('#b58f4e'), parts: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 7; k++) { const z = (k - 3) * 0.24, c = new THREE.CatmullRomCurve3([V(-2.9, -5.2, z * 0.15), V(-1.9, -6.5, z * 0.8), V(0, -6.9, z), V(1.9, -6.5, z * 0.8), V(2.9, -5.2, z * 0.15)]); parts.push(tint(new THREE.TubeGeometry(c, 16, 0.2, 6).toNonIndexed(), reed.clone().multiplyScalar(between(r, 0.8, 1.15)))); }
   for (const x of [-2, 2]) for (const z of [-0.6, 0.6]) parts.push(tint(pole(V(x, -6.4, z), V(0, 1.6, 0), 0.03), reed)); for (const c of corner) parts.push(tint(pole(c.clone().multiplyScalar(0.55).setY(13), V(0, -6, 0), 0.02), reed));
@@ -68,13 +68,13 @@ export function wells(kit: Kit): { stream: THREE.Object3D; flow: (t: number) => 
   for (let i = 0; i <= na; i++) for (let j = 0; j <= nr; j++) { const a = (i / na) * TAU, rad = 0.05 + (R - 0.05) * (j / nr), y = j === nr ? 0.05 : Math.max(floor, level(rad, Math.min(a, TAU - 1e-4))), s = 0.72 + r() * 0.2 + y * 0.03; pos.push(Math.cos(a) * rad, y, Math.sin(a) * rad); col.push(s, s * 0.9, s * 0.76); }
   for (let i = 0; i < na; i++) for (let j = 0; j < nr; j++) { const o = i * (nr + 1) + j; idx.push(o, o + 1, o + nr + 1, o + 1, o + nr + 2, o + nr + 1); }
   const cone = new THREE.BufferGeometry(); cone.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cone.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); cone.setIndex(idx); cone.computeVertexNormals(); const nn = cone.getAttribute('normal'); for (let i = 0; i < nn.count; i++) if (nn.getY(i) < 0) nn.setXYZ(i, -nn.getX(i), -nn.getY(i), -nn.getZ(i));
-  const earth = stone({ colour: '#c3a47c', contrast: 0.4, size: 0.9, bump: 0.02 }); earth.side = THREE.DoubleSide; const cobbles: Spot[] = [];
+  const earth = stone({ colour: '#f0cfa2', contrast: 0.3, size: 0.9, bump: 0.02 }); earth.side = THREE.DoubleSide; const cobbles: Spot[] = [];
   for (const c of centres) {
     const m = solid(cone, earth); m.position.z = c; group.add(m);
     const pool = water(floor + 0.22, { size: 1, deep: '#1f4a4a', clear: 0.92 }); pool.scale.set(2.6, 1, 2.6); pool.position.z = c; group.add(pool);
-    if (Math.abs(c) > 1 && low && c < 0) continue;
-    for (let k = 0; k <= turns; k++) { let a = 0; while (a < TAU) { const rad = R - pitch * (k - a / TAU); if (rad > R + 0.02 || rad < deep - 0.2) { a += 0.05; continue; } const hi = Math.min(0, -drop * (k - 1 - a / TAU)), lo = Math.min(0, -drop * (k - a / TAU)), size = between(r, 0.3, 0.44); for (let y = lo + 0.12; y < hi + 0.06; y += 0.27) cobbles.push({ x: Math.cos(a) * (rad - 0.13 - (y - hi) * -0.12) + between(r, -0.04, 0.04), y, z: c + Math.sin(a) * (rad - 0.13), size: size * between(r, 0.85, 1.12), turn: r() * 360 }); a += (size * 0.82) / rad; } }
-    for (let i = 0; i < 118; i++) { const a = (i / 118) * TAU; cobbles.push({ x: Math.cos(a) * (R + 0.12), y: 0.1, z: c + Math.sin(a) * (R + 0.12), size: between(r, 0.34, 0.5), turn: r() * 360 }); }
+    if (low && c > 0) continue;
+    for (let k = 0; k <= turns; k++) { let a = 0; while (a < TAU) { const rad = R - pitch * (k - a / TAU); if (rad > R + 0.02 || rad < deep - 0.2) { a += 0.05; continue; } const hi = Math.min(0, -drop * (k - 1 - a / TAU)), lo = Math.min(0, -drop * (k - a / TAU)), size = between(r, 0.3, 0.44) * (low ? 1.32 : 1); for (let y = lo + 0.12; y < hi + 0.06; y += low ? 0.36 : 0.27) cobbles.push({ x: Math.cos(a) * (rad - 0.13 - (y - hi) * -0.12) + between(r, -0.04, 0.04), y, z: c + Math.sin(a) * (rad - 0.13), size: size * between(r, 0.85, 1.12), turn: r() * 360 }); a += (size * 0.82) / rad; } }
+    for (let i = 0; i < 118; i += low ? 1.25 : 1) { const a = (i / 118) * TAU; cobbles.push({ x: Math.cos(a) * (R + 0.12), y: 0.1, z: c + Math.sin(a) * (R + 0.12), size: between(r, 0.34, 0.5), turn: r() * 360 }); }
   }
   const pebble = boulder(1, r, { detail: low ? 1 : 2, flat: 0.72, rough: 0.25 }); group.add(many(pebble, stone({ colour: '#a08c74', contrast: 0.4, size: 0.5, bump: 0.008 }), cobbles, { shade: 0.3 }));
   // Where the stream comes out, a tank, and the green that lives on it.
@@ -86,7 +86,7 @@ export function wells(kit: Kit): { stream: THREE.Object3D; flow: (t: number) => 
   kit.add(group);
   // The gallery, seen through the ground.
   const run = [V(9, floor - 0.4, gap + 60), V(3, floor, gap + 24), V(0, floor, gap), V(-0.8, floor, gap / 2), V(0, floor, 0), V(0.8, floor, -gap / 2), V(0, floor, -gap), V(2, floor + 2.5, -gap - 11), V(4, 0.1, -gap - 21)], line = new THREE.CatmullRomCurve3(run), tube = new THREE.TubeGeometry(line, 160, 0.62, 8);
-  const flowing = { value: 0 }, blue = new THREE.MeshBasicMaterial({ color: '#58d3e8', transparent: true, opacity: 0.8, depthTest: false, depthWrite: false }); blue.userData.plain = true;
+  const flowing = { value: 0 }, blue = new THREE.MeshBasicMaterial({ color: '#58d3e8', transparent: true, opacity: 0.62, depthTest: false, depthWrite: false }); blue.userData.plain = true;
   blue.onBeforeCompile = (s) => { s.uniforms.uFlow = flowing; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlong;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlong = uv.x;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uFlow; varying float vAlong;').replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb *= .55 + .75 * smoothstep(.35, .95, .5 + .5 * sin((vAlong * 26. - uFlow) * 6.283));'); };
   const stream = new THREE.Mesh(tube, blue); stream.position.copy(group.position); stream.renderOrder = 5; stream.visible = false; kit.add(stream);
   return { stream, flow: (t) => { flowing.value = t * 0.35; } };

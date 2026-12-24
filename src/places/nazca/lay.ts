@@ -8,7 +8,7 @@ import type { Kit } from '../../engine/kit';
 import { boulder } from '../../engine/stones';
 
 export const CORE = 4800;
-const PALE = new THREE.Color('#dcc296'), EDGE = new THREE.Color('#b6946c'), DARK = new THREE.Color('#4a3325');
+const PALE = new THREE.Color('#dcc296'), EDGE = new THREE.Color('#b6946c'), DARK = new THREE.Color('#5b3f2d');
 type Fill = { pos: number[]; col: number[]; out: number[]; idx: number[] };
 interface Seg { ax: number; az: number; bx: number; bz: number; half: number; rim: number }
 
@@ -40,7 +40,7 @@ export class Desert {
     return best;
   }
   /** A line on the ground through these points (x, z). Widths may change along the way. */
-  line(line: readonly P[], width: number | ((t: number) => number), { closed = false, bank = 0.13, rim = 0.42, into, keep = true }: { closed?: boolean; bank?: number; rim?: number; into?: Fill; keep?: boolean } = {}): Fill {
+  line(line: readonly P[], width: number | ((t: number) => number), { closed = false, bank = 0.07, rim = 0.42, into, keep = true }: { closed?: boolean; bank?: number; rim?: number; into?: Fill; keep?: boolean } = {}): Fill {
     const f = into ?? { pos: [], col: [], out: [], idx: [] }, pts: P[] = [], src = closed ? [...line, line[0]!] : line;
     for (let i = 0; i < src.length - 1; i++) { const [a, b] = [src[i]!, src[i + 1]!], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 7)); for (let k = 0; k < n; k++) pts.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); }
     pts.push(src.at(-1)!);
@@ -60,48 +60,53 @@ export class Desert {
   /** A great clearing: a sheet of pale ground with banks along its sides. */
   field(c: readonly (readonly [number, number])[], into: Fill): void {
     const [a, b, d, e] = c as [P, P, P, P], len = Math.hypot(d[0] - b[0], d[1] - b[1]), wide = Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(d[0] - e[0], d[1] - e[1])), n = Math.ceil(len / 9), m = Math.max(2, Math.ceil(wide / 9)), base = into.pos.length / 3, r = rng(n * m);
-    for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = i / n, v = j / m, x = (a[0] * (1 - v) + b[0] * v) * (1 - u) + (e[0] * (1 - v) + d[0] * v) * u, z = (a[1] * (1 - v) + b[1] * v) * (1 - u) + (e[1] * (1 - v) + d[1] * v) * u, k = 0.86 + r() * 0.12; into.pos.push(x, this.at(x, z) + 0.03, z); into.col.push(PALE.r * k, PALE.g * k, PALE.b * k); into.out.push(0, 0, 1e6); }
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = i / n, v = j / m, x = (a[0] * (1 - v) + b[0] * v) * (1 - u) + (e[0] * (1 - v) + d[0] * v) * u, z = (a[1] * (1 - v) + b[1] * v) * (1 - u) + (e[1] * (1 - v) + d[1] * v) * u, k = 0.9 + r() * 0.04; into.pos.push(x, this.at(x, z) + 0.03, z); into.col.push(PALE.r * k, PALE.g * k, PALE.b * k); into.out.push(0, 0, 1e6); }
     for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const o = base + i * (m + 1) + j; into.idx.push(o, o + 1, o + m + 1, o + 1, o + m + 2, o + m + 1); }
     this.fields.push(c); this.line([a, b, d, e], 0.3, { closed: true, bank: 0.32, rim: 1.1, into });
   }
   static fill = (): Fill => ({ pos: [], col: [], out: [], idx: [] });
   mesh(f: Fill, glow = false): THREE.Mesh {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(f.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(f.col, 3)); g.setAttribute('aOut', new THREE.Float32BufferAttribute(f.out, 3)); g.setIndex(f.idx); g.computeVertexNormals();
-    // Every triangle faces the sky, whichever way its line was drawn.
-    const nor = g.getAttribute('normal'); for (let i = 0; i < nor.count; i++) if (!(nor.getY(i) > 0)) nor.setXYZ(i, -nor.getX(i), Math.max(0.01, -nor.getY(i)), -nor.getZ(i));
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(f.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(f.col, 3)); g.setAttribute('aOut', new THREE.Float32BufferAttribute(f.out, 3)); // Every triangle faces the sky, whichever way its line was drawn.
+    const { pos: p, idx } = f; for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [idx[i]! * 3, idx[i + 1]! * 3, idx[i + 2]! * 3]; if ((p[b + 2]! - p[a + 2]!) * (p[c]! - p[a]!) - (p[b]! - p[a]!) * (p[c + 2]! - p[a + 2]!) < 0) { const t = idx[i + 1]!; idx[i + 1] = idx[i + 2]!; idx[i + 2] = t; } }
+    g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, glow ? GLOW() : swept()); m.receiveShadow = !glow; m.frustumCulled = false; if (glow) m.renderOrder = 2; return m;
   }
 }
 /** Widens a line as you go away from it, so that it stays about as wide as a pixel or two and does not flicker, and lifts it a hair so that it does not fight the ground. */
-const WIDEN = /* glsl */ `#include <begin_vertex>
-{ float far = distance(cameraPosition, position), more = max(0.0, far * .00095 - aOut.z); transformed.xz += aOut.xy * min(more, 2.5); transformed.y += min(far * .0012, 2.0); }`;
+const widen = (px: string, pale = ''): string => /* glsl */ `#include <begin_vertex>
+{ float far = distance(cameraPosition, position), side = length(aOut.xy), thin = side > 0.0 ? max(length(cross(vec3(aOut.x, 0.0, aOut.y) / side, normalize(cameraPosition - position))), .16) : 1.0, more = max(0.0, far * ${px} / thin - aOut.z); transformed.xz += aOut.xy * min(more, 7.0); transformed.y += min(far * .0012, 2.0); ${pale} }`;
+/** From far off the dark banks and the floor run together, and the eye keeps the pale. */
+const FADE = `vColor.rgb = mix(vColor.rgb, vec3(${PALE.r.toFixed(3)}, ${PALE.g.toFixed(3)}, ${PALE.b.toFixed(3)}), .95 * smoothstep(.12, .62, far * .0011 / thin));`;
 export function swept(): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  m.onBeforeCompile = (s) => { s.vertexShader = `attribute vec3 aOut;\n${s.vertexShader.replace('#include <begin_vertex>', WIDEN)}`; };
-  dress(m, { grain: { contrast: 0.34, size: 1.1, bump: 0.012 } }); m.customProgramCacheKey = () => 'nazca-swept'; return m;
+  m.onBeforeCompile = (s) => { s.vertexShader = `attribute vec3 aOut;\n${s.vertexShader.replace('#include <begin_vertex>', widen('.001', FADE))}`; };
+  dress(m, { grain: { contrast: 0.16, size: 6, bump: 0.02 } }); m.customProgramCacheKey = () => 'nazca-swept'; return m;
 }
 /** Light laid along a line. Colours come from the corners, so that one mesh can show many lines. */
 export function GLOW(): THREE.MeshBasicMaterial {
   const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -12 }); m.userData.plain = true;
-  m.onBeforeCompile = (s) => { s.vertexShader = `attribute vec3 aOut;\n${s.vertexShader.replace('#include <begin_vertex>', WIDEN)}`; }; m.customProgramCacheKey = () => 'nazca-glow'; return m;
+  m.onBeforeCompile = (s) => { s.vertexShader = `attribute vec3 aOut;\n${s.vertexShader.replace('#include <begin_vertex>', widen('.0011'))}`; }; m.customProgramCacheKey = () => 'nazca-glow'; return m;
 }
 
 /** Loose stones round the visitor's feet, dealt out again as they walk: thick on the open desert, piled on the banks, none on the swept lines. */
-export function pebbles(kit: Kit, desert: Desert): (at: THREE.Vector3, look: THREE.Vector3) => void {
-  const low = kit.quality.tier === 'low', max = low ? 3600 : 11000, r = rng('pebble'), m = dress(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }), { grain: { contrast: 0.5, size: 0.3, bump: 0.01 } });
-  const mesh = new THREE.InstancedMesh(boulder(1, r, { detail: low ? 1 : 2, rough: 0.35, flat: 0.62 }), m, max), o = new THREE.Object3D(), c = new THREE.Color(), last = new THREE.Vector3(1e9, 0, 0);
+export function pebbles(kit: Kit, desert: Desert): (at: THREE.Vector3, look: THREE.Vector3, bare: boolean) => void {
+  const low = kit.quality.tier === 'low', max = low ? 7000 : 20000, r = rng('pebble'), m = dress(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }), { grain: { contrast: 0.5, size: 0.3, bump: 0.01 } });
+  const mesh = new THREE.InstancedMesh(boulder(1, r, { detail: 1, rough: 0.35, flat: 0.62 }), m, max), o = new THREE.Object3D(), c = new THREE.Color(), last = new THREE.Vector3(1e9, 0, 0);
   mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; kit.add(mesh);
   const hash = (i: number, j: number, k: number): number => { let h = Math.imul(i, 374761393) ^ Math.imul(j, 668265263) ^ Math.imul(k, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  return (at, look) => {
-    const up = at.y - desert.at(at.x, at.z); mesh.visible = up < 26; if (!mesh.visible) return;
+  return (at, look, bare) => {
+    const up = at.y - desert.at(at.x, at.z); mesh.visible = up < 26 && !bare; if (!mesh.visible) return;
     const d = new THREE.Vector3().subVectors(look, at).setY(0).normalize(), reach = low ? 17 : 24, cx = at.x + d.x * reach * 0.8, cz = at.z + d.z * reach * 0.8; if (Math.hypot(cx - last.x, cz - last.z) < 3) return; last.set(cx, 0, cz);
     const step = low ? 0.54 : 0.44, R = Math.ceil(reach / step), i0 = Math.round(cx / step), j0 = Math.round(cz / step); let n = 0;
     for (let i = -R; i <= R && n < max; i++) for (let j = -R; j <= R && n < max; j++) {
-      const away = Math.hypot(i, j) / R; if (away > 1) continue; const a = i0 + i, b = j0 + j, x = (a + hash(a, b, 1)) * step, z = (b + hash(a, b, 2)) * step, k = desert.bank(x, z), pick = hash(a, b, 3);
-      if (k !== null && k < -0.02) continue; const rim = k !== null && k >= -0.02; if (!rim && pick < 0.18) continue;
-      const q = hash(a, b, 4), s = (rim ? 0.17 + q * 0.2 : 0.05 + q ** 3 * 0.24) * (1 - smooth(0.75, 1, away)); if (s < 0.02) continue;
-      o.position.set(x, desert.at(x, z) + s * (rim ? 0.3 : 0.12), z); o.rotation.set(hash(a, b, 5) * 0.7, hash(a, b, 6) * 6.28, hash(a, b, 7) * 0.7); o.scale.set(s, s * (0.7 + q * 0.4), s * (0.75 + pick * 0.6)); o.updateMatrix(); mesh.setMatrixAt(n, o.matrix);
-      const t = 0.75 + hash(a, b, 8) * 0.55; mesh.setColorAt(n, hash(a, b, 9) > 0.86 ? c.setRGB(0.46 * t, 0.37 * t, 0.28 * t) : c.setRGB(0.215 * t, 0.125 * t, 0.085 * t)); n++;
+      const away = Math.hypot(i, j) / R; if (away > 1) continue; const a = i0 + i, b = j0 + j, near = desert.bank((a + 0.5) * step, (b + 0.5) * step), many = near !== null && near > -0.5 && away < 0.8 ? 9 : 2;
+      // Two to a square on the open desert, one of them small, and a heap along the banks.
+      for (let q0 = 0; q0 < many && n < max; q0++) {
+        const g = (m: number) => hash(a, b, m + q0 * 11), x = (a + g(1)) * step, z = (b + g(2)) * step, k = desert.bank(x, z), pick = g(3), rim = k !== null && k >= -0.05; if ((k !== null && !rim) || (!rim && (q0 > 1 || pick < 0.1))) continue;
+        const q = g(4), s = (rim ? 0.07 + q * q * 0.17 : q0 ? 0.03 + q * 0.045 : 0.04 + q ** 4 * 0.2) * (1 - smooth(0.75, 1, away)); if (s < 0.015) continue;
+        o.position.set(x, desert.at(x, z) + s * 0.15 + (rim ? g(10) * 0.09 : 0), z); o.rotation.set(g(5) * 0.7, g(6) * 6.28, g(7) * 0.7); o.scale.set(s, s * (0.7 + q * 0.4), s * (0.75 + pick * 0.6)); o.updateMatrix(); mesh.setMatrixAt(n, o.matrix);
+        const t = 0.7 + g(8) * 0.6; mesh.setColorAt(n, g(9) > 0.9 ? c.setRGB(0.4 * t, 0.3 * t, 0.21 * t) : c.setRGB(0.21 * t, 0.12 * t, 0.08 * t)); n++;
+      }
     }
     mesh.count = n; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   };

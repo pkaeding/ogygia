@@ -2,15 +2,16 @@ import * as THREE from 'three';
 import { AT, bearingOf, FIELDS, HERE, job, LINES, NICKELL, skyTest, type Sky as SkyKind } from '../../core/nazca';
 import { FIGURES, lengthOf, type P } from '../../core/nazca-figures';
 import { between, rng } from '../../core/rng';
+import { dayText } from '../../core/time';
 import { bearing, fromBearing, sunLocal, sunriseHour } from '../../core/sky';
-import { turnDiff } from '../../core/vec';
+import { smooth, turnDiff } from '../../core/vec';
 import { dress } from '../../engine/dress';
 import type { Build, Toy } from '../../engine/kit';
 import { people, type Spot } from '../../engine/scatter';
 import { tint } from '../../engine/stones';
 import { CORE, Desert, pebbles, setDown } from './lay';
 import { hiddenOnes } from './hidden';
-import { airliner, balloon, tower, WELL_LEVELS, wells } from './things';
+import { airliner, balloon, tower, WELL, WELL_LEVELS, wells } from './things';
 
 /** Bearings of the tops of the figures: our choice, apart from the condor and the spider, turned to miss the lines beside them. */
 const TURN = { hummingbird: 104, monkey: 8, spider: 20, condor: 336, hands: 250, tree: 262 };
@@ -18,7 +19,9 @@ const HANDS = { x: 2076, z: -486 }, TREE = { x: 2008, z: -452 }, TOWER = { x: 21
 
 export const build: Build = (kit) => {
   const { r, quality } = kit; kit.rig.reach = 4200;
-  kit.land({ core: CORE, near: ['#8a6249', '#9d7759'], rock: '#94765a', gain: 0.98, cover: 0.82, levels: WELL_LEVELS });
+  kit.land({ core: CORE, near: ['#8a6249', '#9d7759'], rock: '#94765a', gain: 0.98, cover: 0.62, levels: WELL_LEVELS });
+  // The pampa is flat for kilometres, and the shared skin repeats every thirty metres. Turn and stretch a second copy over the first, so that no pattern shows, and calm it: this is raked gravel, with no tufts.
+  for (const c of kit.ground.group.children) { const m = (c as THREE.Mesh).material as THREE.Material, key = m.customProgramCacheKey(); if (key.endsWith('nazca')) continue; const before = m.onBeforeCompile; m.onBeforeCompile = (s, r2) => { before.call(m, s, r2); s.fragmentShader = s.fragmentShader.replace('n2 = texture2D(uNoise, p * .031 + .4).r', 'n2 = mix(.5, texture2D(uNoise, p * .0173 + .4).r * .5 + texture2D(uNoise, mat2(.8, .6, -.6, .8) * p * .0117).r * .5, .7)').replace('mid * .03 *', 'mid * .008 *').replace('float slope =', 'sat = max(sat + (sat - vec3(.371, .265, .183)) * .55 * smoothstep(3200., 2600., max(abs(p.x), abs(p.y))), sat * .6); float slope ='); }; m.customProgramCacheKey = () => `${key}nazca`; }
   kit.haze(26000, 900, -100); kit.clouds(0.12);
   const land = new Desert(kit), h = (x: number, z: number) => land.at(x, z);
 
@@ -32,7 +35,7 @@ export const build: Build = (kit) => {
   figure('hummingbird', AT.hummingbird.x, AT.hummingbird.z); figure('spider', AT.spider.x, AT.spider.z); figure('monkey', AT.monkey.x, AT.monkey.z); figure('hands', HANDS.x, HANDS.z); figure('tree', TREE.x, TREE.z);
   const trail: P[] = [[250, -1030], [300, -1062], [352, -1112], [398, -1150], [431, -1168], [470, -1140], [520, -1096], [566, -1070]]; land.line(trail, 0.7, { into: swept, rim: 0.3 });
   kit.add(land.mesh(swept));
-  const scatter = pebbles(kit, land); kit.tick(() => scatter(kit.rig.camera.position, kit.rig.focus));
+  const scatter = pebbles(kit, land); kit.tick(() => { const c = kit.rig.camera.position; scatter(c, kit.rig.focus, Math.hypot(c.x - WELL.x, c.z - WELL.z) < 130); });
 
   // ---- make a figure ----
   let grown: number = NICKELL.long, crew = 40, share = 100; const bird = new THREE.Group(); kit.add(bird);
@@ -57,10 +60,10 @@ export const build: Build = (kit) => {
 
   // ---- people, tower, balloon, airliner, wells, hidden figures ----
   const H = AT.hummingbird, stand = (x: number, z: number, turn = 0): Spot => ({ x, y: h(x, z), z, turn });
-  kit.add(people([stand(H.x + 17, H.z + 19, 200), stand(H.x + 18.2, H.z + 20, 250), stand(H.x - 30, H.z + 6, 90), stand(176, -262, 60), stand(174.6, -261.2, 64), stand(TOWER.x - 6, TOWER.z + 4, 270), stand(TOWER.x - 7, TOWER.z + 5.4, 250), stand(1120, 672, 80), stand(1123, 675, 300), stand(1118, 664, 120), stand(432, -1165, 60), stand(HANDS.x - 26, HANDS.z + 16, 90), stand(TREE.x + 14, TREE.z - 30, 200)]));
-  const look = tower(); look.position.set(TOWER.x, h(TOWER.x, TOWER.z), TOWER.z); look.rotation.y = 0.35; kit.add(look);
-  const bag = balloon(r), bagAt = new THREE.Vector3(1290, h(1290, 420) + 92, 420); bag.position.copy(bagAt); kit.add(bag); kit.tick((_, t) => { if (!quality.calm && bag.visible) bag.position.set(bagAt.x + Math.sin(t * 0.07) * 14, bagAt.y + Math.sin(t * 0.21) * 1.6, bagAt.z + Math.cos(t * 0.05) * 9); });
-  const jet = airliner(); jet.position.set(1330, h(1330, 668), 668); jet.rotation.y = Math.PI / 2; jet.visible = false; kit.add(jet);
+  kit.add(people([stand(H.x + 33, H.z + 5.6, 70), stand(H.x + 31.6, H.z + 9.6, 110), stand(H.x - 30, H.z + 6, 90), stand(176, -262, 60), stand(174.6, -261.2, 64), stand(TOWER.x - 6, TOWER.z + 4, 270), stand(TOWER.x - 7, TOWER.z + 5.4, 250), stand(1120, 672, 80), stand(1123, 675, 300), stand(1118, 664, 120), stand(449, -1184, 60), stand(451, -1181, 40), stand(HANDS.x - 26, HANDS.z + 16, 90), stand(TREE.x + 14, TREE.z - 30, 200)]));
+  const look = tower(); look.position.set(TOWER.x, h(TOWER.x, TOWER.z), TOWER.z); look.rotation.y = 0.35; kit.add(look, people([{ x: TOWER.x - 0.9, y: look.position.y + 12.05, z: TOWER.z + 0.7, turn: 270 }, { x: TOWER.x - 0.7, y: look.position.y + 12.05, z: TOWER.z - 0.8, turn: 262 }]));
+  const bag = balloon(r), bagAt = new THREE.Vector3(1576, h(1576, 834) + 90, 834); bag.position.copy(bagAt); kit.add(bag); kit.tick((_, t) => { if (!quality.calm && bag.visible) bag.position.set(bagAt.x + Math.sin(t * 0.07) * 14, bagAt.y + Math.sin(t * 0.21) * 1.6, bagAt.z + Math.cos(t * 0.05) * 9); });
+  const jet = airliner(); jet.position.set(1440, h(1440, 668), 668); jet.rotation.y = Math.PI / 2; jet.visible = false; kit.add(jet);
   const { stream, flow } = wells(kit); kit.tick((_, t) => { if (stream.visible && !quality.calm) flow(t); });
   const hidden = hiddenOnes(kit, land);
   const moon = new THREE.DirectionalLight('#a9bfe8', 0); moon.position.set(-500, 900, -500); kit.add(moon);
@@ -79,13 +82,13 @@ export const build: Build = (kit) => {
   walk();
 
   // ---- the lines against the sky ----
-  const lit = Desert.fill(), span: [number, number][] = []; for (const l of LINES) { const from = lit.col.length / 3; land.line([l.a, l.b], Math.max(4, l.w * 0.8), { bank: 0.1, rim: 0.02, into: lit, keep: false }); span.push([from, lit.col.length / 3]); }
+  const lit = Desert.fill(), span: [number, number][] = []; for (const l of LINES) { const from = lit.col.length / 3; land.line([l.a, l.b], Math.max(6, l.w), { bank: 0.1, rim: 0.02, into: lit, keep: false }); span.push([from, lit.col.length / 3]); }
   const beams = land.mesh(lit, true); beams.visible = false; kit.add(beams);
-  const ringM = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false }); ringM.userData.plain = true; const ring = new THREE.Mesh(new THREE.BufferGeometry(), ringM); ring.visible = false; ring.renderOrder = 3; ring.frustumCulled = false; kit.add(ring);
+  const ringM = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false }); ringM.userData.plain = true; const ring = new THREE.Mesh(new THREE.BufferGeometry(), ringM); ring.visible = false; ring.renderOrder = 3; ring.frustumCulled = false; kit.add(ring);
   let kind: SkyKind = 'sun', loose = 2, result = skyTest(kind, loose, 500);
   const test = () => {
-    result = skyTest(kind, loose, 500); const c = beams.geometry.getAttribute('color') as THREE.BufferAttribute, tone = (name: string) => (/Sun/.test(name) ? [1, 0.68, 0.16] : /Moon/.test(name) ? [0.86, 0.92, 1] : [0.35, 0.72, 1]);
-    result.hits.forEach((hit, i) => { const t = hit ? tone(hit.name) : [0.2, 0.15, 0.13]; for (let k = span[i]![0]; k < span[i]![1]; k++) c.setXYZ(k, t[0]!, t[1]!, t[2]!); }); c.needsUpdate = true;
+    result = skyTest(kind, loose, 500); const c = beams.geometry.getAttribute('color') as THREE.BufferAttribute, tone = (name: string) => (/Sun/.test(name) ? [1, 0.4, 0.03] : /Moon/.test(name) ? [0.7, 0.85, 1] : [0.08, 0.36, 1]);
+    result.hits.forEach((hit, i) => { const t = hit ? tone(hit.name) : [0.11, 0.075, 0.07]; for (let k = span[i]![0]; k < span[i]![1]; k++) c.setXYZ(k, t[0]!, t[1]!, t[2]!); }); c.needsUpdate = true;
     const pos: number[] = [], col: number[] = [], wedge = (a0: number, a1: number, r0: number, r1: number, t: number[]) => { const n = Math.max(1, Math.ceil((a1 - a0) / 2)), at = (a: number, q: number) => { const [x, , z] = fromBearing(a), X = RAY.x + x * q, Z = RAY.z + z * q; return [X, h(X, Z) + 3, Z]; }; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * i) / n, b = a0 + ((a1 - a0) * (i + 1)) / n, [p, q, s, u] = [at(a, r0), at(a, r1), at(b, r0), at(b, r1)]; pos.push(...p!, ...q!, ...s!, ...s!, ...q!, ...u!); for (let k = 0; k < 6; k++) col.push(...t); } };
     wedge(0, 360, 402, 406, [0.75, 0.7, 0.62]); for (const t of result.list) { wedge(t.az - loose, t.az + loose, 250, 400, tone(t.name)); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); ring.geometry.dispose(); ring.geometry = g;
   };
@@ -93,17 +96,17 @@ export const build: Build = (kit) => {
 
   // ---- the stops ----
   let where = 'ground', height = 1.7, day = 275;
-  const rise = () => { const t = height / 300, back = 34 + height * 0.16, eye = new THREE.Vector3(H.x + 25 - 20 * t, 0, H.z + back), aim = new THREE.Vector3(H.x + 2 * t, 0, H.z + 2 - 2 * t); eye.y = h(H.x + 25, H.z + 34) + height; aim.y = h(H.x, H.z) + Math.max(0, 1.2 - height * 0.05); if (kit.rig.camera.aspect < 1) eye.sub(aim).multiplyScalar(1 + 0.25 * t).add(aim); kit.rig.jump(eye, aim); };
+  const rise = () => { const t = smooth(4, 170, height), eye = new THREE.Vector3(H.x + 46.8 - 44 * t, 0, H.z + 13.6 + (28 + height * 0.18) * t), aim = new THREE.Vector3(H.x + 27 - 25 * smooth(2, 60, height), 0, H.z + 7 - 7 * smooth(2, 60, height)); eye.y = h(H.x + 46, H.z + 13) + height; aim.y = h(H.x + 27, H.z + 7) + Math.max(0, 0.7 - height * 0.05); if (kit.rig.camera.aspect < 1) eye.sub(aim).multiplyScalar(1 + 0.25 * t).add(aim); kit.rig.jump(eye, aim); };
   const eve = () => { const m = { day, year: 500 }; kit.setMoment({ day, hour: 24 - (sunriseHour(day, 500, HERE.lat, 1.3) ?? 6) }); return bearing(sunLocal({ ...m, hour: 24 - (sunriseHour(day, 500, HERE.lat) ?? 6) }, HERE.lat)).az; };
-  const lineWest = bearingOf(LINES[SUNLINE]!) + 180, date = (d: number) => { const t = new Date(Date.UTC(2023, 2, 21) + d * 864e5); return `${t.getUTCDate()} ${t.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })}`; };
-  const heights = [[2, 'A strip of pale dirt between two rows of stones. It could be a footpath.'], [16, 'The height of Reiche’s tower. The path has bends in it, and they answer each other.'], [60, 'As high as a low hill. There is no mistaking wings.'], [125, 'About as high as Condor I rose, on smoke, in 1975. Now it is a bird.'], [1e9, 'The height of a sightseeing plane. Nobody who made this could stand here, as far as we know.']] as const;
+  const lineWest = bearingOf(LINES[SUNLINE]!) + 180;
+  const heights = [[2, 'A strip of pale dirt between two rows of stones. It could be a footpath.'], [16, 'The height of Reiche’s tower. The path has bends in it, and they answer each other.'], [60, 'As high as a low hill. There is no mistaking wings.'], [125, 'About as high as Condor I rose, on smoke, in 1975. Now it is a bird.'], [1e9, 'Nobody who made this could stand here, as far as we know.']] as const;
   const toys: Toy[] = [
-    { kind: 'slider', id: 'rise', label: 'Rise', stops: ['ground'], min: 1.7, max: 300, step: 0.1, value: 1.7, show: (v) => `${v < 10 ? v.toFixed(1) : Math.round(v)} m up`, set: (v) => { height = v; rise(); }, note: () => heights.find(([m]) => height <= m)![1] },
+    { kind: 'slider', id: 'rise', label: 'Rise', stops: ['ground'], min: 1.7, max: 200, step: 0.1, value: 1.7, show: (v) => `${v < 10 ? v.toFixed(1) : Math.round(v)} m up`, set: (v) => { height = v; rise(); }, note: () => heights.find(([m]) => height <= m)![1] },
     { kind: 'toggle', id: 'jet', label: 'Park an airliner on it', stops: ['air'], value: false, set: (v) => { jet.visible = v; }, note: () => (jet.visible ? 'True size, 38 m from nose to tail. The clearing is a kilometre long and 50 to 60 m wide. The ground is loose gravel over soft dust.' : '') },
     { kind: 'slider', id: 'work', label: 'Work done', stops: ['make'], min: 0, max: 100, step: 1, value: 45, show: (v) => { const d = (job(grown, crew).hours * v) / 100; return d < 8 ? `hour ${d.toFixed(0)}` : `day ${Math.ceil(d / 8)}`; }, set: (v) => { share = v; show(); }, note: () => { const j = job(grown, crew); return share / 100 < j.stakeHours / j.hours ? 'Stakes and cord first. Each stake is one point carried over from the sketch.' : 'Now pick up the stones along the cord, and pile them at the sides.'; } },
     { kind: 'slider', id: 'crew', label: 'People', stops: ['make'], min: 2, max: 60, step: 1, value: crew, show: (v) => `${v}`, set: (v) => { crew = v; show(); }, note: () => { const j = job(grown, crew); return `${j.stakeHours < 1 ? 'Under an hour' : `${j.stakeHours.toFixed(1)} hours`} to stake, about ${j.days < 1.5 ? `${j.hours.toFixed(0)} hours` : `${Math.round(j.days)} days`} in all.`; } },
     { kind: 'slider', id: 'size', label: 'Size', stops: ['make'], min: 20, max: 200, step: 2, value: grown, show: (v) => `${v} m long`, set: (v) => { grown = v; lay(); }, note: () => `The same ${NICKELL.points} stakes do for any size. Only the walking and sweeping grow: ${(job(grown, crew).line / 1000).toFixed(1)} km of line.` },
-    { kind: 'slider', id: 'day', label: 'Evening of', stops: ['sunset'], min: 92, max: 275, step: 1, value: day, show: date, set: (v) => { day = v; eve(); }, note: () => { const off = turnDiff(eve(), lineWest); return Math.abs(off) < 1.6 ? `The Sun goes down ${Math.abs(off).toFixed(1)}° from the end of the line. Your thumb at arm’s length covers about 2°.` : `The Sun goes down ${Math.abs(off).toFixed(0)}° to the ${off > 0 ? 'right' : 'left'} of the line.`; } },
+    { kind: 'slider', id: 'day', label: 'Evening of', stops: ['sunset'], min: 92, max: 275, step: 1, value: day, show: dayText, set: (v) => { day = v; eve(); }, note: () => { const off = turnDiff(eve(), lineWest); return Math.abs(off) < 1.6 ? `The Sun goes down ${Math.abs(off).toFixed(1)}° from the end of the line. Your thumb at arm’s length covers about 2°.` : `The Sun goes down ${Math.abs(off).toFixed(0)}° to the ${off > 0 ? 'right' : 'left'} of the line.`; } },
     { kind: 'choice', id: 'sky', label: 'What may a line point at?', stops: ['stars'], value: kind, options: [{ id: 'sun', label: 'Sun' }, { id: 'moon', label: '+ Moon' }, { id: 'ten', label: '+ 10 stars' }, { id: 'twenty', label: '+ 20 stars' }], set: (v) => { kind = v as SkyKind; test(); }, note: () => `${result.count} of ${LINES.length} lines hit something. Lines laid at random would score about ${result.byLuck.toFixed(result.byLuck < 10 ? 1 : 0)}.` },
     { kind: 'slider', id: 'loose', label: 'How near is a hit?', stops: ['stars'], min: 0.5, max: 5, step: 0.5, value: loose, show: (v) => `within ${v}°`, set: (v) => { loose = v; test(); }, note: () => (result.chance > 0.2 ? 'Luck does this well more than one time in five.' : result.chance > 0.05 ? `Luck does this well about ${Math.round(result.chance * 100)} times in 100.` : `Luck does this well only about ${Math.max(1, Math.round(result.chance * 100))} time${result.chance < 0.015 ? '' : 's'} in 100, if each line were laid without a thought for its neighbours. But many run side by side.`) },
     { kind: 'slider', id: 'walk', label: 'Follow the line', stops: ['walk'], min: 0, max: 100, step: 1, value: walked, show: (v) => `${Math.round((metres * v) / 100)} m`, set: (v) => { walking = false; walked = v; walk(); }, note: () => (walked < 100 ? `${Math.round((metres * walked) / 100 / 66)} minutes at a slow walk. You never cross your own path.` : `${Math.round(metres / 66)} minutes from the heart of the spiral to the way out. You never crossed your own path.`) },
