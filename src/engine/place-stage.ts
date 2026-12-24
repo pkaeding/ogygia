@@ -13,7 +13,7 @@ import type { Stage } from './theatre';
 
 export class PlaceStage implements Stage {
   readonly scene = new THREE.Scene(); readonly sky: Sky; readonly rig: Rig; toys: Toy[] = []; moment: Moment; bloom = 0.14;
-  stop = ''; onMoment: () => void = () => {};
+  stop = ''; onMoment: () => void = () => {}; /** After each step, for things drawn over the scene. */ onFrame: () => void = () => {};
   private ticks: ((dt: number, t: number) => void)[] = []; private arrivals: ((s: string) => void)[] = [];
   private fade: { from: Moment; to: Moment; t: number } | null = null;
   private constructor(readonly place: Place, readonly ground: Ground, canvas: HTMLElement, stars: Stars, figures: Figures, private quality: Quality) {
@@ -57,6 +57,7 @@ export class PlaceStage implements Stage {
     this.rig.update(dt);
     const d = this.camera.position.distanceTo(this.rig.focus); this.sky.shadowsAt(this.rig.focus, Math.min(900, Math.max(14, d * 1.5)));
     for (const f of this.ticks) f(dt, t);
+    this.camera.updateMatrixWorld(); this.onFrame();
   }
   exposure(): number { return this.sky.exposure; }
   resize(w: number, h: number): void { this.rig.resize(w, h); }

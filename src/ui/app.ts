@@ -17,6 +17,7 @@ import { Logbook, storage } from './logbook';
 import { markdown } from './markdown';
 import { link, parse, type Route } from './route';
 import { slider, toy } from './toys';
+import { photoRow, pinPhotos } from './photos';
 import { Sound } from '../engine/sound';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -165,7 +166,7 @@ export class App {
     if (this.globe) this.seat = { lat: p.lat, lon: p.lon };
     const s = await PlaceStage.open(p, build, this.canvas, this.stars, this.figures, this.theatre.quality);
     if (no !== this.turnNo) { s.dispose(); return; }
-    this.globe = null; this.marks.replaceChildren(); this.stage = s; this.theatre.show(s);
+    this.globe = null; this.marks.replaceChildren(); this.stage = s; pinPhotos(s, this.marks); this.theatre.show(s);
     this.placePanel(p, s); this.arrive(r.stop, true); this.sound.mood(s.ground.info.elevation < 60 ? 0.6 : 0.05, Math.min(1, 0.35 + s.ground.info.elevation / 3000));
   }
   private placePanel(p: Place, s: PlaceStage): void {
@@ -178,7 +179,7 @@ export class App {
   private tab = 'walk'; private reshow: () => void = () => {};
   private fill(p: Place, s: PlaceStage, body: HTMLElement, foot: HTMLElement): void {
     const i = Math.max(0, p.stops.findIndex((x) => x.id === s.stop)), stop = p.stops[i]!, by = (ids: readonly string[]) => ids.map((id) => p.claims.find((c) => c.id === id)).filter((c) => !!c); body.setAttribute('aria-labelledby', `tab-${this.tab}`);
-    if (this.tab === 'walk') body.replaceChildren(...[i === 0 ? h('p.hook', null, p.hook) : null, h('h2', null, stop.title), ...paras(stop.text), ...s.toys.filter((t) => !t.stops || t.stops.includes(stop.id)).map(toy), stop.claims?.length ? h('div.claims', null, h('h3', null, 'How sure is anyone?'), by(stop.claims).map((c) => claim(c))) : null].filter((x) => x !== null));
+    if (this.tab === 'walk') body.replaceChildren(...[i === 0 ? h('p.hook', null, p.hook) : null, h('h2', null, stop.title), ...paras(stop.text), photoRow(p.id, stop.id), ...s.toys.filter((t) => !t.stops || t.stops.includes(stop.id)).map(toy), stop.claims?.length ? h('div.claims', null, h('h3', null, 'How sure is anyone?'), by(stop.claims).map((c) => claim(c))) : null].filter((x) => x !== null));
     else if (this.tab === 'idea') body.replaceChildren(h('h2', null, p.idea.title), h('p.by', null, p.idea.by), ...paras(p.idea.text), h('div.claims', null, h('h3', null, 'What it rests on'), by(p.idea.claims).map((c) => claim(c))));
     else body.replaceChildren(h('p.hook', null, p.question), h('div.claims', null, p.claims.map((c) => claim(c))), h('h2', null, 'What would settle it'), h('ul', null, p.settle.map((x) => h('li', null, x))), this.hunch(p.id, 'The usual story', 'Something is missing'), h('h2', null, 'What we built, and guessed'), h('p', null, p.rebuilt), ...(p.threads?.length ? [h('h2', null, 'Threads from here'), h('ul', null, p.threads.map(findThread).filter((t) => !!t).map((t) => h('li', null, h('a', { href: link({ kind: 'thread', id: t.id }) }, t.title))))] : []));
     body.scrollTop = 0;
