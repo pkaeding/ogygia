@@ -366,5 +366,96 @@
   "title": "File:El Caracol observatory Chichen Itza 03 2011 1491.jpg",
   "caption": "The Caracol in 2011, with its broken dome.",
   "alt": "A round stone tower with a broken domed top, on a wide stepped platform"
+ },
+ {
+  "id": "door",
+  "place": "derinkuyu",
+  "stop": "door",
+  "title": "File:Derinkuyu Underground City 9815 Nevit.jpg",
+  "caption": "A rolling door still standing in its slot, beside the passage it could close.",
+  "alt": "A tall round stone with a hole in it, standing beside a narrow passage cut in rock",
+  "by": "Nevit Dilmen"
+ },
+ {
+  "id": "shaft",
+  "place": "derinkuyu",
+  "stop": "shaft",
+  "title": "File:Derinkuyu Underground City Türkiye.jpg",
+  "caption": "Looking down a shaft in the city.",
+  "alt": "A deep round shaft cut through rough rock, with a small light at the bottom"
+ },
+ {
+  "id": "rooms",
+  "place": "derinkuyu",
+  "stop": "nest",
+  "title": "File:Derinkuyu Underground City 9910 Nevit.jpg",
+  "caption": "Rooms, steps and openings run into each other.",
+  "alt": "Rock-cut rooms joined by steps and round openings, lit by one lamp",
+  "by": "Nevit Dilmen"
+ },
+ {
+  "id": "passage",
+  "place": "derinkuyu",
+  "stop": "wall",
+  "title": "File:Derinkuyu Underground City.JPG",
+  "caption": "A passage inside the city, lit for visitors.",
+  "alt": "A low arched passage cut in yellow rock, with electric lamps"
+ },
+ {
+  "id": "chamber",
+  "place": "derinkuyu",
+  "stop": "stable",
+  "title": "File:Derinkuyu chamber.jpg",
+  "caption": "A wide chamber held up by pillars of uncut rock.",
+  "alt": "A low rock-cut chamber with a thick pillar in the middle, and visitors beyond"
+ },
+ {
+  "id": "corner",
+  "place": "nan-madol",
+  "stop": "tomb-walls",
+  "title": "File:Nan Madol megalithic site, Pohnpei (Federated States of Micronesia) 2.jpg",
+  "caption": "A corner of the great walls, rising like the prow of a canoe.",
+  "alt": "A corner of stacked dark stone logs rising to a point above still water"
+ },
+ {
+  "id": "walls",
+  "place": "nan-madol",
+  "stop": "crypt",
+  "title": "File:Nan Madol ruins 7.jpg",
+  "caption": "One wall behind another, with ferns growing in the joints.",
+  "alt": "A wall of stacked stone logs covered in ferns, with a second wall behind it"
+ },
+ {
+  "id": "boulder",
+  "place": "nan-madol",
+  "stop": "flight",
+  "title": "File:Pohnpei walls.jpg",
+  "caption": "A huge boulder set at the foot of a wall of columns.",
+  "alt": "A corner of stacked stone columns resting on one huge rounded boulder"
+ },
+ {
+  "id": "canal",
+  "place": "nan-madol",
+  "stop": "streets",
+  "title": "File:Nan Madol and canal.jpg",
+  "caption": "A canal beside the walls, shallow enough to see the bottom.",
+  "alt": "A shallow clear canal with palms and a long wall of stone logs on the far side"
+ },
+ {
+  "id": "mangroves",
+  "place": "nan-madol",
+  "stop": "drowned",
+  "title": "File:Nan Madol ruins by the ocean 2.jpg",
+  "caption": "Mangroves and quiet water on the side towards the sea.",
+  "alt": "Still water edged with mangroves, with a fallen stone column in front"
+ },
+ {
+  "id": "engraving",
+  "place": "nan-madol",
+  "stop": "reef",
+  "title": "File:HH1883 pg076 Nanmatal, Ponape.jpg",
+  "caption": "Nan Madol in an engraving printed in 1883.",
+  "alt": "An old engraving of thatched houses, boulders and palms, with a sailing canoe on the water",
+  "by": "Unknown engraver, 1883"
  }
 ]

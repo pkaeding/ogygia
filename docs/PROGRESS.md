@@ -14,6 +14,6 @@ Working notes so a fresh context can pick up. Newest state first.
 - Eleven threads, 58 landfalls, and three workshops: great circles, number hunting, precession.
 
 ## Next
-- Under way: photographs of every place.
-- Places: mound builders, Amazon earthworks, Yonaguni.
+- Under way: Serpent Mound, Yonaguni; photographs of every place.
+- Places: Amazon earthworks, Ħal Saflieni, Kailasa at Ellora, Karahan Tepe, Chankillo.
 - Workshops: moving a stone, sound.
