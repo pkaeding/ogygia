@@ -4,12 +4,12 @@ Working notes so a fresh context can pick up. Newest state first.
 ## How to work here
 - Read `docs/SPEC.md`, then `docs/BUILDING.md`. The user said: go wild until told to stop. Do not stop to ask.
 - Every code commit needs a `prompts/` entry (`scripts/commit.sh` writes it). Never edit old entries. Do not write model names in the repository.
-- Subagents work in git worktrees, one place each, and are merged into the working branch.
+- Subagents work in git worktrees, one place each, and are merged into the working branch, which goes to `main` by pull request.
 - `publish-gh-pages.yml` waits in the root for the owner to move into `.github/workflows/`.
 
 ## Done
 - Engine: sky with precession, real ground, stone and earth shaders, masonry, camera, quality tiers.
-- Globe with deep-time slider. Panels, claims, logbook, pages, tests.
+- Globe with deep-time slider. Panels, claims, logbook, pages, sound, tests.
 - Places: Machu Picchu.
 
 ## Next

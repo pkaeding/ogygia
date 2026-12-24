@@ -16,7 +16,7 @@ export class PlaceStage implements Stage {
   stop = ''; onMoment: () => void = () => {};
   private ticks: ((dt: number, t: number) => void)[] = []; private arrivals: ((s: string) => void)[] = [];
   private fade: { from: Moment; to: Moment; t: number } | null = null;
-  private constructor(readonly place: Place, private ground: Ground, canvas: HTMLElement, stars: Stars, figures: Figures, private quality: Quality) {
+  private constructor(readonly place: Place, readonly ground: Ground, canvas: HTMLElement, stars: Stars, figures: Figures, private quality: Quality) {
     this.sky = new Sky(stars, figures, quality); this.rig = new Rig(canvas); this.rig.calm = quality.calm; this.moment = { ...place.when }; this.scene.add(this.sky.group);
   }
   get camera(): THREE.PerspectiveCamera { return this.rig.camera; }
