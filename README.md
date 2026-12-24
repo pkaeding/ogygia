@@ -35,8 +35,3 @@ git config core.hooksPath .githooks   # once per clone: code commits need a prom
 - [docs/CREDITS.md](docs/CREDITS.md): where the data comes from
 - [prompts/](prompts): the prompts that produced the code ([method](https://jackdanger.com/promptlog/))
 
-## Publishing
-The build is a folder of plain files with relative paths, so any static host will do. For GitHub Pages:
-
-1. `mkdir -p .github/workflows && git mv publish-gh-pages.yml .github/workflows/`, then commit and push to `main`.
-2. In the repository, set **Settings > Pages > Source** to **GitHub Actions**.

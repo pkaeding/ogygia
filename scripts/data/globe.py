@@ -3,7 +3,8 @@
   python3 scripts/data/globe.py
 
 Writes to public/data/globe: relief.jpg (height, 128 is the sea) and shelf.png (the slice from 140 m below the sea
-to 10 m above, kept exactly, for drowned coasts).
+to 10 m above, kept exactly, for drowned coasts). Needs: pip install numpy scipy pillow.
+ice.png is not made here: see docs/CREDITS.md. Its edge was softened once with a 3 px Gaussian blur.
 """
 import io, os, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -24,6 +25,11 @@ v = (1 - np.arcsinh(np.tan(lat)) / np.pi) / 2 * big.shape[0] - 0.5; u = np.arang
 v0 = np.clip(np.floor(v).astype(int), 0, big.shape[0] - 2); fv = np.clip(v - v0, 0, 1)[:, None]
 h = big[v0] * (1 - fv) + big[v0 + 1] * fv
 h[lat <= -1.4843] = np.maximum(h[lat <= -1.4843], 50)  # the tiles stop at 85 degrees south; it is all ice cap beyond
+# Low ground that the ocean does not reach (Death Valley, the Qattara, the Caspian shore) is land, not drowned coast.
+from scipy.ndimage import label
+low, _ = label(h < 0); wrap = np.unique(np.stack([low[:, 0], low[:, -1]], 1), axis=0); ocean = low[H // 2, int(W * (180 - 30) / 360)]
+joined = {ocean} | {b for a, b in wrap if a == ocean} | {a for a, b in wrap if b == ocean}
+h[(h < 0) & ~np.isin(low, list(joined))] = 2
 # Red: 128 is the sea; steps grow with the square of the distance from it.
 r = np.where(h >= 0, 128 + 127 * np.sqrt(np.clip(h, 0, 8848) / 8848), 128 - 128 * np.sqrt(np.clip(-h, 0, 11000) / 11000))
 g = (np.clip(h, -140, 10) + 140) / 150 * 255
