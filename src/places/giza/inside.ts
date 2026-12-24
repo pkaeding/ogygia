@@ -1,7 +1,7 @@
 /** Khufu's pyramid cut open: the sliced face, the known spaces behind it, and the ones only cosmic rays have found. */
 import * as THREE from 'three';
 import { PASSAGE_X, PYRAMIDS, SPACES, UNSEEN } from '../../core/giza';
-import { stone } from '../../engine/dress';
+import { dress, stone } from '../../engine/dress';
 import { merge, tint } from '../../engine/stones';
 import { extend, SLICE } from './pyramid';
 
@@ -33,17 +33,17 @@ if (q.y > 0.) {
   float gap = .025 + cd * .0009, j = max(1. - smoothstep(0., gap, min(fx, 1. - fx) * w), 1. - smoothstep(0., gap, min(fy, 1. - fy) * H)), t = cutHash(vec2(id, row)) - .5;
   // The finer stone that lined the outside, and the rougher heart.
   float skin = smoothstep(9., 5., half_ - abs(q.x)); diffuseColor.rgb *= mix(1.0 + t * .5, 1.12 + t * .15, skin) * (1. - j * .5 * fine);
-  if (gran > .5) { float bw = 1.3, b = floor(q.y / 1.2); diffuseColor.rgb = vec3(.35, .165, .12) * (.75 + .9 * texture2D(uNoise, q * .43).g) * (.9 + .25 * cutHash(vec2(b, 1.))); }
+  if (gran > .5) { float bw = 1.3, b = floor(q.y / 1.2); diffuseColor.rgb = vec3(.27, .115, .08) * (.75 + .9 * texture2D(uNoise, q * .43).g) * (.9 + .25 * cutHash(vec2(b, 1.))); }
 } else { diffuseColor.rgb *= .82 + .3 * texture2D(uNoise, vec2(q.x * .004, q.y * .09)).r; }
 #include <roughnessmap_fragment>`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-totalEmissiveRadiance += diffuseColor.rgb * vec3(.34, .29, .25) * open; totalEmissiveRadiance += open * vec3(1., .5, .16) * (.5 * exp(-near_ * 2.2) + .10 * exp(-near_ * .28));`);
+totalEmissiveRadiance += diffuseColor.rgb * vec3(.2, .17, .16) * open; totalEmissiveRadiance += open * vec3(1., .5, .16) * (mix(.34, 1.1, smoothstep(60., 260., cd)) * exp(-near_ * mix(2.6, .9, smoothstep(60., 260., cd))) + .1 * exp(-near_ * .2));`);
   })); face.receiveShadow = true; group.add(face);
   // Walls of the trench cut in front, down to the pit under the pyramid.
   const D = -PIT.y, W = PIT.x - PASSAGE_X, mid = (PIT.x + PASSAGE_X) / 2, rock = stone({ colour: '#a48d68', contrast: 0.4, size: 2, bump: 0.06, beds: 0.9 });
   const walls = new THREE.Mesh(tint(merge([new THREE.PlaneGeometry(W, D).translate(mid, -D / 2, -PIT.z), new THREE.PlaneGeometry(W, D).rotateY(Math.PI).translate(mid, -D / 2, PIT.z), new THREE.PlaneGeometry(PIT.z * 2, D).rotateY(-Math.PI / 2).translate(PIT.x, -D / 2, 0), new THREE.PlaneGeometry(W, PIT.z * 2).rotateX(-Math.PI / 2).translate(mid, -D, 0)])), rock); walls.receiveShadow = true; group.add(walls);
   // The rooms: seen from the open side, lit from within.
-  const lamp = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }); lamp.userData.plain = true;
+  const lamp = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }); lamp.userData.plain = true; dress(lamp, { grain: { contrast: 0.7, size: 0.7, bump: 0 } });
   const rooms: THREE.BufferGeometry[] = SPACES.map((s) => {
     const L = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), g = new THREE.BoxGeometry(L, s.tall, s.west, Math.max(1, Math.round(L / 3)), 2, 1).toNonIndexed(), p = g.getAttribute('position'), c = new Float32Array(p.count * 3), granite = /king|relie|ante/.test(s.id), tone = new THREE.Color(granite ? '#8a3f22' : '#a8692f'), N = g.getAttribute('normal');
     for (let i = 0; i < p.count; i++) { const deep = (p.getZ(i) / s.west + 0.5), f = (Math.abs(N.getY(i)) > 0.5 ? (N.getY(i) < 0 ? 1.0 : 0.5) : Math.abs(N.getX(i)) > 0.5 ? 0.62 : 0.85) * (0.5 + 0.8 * deep) * (s.kind === 'shaft' ? 2.4 : 1.15); c.set([tone.r * f, tone.g * f, tone.b * f], i * 3); }
@@ -51,7 +51,12 @@ totalEmissiveRadiance += diffuseColor.rgb * vec3(.34, .29, .25) * open; totalEmi
     // Length runs along z (south), height up, depth away to the west.
     return g.rotateY(-Math.PI / 2).applyMatrix4(new THREE.Matrix4().makeRotationX(-Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]))).translate(PASSAGE_X - s.west / 2, (s.a[1] + s.b[1]) / 2, (s.a[0] + s.b[0]) / 2);
   });
-  group.add(new THREE.Mesh(merge(rooms), lamp));
+  // The gallery's walls step inwards, seven courses, and the two gables have sloping stone behind them.
+  const flat = (g: THREE.BufferGeometry, tone: string, f: number) => { const q = tint(g.toNonIndexed(), new THREE.Color(tone).multiplyScalar(f)); steps.push(q); }, steps: THREE.BufferGeometry[] = [], G = SPACES.find((s) => s.id === 'gallery')!, GL = Math.hypot(G.b[0] - G.a[0], G.b[1] - G.a[1]), tip = Math.atan2(G.b[1] - G.a[1], G.b[0] - G.a[0]);
+  for (let i = 1; i <= 7; i++) { const y = -G.tall / 2 + 1.7 + i * 0.83, w = i * 0.1; flat(new THREE.BoxGeometry(w, 0.83, GL).translate(PASSAGE_X - 0.9 + w / 2, y, 0).applyMatrix4(new THREE.Matrix4().makeTranslation(0, (G.a[1] + G.b[1]) / 2, (G.a[0] + G.b[0]) / 2).multiply(new THREE.Matrix4().makeRotationX(-tip))), '#a8692f', 0.55 + 0.1 * i); }
+  for (const [z, y, deep] of [[0, 26, 5.6], [11, 62.5, 10]] as const) flat(new THREE.PlaneGeometry(14, 7).rotateY(Math.PI / 2).translate(PASSAGE_X - deep, y + 1.2, z), '#a8692f', 0.6);
+  const lamp2 = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }); lamp2.userData.plain = true; dress(lamp2, { grain: { contrast: 0.7, size: 0.7, bump: 0 } });
+  group.add(new THREE.Mesh(merge(rooms), lamp), new THREE.Mesh(merge(steps), lamp2));
   // The King's granite chest.
   const chest = tint(new THREE.BoxGeometry(0.98, 1.05, 2.28).toNonIndexed(), new THREE.Color('#6d3420')); const box = new THREE.Mesh(chest, new THREE.MeshBasicMaterial({ vertexColors: true })); box.material.userData.plain = true; box.position.set(-0.6, 43.55, 11.2); group.add(box);
 

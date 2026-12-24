@@ -40,7 +40,7 @@ const place: Place = {
   when: { hour: 15.6, day: 20, year: 2026 },
   stops: [
     {
-      id: 'plateau', title: 'Three mountains, made by hand', eye: [-430, 9, 1062], look: [-292, 58, 480], when: { hour: 15.4 },
+      id: 'plateau', title: 'Three mountains, made by hand', eye: [-438, 4.2, 962], look: [-428, 76, 480], when: { hour: 15.5, day: 285 },
       text: [
         'Nearest is Menkaure’s, then Khafre’s with a scrap of its white skin still on, then Khufu’s, the largest. Until about AD 1300 nothing people built stood much taller.',
         'We have lifted modern Cairo off the land. In its place lie the fields and flood water that were here.',
@@ -49,7 +49,7 @@ const place: Place = {
       claims: ['dates', 'mortar', 'when'],
     },
     {
-      id: 'blocks', title: 'One stone, then two million more', eye: [66.5, 1.9, -127.5], look: [47, 6.5, -108], when: { hour: 7.6, day: 80 },
+      id: 'blocks', title: 'One stone, then two million more', eye: [66.5, 1.9, -127.5], look: [47, 7.5, -108], when: { hour: 6.9, day: 92 },
       text: [
         'Stand at the foot of Khufu’s. The bottom course comes up to your chin. There are about 200 more above it.',
         'Something like 2.3 million blocks went in, most of them around two and a half tonnes. Over 20 years that is one every two minutes or so, ten hours a day, every day.',
@@ -58,7 +58,7 @@ const place: Place = {
       claims: ['square', 'blocks', 'lift'],
     },
     {
-      id: 'harbour', title: 'The boat with the white stone', eye: [604, 2.4, 669], look: [470, 17, 520], when: { hour: 8.2, day: 100, year: -2559 },
+      id: 'harbour', title: 'The boat with the white stone', eye: [606, 2.3, 683], look: [478, 30, 520], when: { hour: 8.2, day: 100, year: -2559 },
       text: [
         'The Nile came to the pyramids. An arm of it, long since dry, filled a harbour here at the foot of the plateau.',
         'A man called Merer brought boats in. We have his logbook, the oldest inked papyrus known: limestone from Tura, across the river, a few days there and back, month after month.',
@@ -111,13 +111,22 @@ const place: Place = {
       claims: ['radar', 'retracted'],
     },
     {
-      id: 'sphinx', title: 'Rain on the lion', eye: [333, 3.2, 429.5], look: [285, 5.2, 452], when: { hour: 9.4, day: 80 },
+      id: 'sphinx', title: 'The one who watches', eye: [377, 14.5, 420], look: [333, 13.6, 438], when: { hour: 8.1, day: 75 },
       text: [
-        'Turn your back on the famous face and look at the wall of the pit it stands in. The rock is rounded, and split from top to bottom by smooth clefts.',
+        'It is 73 metres long and 20 high, and it was never built. It is what was left when the rock round it was cut away.',
+        'The blocks from the pit went into the temples in front, some of them over 100 tonnes. You can match the layers in the temple walls to the layers in the lion.',
+        'No text of its own time says who made it, or what it was called. See how small the head is for the body, and how much sharper.',
+      ],
+      claims: ['khafre', 'lion-first', 'temple'],
+    },
+    {
+      id: 'rain', title: 'Rain on the lion', eye: [291, 3.2, 450.6], look: [276.5, 4.6, 440], when: { hour: 8.8, day: 80 },
+      text: [
+        'Now turn your back on the famous face and look at the wall of the pit it stands in. The rock is rounded, and split from top to bottom by smooth clefts.',
         'John Anthony West took the geologist Robert Schoch to see it. Schoch saw the work of rain, centuries of it. This desert has been dry for most of the time since the pharaohs.',
         'Look at the layers, then at the gullies. They do not tell quite the same story.',
       ],
-      claims: ['rain', 'salt', 'reader', 'khafre'],
+      claims: ['rain', 'salt', 'reader'],
     },
     {
       id: 'lion', title: 'The lion looks at the lion', eye: [296, 25.5, 426], look: [420, 20.5, 440], when: { hour: 5.35, day: 0, year: -10499 },
@@ -166,6 +175,7 @@ const place: Place = {
     { id: 'salt', label: 'debated', text: 'Salt, damp sand and old cracks in the rock are enough to explain the walls.', why: 'Salt can be seen flaking the rock today, and the clefts follow joints that run all through this limestone. It explains the hollowed layers well. It explains less well why the wear is worst in the west, where water would run in.', by: 'James Harrell, K. Lal Gauri and others', sources: [harrell, sphinxStone] },
     { id: 'reader', label: 'debated', text: 'The Sphinx is a few centuries older than the pyramids, and was worn by storm water running off the plateau.', why: 'A geologist’s middle way. Khufu’s quarry, once dug, would have cut off the run-off, so the wear should come before it. Few Egyptologists have taken it up.', by: 'Colin Reader', sources: [reader] },
     { id: 'khafre', label: 'accepted', text: 'The Sphinx was carved for Khafre, about 2500 BC.', why: 'It sits in his building scheme, beside his causeway, and the huge blocks of the temple in front came out of this very pit. But no text of the time names its maker, so the case is one of layout and stone.', sources: [whoSphinx, sphinxStone] },
+    { id: 'temple', label: 'accepted', text: 'The core blocks of the temples beside the Sphinx weigh up to 100 tonnes and more, and were cut from its pit.', why: 'Mark Lehner and the geologist Thomas Aigner matched the beds in the blocks to the beds in the pit walls. Weights are worked out from size, and estimates for the largest vary widely.', sources: [sphinxStone, { title: 'Pyramid of Khafre', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Pyramid_of_Khafre' }] },
     { id: 'leo', label: 'debated', text: 'At the spring equinox of 10,500 BC, Leo rose ahead of the Sun, due east, straight in front of the Sphinx.', why: 'Our sky says yes: by today’s borders the Sun stood just inside Leo. The critics Ed Krupp and Tony Fairall put it in Virgo, across a border that is a modern line. That the Egyptians of any early age saw a lion there is not shown.', by: 'Graham Hancock and Robert Bauval', sources: [message, orion, ours] },
     { id: 'lion-first', label: 'speculative', text: 'The Sphinx began as a whole lion, thousands of years older, and a pharaoh had the head recarved.', why: 'The head is small for the body and far less worn. It is also cut from a harder layer, which would explain the wear. No trace of an older head has been found.', by: 'Robert Schoch and others', sources: [redating, sphinxStone] },
     { id: 'orion', label: 'speculative', text: 'The three pyramids are a picture of Orion’s belt, which the Egyptians tied to Osiris.', why: 'The sizes and the bend in the row do match, and pyramid texts send the king to join Orion. The texts are about two centuries later, and nobody wrote that the layout meant stars. The three belong to three reigns, and one king skipped Giza.', by: 'Robert Bauval', sources: [orion, starShafts] },

@@ -8,7 +8,7 @@ import { wall } from '../../engine/build';
 import { dress, stone } from '../../engine/dress';
 import type { Build, Toy } from '../../engine/kit';
 import { water } from '../../engine/ground';
-import { many, people, spots, trees, type Spot } from '../../engine/scatter';
+import { grass, many, people, spots, trees, type Spot } from '../../engine/scatter';
 import { block, boulder, merge, put, solid, tint } from '../../engine/stones';
 import { inside, trench } from './inside';
 import { casing, coursedStone, rough, SLICE, sliced } from './pyramid';
@@ -48,7 +48,7 @@ export const build: Build = (kit) => {
       c.strokeStyle = 'rgba(92,72,48,.75)'; c.lineWidth = 34 * k; const [bx, bz] = m(BASIN.x - BASIN.w / 2, BASIN.z - BASIN.d / 2); c.strokeRect(bx, bz, BASIN.w * k, BASIN.d * k);
     } },
   });
-  trench(kit.ground.group); kit.haze(15000, 420, -70); kit.clouds(0.16);
+  trench(kit.ground.group); kit.haze(15000, 420, -70); kit.clouds(0.3);
   const h = kit.height;
 
   // ---- the pyramids ----
@@ -56,10 +56,10 @@ export const build: Build = (kit) => {
   const share = low ? 0.2 : quality.tier === 'medium' ? 0.45 : 0.8, W = low ? 1.75 : 1.3;
   const cores = {
     khufu: rough({ base: 226.6, height: 144.2, top: khufu.now, courses: 203, blocks: share, width: W, stone: bricks, rings }, rng('khufu')),
-    khafre: rough({ base: 211.6, height: 141.1, top: khafre.now, courses: 190, blocks: share * 0.55, width: W, stone: bricks, rings, upTo: 101 }, rng('khafre')),
+    khafre: rough({ base: 211.6, height: 141.1, top: khafre.now, courses: 190, blocks: share * 0.55, width: W, stone: bricks, rings, upTo: 114 }, rng('khafre')),
     menkaure: rough({ base: 98.8, deep: 101.2, height: 63.3, top: menkaure.now, courses: 78, blocks: share * 1.2, width: W, stone: bricks, rings }, rng('menkaure')),
   };
-  const white = { colour: '#ece2cc', rough: 0.55, contrast: 0.1, size: 7, bump: 0.004 }, old = { colour: '#cdbb98', contrast: 0.36, size: 5, bump: 0.02, streaks: 0.35 };
+  const white = { colour: '#f4e8cd', rough: 0.5, contrast: 0.1, size: 7, bump: 0.004 }, old = { colour: '#cdbb98', contrast: 0.36, size: 5, bump: 0.02, streaks: 0.35 };
   const coats = { khufu: casing(khufu.base, khufu.height, white), khafre: casing(khafre.base, khafre.height, white, { red: 1.05 }), menkaure: casing(menkaure.base, menkaure.height, white, { deep: menkaure.deep, red: 16.8 }) };
   const cap = casing(khafre.base - 0.4, khafre.height - 0.3, old, { ragged: 15, from: 101, to: khafre.now - 0.2 }), skirt = casing(menkaure.base - 0.2, menkaure.height, { ...old, contrast: 0.5 }, { deep: menkaure.deep, red: 99, to: 5.5 });
   const gold = sliced(dress(new THREE.MeshStandardMaterial({ color: '#f0c050', metalness: 0.55, roughness: 0.28, emissive: '#7a4a08' }))), tips = new THREE.Group();
@@ -72,7 +72,7 @@ export const build: Build = (kit) => {
   // Queens' pyramids: three to the east of Khufu's, three to the south of Menkaure's.
   const small = new THREE.Group(), littles: { x: number; z: number; y: number; b: number; top: number }[] = [{ x: 160, z: 34, y: AT.khufu, b: 47, top: 19 }, { x: 160, z: 84, y: AT.khufu, b: 47, top: 14 }, { x: 160, z: 132, y: AT.khufu, b: 45, top: 28 }];
   const littles3 = [{ x: -532, z: 846, y: h(-532, 846) - 3, b: 43, top: 24 }, { x: -582, z: 846, y: h(-582, 846) - 3, b: 31, top: 15 }, { x: -624, z: 846, y: h(-624, 846) - 3, b: 31, top: 16 }], south = new THREE.Group();
-  for (const [list, g] of [[littles, small], [littles3, south]] as const) for (const q of list) { const a = rough({ base: q.b, height: q.b * 0.63, top: q.top, courses: Math.round(q.top / 0.62), blocks: low ? 0.35 : 1, width: W, stone: bricks, rings }, r); a.group.position.set(q.x, q.y, q.z); g.add(a.group); }
+  for (const [list, g] of [[littles, small], [littles3, south]] as const) for (const q of list) { const a = rough({ base: q.b, height: q.b * 0.63, top: q.top, courses: Math.round(q.top / 0.62), blocks: low ? 0.35 : 1, width: W, stone: bricks, rings }, r), coat = casing(q.b + 1.4, (q.b + 1.4) * 0.63, white); for (const [o, kind] of [[a.group, 'bare'], [coat.mesh, 'coat']] as const) { o.position.set(q.x, q.y, q.z); o.userData.kind = kind; o.visible = kind === 'bare'; g.add(o); } }
   kit.add(small, south);
 
   // ---- the tombs of the court, in streets ----
@@ -84,7 +84,7 @@ export const build: Build = (kit) => {
   const drab = stone({ colour: '#b89d70', contrast: 0.5, size: 2.2, bump: 0.06, beds: 0.5 }); court.add(many(tomb(12, 22, 4.6), drab, west.map((s) => ({ ...s })), { shade: 0.12 }), many(tomb(28, 17, 5), drab, east, { shade: 0.12 })); kit.add(court);
 
   // ---- temples and causeways ----
-  const core = stone({ colour: '#b99c6c', contrast: 0.5, size: 2, bump: 0.08, streaks: 0.3, beds: 0.55 }), red = stone({ colour: '#8b5a48', contrast: 0.4, size: 0.7, bump: 0.01 });
+  const core = stone({ colour: '#b99c6c', contrast: 0.5, size: 2, bump: 0.08, streaks: 0.3, beds: 0.55 }), red = stone({ colour: '#74493b', contrast: 0.4, size: 0.7, bump: 0.01 });
   const hall = (w: number, d: number, t: number, foot: number, thick: number, doors: [number, number, number, number][] = []) => {
     const look = { depth: thick, bulge: 0.05, bevel: 0.16, spread: 0.17, lean: low }, one = (L: number, o: [number, number, number, number][] = []) => wall('coursed', { width: L, height: t, foot, top: foot * 0.8, aspect: 2, wander: 0.4 }, r, look, o).translate(-L / 2, 0, 0);
     return [put(one(d, doors), w / 2, 0, 0, -90), put(one(d), -w / 2, 0, 0, 90), put(one(w), 0, 0, d / 2), put(one(w), 0, 0, -d / 2, 180)];
@@ -106,21 +106,22 @@ export const build: Build = (kit) => {
   lion.add(sphinx(!low), pit(r, read, (x, z) => h(x + LION.x, z + LION.z) - AT.floor, !low)); const stela = solid(put(block(0.7, 3.6, 2.2, r, { round: 0.12, rough: 0.01 }), 17.2, 0, 0), red); lion.add(stela); kit.add(lion);
 
   // ---- the harbour ----
-  const sea = water(AT.water, { size: 1, deep: '#27463f', clear: 0.93 }); sea.scale.set(BASIN.w + 60, 1, BASIN.d + 60); sea.position.set(BASIN.x, AT.water, BASIN.z); kit.add(sea);
+  const sea = water(AT.water, { size: 1, deep: '#2c4a3c', clear: 0.93 }); sea.scale.set(BASIN.w + 60, 1, BASIN.d + 60); sea.position.set(BASIN.x, AT.water, BASIN.z); kit.add(sea);
   const strip = (pts: [number, number][], wide: number, y: number) => { const c = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z))), n = 90, pos: number[] = [], idx: number[] = []; for (let i = 0; i <= n; i++) { const p = c.getPointAt(i / n), t = c.getTangentAt(i / n), w = (wide / 2) * (1 + 0.12 * Math.sin(i * 0.7)); pos.push(p.x - t.z * w, y, p.z + t.x * w, p.x + t.z * w, y, p.z - t.x * w); if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, (sea.material as THREE.Material)); m.receiveShadow = true; return m; };
   kit.add(strip([[790, 555], [1100, 620], [1500, 560]], 62, -72.75), strip([[1900, -9000], [1500, -5200], [1750, -2600], [1420, -700], [1520, 560], [1380, 2100], [1700, 4600], [1300, 9000]], 190, -72.7));
   const quay = solid(merge([wall('coursed', { width: BASIN.d - 60, height: 3.4, foot: 1.25, top: 1.1, aspect: 2 }, r, { depth: 5, bevel: 0.05, lean: low })]), core); quay.rotation.y = Math.PI / 2; quay.position.set(BASIN.x - BASIN.w / 2 - 2, AT.water - 1.2, BASIN.z + (BASIN.d - 60) / 2); kit.add(quay);
-  const boat = ship(), fleet = new THREE.Group(); for (const [x, z, turn, s] of [[560, 610, 158, 1], [596, 470, 186, 0.92], [742, 520, 150, 0.95], [1010, 600, 172, 1]] as const) { const b = boat.clone(); b.position.set(x, x > 800 ? -72.7 : AT.water, z); b.rotation.y = (-turn * Math.PI) / 180; b.scale.setScalar(s); fleet.add(b); } kit.add(fleet);
+  const boat = ship(), fleet = new THREE.Group(); for (const [x, z, turn, s] of [[570, 622, 160, 1], [596, 470, 186, 0.92], [742, 520, 150, 0.95], [1010, 600, 172, 1]] as const) { const b = boat.clone(); b.position.set(x, x > 800 ? -72.7 : AT.water, z); b.rotation.y = (-turn * Math.PI) / 180; b.scale.setScalar(s); fleet.add(b); } kit.add(fleet);
   kit.tick((_, t) => { if (!quality.calm) fleet.children.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.7 + i) * 0.012; b.rotation.x = Math.sin(t * 0.9 + i * 2) * 0.016; }); });
   const cargo: Spot[] = []; for (let i = 0; i < 26; i++) cargo.push({ x: BASIN.x - BASIN.w / 2 - 8 - (i % 5) * 4, z: 470 + Math.floor(i / 5) * 21 + between(r, -3, 3), y: AT.flood + 0.05, turn: between(r, -14, 14), size: between(r, 0.85, 1.15) }); for (const c of cargo) c.y = h(c.x, c.z) - 0.05; kit.add(many(block(2.6, 1.3, 1.5, r, { round: 0.05, rough: 0.01 }), stone({ colour: '#e2d6bd', contrast: 0.15, size: 2, bump: 0.01 }), cargo, { shade: 0.06 }));
 
   // ---- palms, boulders, people ----
   kit.add(trees(spots(quality.amount * 900, [470, -900, 1500, 1500], r, (x, z) => { const y = h(x, z), b = basin(x, z); return y > AT.flood - 0.7 && y < AT.flood + 1.2 && b < 0.02 && Math.sin(x * 0.012) * Math.sin(z * 0.017 + 1) > 0.35 && Math.abs(z - 590) > 55 ? y - 0.2 : null; }), 'palm'));
   kit.add(trees([[498, 628], [506, 641], [515, 652], [806, 470], [816, 452], [800, 436], [844, 640], [838, 655], [560, 690], [577, 700]].map(([x, z], i) => ({ x: x!, z: z!, y: h(x!, z!) - 0.3, turn: i * 77, size: 0.9 + (i % 4) * 0.13 })), 'palm'));
+  kit.add(grass(spots(quality.amount * 5000, [500, 640, 840, 676], r, (x, z) => { const y = h(x, z); return y > AT.water - 0.45 && y < AT.water + 0.55 && !(x > 588 && x < 606) ? y - 0.05 : null; }), { height: 2.1, colour: '#6f8a43' }));
   const rubble: Spot[] = spots(low ? 700 : 2200, [-760, -190, 440, 930], r, (x, z) => { const near = [khufu, khafre, menkaure].some((p) => { const e = Math.max(Math.abs(x - p.x), Math.abs(z - p.z)) - p.base / 2; return e > 1 && e < 15 && r() < 0.8; }); return near || r() < 0.02 ? h(x, z) - 0.15 : null; }).filter((s) => !(s.x > 270 && s.z > 405 && s.z < 480)); for (const s of rubble) s.size = 0.25 + r() ** 3 * 1.5;
   kit.add(many(boulder(1.5, r, { detail: 1, flat: 0.7, rough: 0.5 }), stone({ ...yellow }), rubble, { shade: 0.2 }));
   const P = (x: number, z: number, turn = 0): Spot => ({ x, z, y: h(x, z), turn });
-  const folk = [P(-412, 1030, 20), P(-409, 1027, 40), P(-437, 1016, 330), P(50, -118.6, 180), P(48.4, -119.3, 150), P(36, -118.4, 200), P(4, 121, 0), P(6.5, 123, 40), P(-14, 126, 20), P(367, 437, 90), P(368.5, 439, 60), P(338, 428.5, 150), P(290, 424.8, 40), P(500, 500, 90), P(503, 512, 100), P(497, 530, 70), P(494, 548, 120), P(498, 552, 80), P(822, 560, 270), P(-120, 380), P(-122, 384, 70), P(20, 160), P(130, 190, 90), P(-210, 230, 70), P(-440, 600, 120), P(-438, 604, 200)];
+  const folk = [P(-431, 936, 20), P(-429.4, 934.6, 40), P(-449, 930, 330), P(50, -118.6, 180), P(48.4, -119.3, 150), P(36, -118.4, 200), P(4, 121, 0), P(6.5, 123, 40), P(-14, 126, 20), P(367, 437, 90), P(368.5, 439, 60), P(338, 428.5, 150), P(279.5, 443, 250), P(290, 424.8, 40), P(500, 500, 90), P(503, 512, 100), P(497, 530, 70), P(494, 548, 120), P(498, 552, 80), P(598, 672, 300), P(596, 670.5, 320), P(822, 560, 270), P(-120, 380), P(-122, 384, 70), P(20, 160), P(130, 190, 90), P(-210, 230, 70), P(-440, 600, 120), P(-438, 604, 200)];
   kit.add(people(folk)); const king = people([{ x: 3.6, y: AT.khufu + 43, z: 10.4, turn: 90 }]); king.visible = false; kit.add(king);
 
   // ---- cut open ----
@@ -133,7 +134,7 @@ export const build: Build = (kit) => {
   let age: Age = 'now', rise = 0;
   const wear = () => {
     const done = age !== 'now'; for (const p of [khufu, khafre, menkaure]) { const here = age !== 'merer' || p.id === 'khufu'; site[p.id].visible = here; coats[p.id].mesh.visible = done; (tips.userData[p.id] as THREE.Mesh).visible = done; coats[p.id].to.value = 1e6; }
-    cap.mesh.visible = skirt.mesh.visible = !done; temples.visible = south.visible = mort.menkaure.visible = age !== 'merer'; fleet.visible = cargo.length > 0 && done;
+    cap.mesh.visible = skirt.mesh.visible = !done; temples.visible = south.visible = mort.menkaure.visible = age !== 'merer'; for (const g of [small, south]) for (const o of g.children) o.visible = (o.userData.kind === 'coat') === done; fleet.visible = cargo.length > 0 && done;
     if (!done && rise > 0) { coats.khufu.mesh.visible = true; coats.khufu.to.value = rise >= 0.999 ? 1e6 : rise * khufu.height; (tips.userData.khufu as THREE.Mesh).visible = rise >= 0.999; }
     cores.khufu.group.visible = !done && rise < 0.999;
     if (done) { cores.khafre.group.visible = cores.menkaure.group.visible = false; } else cores.khafre.group.visible = cores.menkaure.group.visible = true;
@@ -185,7 +186,7 @@ export const build: Build = (kit) => {
     { kind: 'toggle', id: 'cut', label: 'Cut it open', stops: ['inside', 'beams'], value: false, set: (v) => { slice(v); wear(); }, note: () => (want ? 'The queens’ pyramids are lifted out of the way.' : '') },
     { kind: 'toggle', id: 'muons', label: 'Look with cosmic rays', stops: ['inside'], value: false, set: (v) => { cave.unseen.visible = v; }, note: () => (cave.unseen.visible ? 'Blue: the 9 m corridor behind the entrance, seen since by camera, and the big void, at least 30 m long. Its shape is our sketch.' : 'Particles made by cosmic rays pass through stone. More of them get through where there is less of it.') },
     { kind: 'toggle', id: 'claim', label: 'Draw what was claimed', stops: ['beneath'], value: true, set: (v) => { ghost.visible = v; }, note: () => 'A drawing of a claim, to its stated size. Nobody has seen any of it.' },
-    { kind: 'choice', id: 'read', label: 'Read the wall', stops: ['sphinx'], value: 'plain', options: [{ id: 'plain', label: 'As it is' }, { id: 'beds', label: 'Layers' }, { id: 'gullies', label: 'Gullies' }], set: (v) => { read.value = v === 'beds' ? 1 : v === 'gullies' ? 2 : 0; }, note: () => (read.value === 1 ? 'Gold: hard layers. Blue: soft ones. Wind and salt eat the soft ones back into shelves.' : read.value === 2 ? 'Blue: rounded clefts that run down across hard and soft alike. This is what caught Robert Schoch’s eye.' : '') },
+    { kind: 'choice', id: 'read', label: 'Read the wall', stops: ['rain'], value: 'plain', options: [{ id: 'plain', label: 'As it is' }, { id: 'beds', label: 'Layers' }, { id: 'gullies', label: 'Gullies' }], set: (v) => { read.value = v === 'beds' ? 1 : v === 'gullies' ? 2 : 0; }, note: () => (read.value === 1 ? 'Gold: hard layers. Blue: soft ones. Wind and salt eat the soft ones back into shelves.' : read.value === 2 ? 'Blue: rounded clefts that run down across hard and soft alike. This is what caught Robert Schoch’s eye.' : '') },
     { kind: 'slider', id: 'dawn', label: 'Year', stops: ['lion'], min: -12999, max: 2026, step: 1, value: -10499, show: yearText, set: (v) => kit.setMoment({ year: v, day: 0 }), note: () => `At the spring equinox the Sun rises in ${sunHouse(0, sky.moment.year)}.` },
     { kind: 'slider', id: 'epoch', label: 'Year', stops: ['belt'], min: -12999, max: 2026, step: 25, value: epoch, show: yearText, set: night, note: () => `The belt leans ${beltLean(epoch).toFixed(0)}° from north and south, ${beltHeight(epoch, LAT).toFixed(0)}° up. The pyramids lean ${PLAN_LEAN.toFixed(0)}°.` },
     { kind: 'choice', id: 'way', label: 'Lay the sky down', stops: ['belt'], value: way, options: [{ id: 'seen', label: 'As you see it, facing south' }, { id: 'map', label: 'North to north' }], set: (v) => { way = v as typeof way; lay(); }, note: () => (way === 'seen' ? '' : 'Put north on north, as a map-maker would, and the belt runs the other way.') },

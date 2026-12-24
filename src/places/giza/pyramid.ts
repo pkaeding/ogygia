@@ -82,11 +82,11 @@ export function rough(s: RoughSpec, r: Rng): Rough {
 }
 /** One block 1 by 1 by 1 on y = 0: front, top and ends, with worn edges, darker at the foot. No back or underside. */
 function brick(): THREE.BufferGeometry {
-  const b = 0.028, pos: number[] = [], nor: number[] = [], col: number[] = [], f = (pts: number[][], n: number[], t: number[]) => { for (const i of [0, 1, 2, 0, 2, 3]) { pos.push(...pts[i]!); nor.push(...n); col.push(t[i]!, t[i]!, t[i]!); } };
+  const b = 0.03, e = 0.011, pos: number[] = [], nor: number[] = [], col: number[] = [], f = (pts: number[][], n: number[], t: number[]) => { for (const i of [0, 1, 2, 0, 2, 3]) { pos.push(...pts[i]!); nor.push(...n); col.push(t[i]!, t[i]!, t[i]!); } };
   const s = Math.SQRT1_2, X = 0.5, Z = 0.5;
-  f([[-X + b, 0, Z], [X - b, 0, Z], [X - b, 1 - b, Z], [-X + b, 1 - b, Z]], [0, 0, 1], [0.72, 0.72, 1, 1]); f([[-X + b, 1 - b, Z], [X - b, 1 - b, Z], [X - b, 1, Z - b], [-X + b, 1, Z - b]], [0, s, s], [1.12, 1.12, 1.12, 1.12]);
-  f([[-X + b, 1, Z - b], [X - b, 1, Z - b], [X - b, 1, -Z], [-X + b, 1, -Z]], [0, 1, 0], [1.02, 1.02, 0.7, 0.7]);
-  for (const q of [1, -1]) { const w = (p: number[][]) => (q > 0 ? p : [p[1]!, p[0]!, p[3]!, p[2]!]); f(w([[q * (X - b), 0, Z], [q * X, 0, Z - b], [q * X, 1, Z - b], [q * (X - b), 1 - b, Z]]), [q * s, 0, s], [0.6, 0.6, 0.9, 0.9]); f(w([[q * X, 0, Z - b], [q * X, 0, -Z], [q * X, 1, -Z], [q * X, 1, Z - b]]), [q, 0, 0], [0.4, 0.3, 0.5, 0.75]); }
+  f([[-X + e, 0, Z], [X - e, 0, Z], [X - e, 1 - b, Z], [-X + e, 1 - b, Z]], [0, 0, 1], [0.72, 0.72, 1, 1]); f([[-X + e, 1 - b, Z], [X - e, 1 - b, Z], [X - e, 1, Z - b], [-X + e, 1, Z - b]], [0, s, s], [1.12, 1.12, 1.12, 1.12]);
+  f([[-X + e, 1, Z - b], [X - e, 1, Z - b], [X - e, 1, -Z], [-X + e, 1, -Z]], [0, 1, 0], [1.02, 1.02, 0.7, 0.7]);
+  for (const q of [1, -1]) { const w = (p: number[][]) => (q > 0 ? p : [p[1]!, p[0]!, p[3]!, p[2]!]); f(w([[q * (X - e), 0, Z], [q * X, 0, Z - b], [q * X, 1, Z - b], [q * (X - e), 1 - b, Z]]), [q * s, 0, s], [0.6, 0.6, 0.9, 0.9]); f(w([[q * X, 0, Z - b], [q * X, 0, -Z], [q * X, 1, -Z], [q * X, 1, Z - b]]), [q, 0, 0], [0.4, 0.3, 0.5, 0.75]); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); return g;
 }
 
