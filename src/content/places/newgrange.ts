@@ -50,7 +50,7 @@ const drifted = { title: 'Discover How Newgrange’s 5,000-Year-Old Tomb Capture
 
 const place: Place = {
   id: 'newgrange', name: 'Newgrange', where: 'Boyne valley, Ireland', lat: 53.6947, lon: -6.4755, people: 'Farmers of Neolithic Ireland', from: -3199, to: -2499,
-  hook: 'Once a year, for seventeen minutes, a blade of sunlight crosses the dark at the heart of this hill. It has been keeping the appointment for five thousand years.',
+  hook: 'Once a year, for seventeen minutes, a blade of sunlight crosses the dark at the heart of this hill. The appointment was made five thousand years ago.',
   question: 'Who did they build it for, if the only people inside were the dead?',
   when: { hour: 9.3, day: 276, year: -3199 }, threads: ['sky-watchers'],
   stops: [
@@ -73,7 +73,7 @@ const place: Place = {
       claims: ['entrance', 'map', 'sundials', 'trance'],
     },
     {
-      id: 'slice', title: 'How the trick works', eye: T(9, -20, 3.6), look: T(9, 0, 3.9), when: { hour: 9.2 },
+      id: 'slice', title: 'How the trick works', eye: T(12.3, -24, 3.6), look: T(12.3, 0, 3.6), when: { hour: 9.2 },
       text: [
         'Here the mound is cut in two. Follow the floor. It climbs two metres from the door to the chamber, so the room inside is level with that box over the door.',
         'The door can never light the room. The box can, when the Sun is low enough and in just the right place on the hill across the river.',
@@ -82,7 +82,7 @@ const place: Place = {
       claims: ['climb', 'on-purpose', 'longer', 'modern-fake'],
     },
     {
-      id: 'dawn', title: 'Seventeen minutes', eye: T(17.0, -0.62, 3.75), look: T(20.1, 0.2, 2.85), stay: true,
+      id: 'dawn', title: 'Seventeen minutes', eye: T(15.15, -0.05, 3.95), look: T(18.75, 0.02, 2.5), stay: true,
       text: [
         'It is midwinter, 3200 BC. You are 24 metres inside a hill, and it is dark. The longest night of the year is behind you. You cannot see your hand.',
         'Then a thread of light lies down on the floor.',
@@ -119,7 +119,7 @@ const place: Place = {
       claims: ['roof', 'caulked', 'resonance', 'sound-meant'],
     },
     {
-      id: 'valley', title: 'The bend in the river', eye: [-118, 44, -150], look: [38, -8, 40], when: { hour: 9.2 },
+      id: 'valley', title: 'The bend in the river', eye: [112, 34, -6], look: [-30, -9, 22], when: { hour: 10 },
       text: [
         'The Boyne wraps three sides of this ridge. On it stand three giant mounds: Newgrange here, Knowth to the north-west, Dowth to the north-east.',
         'On the shortest day Newgrange takes the Sun as it rises. A few hours later Dowth takes it as it sets.',
@@ -170,7 +170,7 @@ const place: Place = {
     text: [
       'Take the stories seriously for a moment. A god lives in Newgrange. He stops the Sun there, and lies with the river, and a son is born in a day that lasts nine months.',
       'Next door a king builds a tower to heaven. His sister stops the Sun. They sleep together, the spell breaks, and darkness falls. The place is called Darkness still.',
-      'Monks wrote these down. They could not have seen the light: the roof-box was buried. No one would see it until 1967. Yet of all the old mounds of Ireland, these are the two with tales about stopping the Sun, and these are the two that catch it at midwinter.',
+      'Monks wrote these down. They could not have seen the light: the roof-box was buried. As far as we know, no one saw it until 1967. Yet of all the old mounds of Ireland, these are the two with tales about stopping the Sun, and these are the two that catch it at midwinter.',
       'Then in 2020 a laboratory reads the bones. The man in the chamber was a child of incest. That was in the story too.',
       'How long can people remember a thing they no longer understand? If the answer is four thousand years, then a great many old stories need reading again.',
     ],

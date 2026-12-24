@@ -16,7 +16,7 @@ export const ceil = (s: number): number => (s < 0 ? -0.38 : 0.24 + 0.05 * Math.m
 export const VAULT = { s: 18.1, spring: 1.75, top: 5.65 };
 /** Middle of the triple spiral. */
 export const SPIRALS: [t: number, y: number, s: number] = [0.77, 1.02, 20.72];
-export interface Tomb { group: THREE.Group; lean(straight: number): void; door: THREE.Object3D; shine: THREE.Group; crew: THREE.Object3D }
+export interface Tomb { group: THREE.Group; lean(straight: number): void; door: THREE.Object3D; shine: THREE.Group; crew: THREE.Object3D; /** Stands on the side that the slice leaves. */ guest: THREE.Object3D }
 
 export function tomb(q: Quality): Tomb {
   const r = rng('newgrange tomb'), group = new THREE.Group(), parts: THREE.BufferGeometry[] = [], P = 4;
@@ -79,7 +79,7 @@ export function tomb(q: Quality): Tomb {
 
   const door = solid(put(block(1.15, 2.2, 0.25, r, { round: 0.2 }), 0, floorAt(-2.4) - 0.05, 2.35), rock); group.add(door);
   const shine = new THREE.Group(); shine.add(beam(q.tier === 'low' ? 22 : q.tier === 'medium' ? 36 : 52), motes(Math.round(2600 * q.amount), r), glare()); group.add(shine);
-  const crew = people([{ x: -1.02, y: floorAt(18.95), z: -18.95, turn: 250, size: 0.92 }, { x: 0.95, y: floorAt(17.75), z: -17.75, turn: 60, size: 0.94 }], '#7d6a55'); (crew.material as THREE.Material) = inside(crew.material as THREE.Material); group.add(crew);
+  const one = (x: number, s: number, turn: number) => { const p = people([{ x, y: floorAt(s), z: -s, turn, size: 0.93 }], '#9a8468'); inside(p.material as THREE.Material); group.add(p); return p; }, crew = one(-1.0, 19.1, 262), guest = one(0.95, 17.75, 60);
   const lean = (straight: number) => { for (const { m, side } of leaning) { const now = TOMB.pinch.now / 2, once = TOMB.pinch.once / 2, a = 0.16 * (1 - straight), y = 0.8; m.rotation.z = side * a; m.position.x = side * (now + (once - now) * straight + y * Math.sin(a)); } };
-  lean(0); return { group, lean, door, shine, crew };
+  lean(0); return { group, lean, door, shine, crew, guest };
 }
