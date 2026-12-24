@@ -16,6 +16,7 @@ const local = (x: number, z: number): [number, number] => { const dx = x - TEMPL
 /** The quarry’s own measures: p along the great stones, q across them, uphill. */
 const LIE = (90 - 38.5) * DEG;
 const inPit = (x: number, z: number): [number, number] => { const dx = x - QUARRY.x, dz = z - QUARRY.z, s = Math.sin(LIE), c = Math.cos(LIE); return [dx * c - dz * s, dx * s + dz * c]; };
+const fromPit = (p: number, q: number): [number, number] => { const s = Math.sin(LIE), c = Math.cos(LIE); return [QUARRY.x + p * c + q * s, QUARRY.z - p * s + q * c]; };
 const JUPITER: TempleSpec = { w: 87.75, d: 47.7, front: 10, side: 19, column: TEMPLE.column, dia: 2.2, beam: 4.6, inset: 1.7, rise: 12.3 };
 const BACCHUS: TempleSpec = { w: 66, d: 35, front: 8, side: 15, column: 19, dia: 1.9, beam: 3.6, inset: 1.6, rise: 7.6 };
 const B = { u: 26, v: 76, floor: Y.foot + 5 };
@@ -184,7 +185,7 @@ export const build: Build = (kit) => {
   Q.add(people([{ x: -4.5, y: pit(-4.5, 1.2), z: 1.2, turn: 180 }, { x: 5.2, y: -5.1 + 5.5 + 0.35, z: -4.6, turn: 170 }, { x: -9.2, y: pit(-9.2, -11.2), z: -11.2, turn: 160 }, { x: 2.5, y: pit(2.5, -11.6), z: -11.6, turn: 200 }, { x: 24, y: pit(24, -0.6), z: -0.6, turn: 200 }, { x: 35, y: pit(35, 1.6), z: 1.7, turn: 180 }], '#9c3f2c'));
   // --- things to weigh it with ---
   const scale = new Map<Weight, THREE.Object3D>();
-  const onHill = (p: number, q: number) => { const s = Math.sin(LIE), c = Math.cos(LIE), x = QUARRY.x + p * c + q * s, z = QUARRY.z - p * s + q * c; return kit.height(x, z) - QUARRY.y; };
+  const onHill = (p: number, q: number) => { const [x, z] = fromPit(p, q); return kit.height(x, z) - QUARRY.y; };
   { const herd: Spot[] = [], n = Math.round(howMany(THIRD.tonnes, 'elephants')); for (let row = 0; herd.length < n; row++) for (let i = 0; i < 24 && herd.length < n; i++) { const p = (i - 7) * 4 + between(r, -0.8, 0.8) + (row % 2) * 2, q = 27 + row * 6.6 + between(r, -1, 1); herd.push({ x: p, y: onHill(p, q), z: q, turn: between(r, -16, 16), size: between(r, 0.88, 1.05) }); }
     scale.set('elephants', many(elephant(r), plain(), herd.map((h) => ({ ...h, turn: h.turn! + 180 })), { shade: 0.15 }));
     const m = Math.round(howMany(THIRD.tonnes, 'lorries')), park: Spot[] = Array.from({ length: m }, (_, i) => { const p = ((i % 13) - 3.5) * 5.6, q = 36 + Math.floor(i / 13) * 21; return { x: p, y: onHill(p, q), z: q, turn: 180, size: 1 }; }); scale.set('lorries', many(lorry(), plain(0.6), park, { shade: 0.04 }));
@@ -224,7 +225,7 @@ export const build: Build = (kit) => {
   /** Stands back to see the gable, or goes back to the stone. */
   const step2 = (far: boolean) => { const spot = (u: number, v: number, y: number) => { const [x, z] = at(u, v); return new THREE.Vector3(x, y, z); }, look = far ? spot(-46, 6, 20) : spot(-49, 17, 4.5), eye = far ? spot(-106, 48, 17) : spot(-73, 38, 14); if (tall()) eye.sub(look).multiplyScalar(1.25).add(look); aim(eye, look); };
   /** Other places to stand on a tall, narrow screen: heights here are on the place’s own scale. */
-  const TALL: Record<string, [[number, number], number, [number, number], number]> = { columns: [at(64, 49), 13, at(0, 19), 18], trilithon: [at(-76, 64), Y.foot + 2, at(-51, 9), 4.5], capstans: [[-164, 96], 5, [-172.5, 145], -7] };
+  const TALL: Record<string, [[number, number], number, [number, number], number]> = { columns: [at(64, 49), 13, at(0, 19), 18], trilithon: [at(-76, 64), Y.foot + 2, at(-51, 9), 4.5], capstans: [[-164, 96], 5, [-172.5, 145], -7], giant: [fromPit(-30, -47), QUARRY.y + 17, fromPit(1, 3), QUARRY.y - 1] };
   let weigh = 'person';
   const toys: Toy[] = [
     { id: 'romans', kind: 'toggle', label: 'Show it as the Romans left it', value: false, stops: ['columns', 'trilithon', 'bacchus'], set: (v) => { romans = v; show(); }, note: () => (romans ? 'All 54 columns and a roof. The top of the gable stood about 44 m above the court. Our rebuilding: the order and the count are known, much of the detail is ours.' : 'Six of the 54 columns still stand.') },
