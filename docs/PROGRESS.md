@@ -14,6 +14,6 @@ Working notes so a fresh context can pick up. Newest state first.
 - Eleven threads, 58 landfalls, and three workshops: great circles, number hunting, precession.
 
 ## Next
-- Under way: Newgrange, Gunung Padang; photographs of every place.
-- Places: Chichén Itzá, Nan Madol, mound builders, Amazon earthworks, Yonaguni.
+- Under way: Newgrange, Gunung Padang, Chichén Itzá; photographs of every place.
+- Places: Nan Madol, mound builders, Amazon earthworks, Yonaguni.
 - Workshops: moving a stone, sound.
