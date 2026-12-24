@@ -7,7 +7,8 @@ test('a photograph opens from the scene and from the panel', async ({ page }) =>
   await page.locator('.pin').first().click(); const box = page.locator('dialog.photo'); await expect(box).toBeVisible(); await expect(box).toContainText(p.licence); await expect(box.locator('figcaption')).toContainText(p.by);
   await expect.poll(() => box.locator('img').evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(400);
   expect(await audit(page)).toEqual([]);
-  await page.keyboard.press('Escape'); await expect(box).toHaveCount(0); expect(page.url()).toContain(p.place);
+  const still = await page.evaluate(() => window.__ogygia.theatre.frames); await page.waitForTimeout(400); expect(await page.evaluate(() => window.__ogygia.theatre.frames), 'the scene rests behind the photograph').toBe(still);
+  await page.keyboard.press('Escape'); await expect(box).toHaveCount(0); await page.waitForFunction((n) => window.__ogygia.theatre.frames > n, still); expect(page.url()).toContain(p.place);
   const small = page.locator('.photos button').first(); await small.focus(); await page.keyboard.press('Enter'); await expect(box).toBeVisible(); await page.keyboard.press('Escape'); await expect(small).toBeFocused();
 });
 test('a photograph fits a phone', async ({ page }) => {
