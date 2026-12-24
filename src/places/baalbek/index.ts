@@ -68,7 +68,7 @@ export const build: Build = (kit) => {
   kit.haze(60000, 2600, -40); kit.clouds(0.28);
 
   const gold = stone({ colour: '#cfae7c', contrast: 0.42, size: 3.4, bump: 0.012, growth: '#8f8468', grown: 0.1, streaks: 0.4, beds: 0.12 });
-  const old = stone({ colour: '#c0a47a', contrast: 0.6, size: 1.1, bump: 0.035, growth: '#7e7763', grown: 0.2, streaks: 0.5, beds: 0.35 });
+  const old = stone({ colour: '#c0a47a', contrast: 0.4, size: 2.1, bump: 0.03, growth: '#7e7763', grown: 0.14, streaks: 0.45, beds: 0.3 });
   const pale = stone({ colour: '#d3bd96', contrast: 0.45, size: 2.8, bump: 0.026, growth: '#9a8f72', grown: 0.16, streaks: 0.3, beds: 0.25 });
   const fresh = stone({ colour: '#cdb488', contrast: 0.26, size: 2, bump: 0.008 });
   const clay = stone({ colour: '#b26f48', contrast: 0.35, size: 2, bump: 0.01 });
@@ -99,7 +99,8 @@ export const build: Build = (kit) => {
   for (const s of [1, -1]) for (let i = 0; i < 9; i++) { const l = (long - TRI.deep) / 9; under.push(put(megalith(l - 0.03, UNDER.high, TRI.deep, r, bit), WALL.u + TRI.deep + (i + 0.5) * l, Y.bed - UNDER.high, s * (WALL.half - TRI.deep / 2))); }
   two.add(solid(merge(under), old));
   box(dirt, (WALL.u + east) / 2, 0, long - 2, WALL.half * 2 - 2, Y.foot, Y.bed - 0.25, two);
-  const three = TRILITHON.map((l, i) => { const v = -WALL.half + TRILITHON.slice(0, i).reduce((a, b) => a + b, 0) + l / 2, m = solid(megalith(l - 0.035, TRI.high, TRI.deep, r, low ? 12 : 22, [0.97, 1.03, 1][i]!), old); m.position.set(WALL.u + TRI.deep / 2, Y.bed, v); m.rotation.y = -Math.PI / 2; two.add(m); return m; });
+  const three = TRILITHON.map((l, i) => { const v = -WALL.half + TRILITHON.slice(0, i).reduce((a, b) => a + b, 0) + l / 2, m = solid(megalith(l - 0.07, TRI.high, TRI.deep, r, low ? 12 : 22, [0.9, 1.1, 0.98][i]!), old); m.position.set(WALL.u + TRI.deep / 2, Y.bed, v); m.rotation.y = -Math.PI / 2; two.add(m); return m; });
+  const picked = ['#c98a63', '#d9b25e', '#a9a07c'].map((colour) => stone({ colour, contrast: 0.35, size: 2.1, bump: 0.03, streaks: 0.35 }));
   // --- what later hands built on top of the wall ---
   const later = new THREE.Group(); S.add(later);
   later.add(solid(merge([put(wall('coursed', { width: 36, height: 4.6, foot: 0.75, top: 0.5, aspect: 1.6, wander: 0.5 }, r, { depth: 1.4, spread: 0.25 }).translate(-18, 0, 0), WALL.u + 1.9, Y.top - 0.02, -10.8, 90), put(wall('coursed', { width: 9, height: 2.2, foot: 0.7, top: 0.5, aspect: 1.5, wander: 0.5 }, r, { depth: 1.4, spread: 0.25 }).translate(-4.5, 0, 0), WALL.u + 1.9, Y.top - 0.02, 11.6, 90)]), old));
@@ -145,7 +146,7 @@ export const build: Build = (kit) => {
 
   // --- the mound that was there first: a village of mud brick on its own rubbish ---
   const tell = new THREE.Group(); S.add(tell);
-  { const m = new THREE.PlaneGeometry(150, 150, 60, 60).rotateX(-Math.PI / 2), p = m.getAttribute('position'), hill = (x: number, z: number) => { const d = Math.hypot(x, z) + 5 * Math.sin(Math.atan2(z, x) * 3); return Y.foot - 0.4 + 6.6 * smooth(58, 14, d) + 0.25 * Math.sin(x * 0.3) * Math.sin(z * 0.27); };
+  { const m = new THREE.PlaneGeometry(150, 150, 60, 60).rotateX(-Math.PI / 2), p = m.getAttribute('position'), hill = (x: number, z: number) => { const d = Math.hypot(x, z) + 5 * Math.sin(Math.atan2(z, x) * 3); return Y.foot - 2 + 8.2 * smooth(62, 14, d) + 0.25 * Math.sin(x * 0.3) * Math.sin(z * 0.27); };
     for (let i = 0; i < p.count; i++) p.setY(i, hill(p.getX(i), p.getZ(i))); m.computeVertexNormals(); const e = solid(tint(m.toNonIndexed()), dirt); e.position.set(15, 0, 0); tell.add(e);
     const mud = stone({ colour: '#b8935f', contrast: 0.3, size: 2, bump: 0.02 }), hut = house(r, { width: 7, depth: 5, height: 2.7, style: 'coursed', stone: 0.4, thick: 0.5, lean: true }), roof = new THREE.BoxGeometry(6.8, 0.3, 4.8).translate(0, 2.55, 0), huts: Spot[] = [];
     for (let i = 0; i < 90 && huts.length < 22; i++) { const x = between(r, -34, 34), z = between(r, -34, 34); if (Math.hypot(x, z) < 36 && huts.every((h) => Math.hypot(h.x - 15 - x, h.z - z) > 8.5)) huts.push({ x: x + 15, y: hill(x, z) - 0.25, z, turn: Math.round(r() * 3) * 90 + between(r, -9, 9), size: between(r, 0.85, 1.1) }); }
@@ -155,19 +156,20 @@ export const build: Build = (kit) => {
   // --- the drawing scratched on top of the wall: one corner of the gable, at full size ---
   const slope = JUPITER.rise / (JUPITER.d / 2 + 0.6), ink = new THREE.MeshBasicMaterial({ color: '#ffc14d' }), cut = new THREE.MeshBasicMaterial({ color: '#4a3a26' }), sheet = new THREE.Group(), rest = new THREE.Group(); ink.userData.plain = true;
   const line = (p0: number, q0: number, p1: number, q1: number, w = 0.05) => { const l = Math.hypot(p1 - p0, q1 - q0); return new THREE.BoxGeometry(l + w, w, 0.03).rotateZ(Math.atan2(q1 - q0, p1 - p0)).translate((p0 + p1) / 2, (q0 + q1) / 2, 0); };
-  const draft: THREE.BufferGeometry[] = [], P = 6.2; for (const q of [0, 0.3, 0.42, 0.95]) draft.push(line(0.2 + q * 0.6, q, 8.6, q)); for (const q of [0, 0.26, 0.4, 0.86]) draft.push(line(1.6 - q, 0.95 - q * slope + q * 1.1, P - q * 1.6, 0.95 + (P - q * 1.6 - 1.6) * slope + q * 1.1)); for (let i = 0; i < 9; i++) draft.push(line(1 + i * 0.85, 0.5, 1 + i * 0.85, 0.88), line(1.4 + i * 0.85, 0.5, 1.4 + i * 0.85, 0.88)); draft.push(line(0.2, 0, 0.75, 0.95));
-  const marks = new THREE.Mesh(merge(draft), cut); sheet.add(marks);
-  const full = JUPITER.d - 2.2; rest.add(new THREE.Mesh(merge([line(8.6, 0, full, 0, 0.12), line(8.6, 0.95, full, 0.95, 0.12), line(P, 0.95 + (P - 1.6) * slope, full / 2, 0.95 + (full / 2 - 1.6) * slope, 0.12), line(full / 2, 0.95 + (full / 2 - 1.6) * slope, full - 1.6, 0.95, 0.12)]), ink)); sheet.add(rest); S.add(sheet);
+  /** The lines of the corner, this thick. */
+  const P = 6.2, corner = (w: number) => { const draft: THREE.BufferGeometry[] = []; for (const q of [0, 0.3, 0.42, 0.95]) draft.push(line(0.2 + q * 0.6, q, 8.6, q, w)); for (const q of [0, 0.26, 0.4, 0.86]) draft.push(line(1.6 - q, 0.95 - q * slope + q * 1.1, P - q * 1.6, 0.95 + (P - q * 1.6 - 1.6) * slope + q * 1.1, w)); for (let i = 0; i < 9; i++) draft.push(line(1 + i * 0.85, 0.5, 1 + i * 0.85, 0.88, w), line(1.4 + i * 0.85, 0.5, 1.4 + i * 0.85, 0.88, w)); draft.push(line(0.2, 0, 0.75, 0.95, w)); return merge(draft); };
+  const marks = new THREE.Mesh(corner(0.05), cut), bold = new THREE.Mesh(corner(0.13), ink); sheet.add(marks, bold);
+  const full = JUPITER.d - 2.2; rest.add(new THREE.Mesh(merge([line(8.6, 0, full, 0, 0.24), line(8.6, 0.95, full, 0.95, 0.24), line(P, 0.95 + (P - 1.6) * slope, full / 2, 0.95 + (full / 2 - 1.6) * slope, 0.24), line(full / 2, 0.95 + (full / 2 - 1.6) * slope, full - 1.6, 0.95, 0.24)]), ink)); sheet.add(rest); S.add(sheet);
   const flatAt = { p: new THREE.Vector3(WALL.u + 0.35, Y.top + 0.03, WALL.half - 0.8), q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0))) };
-  const upAt = { p: new THREE.Vector3(-JUPITER.w / 2 - 2.4, Y.floor + TEMPLE.column + JUPITER.beam - 1.0, JUPITER.d / 2 - 1.1), q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0))) };
+  const upAt = { p: new THREE.Vector3(-JUPITER.w / 2 - 3.4, Y.floor + TEMPLE.column + JUPITER.beam - 1.0, JUPITER.d / 2 - 1.1), q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0))) };
   let lifted = 0, liftTo = 0, inked = true;
-  const placeSheet = () => { const k = smooth(0, 1, lifted); sheet.position.lerpVectors(flatAt.p, upAt.p, k); sheet.position.x -= Math.sin(k * Math.PI) * 9; sheet.quaternion.slerpQuaternions(flatAt.q, upAt.q, k); rest.visible = lifted > 0.99; marks.material = inked || lifted > 0 ? ink : cut; };
+  const placeSheet = () => { const k = smooth(0, 1, lifted); sheet.position.lerpVectors(flatAt.p, upAt.p, k); sheet.position.x -= Math.sin(k * Math.PI) * 9; sheet.quaternion.slerpQuaternions(flatAt.q, upAt.q, k); rest.visible = lifted > 0.99; bold.visible = lifted > 0; marks.material = inked || lifted > 0 ? ink : cut; };
   kit.tick((dt) => { if (lifted === liftTo) return; lifted = quality.calm ? liftTo : Math.max(0, Math.min(1, lifted + Math.sign(liftTo - lifted) * dt / 3)); if (Math.abs(lifted - liftTo) < 1e-3) lifted = liftTo; placeSheet(); });
   placeSheet();
 
   // ===== the quarry =====
   const Q = new THREE.Group(); Q.position.set(QUARRY.x, QUARRY.y, QUARRY.z); Q.rotation.y = LIE; kit.add(Q);
-  { const cell = low ? 1 : 0.6, nx = Math.round(PIT.w / cell), nz = Math.round(PIT.d / cell), g = new THREE.PlaneGeometry(PIT.w, PIT.d, nx, nz).rotateX(-Math.PI / 2), p = g.getAttribute('position'), uv = g.getAttribute('uv'), col3 = new Float32Array(p.count * 3), s = Math.sin(LIE), c = Math.cos(LIE);
+  { const cell = 0.6, nx = Math.round(PIT.w / cell), nz = Math.round(PIT.d / cell), g = new THREE.PlaneGeometry(PIT.w, PIT.d, nx, nz).rotateX(-Math.PI / 2), p = g.getAttribute('position'), uv = g.getAttribute('uv'), col3 = new Float32Array(p.count * 3), s = Math.sin(LIE), c = Math.cos(LIE);
     for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), y = pit(a, b), k = 0.9 + 0.12 * Math.min(1, Math.abs(y)); p.setY(i, y + 0.03); uv.setXY(i, (QUARRY.x + a * c + b * s) / 6000 + 0.5, 0.5 - (QUARRY.z - a * s + b * c) / 6000); col3.set([k, k, k], i * 3); }
     g.setAttribute('color', new THREE.BufferAttribute(col3, 3)); g.computeVertexNormals(); const skin = (kit.ground.group.children[0] as THREE.Mesh).material as THREE.Material, m = new THREE.Mesh(g, skin); m.receiveShadow = m.castShadow = true; Q.add(m);
     // Bare cut rock wherever the floor drops or rises.
@@ -183,23 +185,24 @@ export const build: Build = (kit) => {
   // --- things to weigh it with ---
   const scale = new Map<Weight, THREE.Object3D>();
   const onHill = (p: number, q: number) => { const s = Math.sin(LIE), c = Math.cos(LIE), x = QUARRY.x + p * c + q * s, z = QUARRY.z - p * s + q * c; return kit.height(x, z) - QUARRY.y; };
-  { const herd: Spot[] = [], n = Math.round(howMany(THIRD.tonnes, 'elephants')); for (let row = 0; herd.length < n; row++) for (let i = 0; i < 24 && herd.length < n; i++) { const p = (i - 11.5) * 4.1 + between(r, -0.8, 0.8) + (row % 2) * 2, q = 27 + row * 6.6 + between(r, -1, 1); herd.push({ x: p, y: onHill(p, q), z: q, turn: between(r, -16, 16), size: between(r, 0.88, 1.05) }); }
+  { const herd: Spot[] = [], n = Math.round(howMany(THIRD.tonnes, 'elephants')); for (let row = 0; herd.length < n; row++) for (let i = 0; i < 24 && herd.length < n; i++) { const p = (i - 7) * 4 + between(r, -0.8, 0.8) + (row % 2) * 2, q = 27 + row * 6.6 + between(r, -1, 1); herd.push({ x: p, y: onHill(p, q), z: q, turn: between(r, -16, 16), size: between(r, 0.88, 1.05) }); }
     scale.set('elephants', many(elephant(r), plain(), herd.map((h) => ({ ...h, turn: h.turn! + 180 })), { shade: 0.15 }));
-    const m = Math.round(howMany(THIRD.tonnes, 'lorries')), park: Spot[] = Array.from({ length: m }, (_, i) => { const p = ((i % 13) - 6) * 5.6, q = 36 + Math.floor(i / 13) * 21; return { x: p, y: onHill(p, q), z: q, turn: 180, size: 1 }; }); scale.set('lorries', many(lorry(), plain(0.6), park, { shade: 0.04 }));
-    scale.set('airliners', many(airliner(), plain(0.4), [-84, 0, 84].map((p) => ({ x: p, y: onHill(p, 70) + 2, z: 72, turn: 180, size: 1 })), { shade: 0.02 })); }
+    const m = Math.round(howMany(THIRD.tonnes, 'lorries')), park: Spot[] = Array.from({ length: m }, (_, i) => { const p = ((i % 13) - 3.5) * 5.6, q = 36 + Math.floor(i / 13) * 21; return { x: p, y: onHill(p, q), z: q, turn: 180, size: 1 }; }); scale.set('lorries', many(lorry(), plain(0.6), park, { shade: 0.04 }));
+    scale.set('airliners', many(airliner(), plain(0.4), [-50, 34, 118].map((p) => ({ x: p, y: onHill(p, 70) + 2, z: 72, turn: 180, size: 1 })), { shade: 0.02 })); }
   for (const g of scale.values()) { g.visible = false; Q.add(g); }
 
   // ===== dragging one =====
   const haul = hauling(kit, fresh); kit.add(haul.group);
 
   // ===== life =====
-  const clear = (x: number, z: number) => { const [u, v] = local(x, z), [p, q] = inPit(x, z); return !(u > -64 && u < COURT.u1 + 4 && Math.abs(v) < 60) && !(u > -14 && u < 78 && v > 50 && v < 102) && Math.hypot(x - hx, z - hz) > 72 && !(Math.abs(p) < 60 && q > -44 && q < 130); };
+  const clear = (x: number, z: number) => { const [u, v] = local(x, z), [p, q] = inPit(x, z); return !(u > 55 && u < 128 && v > 85 && v < 158) && !(u > -128 && u < 0 && Math.abs(v) < 82) && !(u > -64 && u < COURT.u1 + 4 && Math.abs(v) < 60) && !(u > -14 && u < 78 && v > 50 && v < 102) && Math.hypot(x - hx, z - hz) > 72 && !(Math.abs(p) < 60 && q > -44 && q < 130); };
   const ground = (x: number, z: number) => (clear(x, z) ? kit.height(x, z) - 0.05 : null), many2 = quality.amount;
   kit.add(trees(spots(Math.round(420 * many2), [-420, -260, 60, 640], r, (x, z) => (Math.hypot(x + 175, z - 300) < 60 ? null : ground(x, z))), 'round', '#5a6b38'));
   kit.add(trees(spots(Math.round(150 * many2), [-300, -200, 220, 420], r, (x, z) => { const [u, v] = local(x, z); return u < -80 || Math.abs(v) > 115 ? ground(x, z) : null; }), 'cypress', '#3f5230'));
   kit.add(trees(spots(Math.round(120 * many2), [-520, 640, 40, 1100], r, ground), 'dry'));
   kit.add(grass(spots(Math.round(9000 * many2), [-150, -40, 30, 130], r, ground), { colour: '#a89a5c', height: 0.2 }));
   kit.add(grass(spots(Math.round(5000 * many2), [QUARRY.x - 60, QUARRY.z - 60, QUARRY.x + 60, QUARRY.z + 60], r, (x, z) => { const [p, q] = inPit(x, z); return Math.abs(p) < 52 && Math.abs(q) < 42 && (Math.abs(pit(p, q)) > 0.3 || Math.hypot(p, q) < 14) ? null : kit.height(x, z); }), { colour: '#a89a5c', height: 0.22 }));
+  kit.add(many(boulder(0.7, r, { detail: 1 }), old, spots(Math.round(160 * many2), [-190, -60, 20, 150], r, (x, z) => { const [u, v] = local(x, z); return u > -120 && !(u > -55 && u < 62 && Math.abs(v) < 32) && !(u > -10 && u < 72 && v > 55 && v < 97) && u < 60 && Math.hypot(x - hx, z - hz) > 60 ? kit.height(x, z) - 0.1 : null; }).map((q) => ({ ...q, size: q.size! ** 3 * 0.8 }))));
   const folk: [number, number][] = [[-55.2, 4], [-56.5, 15], [-55.4, -16], [-54, 21.4], [-2, 32], [8, 34.5], [14, 40], [60, 100], [-20, 50], [-23, 51]];
   const visitors = people(folk.map(([u, v]) => { const [x, z] = at(u, v); return { x, y: kit.height(x, z), z, turn: between(r, 0, 360) }; }), '#b04a2e'), onTop = people([{ x: WALL.u + 2.6, y: Y.top, z: 19 }, { x: 5, y: Y.floor, z: 19.5 }, { x: 14, y: Y.floor, z: 24 }], '#8c3f5a'); kit.add(visitors); S.add(onTop);
 
@@ -215,11 +218,18 @@ export const build: Build = (kit) => {
     one.visible = seen.has('one'); two.visible = seen.has('two'); court.visible = seen.has('court'); bac.visible = seen.has('bac'); tell.visible = seen.has('tell'); standing.visible = seen.has('six'); whole.visible = seen.has('whole'); later.visible = seen.has('later');
     porchG.visible = court.visible; bacNow.visible = !romans; bacThen.visible = romans; three[2]!.visible = stop !== 'capstans'; haul.group.visible = stop === 'capstans'; visitors.visible = stop !== 'order'; onTop.visible = seen.has('six') && stop !== 'order'; sheet.visible = stop === 'drawing';
   };
-  kit.arrive((s) => { stop = s; if (s !== 'drawing') { liftTo = lifted = 0; placeSheet(); } show(); });
+  kit.arrive((s) => { stop = s; if (s !== 'drawing') { liftTo = lifted = 0; placeSheet(); } show(); const t = TALL[s]; if (t && tall()) aim(new THREE.Vector3(t[0][0], t[1], t[0][1]), new THREE.Vector3(t[2][0], t[3], t[2][1])); });
+  const aim = (eye: THREE.Vector3, look: THREE.Vector3) => { if (quality.calm) kit.rig.jump(eye, look); else kit.rig.fly(eye, look); };
+  const tall = () => kit.rig.camera.aspect < 1;
+  /** Stands back to see the gable, or goes back to the stone. */
+  const step2 = (far: boolean) => { const spot = (u: number, v: number, y: number) => { const [x, z] = at(u, v); return new THREE.Vector3(x, y, z); }, look = far ? spot(-46, 6, 20) : spot(-49, 17, 4.5), eye = far ? spot(-106, 48, 17) : spot(-73, 38, 14); if (tall()) eye.sub(look).multiplyScalar(1.25).add(look); aim(eye, look); };
+  /** Other places to stand on a tall, narrow screen: heights here are on the place’s own scale. */
+  const TALL: Record<string, [[number, number], number, [number, number], number]> = { columns: [at(64, 49), 13, at(0, 19), 18], trilithon: [at(-76, 64), Y.foot + 2, at(-51, 9), 4.5], capstans: [[-164, 96], 5, [-172.5, 145], -7] };
   let weigh = 'person';
   const toys: Toy[] = [
     { id: 'romans', kind: 'toggle', label: 'Show it as the Romans left it', value: false, stops: ['columns', 'trilithon', 'bacchus'], set: (v) => { romans = v; show(); }, note: () => (romans ? 'All 54 columns and a roof. The top of the gable stood about 44 m above the court. Our rebuilding: the order and the count are known, much of the detail is ours.' : 'Six of the 54 columns still stand.') },
-    { id: 'lift', kind: 'toggle', label: 'Lift the drawing into place', value: false, stops: ['drawing'], set: (v) => { liftTo = v ? 1 : 0; show(); placeSheet(); }, note: () => (liftTo ? 'It belongs up there: a corner of the great gable, close to full size.' : 'Fine lines on top of the southern stone. We have drawn them in gold.') },
+    { id: 'pick', kind: 'toggle', label: 'Pick out the three stones', value: false, stops: ['trilithon'], set: (v) => three.forEach((m, i) => { m.material = v ? picked[i]! : old; }), note: () => '58 metres of wall, three stones, two joints.' },
+    { id: 'lift', kind: 'toggle', label: 'Lift the drawing into place', value: false, stops: ['drawing'], set: (v) => { liftTo = v ? 1 : 0; show(); placeSheet(); if (stop === 'drawing') step2(v); }, note: () => (liftTo ? 'It belongs up there: a corner of the great gable, close to full size.' : 'Fine lines on top of the southern stone. We have drawn them in gold.') },
     { id: 'weigh', kind: 'choice', label: 'Weigh the 2014 stone in', value: 'person', stops: ['giant'], options: [{ id: 'person', label: 'People' }, { id: 'elephants', label: 'Elephants' }, { id: 'lorries', label: 'Lorries' }, { id: 'airliners', label: 'Airliners' }], set: (v) => { weigh = v; for (const [k, g] of scale) g.visible = k === v; }, note: () => (weigh === 'elephants' ? `${Math.round(howMany(THIRD.tonnes, 'elephants'))} big bulls at ${WEIGHTS.elephants} tonnes each. One stone.` : weigh === 'lorries' ? `${howMany(THIRD.tonnes, 'lorries').toFixed(1)} full lorries at ${WEIGHTS.lorries} tonnes each. We parked ${Math.round(howMany(THIRD.tonnes, 'lorries'))}.` : weigh === 'airliners' ? `${howMany(THIRD.tonnes, 'airliners').toFixed(1)} Airbus A380s, each full to its limit of ${WEIGHTS.airliners} tonnes. We parked 3.` : 'The people in red are 1.7 m tall.') },
     { id: 'whose', kind: 'choice', label: 'Whose order?', value: 'lohmann', stops: ['order'], options: [{ id: 'lohmann', label: 'Daniel Lohmann’s' }, { id: 'hancock', label: 'Graham Hancock’s' }], set: (v) => { order = v as typeof order; show(); } },
     { id: 'stage', kind: 'slider', label: 'Build it up', min: 0, max: 3, step: 1, value: 3, stops: ['order'], show: (v) => `step ${v + 1} of 4`, set: (v) => { stage = v; show(); }, note: () => ORDER[order][stage]![0] },

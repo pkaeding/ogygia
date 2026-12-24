@@ -32,13 +32,13 @@ const iso = { title: 'ISO 1181:2004, Fibre ropes: Manila and sisal', by: 'Intern
 const bacchus = { title: 'Temple of Bacchus', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Temple_of_Bacchus' };
 
 const place: Place = {
-  id: 'baalbek', name: 'Baalbek', where: 'Lebanon', lat: 34.0069, lon: 36.2039, people: 'Phoenician and Roman Heliopolis', from: -20, to: 250,
+  id: 'baalbek', name: 'Baalbek', where: 'Lebanon', lat: 34.0069, lon: 36.2039, people: 'Phoenician and Roman Heliopolis', from: -15, to: 250,
   hook: 'Three stones of 800 tonnes each lie end to end in a wall, seven metres off the ground. A bigger one never left the quarry.',
   question: 'Who looked at a stone as heavy as 130 elephants and thought: yes, let us use that one?',
   when: { hour: 9.4, day: 350, year: 2020 }, threads: ['fitted-stones', 'sky-watchers'],
   stops: [
     {
-      id: 'columns', title: 'Six left standing', eye: S(43, 54, 18), look: S(-2, 17, 12), when: { hour: 10.2 },
+      id: 'columns', title: 'Six left standing', eye: S(48, 45, 18.5), look: S(-1, 16, 12), when: { hour: 10.2 },
       text: [
         'Look up. Each column is 20 metres tall, about the height of a six-storey house, and it stands on a platform as high as another four.',
         'There were 54. This was the Temple of Jupiter at Heliopolis, the City of the Sun, and it had the tallest columns of any temple in the Greek and Roman world.',
@@ -47,7 +47,7 @@ const place: Place = {
       claims: ['columns', 'aloft', 'ad60'],
     },
     {
-      id: 'trilithon', title: 'The three stones', eye: S(-92, 36, 2.2), look: S(-47, 6, 15), when: { hour: 13.9 },
+      id: 'trilithon', title: 'The three stones', eye: S(-83, 33, 1.9), look: S(-50, 6, 12.6), when: { hour: 13.9 },
       text: [
         'Find the people. Now find the long pale stones above their heads. There are only three: 19.6, 19.3 and 19.1 metres long, more than four metres high, about 800 tonnes each.',
         'They rest on six blocks of some 350 tonnes, and those rest on ordinary masonry. The joints are so close that you have to hunt for them.',
@@ -65,7 +65,7 @@ const place: Place = {
       claims: ['sketch', 'sketch-date'],
     },
     {
-      id: 'capstans', title: 'Heave', eye: [-209, 13, 155], look: [-167, 1, 139], when: { hour: 15 },
+      id: 'capstans', title: 'Heave', eye: [-184, 7, 100], look: [-169, 4.6, 134], when: { hour: 15 },
       text: [
         'A capstan is a drum with bars. Walk round it and the rope winds in, eight times stronger than you push. Run the rope four times through pulleys and it is 32 times.',
         'In 1977 the architect Jean-Pierre Adam worked out that six of them, with 24 people each, could draw an 800 tonne stone along on rollers. That is 144 people: a village, not a nation.',
@@ -83,7 +83,7 @@ const place: Place = {
       claims: ['hibla', 'coins', 'second-course'],
     },
     {
-      id: 'giant', title: 'Under it, a bigger one', eye: Q(-19, -29, 9), look: Q(3, 9, 1), when: { hour: 15 },
+      id: 'giant', title: 'Under it, a bigger one', eye: Q(-18, -30, 14), look: Q(3, 9, 1), when: { hour: 15 },
       text: [
         'Jeanine Abdul Massih and her German and Lebanese colleagues found this: 19.6 metres long, 6 wide, at least 5.5 high. About 1,650 tonnes, and the largest block known from the ancient world.',
         'It has a flaw at one corner. That may be why it stayed.',

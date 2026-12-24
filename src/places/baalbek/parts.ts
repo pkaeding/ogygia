@@ -19,8 +19,8 @@ export function column(H: number, D: number, sides = 18): THREE.BufferGeometry {
   lathe([[R * 1.3, base * 0.34], [R * 1.36, base * 0.48], [R * 1.3, base * 0.62], [R * 1.12, base * 0.68], [R * 1.12, base * 0.78], [R * 1.2, base * 0.86], [R * 1.12, base * 0.96], [R * 1.02, base]], 0.96);
   // Three drums, with a fine dark joint between them.
   const wide = (t: number) => R * (1 - 0.13 * t * t), cuts = [0, 0.31, 0.65, 1];
-  for (let k = 0; k < 3; k++) { const a = cuts[k]!, b = cuts[k + 1]!, p: [number, number][] = []; for (let i = 0; i <= 3; i++) { const t = a + ((b - a) * i) / 3; p.push([wide(t), s0 + (s1 - s0) * t]); } p[0]![1] += 0.02; p[3]![1] -= 0.02; lathe([[p[0]![0] * 0.97, p[0]![1] - 0.02], ...p, [p[3]![0] * 0.97, p[3]![1] + 0.02]], [1, 0.95, 1.04][k]!); }
-  const r = wide(1); lathe([[r * 1.08, s1], [r * 1.08, s1 + cap * 0.05], [r * 0.95, s1 + cap * 0.07], [r * 0.95, s1 + cap * 0.55], [r * 1.2, s1 + cap * 0.88]], 0.72);
+  for (let k = 0; k < 3; k++) { const a = cuts[k]!, b = cuts[k + 1]!, p: [number, number][] = []; for (let i = 0; i <= 3; i++) { const t = a + ((b - a) * i) / 3; p.push([wide(t), s0 + (s1 - s0) * t]); } p[0]![1] += 0.02; if (k < 2) p[3]![1] -= 0.02; lathe([[p[0]![0] * 0.97, p[0]![1] - 0.02], ...p, [p[3]![0] * 0.97, p[3]![1] + 0.02]], [1, 0.95, 1.04][k]!); }
+  const r = wide(1); lathe([[r * 0.95, s1 - 0.01], [r * 1.08, s1], [r * 1.08, s1 + cap * 0.05], [r * 0.95, s1 + cap * 0.07], [r * 0.95, s1 + cap * 0.55], [r * 1.2, s1 + cap * 0.88]], 0.72);
   for (const [row, n, y0, high, out] of [[0, 8, 0.05, 0.42, 0.34], [1, 8, 0.2, 0.52, 0.42], [2, 4, 0.5, 0.42, 0.62]] as const) for (let i = 0; i < n; i++) {
     const g = new THREE.PlaneGeometry(r * (row === 2 ? 0.42 : 0.74), cap * high, 2, 4), p = g.getAttribute('position');
     for (let k = 0; k < p.count; k++) { const t = p.getY(k) / (cap * high) + 0.5, x = p.getX(k); p.setXYZ(k, x * (1 - 0.5 * t * t), cap * (y0 + high * (t < 0.85 ? t : 0.85 - (t - 0.85) * 0.9)), r * 0.98 + out * r * t ** 3 - Math.abs(x) * 0.28); }
@@ -66,7 +66,7 @@ export function lid(t: TempleSpec): { stone: THREE.BufferGeometry; tiles: THREE.
   return { stone: merge(stone), tiles: merge(tiles) };
 }
 
-const OAK = '#8a6a45', DARK = '#5e4630', ROPE = '#c9ac74';
+const OAK = '#8f7a5c', DARK = '#66523c', ROPE = '#c9ac74';
 /** The frame and drum of a capstan. The rope comes to it from +z. The bars are separate: they sit on top at 1.15 m. */
 export function capstan(): { frame: THREE.BufferGeometry; drum: THREE.BufferGeometry } {
   const oak = new THREE.Color(OAK), dark = new THREE.Color(DARK), f: THREE.BufferGeometry[] = [], bar = (w: number, h: number, d: number, x: number, y: number, z: number, c = oak) => f.push(tint(new THREE.BoxGeometry(w, h, d).translate(x, y, z).toNonIndexed(), c));
@@ -85,7 +85,7 @@ export const plain = (rough = 1) => dress(new THREE.MeshStandardMaterial({ verte
 
 /** A big bull, 3.3 m at the shoulder, facing +z. */
 export function elephant(r: Rng): THREE.BufferGeometry {
-  const hide = new THREE.Color('#77706a'), p: THREE.BufferGeometry[] = [], blob = (s: number, x: number, y: number, z: number, sx: number, sy: number, sz: number, k = 1) => p.push(tint(boulder(s, r, { rough: 0.05, flat: 1, detail: 1 }).scale(sx, sy, sz).translate(x, y, z).toNonIndexed(), hide.clone().multiplyScalar(k)));
+  const hide = new THREE.Color('#948b82'), p: THREE.BufferGeometry[] = [], blob = (s: number, x: number, y: number, z: number, sx: number, sy: number, sz: number, k = 1) => p.push(tint(boulder(s, r, { rough: 0.05, flat: 1, detail: 1 }).scale(sx, sy, sz).translate(x, y, z).toNonIndexed(), hide.clone().multiplyScalar(k)));
   blob(2.4, 0, 2.25, -0.35, 0.95, 1, 1.55); blob(1.5, 0, 2.75, 1.85, 0.85, 1.05, 0.9);
   for (const [x, z] of [[0.55, 0.95], [-0.55, 0.95], [0.55, -1.5], [-0.55, -1.5]] as const) p.push(tint(new THREE.CylinderGeometry(0.33, 0.27, 1.8, 7).translate(x, 0.9, z).toNonIndexed(), hide.clone().multiplyScalar(0.92)));
   const trunk = [V(0, 2.55, 2.35), V(0, 1.9, 2.85), V(0, 1.1, 2.95), V(0, 0.35, 3.15)]; trunk.slice(1).forEach((b, i) => p.push(tint(pole(trunk[i]!, b, 0.3 - i * 0.07, 0.23 - i * 0.07, 7), hide)));

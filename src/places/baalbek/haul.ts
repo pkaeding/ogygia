@@ -19,7 +19,7 @@ export function hauling(kit: Kit, rock: THREE.Material): { group: THREE.Group; t
   // The block, resting on two long runners. Forward is -z.
   const load = new THREE.Group(); group.add(load);
   const stone = solid(megalith(LONG, TRI.high, TRI.deep, r, low ? 12 : 20), rock); stone.rotation.y = Math.PI / 2; stone.position.y = HIGH + 0.3; load.add(stone);
-  const timber = plain(), oak = new THREE.Color('#8a6a45'), rope = new THREE.Color('#c9ac74'), hold: THREE.BufferGeometry[] = [];
+  const timber = plain(), oak = new THREE.Color('#8f7a5c'), rope = new THREE.Color('#c9ac74'), hold: THREE.BufferGeometry[] = [];
   for (const x of [-1.35, 0, 1.35]) hold.push(tint(new THREE.BoxGeometry(0.5, 0.3, LONG + 1.2).translate(x, HIGH + 0.15, 0).toNonIndexed(), oak));
   const W = TRI.deep / 2 + 0.05, y0 = HIGH + 0.1, y1 = HIGH + 0.3 + TRI.high + 0.04;
   for (const z of [-8.2, -7.9, -3, 3, 7.9, 8.2]) for (const [a, b] of [[V(-W, y0, z), V(-W, y1, z)], [V(-W, y1, z), V(W, y1, z)], [V(W, y1, z), V(W, y0, z)]] as const) hold.push(tint(pole(a, b, 0.07), rope));
@@ -35,7 +35,7 @@ export function hauling(kit: Kit, rock: THREE.Material): { group: THREE.Group; t
   const post = (g: THREE.BufferGeometry, m: THREE.Material) => many(g, m, at.map((c) => ({ x: c.x, y: 0, z: c.z, turn: (c.a / DEG), size: 1 })), { shade: 0.1 });
   const frames = post(cap.frame, timber), drums = post(cap.drum, timber), fixed = new THREE.InstancedMesh(pulley(), timber, MOST), moving = new THREE.InstancedMesh(pulley(), timber, MOST);
   const bars = new THREE.InstancedMesh(tint(new THREE.CylinderGeometry(0.055, 0.075, BAR + 0.75, 6).rotateZ(Math.PI / 2).translate((BAR + 0.75) / 2, 0, 0).toNonIndexed(), oak), timber, MOST * 8), stake = post(merge([-0.45, 0.45].map((x) => tint(pole(V(x, 0, 3.75), V(x * 0.9, 1.3, 3.95), 0.1), oak))), timber);
-  const crew = people(Array.from({ length: MOST * 32 }, (_, i) => ({ x: i, y: 0, z: 0, size: 1 })), '#a8713f'), tail = people(Array.from({ length: MOST }, (_, i) => ({ x: at[i]!.x * 1.055 + 0.4, y: 0, z: at[i]!.z * 1.055, size: 1 })), '#5f6b3c');
+  const crew = people(Array.from({ length: MOST * 32 }, (_, i) => ({ x: i, y: 0, z: 0, size: 1 })), '#a08057'), tail = people(Array.from({ length: MOST }, (_, i) => ({ x: at[i]!.x * 1.055 + 0.4, y: 0, z: at[i]!.z * 1.055, size: 1 })), '#5f6b3c');
   const cord = new THREE.InstancedMesh(tint(new THREE.CylinderGeometry(1, 1, 1, 5).toNonIndexed(), rope), timber, MOST * (SHOWN + 3)), sag = new THREE.CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => V(Math.sin(i * 1.7) * 1.1 + between(r, -0.4, 0.4), 0.09 + (i % 3 === 1 ? 0.12 : 0), i * 1.7 - 4))), loose = new THREE.InstancedMesh(tint(new THREE.TubeGeometry(sag, 60, 0.05, 5).toNonIndexed(), rope), timber, MOST);
   for (const m of [cord, loose, bars, crew, fixed, moving, frames, drums, stake, tail]) { m.frustumCulled = false; m.castShadow = true; group.add(m); }
   group.add(people([{ x: 5.5, y: 0, z: -3 }, { x: -6, y: 0, z: 6 }, { x: 4.6, y: 0, z: 8 }, { x: -5, y: 0, z: -9 }, { x: 7, y: 0, z: 13 }], '#b9a176'));
