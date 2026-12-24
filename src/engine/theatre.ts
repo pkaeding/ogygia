@@ -45,11 +45,11 @@ export class Theatre {
     const real = (now - this.last) / 1000, dt = Math.min(0.1, real || 0.016); this.last = now;
     const s = this.stage; if (!s || document.hidden) return;
     this.t += dt; if (!this.quality.calm) AIR.uTime.value = this.t;
+    // Too slow for two seconds: draw fewer pixels. It never goes back up, so it cannot flicker. Before drawing, because a resize wipes the canvas.
+    if (this.frames > 30) { this.slow = real > 1 / 26 ? this.slow + real : Math.max(0, this.slow - real); if (this.slow > 2 && this.scale > 0.55) { this.scale *= 0.8; this.slow = 0; this.resize(); } }
     s.update(dt, this.t);
     this.exposure += (s.exposure() - this.exposure) * Math.min(1, dt * 3); this.renderer.toneMappingExposure = this.exposure;
     if (this.composer) this.composer.render(dt); else this.renderer.render(s.scene, s.camera);
     this.frames++;
-    // Too slow for two seconds: draw fewer pixels. It never goes back up, so it cannot flicker.
-    if (this.frames > 30) { this.slow = real > 1 / 26 ? this.slow + real : Math.max(0, this.slow - real); if (this.slow > 2 && this.scale > 0.55) { this.scale *= 0.8; this.slow = 0; this.resize(); } }
   }
 }

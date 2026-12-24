@@ -17,6 +17,7 @@ import { Logbook, storage } from './logbook';
 import { markdown } from './markdown';
 import { link, parse, type Route } from './route';
 import { slider, toy } from './toys';
+import { Sound } from '../engine/sound';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const OLDEST = bc(20000);
@@ -34,7 +35,11 @@ export class App {
   say(text: string): void { $('say').textContent = text; }
   private header(): void {
     const item = (id: string, text: string) => h('a', { href: `#/${id}`, 'data-page': id }, text);
-    $('top').append(h('a.mark', { href: '#/', 'aria-label': 'Ogygia, back to the globe' }, 'Ogygia'), h('nav', { 'aria-label': 'Main' }, item('places', 'Places'), item('threads', 'Threads'), item('workshops', 'Workshops'), item('logbook', 'Logbook'), item('about', 'About')));
+    $('top').append(h('a.mark', { href: '#/', 'aria-label': 'Ogygia, back to the globe' }, 'Ogygia'), h('nav', { 'aria-label': 'Main' }, item('places', 'Places'), item('threads', 'Threads'), item('workshops', 'Workshops'), item('logbook', 'Logbook'), item('about', 'About'), this.soundButton()));
+  }
+  readonly sound = new Sound();
+  private soundButton(): HTMLElement {
+    const b = h('button.sound', { type: 'button', 'aria-pressed': 'false', title: 'Wind and water, made in your browser', onclick: () => { const on = this.sound.toggle(); b.setAttribute('aria-pressed', String(on)); } }, 'Sound'); return b;
   }
   private key(e: KeyboardEvent): void {
     if ((e.target as HTMLElement).closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -68,7 +73,7 @@ export class App {
       if (this.booted) this.veil.classList.add('on');
       this.stage = null; const g = await GlobeStage.open(this.canvas, this.lights(), this.stars, this.theatre.quality, { ...this.seat, year: this.year });
       if (no !== this.turnNo) { g.dispose(); return; }
-      this.globe = g; this.theatre.show(g); this.buildMarks(g);
+      this.globe = g; this.theatre.show(g); this.buildMarks(g); this.sound.mood(0.8, 0.2);
     }
     this.globe.shift = panel ? 0.17 : 0; this.globe.showArcs([]); this.theatre.resize();
   }
@@ -91,14 +96,14 @@ export class App {
   private landfall(id: string): void {
     const l = LANDFALLS.find((x) => x.id === id); if (!l) return; this.globe?.turnTo(l, 2.3);
     this.main.querySelector('.card')?.remove();
-    const card = h('aside.card', { 'aria-label': l.name }, h('button.close', { type: 'button', 'aria-label': 'Close', onclick: () => card.remove() }, '×'), h('p.eyebrow', null, `${l.where} · ${yearText(l.from)}`), h('h2', null, l.name), h('p', null, l.hook), h('p', null, badge(l.label)), h('p.small', null, l.source.url ? h('a', { href: l.source.url, target: '_blank', rel: 'noopener' }, l.source.title) : l.source.title));
+    const card = h('aside.card', { 'aria-label': l.name }, h('button.close', { type: 'button', 'aria-label': 'Close', onclick: () => card.remove() }, '×'), h('p.eyebrow', null, `${l.where} · ${yearText(l.from)}`), h('h2', null, l.name), h('p', null, l.hook), h('p', null, badge(l.label)), h('p.small', null, l.source.url ? h('a', { href: l.source.url, target: '_blank', rel: 'noopener' }, l.source.title) : l.source.title, l.source.by ? ` (${l.source.by})` : ''));
     this.main.append(card);
   }
   private home(): void {
     const g = this.globe!, said = h('p.sea', { 'aria-live': 'polite' }), lit = PLACES.length + LANDFALLS.length;
     const set = (y: number) => {
       this.year = y; g.setYear(y); const s = Math.round(-seaLevel(y)), n = this.lights().filter((l) => l.from <= y).length;
-      said.textContent = `${s > 1 ? `The sea stands ${s} m lower than today.` : 'The sea stands about where it does today.'} ${n === 0 ? 'None of our places has been built yet.' : n >= lit ? `All ${lit} lights are lit.` : `${n} of ${lit} lights ${n === 1 ? 'is' : 'are'} lit.`}`;
+      said.textContent = `${s > 1 ? `The sea stands ${s} m lower than today.` : 'The sea stands about where it does today.'} ${n === 0 ? 'None of our places has been built yet.' : n >= lit ? (lit === 1 ? 'The one light is lit.' : `All ${lit} lights are lit.`) : `${n} of ${lit} lights ${n === 1 ? 'is' : 'are'} lit.`}`;
     };
     // The slider gives as much room to the last 6,000 years as to the 14,000 before them.
     const toYear = (v: number) => (v <= 50 ? OLDEST + (v / 50) * (bc(4000) - OLDEST) : bc(4000) + ((v - 50) / 50) * (NOW - bc(4000))), toV = (y: number) => (y <= bc(4000) ? ((y - OLDEST) / (bc(4000) - OLDEST)) * 50 : 50 + ((y - bc(4000)) / (NOW - bc(4000))) * 50);
@@ -161,7 +166,7 @@ export class App {
     const s = await PlaceStage.open(p, build, this.canvas, this.stars, this.figures, this.theatre.quality);
     if (no !== this.turnNo) { s.dispose(); return; }
     this.globe = null; this.marks.replaceChildren(); this.stage = s; this.theatre.show(s);
-    this.placePanel(p, s); this.arrive(r.stop, true);
+    this.placePanel(p, s); this.arrive(r.stop, true); this.sound.mood(s.ground.info.elevation < 60 ? 0.6 : 0.05, Math.min(1, 0.35 + s.ground.info.elevation / 3000));
   }
   private placePanel(p: Place, s: PlaceStage): void {
     const body = h('div.body'), foot = h('div.steps'), tabs = h('div.tabs', { role: 'tablist' });
