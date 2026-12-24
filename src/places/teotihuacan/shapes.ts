@@ -5,7 +5,7 @@ import { between, pick, type Rng } from '../../core/rng';
 import { block, merge } from '../../engine/stones';
 
 const lin = (c: string, k = 1): [number, number, number] => { const q = new THREE.Color(c).multiplyScalar(k); return [q.r, q.g, q.b]; };
-export const RED = '#94402c', DEEP = '#74291c', CREAM = '#cfbd9b', FLOOR = '#b9a282', GREEN = '#4d7a5a', BLUE = '#3f6f7c', DARK = '#241712', OCHRE = '#b98341', WHITE = '#e2d8c2', BLACK = '#0d0b0c';
+export const RED = '#86432f', DEEP = '#6a3023', CREAM = '#cfbd9b', FLOOR = '#b9a282', GREEN = '#4d7a5a', BLUE = '#3f6f7c', DARK = '#241712', OCHRE = '#b98341', WHITE = '#e2d8c2', BLACK = '#0d0b0c';
 type P3 = [number, number, number];
 /** Gathers flat faces with a bare shade and a painted colour each. */
 export class Faces {
@@ -107,7 +107,7 @@ export function maskHead(step: number): THREE.BufferGeometry {
 }
 /** A person of green stone, 1 high, standing straight, hands at the sides. */
 export function stoneFigure(step: number): THREE.BufferGeometry {
-  const f: Field = (x0, y, z) => { const x = Math.abs(x0); let d = box(x - 0.085, y - 0.17, z, 0.068, 0.18, 0.06, 0.03); d = blend(d, ball(x0, y - 0.45, z, 0.165, 0.2, 0.095), 0.05); d = Math.min(d, rod([x, y, z], [0.185, 0.6, 0], [0.2, 0.33, 0.02], 0.045, 0.036)); d = blend(d, ball(x0, y - 0.605, z, 0.19, 0.05, 0.075), 0.04); d = blend(d, ball(x0, y - 0.8, z, 0.135, 0.125, 0.105), 0.025); d = blend(d, box(x0, y - 0.915, z + 0.01, 0.15, 0.028, 0.09, 0.02), 0.02); d = blend(d, ball(x0, y - 0.785, z - 0.1, 0.022, 0.04, 0.03), 0.02); d = carve(d, ball(x - 0.055, y - 0.82, z - 0.115, 0.03, 0.013, 0.025), 0.01); return carve(d, ball(x0, y - 0.725, z - 0.11, 0.04, 0.011, 0.025), 0.01); };
+  const f: Field = (x0, y, z) => { const x = Math.abs(x0); let d = box(x0, y - 0.16, z, 0.15 - y * 0.06, 0.17, 0.075, 0.05); d = blend(d, ball(x0, y - 0.45, z, 0.16, 0.2, 0.1), 0.05); d = blend(d, box(x0, y - 0.31, z, 0.15, 0.06, 0.085, 0.03), 0.03); d = blend(d, rod([x, y, z], [0.165, 0.58, 0.01], [0.145, 0.36, 0.05], 0.045, 0.04), 0.02); d = blend(d, ball(x0, y - 0.605, z, 0.19, 0.05, 0.075), 0.04); d = blend(d, ball(x0, y - 0.79, z, 0.13, 0.125, 0.105), 0.03); d = Math.min(d, ball(x - 0.12, y - 0.77, z, 0.022, 0.045, 0.03)); d = blend(d, ball(x0, y - 0.87, z + 0.01, 0.125, 0.07, 0.1), 0.02); d = blend(d, ball(x0, y - 0.785, z - 0.1, 0.022, 0.04, 0.03), 0.02); d = carve(d, ball(x - 0.055, y - 0.82, z - 0.115, 0.03, 0.013, 0.025), 0.01); return carve(d, ball(x0, y - 0.725, z - 0.11, 0.04, 0.011, 0.025), 0.01); };
   return sculpt(f, [-0.3, -0.06, -0.16], [0.3, 1.02, 0.2], step, () => WHITE);
 }
 /** The serpent's body in low relief along a panel, with shells in its curves. Length along x, on the plane z = 0. */

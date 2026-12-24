@@ -24,25 +24,25 @@ const place: Place = {
   when: { hour: 16.3, day: 40, year: 400 },
   stops: [
     {
-      id: 'street', title: 'The street that leans', eye: [-17.2, 74, -880.8], look: [-135.8, 0, -249.6], when: { hour: 16.4 },
+      id: 'street', title: 'The street that leans', eye: [-89.6, 82, -641.5], look: [-132.4, 4, 0.4], when: { hour: 16.4 },
       text: [
-        'You are above the Pyramid of the Moon, looking south down the Street of the Dead. The great mass on the left is the Pyramid of the Sun.',
+        'You are above the Plaza of the Moon, looking south down the Street of the Dead. The great mass on the left is the Pyramid of the Sun.',
         'On this side of the glowing line it is about AD 400: painted plaster, smoke, perhaps 125,000 people. On the far side it is today. Pull the line down the street.',
         'Now look at the grid. Streets, pyramids, homes, even the river were turned to match one direction, 15 and a half degrees east of north. Somebody chose that. The next stops ask why.',
       ],
       claims: ['lean', 'homes', 'name', 'cerro-gordo'],
     },
     {
-      id: 'sun', title: 'The Pyramid of the Sun', eye: [-292, 5.5, 44], look: [-70, 24, -6], when: { hour: 16.9 },
+      id: 'sun', title: 'The Pyramid of the Sun', eye: [-297.3, 8.5, 146.7], look: [-208.1, 14, 101.8], when: { hour: 16.9 },
       text: [
-        'Its foot is as wide as the Great Pyramid’s, about 224 metres, and it stands nearly half as high. It is mostly earth and rubble inside, carried here in baskets and bags.',
+        'Its foot is as wide as the Great Pyramid’s, about 224 metres, and it stands nearly half as high. Inside, it is mostly earth and rubble, and people carried all of it.',
         'A tunnel runs in from the front to a chamber close to the middle. For years people called it a natural cave, the womb of the world. In 2013 the diggers said otherwise: people cut it.',
-        'In a compound just south of here, two sheets of mica lay hidden under a floor. Mica glitters. Nobody could have seen it.',
+        'In a compound just south of here, sheets of mica lay hidden under a floor. Mica glitters. Nobody could have seen it.',
       ],
       claims: ['size', 'cave', 'mica', 'mica-brazil', 'mica-why', 'unit'],
     },
     {
-      id: 'sunset', title: 'Two evenings a year', eye: [-9.8, 66.8, 0], look: [-421, 62, -119], when: { hour: 18, year: 200 },
+      id: 'sunset', title: 'Two evenings a year', eye: [-7.1, 66.6, -2.3], look: [-24.4, 66.2, -7.1], when: { hour: 18, year: 200 },
       text: [
         'Stand on the summit, your back to the hills, and wait. On two evenings a year the Sun goes down square to the street, straight out from the stair.',
         'We worked it out with this site’s own sky: 29 April and about 14 August in AD 200, a little earlier in August today. One gap is about 108 days. The other is close to 260.',
@@ -51,25 +51,25 @@ const place: Place = {
       claims: ['square', 'calendar', 'creation'],
     },
     {
-      id: 'serpent', title: 'The Feathered Serpent', eye: [-338.8, 2.6, 1215], look: [-314, 5.4, 1212], when: { hour: 15.6 },
+      id: 'serpent', title: 'The Feathered Serpent', eye: [-334.2, 2.5, 1220.7], look: [-316.9, 5.2, 1214.6], when: { hour: 15.6 },
       text: [
         'Snakes burst out of collars of feathers, again and again, up the front of the temple. Between them is a square, scaled mask with rings on it. Nobody is sure what it is: a crocodile of creation, a war serpent, a headdress.',
         'Before this was built, people were killed and buried beneath it and around it. Archaeologists have found 137 of them, and think there were more than 200. Many were dressed as soldiers.',
-        'They were somebody’s sons and daughters. Chemistry in their bones and teeth is slowly telling us where they grew up. It has not told us their names.',
+        'Each was somebody’s child. Chemistry in their bones and teeth is slowly telling us where they grew up. It has not told us their names.',
       ],
       claims: ['sacrifice', 'victims', 'mask', 'no-king', 'owl'],
     },
     {
       id: 'underworld', title: 'Stars under the ground', eye: [-285, -15, 1211], look: [-280, -16, 1212], when: { hour: 12 },
       text: [
-        'In 2003 heavy rain opened a hole in front of the temple. Sergio Gómez went down on a rope. At the bottom was a tunnel, closed for about 1,800 years, running 100 metres to a place under the middle of the pyramid.',
+        'In 2003 heavy rain opened a hole in front of the temple. Sergio Gómez of Mexico’s institute of archaeology went to look. Below it was a tunnel, closed for about 1,800 years, running 100 metres to a place under the middle of the pyramid.',
         'Its walls and roof were dusted with pyrite, fool’s gold. By torchlight they shine like a night sky. At the far end lay small hills of earth, with pools of liquid mercury between them.',
         'Carry the light in, and watch the roof.',
       ],
       claims: ['tunnel', 'underworld', 'tomb'],
     },
     {
-      id: 'planets', title: 'The solar system in the street', eye: [-1000, 330, 1440], look: [-300, 6, 440], when: { hour: 9.4 },
+      id: 'planets', title: 'The solar system in the street', eye: [-993.8, 270, 1463.7], look: [-303.0, 6, 617.2], when: { hour: 9.4 },
       text: [
         'In the 1970s the engineer Hugh Harleston Jr. measured the city and saw the solar system. Put the Sun at the Feathered Serpent, walk north, and the planets fall on the buildings, all the way out past the Moon pyramid.',
         'It would mean somebody here knew of Uranus, Neptune and Pluto, which nobody saw through a telescope until 1781, 1846 and 1930.',
@@ -78,11 +78,11 @@ const place: Place = {
       claims: ['solar-street', 'orion', 'unit'],
     },
     {
-      id: 'fire', title: 'The burning', eye: [-364.4, 5.5, 392.7], look: [-192.4, 16, -120], when: { hour: 19.25, day: 20, year: 550 },
+      id: 'fire', title: 'The burning', eye: [-364.4, 5.5, 392.7], look: [-332.5, 6, 297.8], when: { hour: 19.25, day: 20, year: 550 },
       text: [
-        'About AD 550 the temples of this street burned. Somebody went from shrine to shrine, smashed the images and set the roofs alight. Statues were broken and the pieces scattered.',
+        'About AD 550 the temples of this street burned. Somebody went from shrine to shrine, smashed the images and set the roofs alight. Statues were smashed.',
         'It was not everywhere. About half of the temples that were checked had burned, against one in seven of the homes. That does not look like an accident.',
-        'Eight centuries later the Aztecs walked these ruins, buried deep in earth and grass. They gave the place the name we use: where the gods were made.',
+        'Centuries later the Aztecs walked among the ruins. They gave the place the name we use: where the gods were made.',
       ],
       claims: ['burning', 'earlier', 'name', 'language'],
     },
@@ -109,7 +109,7 @@ const place: Place = {
     { id: 'tunnel', label: 'measured', text: 'A tunnel about 100 metres long runs under the Feathered Serpent, its walls dusted with pyrite, with liquid mercury in the chambers at its end.', why: 'Found in 2003 by Sergio Gómez and dug over more than ten years. It held many thousands of objects, among them jade, shells, rubber balls and four figures of green stone, two of them still standing.', by: 'Sergio Gómez', sources: [pool, mercury, secret] },
     { id: 'underworld', label: 'speculative', text: 'It was a model of the underworld, with a sky of pyrite over mountains, rivers and lakes of mercury.', why: 'It fits what later peoples of Mexico believed about a watery world below. As one report put it, there is no evidence to confirm or deny it, because the builders left no words about it.', by: 'Sergio Gómez', sources: [pool, { title: 'Liquid mercury found beneath Teotihuacan temple', by: 'ASU News', url: 'https://news.asu.edu/content/liquid-mercury-found-beneath-teotihuacan-temple', year: 2015 }] },
     { id: 'tomb', label: 'speculative', text: 'A ruler was once laid at the end of this tunnel, or still lies close by.', why: 'Gómez hoped so when the mercury turned up. No royal burial has been reported from it.', by: 'Sergio Gómez', sources: [mercury, pool] },
-    { id: 'solar-street', label: 'against', text: 'The street is a scale model of the solar system, out to planets that cannot be seen without a telescope.', why: 'Fix the scale so that Uranus lands on the Pyramid of the Moon and it lands well, but Saturn misses the Pyramid of the Sun by over 200 metres. Harleston used many more marks than our nine, and the more marks you allow, the easier it gets.', by: 'Hugh Harleston Jr., taken up by Graham Hancock', sources: [tompkins, colavito, hancock] },
+    { id: 'solar-street', label: 'against', text: 'The street is a scale model of the solar system, out to planets that cannot be seen without a telescope.', why: 'Fix the scale so that Uranus lands on the Pyramid of the Moon and it lands well, but Saturn falls more than 100 metres short of the nearest side of the Pyramid of the Sun. Harleston used many more marks than our nine, and the more marks you allow, the easier it gets.', by: 'Hugh Harleston Jr., taken up by Graham Hancock', sources: [tompkins, colavito, hancock] },
     { id: 'orion', label: 'against', text: 'The three great pyramids copy the three stars of Orion’s Belt, as has been said of Giza.', why: 'In the Belt the two gaps are almost equal. Here one is about one and a half times the other, and the line bends twice as much. Three points in a loose row are easy to find.', by: 'Graham Hancock and others', sources: [hancock, { title: 'Orion correlation theory', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Orion_correlation_theory' }] },
     { id: 'burning', label: 'accepted', text: 'The temples and palaces of the centre were burned on purpose about AD 550, perhaps by the city’s own people.', why: 'About 53 percent of the temples checked had burned, and 14 percent of the homes. Images were smashed and scattered. No foreign army has left a clear trace, but who did it is still open.', sources: [images, metCity] },
     { id: 'earlier', label: 'debated', text: 'Some of the fires were a century or two earlier.', why: 'Burnt clay and plaster keep a record of the Earth’s magnetic field. A study of a few walls near the Plaza of the Moon gave dates between about 325 and 440, and a survey published in 2025 of six buildings also points earlier.', sources: [{ title: 'Fire Along the Street of the Dead: New Comprehensive Archaeomagnetic Survey in Teotihuacan (Central Mesoamerica)', by: 'Quaternary', url: 'https://www.mdpi.com/2571-550X/8/4/63', year: 2025 }] },
