@@ -54,7 +54,16 @@ const place: Place = {
         'He called the desert the largest astronomy book in the world. A young German teacher, Maria Reiche, stayed to read it. She stayed for the rest of her life.',
         'This is another line, and the longest day of the year. Move the date, and see how long the Sun stays true.',
       ],
-      claims: ['calendar', 'orion'],
+      claims: ['calendar'],
+    },
+    {
+      id: 'spider', title: 'A spider and three stars', eye: [1170, 28, -436], look: [1370, 0, -443], when: { hour: 18.95, day: 245 },
+      text: [
+        'The spider is 46 metres long, and it is the neatest thing on the pampa. Straight lines run past its narrow waist.',
+        'Phyllis Pitluga, an astronomer who had learned from Reiche, saw Orion in it. The waist is the belt. The lines beside it, she said, followed the three stars of the belt as they drifted, century by century.',
+        'Orion is rising in front of you now, as it did in AD 500. It lies on its side here. Lay it on the spider, and see if you feel it too.',
+      ],
+      claims: ['orion'],
     },
     {
       id: 'stars', title: 'How lucky is a line?', eye: [230, 430, 760], look: [-100, 0, -230], when: { hour: 18.15, day: 92 },

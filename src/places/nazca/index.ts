@@ -81,6 +81,12 @@ export const build: Build = (kit) => {
   };
   walk();
 
+  // ---- Orion on the spider: our own fit, belt on waist ----
+  const ORION: [number, number][] = [[88.79, 7.41], [81.28, 6.35], [83, -0.3], [84.05, -1.2], [85.19, -1.94], [78.63, -8.2], [86.94, -9.67], [83.78, 9.93]], fit = setDown(ORION.map(([ra, dec]): P => [(84.05 - ra) * 2.25, (dec + 1.2) * 2.25]), AT.spider.x, AT.spider.z, TURN.spider);
+  const joined = Desert.fill(); for (const [a, b] of [[0, 1], [0, 4], [1, 2], [2, 3], [3, 4], [2, 5], [4, 6], [5, 6], [0, 7], [1, 7]] as const) land.line([fit[a]!, fit[b]!], 0.3, { bank: 0.1, rim: 0.02, into: joined, keep: false });
+  const hunter = new THREE.Group(), web = land.mesh(joined, true); (web.material as THREE.MeshBasicMaterial).color.set('#4f8dff'); for (let i = 1; i < joined.pos.length; i += 3) (web.geometry.getAttribute('position') as THREE.BufferAttribute).setY((i - 1) / 3, joined.pos[i]! + 0.6);
+  hunter.add(web, new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(fit.flatMap(([x, z]) => [x, h(x, z) + 1.2, z]), 3)), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(spark), color: '#b9d4ff', size: 7, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))); hunter.visible = false; kit.add(hunter);
+
   // ---- the lines against the sky ----
   const lit = Desert.fill(), span: [number, number][] = []; for (const l of LINES) { const from = lit.col.length / 3; land.line([l.a, l.b], Math.max(6, l.w), { bank: 0.1, rim: 0.02, into: lit, keep: false }); span.push([from, lit.col.length / 3]); }
   const beams = land.mesh(lit, true); beams.visible = false; kit.add(beams);
@@ -107,6 +113,7 @@ export const build: Build = (kit) => {
     { kind: 'slider', id: 'crew', label: 'People', stops: ['make'], min: 2, max: 60, step: 1, value: crew, show: (v) => `${v}`, set: (v) => { crew = v; show(); }, note: () => { const j = job(grown, crew); return `${j.stakeHours < 1 ? 'Under an hour' : `${j.stakeHours.toFixed(1)} hours`} to stake, about ${j.days < 1.5 ? `${j.hours.toFixed(0)} hours` : `${Math.round(j.days)} days`} in all.`; } },
     { kind: 'slider', id: 'size', label: 'Size', stops: ['make'], min: 20, max: 200, step: 2, value: grown, show: (v) => `${v} m long`, set: (v) => { grown = v; lay(); }, note: () => `The same ${NICKELL.points} stakes do for any size. Only the walking and sweeping grow: ${(job(grown, crew).line / 1000).toFixed(1)} km of line.` },
     { kind: 'slider', id: 'day', label: 'Evening of', stops: ['sunset'], min: 92, max: 275, step: 1, value: day, show: dayText, set: (v) => { day = v; eve(); }, note: () => { const off = turnDiff(eve(), lineWest); return Math.abs(off) < 1.6 ? `The Sun goes down ${Math.abs(off).toFixed(1)}° from the end of the line. Your thumb at arm’s length covers about 2°.` : `The Sun goes down ${Math.abs(off).toFixed(0)}° to the ${off > 0 ? 'right' : 'left'} of the line.`; } },
+    { kind: 'toggle', id: 'orion', label: 'Lay Orion on the spider', stops: ['spider'], value: false, set: (v) => { hunter.visible = v; kit.sky.showFigures(v ? ['Ori'] : []); }, note: () => (hunter.visible ? 'This is our own fit, belt on waist. A spider has eight legs and a body. Orion has eight stars in our drawing. Turn it another way, and other stars would sit on other legs.' : '') },
     { kind: 'choice', id: 'sky', label: 'What may a line point at?', stops: ['stars'], value: kind, options: [{ id: 'sun', label: 'Sun' }, { id: 'moon', label: '+ Moon' }, { id: 'ten', label: '+ 10 stars' }, { id: 'twenty', label: '+ 20 stars' }], set: (v) => { kind = v as SkyKind; test(); }, note: () => `${result.count} of ${LINES.length} lines hit something. Lines laid at random would score about ${result.byLuck.toFixed(result.byLuck < 10 ? 1 : 0)}.` },
     { kind: 'slider', id: 'loose', label: 'How near is a hit?', stops: ['stars'], min: 0.5, max: 5, step: 0.5, value: loose, show: (v) => `within ${v}°`, set: (v) => { loose = v; test(); }, note: () => (result.chance > 0.2 ? 'Luck does this well more than one time in five.' : result.chance > 0.05 ? `Luck does this well about ${Math.round(result.chance * 100)} times in 100.` : `Luck does this well only about ${Math.max(1, Math.round(result.chance * 100))} time${result.chance < 0.015 ? '' : 's'} in 100, if each line were laid without a thought for its neighbours. But many run side by side.`) },
     { kind: 'slider', id: 'walk', label: 'Follow the line', stops: ['walk'], min: 0, max: 100, step: 1, value: walked, show: (v) => `${Math.round((metres * v) / 100)} m`, set: (v) => { walking = false; walked = v; walk(); }, note: () => (walked < 100 ? `${Math.round((metres * walked) / 100 / 66)} minutes at a slow walk. You never cross your own path.` : `${Math.round(metres / 66)} minutes from the heart of the spiral to the way out. You never crossed your own path.`) },
@@ -117,10 +124,10 @@ export const build: Build = (kit) => {
   const put = (id: string, v: never) => { const t = toys.find((x) => x.id === id) as { value: unknown; set: (v: never) => void }; t.value = v; t.set(v); };
   kit.tick((dt) => { if (!walking) return; walked = Math.min(100, walked + dt * 2.6); walk(); if (walked >= 100) walking = false; });
   kit.arrive((stop) => {
-    if (stop === where && stop !== 'ground') return; where = stop; const night = stop === 'stars' || stop === 'walk';
+    if (stop === where && stop !== 'ground') return; where = stop; const night = stop === 'stars' || stop === 'walk' || stop === 'spider';
     height = 1.7; (toys.find((t) => t.id === 'rise') as { value: number }).value = 1.7;
     beams.visible = ring.visible = stop === 'stars'; path.visible = walkers.visible = flames.visible = stop === 'walk'; bag.visible = stop === 'air'; walking = false; moon.intensity = night ? 0.55 : 0;
-    put('work', (stop === 'make' ? 45 : 100) as never); put('jet', false as never); put('under', false as never); put('machine', false as never); put('walk', 62 as never); if (stop === 'sunset') { day = 275; (toys.find((t) => t.id === 'day') as { value: number }).value = 275; }
+    put('work', (stop === 'make' ? 45 : 100) as never); put('jet', false as never); put('under', false as never); put('machine', false as never); put('orion', false as never); put('walk', 62 as never); if (stop === 'sunset') { day = 275; (toys.find((t) => t.id === 'day') as { value: number }).value = 275; }
   });
   return toys;
 };
