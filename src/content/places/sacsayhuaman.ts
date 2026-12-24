@@ -20,7 +20,7 @@ const place: Place = {
   when: { hour: 8.6, day: 100, year: 1500 },
   stops: [
     {
-      id: 'plaza', title: 'Teeth of stone', eye: [-134, 7, 8], look: [-30, 8, 52], when: { hour: 8.4 },
+      id: 'plaza', title: 'Teeth of stone', eye: [-134, 15, 6], look: [-62, 3, 47], when: { hour: 8.4 },
       text: [
         'You are at 3,580 metres, on the hill above Cusco. Three walls stand one behind another, and they run in zigzags for about 400 metres.',
         'No mortar holds them. Every stone is cut to the stones around it. No two are alike.',
@@ -29,7 +29,7 @@ const place: Place = {
       claims: ['size', 'labour', 'lightning', 'fort'],
     },
     {
-      id: 'great-stone', title: 'The largest one', eye: [-17, 2.2, 39], look: [-25, 4, 53], when: { hour: 9.4 },
+      id: 'great-stone', title: 'The largest one', eye: [-84, 2, 29], look: [-76, 4.4, 46], when: { hour: 9.4 },
       text: [
         'Stand next to it. The tallest stone is more than eight metres high, and most estimates put it between 120 and 200 tonnes.',
         'Now look at the joints. The edges are sunk and the faces swell, as if the wall had been made of something soft and then set hard.',
@@ -38,16 +38,16 @@ const place: Place = {
       claims: ['largest', 'pounded', 'plant', 'cast'],
     },
     {
-      id: 'drag', title: 'Move it yourself', eye: [-133, 8.5, 5], look: [-96, 2.5, 22], when: { hour: 8.8 },
+      id: 'drag', title: 'Move it yourself', eye: [-131, 6.5, 8], look: [-98, 3, 23], when: { hour: 8.8 },
       text: [
         'Here is a stone, a road, and a rope. Choose how heavy, how steep, and what is underfoot. Then see if your people can shift it.',
         'Try dry earth first. Then pour water on clay.',
-        'The hard part comes after. The Inca chronicles tell of a great stone that got tired on the way, wept blood, and never arrived.',
+        'The hard part comes after. Old stories here tell of a great stone that got tired on the way, wept blood, and never arrived.',
       ],
       claims: ['haul', 'tired', 'dragged', 'ollantaytambo', 'nova-pull'],
     },
     {
-      id: 'throne', title: 'The Inca’s throne', eye: [-15, 3.2, -47], look: [-31, 1.2, -40.5], when: { hour: 8 },
+      id: 'throne', title: 'The Inca’s throne', eye: [-13.4, 3.5, -48], look: [-31, 1.2, -40.5], when: { hour: 10.2 },
       text: [
         'Across the plaza the rock itself has been carved. Steps climb from both sides to a seat, as sharp as if they were cut last week.',
         'It is called the throne of the Inca. In Quechua it has another name, which one guide gives as "where the monkey stands up".',
@@ -56,7 +56,7 @@ const place: Place = {
       claims: ['throne'],
     },
     {
-      id: 'slides', title: 'The slides', eye: [44, 7, -112], look: [10, 5, -86], when: { hour: 9.2 },
+      id: 'slides', title: 'The slides', eye: [37, 6, -106], look: [12, 3.2, -86], when: { hour: 15 },
       text: [
         'Behind the throne the hill turns to glass. Long rounded grooves run down it, smooth enough to slide on.',
         'No mason made these. Two geologists think the whole hill is the polished face of a fault, where one mass of rock was dragged over another.',
@@ -65,7 +65,7 @@ const place: Place = {
       claims: ['slides'],
     },
     {
-      id: 'towers', title: 'The round tower', eye: [4, 7, 97], look: [25, 1, 127], when: { hour: 9.8 },
+      id: 'towers', title: 'The round tower', eye: [8, 14, 100], look: [26, -1, 128], when: { hour: 9.8 },
       text: [
         'On top of the hill are three rings of stone. This was Muyuq Marka, the round tower. Two square towers stood beside it.',
         'In May 1536 Manco Inca’s army took this hill and tried to win back the city below. Juan Pizarro was hit by a stone here, and died of it.',
@@ -74,9 +74,9 @@ const place: Place = {
       claims: ['rings', 'battle', 'killke', 'older'],
     },
     {
-      id: 'city', title: 'The puma’s body', eye: [-14, 6, 192], look: [420, 40, 1100], when: { hour: 8.8, year: 2026 },
+      id: 'city', title: 'The puma’s body', eye: [-14, 4.2, 192], look: [2, 9.6, 229], when: { hour: 8.8, year: 2026 },
       text: [
-        'Cusco, as it is now: tiled roofs on Inca streets, and people whose great-great-grandparents built the walls. Two buried rivers still run under the old centre.',
+        'Cusco, as it is now: tiled roofs on Inca streets, and people whose ancestors built the walls. Two buried rivers still run under the old centre.',
         'Draw the puma. The fortress is the head, the rivers draw the sides, and they meet at the tail. In Quechua the meeting place is still called Pumachupan, the puma’s tail.',
         'Then follow the tunnel. For centuries people here have told of a way underground from the Temple of the Sun to this hill. In 2025 archaeologists said they had found it.',
       ],
@@ -98,7 +98,7 @@ const place: Place = {
     { id: 'ollantaytambo', label: 'measured', text: 'Great blocks lie abandoned along the road between the quarry and the temple at Ollantaytambo.', why: 'They are still there. People call them the tired stones. Protzen traced the ramps and roads they were on when work stopped.', sources: [quarrying] },
     { id: 'nova-pull', label: 'measured', text: 'In a filmed trial, 250 people pulled a real 15-tonne Inca block up a cobbled slope of about 8 degrees.', why: 'At first it would not budge. Then somebody used levers, and it went. Set our toy to 15 tonnes, 8 degrees and gravel and it asks for about 220 people, which is uncannily close.', sources: [nova] },
     { id: 'throne', label: 'debated', text: 'The carved steps across the plaza were a seat for the Inca at ceremonies.', why: 'The name is modern and no early account that we have found describes it in use. An altar, a place for offerings, or a model of a mountain would fit as well.', sources: [{ title: 'Sacsayhuaman, Capital of the Inca Empire', by: 'CuscoPeru.com', url: 'https://www.cuscoperu.com/en/travel/cusco/archaeological-centers/sacsayhuaman/' }] },
-    { id: 'slides', label: 'debated', text: 'The slides are the polished face of an ancient fault, not the work of ice, lava or people.', why: 'The geologists Moores and Wahl weighed all three. Ice never came within 250 metres of this height, and the hill is not lava. They say the fault is probable, not proved.', by: 'Moores and Wahl', sources: [{ title: 'Rodadero Slides', by: 'Atlas Obscura', url: 'https://www.atlasobscura.com/places/rodadero-slides' }] },
+    { id: 'slides', label: 'debated', text: 'The slides are the polished face of an ancient fault, not the work of ice, lava or people.', why: 'The geologists Moores and Wahl weighed all three. Ice never came within 250 metres of this height, and the hill is not lava. They say the fault is probable, not proved.', by: 'Moores and Wahl', sources: [{ title: 'Rodadero Slides', by: 'Atlas Obscura, citing The Art of Geology', url: 'https://atlasobscura.com/places/rodadero-slides' }] },
     { id: 'rings', label: 'measured', text: 'The round tower stood on three rings of wall, the outer one about 22 metres across.', why: 'The rings were dug out in 1934 and have been measured at 22.2, 15 and 9.35 metres. Channels run between them, so many think that it held water. One early Spaniard saw towers here before they fell, and still we do not agree on how high they were.', sources: [muyuq, { title: 'Dome', by: 'MIT Libraries, image record of the tower', url: 'https://dome.mit.edu/handle/1721.3/26903' }] },
     { id: 'battle', label: 'accepted', text: 'In May 1536 Inca soldiers held Sacsayhuamán against the Spanish and their Andean allies. Juan Pizarro was struck by a stone here and died.', why: 'Several people who were there wrote about it. They disagree about how many fought: 100,000 and 200,000 are both given for the Inca side.', sources: [{ title: 'The Siege of Cusco in 1536-7', by: 'World History Encyclopedia', url: 'https://www.worldhistory.org/article/2020/the-siege-of-cusco-in-1536-7/' }] },
     { id: 'killke', label: 'debated', text: 'People of the Killke culture were building on this hill in the 1100s, three centuries before the Inca empire.', why: 'Their pottery has been found under Inca work, and rooms and channels that may be theirs came to light at the edge of the site in 2008. That they built any of the great walls is a minority view.', sources: [killke, wiki] },
