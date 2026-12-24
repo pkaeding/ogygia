@@ -11,7 +11,7 @@ from rasterio.warp import reproject, Resampling, transform_bounds
 from rasterio.windows import from_bounds
 from rasterio.transform import from_origin
 from rasterio.merge import merge
-from PIL import Image
+from PIL import Image, ImageFilter
 
 os.environ.setdefault('AWS_NO_SIGN_REQUEST', 'YES')
 os.environ.setdefault('GDAL_DISABLE_READDIR_ON_OPEN', 'EMPTY_DIR')
@@ -65,7 +65,7 @@ def scenes(tile):
             for p in re.findall(r'<CommonPrefixes><Prefix>([^<]+)</Prefix>', x):
                 try: j = json.loads(get(f"{S3}{p}{p.rstrip('/').split('/')[-1]}.json"))
                 except Exception: continue
-                pr = j['properties']; found.append((pr.get('eo:cloud_cover', 100) + (pr.get('s2:nodata_pixel_percentage') or 0), p))
+                pr = j['properties']; gap = pr.get('s2:nodata_pixel_percentage') or 0; found.append((pr.get('eo:cloud_cover', 100) + gap, p, gap))
     return sorted(found)
 def tiles():
     m = mgrs.MGRS(); seen = {}
@@ -77,7 +77,10 @@ pics = {k: np.zeros((3, n, n), np.uint8) for k, n in (('near', PN), ('far', PF))
 used = []
 for t in tiles():
     if (pics['far'].max(0) > 0).all() and (pics['near'].max(0) > 0).all(): break
-    for cloud, p in scenes(t)[:2]:
+    found = scenes(t); picks = found[:2]
+    # Where a tile is cut by the edge of the satellite's path, the two best share one path. The clearest from the other path fills the hole.
+    if picks and picks[0][2] > 5: picks += sorted((f for f in found if abs(f[2] - picks[0][2]) > 15), key=lambda f: f[0] - f[2])[:2]
+    for cloud, p, _ in picks:
         with rasterio.open(f'/vsicurl/{S3}{p}TCI.tif') as f:
             for key, size, n in (('near', NEAR, PN), ('far', FAR, PF)):
                 a = np.zeros((3, n, n), np.uint8)
@@ -88,6 +91,8 @@ for t in tiles():
                 raw = f.read(window=win, out_shape=shape, resampling=Resampling.average)
                 wt = f.window_transform(win) * rasterio.Affine.scale(win.width / shape[2], win.height / shape[1])
                 reproject(raw, a, src_transform=wt, src_crs=f.crs, src_nodata=0, dst_transform=pixels(size, n), dst_crs=crs, resampling=Resampling.cubic)
+                # Not the last pixels before a hole: they are half empty, and come out black.
+                a[:, np.asarray(Image.fromarray(a.max(0)).filter(ImageFilter.MinFilter(5))) == 0] = 0
                 hole = pics[key].max(0) == 0; pics[key][:, hole] = a[:, hole]
         used.append(p.rstrip('/').split('/')[-1]); print(p, f'cloud+gaps {cloud:.1f}')
 for key in pics: Image.fromarray(np.moveaxis(pics[key], 0, 2)).save(f'{out}/{key}.jpg', quality=82, optimize=True, progressive=True)
