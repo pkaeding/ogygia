@@ -35,13 +35,13 @@ const place: Place = {
       id: 'altar', title: 'The stone that should not be here', eye: [1.9, 1.75, -4.2], look: [-3.9, 2.3, 3.6], when: { hour: 6.6 },
       text: [
         'At the foot of the tallest stones lies a long slab of grey-green sandstone. Everybody took it for Welsh. Then, in 2024, a team dated the tiny crystals inside it.',
-        'They match no rock in Wales, and none in England. They match the far north-east of Scotland. That is Aberdeen to London, and then some more. There were no wheels here, and no roads.',
-        'In 2026 another team went looking for the very cliff it came from, and could not find it. So the greatest stone journey in Neolithic Europe has an end, and no beginning.',
+        'They do not fit Wales, or England. They fit the far north-east of Scotland. That is farther than from Aberdeen to London. There were no wheels here, and no roads.',
+        'In 2026 another team went looking for the very cliff it came from, and could not find it. So one of the greatest journeys of the Stone Age has an end, and no beginning.',
       ],
       claims: ['scotland', 'nosource', 'ice', 'union'],
     },
     {
-      id: 'joints', title: 'Carpentry in stone', eye: [21.6, 3.1, -7.4], look: [15.2, 4.7, -0.2], when: { hour: 7.4 },
+      id: 'joints', title: 'Carpentry in stone', eye: [21.6, 3.1, -7.4], look: [14.7, 4.9, -2.4], when: { hour: 7.4 },
       text: [
         'Look up at the lintels, and then take them off.',
         'Pegs rise from the uprights. Sockets are cut under the lintels to take them. The ends of the lintels lock together, tongue into groove. Each one is even shaped to the curve of the ring.',
@@ -95,10 +95,10 @@ const place: Place = {
       claims: ['box', 'latitude', 'stand'],
     },
     {
-      id: 'before', title: 'Before the before', eye: [-189, 1.8, -221], look: [-158, 3.4, -190], when: { hour: 6.4 },
+      id: 'before', title: 'Before the before', eye: [-189, 1.8, -221], look: [-158, 3.4, -190], when: { hour: 6.4, year: -7999 },
       text: [
         'Under the old car park, diggers found three pits that had held pine posts as thick as a barrel, in a line from east to west. The dates came back at around 8000 BC.',
-        'That is as far before the great stones as the great stones are before us, and more. There were no farmers in Britain yet. The Channel was still land.',
+        'That is as far before the great stones as the great stones are before us, and more. There were no farmers in Britain yet. You could still walk to France.',
         'Then nothing here that we know of for thousands of years. Then a ring. Step through the ages from this spot, and ask who remembered what.',
       ],
       claims: ['posts', 'memory', 'bluestones', 'waunmawn', 'ring-of-pits'],

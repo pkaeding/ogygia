@@ -13,7 +13,7 @@ import { monolith, pegs, sockets } from './shapes';
 /** The five moments the monument can be seen in. */
 type Epoch = 'posts' | 'ditch' | 'sarsens' | 'later' | 'now';
 const EPOCHS: Record<Epoch, { year: number; label: string; /** Bank height and ditch depth, metres, and how white they are. */ bank: number; ditch: number; white: number; says: string }> = {
-  posts: { year: -7999, label: '8000 BC', bank: 0, ditch: 0, white: 0, says: 'Three great posts of pine, one tree, and open woodland. The first stone is 5,000 years away.' },
+  posts: { year: -7999, label: '8000 BC', bank: 0, ditch: 0, white: 0, says: 'Three great posts of pine, in open woodland. The first stone is 5,000 years away.' },
   ditch: { year: -2949, label: '2950 BC', bank: 1.7, ditch: 1.7, white: 1, says: 'A white ring cut in the turf, and 56 pits. In this version each pit holds a Welsh bluestone.' },
   sarsens: { year: -2499, label: '2500 BC', bank: 1, ditch: 1.15, white: 0.42, says: 'The great stones are up. The bluestones have moved into a double arc between them.' },
   later: { year: -2199, label: '2200 BC', bank: 0.85, ditch: 1, white: 0.2, says: 'Same giants, new dance: the bluestones are now a circle and a horseshoe.' },
@@ -235,21 +235,25 @@ void main(){ float d = length(vP); float a = 1.0 - smoothstep(.97, 1.0, d); if (
 }` });
   const moon = new THREE.Mesh(new THREE.CircleGeometry(1, 48), moonMat), FAR = 30000; moon.visible = false; moon.renderOrder = -5; moon.frustumCulled = false; moon.scale.setScalar(FAR * Math.tan(0.27 * 4 * DEG)); kit.scene.add(moon);
   const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!, g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,255,255,.55)'); g.addColorStop(0.45, 'rgba(255,255,255,.14)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const starlight = new THREE.HemisphereLight('#ffffff', '#ffffff', 0); kit.scene.add(starlight);
   const lights: { m: THREE.Material & { color: THREE.Color }; c: THREE.Color; k: number }[] = [];
   const glow = (colour: string, size: number, k = 1) => { const m = new THREE.SpriteMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), s = new THREE.Sprite(m); s.scale.setScalar(size); lights.push({ m, c: new THREE.Color(colour), k }); return s; };
   const bright = (colour: string, k = 1) => { const m = new THREE.MeshBasicMaterial(); m.userData.plain = true; lights.push({ m, c: new THREE.Color(colour), k }); return m; };
-  let moonAt: THREE.Vector3 | null = null;
-  kit.tick(() => { for (const l of lights) l.m.color.copy(l.c).multiplyScalar(l.k / Math.max(0.05, sky.exposure)); moonU.uGain.value = 1.15 / Math.max(0.05, sky.exposure); if (moonAt) { moon.position.copy(kit.rig.camera.position).addScaledVector(moonAt, FAR); moon.lookAt(kit.rig.camera.position); } });
+  const moonAt = new THREE.Vector3(); let moonFor: 'full' | 'south' | null = null;
+  kit.tick(() => { starlight.color.copy(sky.fill.color); starlight.groundColor.copy(sky.fill.groundColor); for (const l of lights) l.m.color.copy(l.c).multiplyScalar(l.k / Math.max(0.05, sky.exposure)); moonU.uGain.value = 1.15 / Math.max(0.05, sky.exposure); if (moonFor) {
+    // A full moon stands across from the Sun. At its wildest it rides 5 degrees farther south still.
+    if (moonFor === 'full') moonAt.set(...sky.sunDir).negate(); else { const m = sky.moment; moonAt.set(...toLocal(sunOfDate(m.day, m.year).ra + 180, -(tilt(m.year) + MOON_TILT), starTime(m), 51.1789)); }
+    moon.position.copy(kit.rig.camera.position).addScaledVector(moonAt, FAR); moon.lookAt(kit.rig.camera.position); } });
 
   // ---- Hoyle's machine ----
   const machine = new THREE.Group(); machine.visible = false; kit.add(machine);
-  const lamps = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: HOLES.count }, (_, i) => { const [x, z] = hole(i); return [x, 0.35, z]; }).flat(), 3)), lampMat = new THREE.PointsMaterial({ map: halo, size: 3, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const lamps = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: HOLES.count }, (_, i) => { const [x, z] = hole(i); return [x, 0.35, z]; }).flat(), 3)), lampMat = new THREE.PointsMaterial({ map: halo, size: 3.6, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   lights.push({ m: lampMat, c: new THREE.Color('#ffc27a'), k: 0.9 }); machine.add(new THREE.Points(lamps, lampMat));
-  const mark = (colour: string, tall: number, size: number) => { const g = new THREE.Group(), pole = solid(tint(new THREE.CylinderGeometry(0.06, 0.09, tall, 8).translate(0, tall / 2, 0).toNonIndexed()), wood), ball = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 12), bright(colour, 1.5)); ball.position.y = tall; const gl = glow(colour, size * 17, 0.95); gl.position.y = tall; const pool = new THREE.Mesh(new THREE.CircleGeometry(4.5, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pool.position.y = 0.06; (pool.material as THREE.Material).userData.plain = true; lights.push({ m: pool.material as THREE.MeshBasicMaterial, c: new THREE.Color(colour), k: 0.9 }); g.add(pole, ball, gl, pool); machine.add(g); return g; };
+  const mark = (colour: string, tall: number, size: number) => { const g = new THREE.Group(), pole = solid(tint(new THREE.CylinderGeometry(0.06, 0.09, tall, 8).translate(0, tall / 2, 0).toNonIndexed()), wood), ball = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 12), bright(colour, 1.5)); ball.position.y = tall; const gl = glow(colour, size * 22, 1); gl.position.y = tall; const pool = new THREE.Mesh(new THREE.CircleGeometry(4.5, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pool.position.y = 0.06; (pool.material as THREE.Material).userData.plain = true; lights.push({ m: pool.material as THREE.MeshBasicMaterial, c: new THREE.Color(colour), k: 0.9 }); g.add(pole, ball, gl, pool); machine.add(g); return g; };
   const marks = { sun: mark('#ffb52e', 3.4, 0.42), moon: mark('#dfe9ff', 3.4, 0.36), a: mark('#ff4a2a', 2.5, 0.26), b: mark('#ff4a2a', 2.5, 0.26) };
   const keepers = people([0, 1, 2, 3].map(() => ({ x: 0, y: 0, z: 0 })), '#7d6a50'); machine.add(keepers);
   const live = { sun: 0, moon: 28, node: 0 }, go = { ...live }, start = { ...live }; let walk = 1, near = 1, care = true, cursor = -1, log56 = runMachine(56, { near, care });
-  const showMarks = () => { const put = (g: THREE.Object3D, i: number, n: number) => { const [x, z] = hole(i); g.position.set(x, 0, z); const [px, pz] = round(AXIS - (i * 360) / HOLES.count + 0.8, HOLES.radius + 1.3); o.position.set(px, 0, pz); o.rotation.y = facing(AXIS - (i * 360) / 56 + 180).y; o.updateMatrix(); keepers.setMatrixAt(n, o.matrix); }; put(marks.sun, live.sun, 0); put(marks.moon, live.moon, 1); put(marks.a, live.node, 2); put(marks.b, live.node + 28, 3); keepers.instanceMatrix.needsUpdate = true; };
+  const showMarks = () => { const put = (g: THREE.Object3D, i: number, n: number) => { const [x, z] = round(AXIS - (i * 360) / HOLES.count, HOLES.radius - (n > 1 ? 2.4 : 0)); g.position.set(x, 0, z); const [px, pz] = round(AXIS - (i * 360) / HOLES.count + 0.8, HOLES.radius + 1.3); o.position.set(px, 0, pz); o.rotation.y = facing(AXIS - (i * 360) / 56 + 180).y; o.updateMatrix(); keepers.setMatrixAt(n, o.matrix); }; put(marks.sun, live.sun, 0); put(marks.moon, live.moon, 1); put(marks.a, live.node, 2); put(marks.b, live.node + 28, 3); keepers.instanceMatrix.needsUpdate = true; };
   kit.tick((dt) => { if (walk >= 1) return; walk = quality.calm ? 1 : Math.min(1, walk + dt / 3); const k = smooth(0, 1, walk); for (const q of ['sun', 'moon', 'node'] as const) live[q] = lerp(start[q], go[q], k); showMarks(); });
   const when0 = midsummer(START);
   const showWatch = (i: number, quick = false) => {
@@ -258,9 +262,9 @@ void main(){ float d = length(vP); float a = 1.0 - smoothstep(.97, 1.0, d); if (
     const day = (sunPlace(w.jd) / 360) * 365.2422, year = START + Math.round((w.jd - when0) / 365.2422 - 0.25);
     // The hour before dawn when the full moon, straight across from the Sun, stands 13 degrees up in the west.
     let hour = 0; for (let t = 1; t < 9; t += 0.05) if (bearing(sunLocal({ hour: t, day, year }, 51.1789)).alt > -13) { hour = t; break; }
-    kit.setMoment({ day, hour, year }); const s = sunLocal({ hour, day, year }, 51.1789); moonAt = new THREE.Vector3(-s[0], -s[1], -s[2]);
+    kit.setMoment({ day, hour, year }); const s = sunLocal({ hour, day, year }, 51.1789);
     // Walk round the ring to where the Moon hangs over the stones.
-    const m = bearing([-s[0], -s[1], -s[2]]).az, [ex, ez] = round(m + 170, 56), [fx, fz] = round(m, 5); kit.rig.fly(new THREE.Vector3(ex, 12.5, ez), new THREE.Vector3(fx, 5.5, fz), 3.2); moonU.uDark.value = w.dark > 0 ? w.dark : -1; return { day, hour, year };
+    const m = bearing([-s[0], -s[1], -s[2]]).az, [ex, ez] = round(m + 172, 84), [fx, fz] = round(m, 5); kit.rig.fly(new THREE.Vector3(ex, 23, ez), new THREE.Vector3(fx, kit.rig.camera.aspect < 1 ? 19 : 13.5, fz), 3.2); moonU.uDark.value = w.dark > 0 ? w.dark : -1; return { day, hour, year };
   };
   const sayWatch = () => { if (cursor < 0) return 'Four markers: gold for the Sun, white for the Moon, and two red ones for the places where their roads cross. When all four fall into line, look up.'; const w = log56[cursor]!, y = yearText(START + Math.floor((w.day + 91) / 365.25)), what = w.dark >= 1 ? 'The whole Moon goes red.' : w.dark > 0 ? `The Earth’s shadow takes ${Math.round(w.dark * 100)} percent of the Moon.` : 'The Moon sails on, untouched. A false alarm.'; return `Full moon, day ${w.day.toLocaleString('en-GB')}, ${y}. ${w.warned ? 'The markers meet: beware.' : 'The markers say nothing.'} ${what}`; };
   const sayScore = () => { const s = score(log56), real = s.right + s.missed; return `${near === 0 ? 'Same hole' : near === 1 ? 'Next hole counts' : 'Two holes counts'}, ${care ? 'Sun put right each midsummer' : 'never put right'}: ${s.warnings} warnings in 56 years. ${s.right} came true. ${s.missed} of ${real} real eclipses came unannounced.`; };
@@ -281,7 +285,7 @@ void main(){ float d = length(vP); float a = 1.0 - smoothstep(.97, 1.0, d); if (
   turfs(10, -30, 26, 26000, 0.17, '#a3a85a'); turfs(-122, 46, 30, 22000, 0.17, '#a3a85a'); turfs(-14, -44, 24, 14000, 0.17, '#a3a85a'); turfs(-172, -204, 32, 24000, 0.32, '#aeb068'); turfs(24, -8, 14, 9000, 0.16, '#a3a85a');
   kit.add(grass(spots(quality.amount * 26000, [-90, -90, 90, 90], r, lawn), { colour: '#9aa055', height: 0.2 }));
   kit.add(trees(spots(quality.amount * 900, 2600, r, (x, z) => { const d = Math.hypot(x, z), y = h(x, z); return d > 700 && y < 2 && Math.sin(x * 0.004 + 1) * Math.sin(z * 0.0052) > 0.15 ? y - 0.4 : null; }), 'round', '#46582f'));
-  const pines = trees(spots(quality.amount * 1100, 460, r, (x, z) => (Math.hypot(x + 162, z + 190) > 34 && Math.hypot(x + 189, z + 221) > 26 && Math.sin(x * 0.021) + Math.cos(z * 0.027 + 1) > 0.35 && !(x < -120 && z > -200 && x + z > -420 && z < -60) ? h(x, z) - 0.3 : null)), 'round', '#3b4f33'); kit.add(pines);
+  const pines = trees(spots(quality.amount * 560, 440, r, (x, z) => (Math.hypot(x + 162, z + 190) > 34 && Math.hypot(x + 189, z + 221) > 26 && Math.sin(x * 0.021) + Math.cos(z * 0.027 + 1) > 0.35 && !(x < -120 && z > -200 && x + z > -420 && z < -60) ? h(x, z) - 0.3 : null)), 'round', '#3b4f33'); kit.add(pines);
   const grove = trees([...spots(26, [-122, -232, -62, -180], r, (x, z) => h(x, z) - 0.3), ...spots(12, [-196, -172, -160, -138], r, (x, z) => h(x, z) - 0.3)], 'round', '#3b4f33'); kit.add(grove);
   const folk = (list: readonly [number, number, number?][], colour?: string) => people(list.map(([u, v, t]) => { const [x, z] = onAxis(u, v); return { x, y: h(x, z), z, turn: t ?? r() * 360 }; }), colour ?? '#6f5a43');
   const tribe = new THREE.Group(); tribe.add(folk([[5.4, 2.7, 230], [6.2, 3.3, 230], [-1.9, 2.4, 190], [5.8, -3.1, 230], [18.5, 2.2, 230], [19.3, 1.4, 240], [21, -4.2], [22, -5], [33, 6], [34, 7.1], [-18.5, -9], [-20, -10.2], [6, -19], [7, -20.4], [1, 21], [79, -5.2], [80.4, 5.4, 230], [64, 1.6, 230], [62.5, 0.4, 230], [66, -1, 230], [70.5, 1.2, 230], [90, -1.4, 230], [93, 0.8, 230], [97, -0.6, 230], [104, 1.8, 230], [109, -1.2, 230], [-30, 4], [-31, 5.5], [9, 28], [11, 29.2]]), folk([[28, 12], [29, 13.2], [-9, -24], [-8, -25], [45, -14], [46, -15.4], [50, 12], [14.5, 36.5, 100], [13.4, 35.4, 100]], '#9a8a6c')); tribe.visible = false; kit.add(tribe);
@@ -300,12 +304,13 @@ void main(){ float d = length(vP); float a = 1.0 - smoothstep(.97, 1.0, d); if (
   kit.arrive((s) => {
     here = s; seen = s === 'before' ? VIEWS.before![0].posts!.join() : (VIEWS[s]?.[1] ?? []).join();
     const want: Epoch = s === 'before' ? 'posts' : 'sarsens'; setEpoch(want, true); eras.value = want; raise = 0; lifter.value = 0; flow(1);
-    yard.visible = s === 'raise'; machine.visible = s === 'eclipse'; lines.visible = s === 'moonrise'; fires.visible = s === 'midwinter'; moon.visible = s === 'eclipse' || s === 'moonrise'; moonAt = null;
+    starlight.intensity = s === 'eclipse' || s === 'moonrise' ? 1.3 : 0;
+    yard.visible = s === 'raise'; machine.visible = s === 'eclipse'; lines.visible = s === 'moonrise'; fires.visible = s === 'midwinter'; moon.visible = s === 'eclipse' || s === 'moonrise'; moonFor = s === 'eclipse' ? 'full' : s === 'moonrise' ? 'south' : null;
     // Mist lies in the low ground at dawn and dusk.
     if (s === 'ring') kit.haze(5200, 16, -9); else if (s === 'midsummer') kit.haze(3800, 20, -6); else if (s === 'midwinter') kit.haze(5000, 40, -4); else if (s === 'before') kit.haze(2600, 30, -10); else kit.haze(15000, 160, -10);
     kit.clouds(s === 'eclipse' || s === 'moonrise' ? 0.12 : s === 'midwinter' || s === 'midsummer' ? 0.3 : 0.4); day = 91;
     if (s === 'eclipse') { const i = cursor < 0 ? log56.findIndex((w) => w.dark >= 1 && w.warned) : cursor; const c = cursor; showWatch(i, true); if (c < 0) cursor = -1; }
-    if (s === 'moonrise') { const m = { hour: 21.35, day: 91.3, year: START }, d = -(tilt(START) + MOON_TILT); moonU.uDark.value = -1; moonAt = new THREE.Vector3(...toLocal(sunOfDate(m.day, m.year).ra + 180, d, starTime(m), 51.1789)); }
+    if (s === 'moonrise') moonU.uDark.value = -1;
   });
   setEpoch('sarsens', true); showMarks();
 
