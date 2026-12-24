@@ -37,7 +37,7 @@ const place: Place = {
       text: [
         'Its foot is as wide as the Great Pyramid’s, about 224 metres, and it stands nearly half as high. Inside, it is mostly earth and rubble, and people carried all of it.',
         'A tunnel runs in from the front to a chamber close to the middle. For years people called it a natural cave, the womb of the world. In 2013 the diggers said otherwise: people cut it.',
-        'In a compound just south of here, sheets of mica lay hidden under a floor. Mica glitters. Nobody could have seen it.',
+        'In a compound near here, sheets of mica lay hidden under a floor. Mica glitters. Nobody could have seen it.',
       ],
       claims: ['size', 'cave', 'mica', 'mica-brazil', 'mica-why', 'unit'],
     },
@@ -80,7 +80,7 @@ const place: Place = {
     {
       id: 'fire', title: 'The burning', eye: [-364.4, 5.5, 392.7], look: [-332.5, 6, 297.8], when: { hour: 19.25, day: 20, year: 550 },
       text: [
-        'About AD 550 the temples of this street burned. Somebody went from shrine to shrine, smashed the images and set the roofs alight. Statues were smashed.',
+        'About AD 550 the temples of this street burned. Somebody went from shrine to shrine, smashed the images and set the roofs alight.',
         'It was not everywhere. About half of the temples that were checked had burned, against one in seven of the homes. That does not look like an accident.',
         'Centuries later the Aztecs walked among the ruins. They gave the place the name we use: where the gods were made.',
       ],
@@ -106,7 +106,7 @@ const place: Place = {
     { id: 'mask', label: 'debated', text: 'The square head beside each serpent is Cipactli, the crocodile from which the world was made, so the front shows the start of time.', why: 'Other scholars see a fire serpent of war, or a headdress carried on the snake’s back. Older books call it Tlaloc, the rain god.', sources: [metCitadel] },
     { id: 'no-king', label: 'debated', text: 'The city was run by a council, perhaps four lords, and not by a king.', why: 'No royal tomb and no named portrait of a ruler has been found, which is strange for a city this rich. Linda Manzanilla argues for four rulers together. Others think a few strong kings must have raised the pyramids.', by: 'Linda Manzanilla', sources: [council] },
     { id: 'owl', label: 'debated', text: 'One ruler may be known after all: Spearthrower Owl, named on Maya stones, whose men reached Tikal in January 378.', why: 'David Stuart reads the texts this way. Other Maya scholars question what the arrival was, and whether the name is a man, a title or a god.', by: 'David Stuart', sources: [{ title: 'Spearthrower Owl', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Spearthrower_Owl' }, { title: 'Spearthrower Owl Hill: A Toponym at Atetelco, Teotihuacan', by: 'Latin American Antiquity', url: 'https://cambridge.org/core/journals/latin-american-antiquity/article/spearthrower-owl-hill-a-toponym-at-atetelco-teotihuacan/13009C148EC9CB7B97DA7151C7CE3271' }] },
-    { id: 'tunnel', label: 'measured', text: 'A tunnel about 100 metres long runs under the Feathered Serpent, its walls dusted with pyrite, with liquid mercury in the chambers at its end.', why: 'Found in 2003 by Sergio Gómez and dug over more than ten years. It held many thousands of objects, among them jade, shells, rubber balls and four figures of green stone, two of them still standing.', by: 'Sergio Gómez', sources: [pool, mercury, secret] },
+    { id: 'tunnel', label: 'measured', text: 'A tunnel about 100 metres long runs under the Feathered Serpent, its walls dusted with pyrite, with liquid mercury in the chambers at its end.', why: 'Found in 2003 by Sergio Gómez and dug over the years that followed. It held many thousands of objects, among them jade, shells, rubber balls and four figures of green stone, two of them still standing.', by: 'Sergio Gómez', sources: [pool, mercury, secret] },
     { id: 'underworld', label: 'speculative', text: 'It was a model of the underworld, with a sky of pyrite over mountains, rivers and lakes of mercury.', why: 'It fits what later peoples of Mexico believed about a watery world below. As one report put it, there is no evidence to confirm or deny it, because the builders left no words about it.', by: 'Sergio Gómez', sources: [pool, { title: 'Liquid mercury found beneath Teotihuacan temple', by: 'ASU News', url: 'https://news.asu.edu/content/liquid-mercury-found-beneath-teotihuacan-temple', year: 2015 }] },
     { id: 'tomb', label: 'speculative', text: 'A ruler was once laid at the end of this tunnel, or still lies close by.', why: 'Gómez hoped so when the mercury turned up. No royal burial has been reported from it.', by: 'Sergio Gómez', sources: [mercury, pool] },
     { id: 'solar-street', label: 'against', text: 'The street is a scale model of the solar system, out to planets that cannot be seen without a telescope.', why: 'Fix the scale so that Uranus lands on the Pyramid of the Moon and it lands well, but Saturn falls more than 100 metres short of the nearest side of the Pyramid of the Sun. Harleston used many more marks than our nine, and the more marks you allow, the easier it gets.', by: 'Hugh Harleston Jr., taken up by Graham Hancock', sources: [tompkins, colavito, hancock] },
@@ -118,7 +118,7 @@ const place: Place = {
   idea: {
     title: 'A map of the heavens, built at walking pace', by: 'Hugh Harleston Jr., Graham Hancock',
     text: [
-      'Come at the city as an engineer would. Harleston did, in the 1970s, with a tape and a notebook. He found one length that kept coming back, 1.059 metres, and named it the hunab.',
+      'Come at the city as an engineer would. Harleston did, in the 1970s. He found one length that kept coming back, 1.059 metres, and named it the hunab.',
       'With that measure in hand, he said, the street stopped being a street. Stand at the Feathered Serpent and call it the Sun. Go north, and the walls and platforms stand where the planets should: the near four close together, then the asteroids, then Jupiter, then Saturn at the great pyramid, Uranus at the Moon, and two mounds beyond for Neptune and Pluto.',
       'Hancock took it further. A people who could do that had inherited it. They had been handed a book of the sky and wrote it down in stone, so large that nobody could lose it.',
       'And under the temple that stands for the Sun, sealed up for eighteen centuries, somebody had made a night sky of glittering dust above lakes of living metal. Whatever else they were doing here, they were building the cosmos.',
@@ -131,7 +131,7 @@ const place: Place = {
     'Take DNA and chemistry from the people buried at the Feathered Serpent, and compare them with families across Mexico.',
     'If the 2025 reading of the signs is right, it should make sense of signs it has never seen. A single ruler’s name would do.',
   ],
-  rebuilt: 'The land, the bearing and the places and sizes of the three pyramids and the Ciudadela are real, good to about ten metres. The number, size and order of the street’s platforms, the homes, the temples, the painted bands and the crowd are ours. The serpent’s front is cleared of the platform that covers much of it, and wears its paint of about AD 200. The chamber underground is a simple version of the real ones, and its hills, pools and lamps are placed by us.',
+  rebuilt: 'The land, the bearing and the places and sizes of the three pyramids and the Ciudadela are real, good to about ten metres. The number, size and order of the street’s platforms, the homes, the temples, the painted bands and the crowd are ours. The serpent’s front is cleared of the platform that covers much of it, and shown bare by default; its painted colours are partly our guess. The chamber underground is a simple version of the real ones, and its hills, pools and lamps are placed by us.',
   threads: ['pyramids', 'serpents', 'sky-watchers'],
 };
 export default place;
