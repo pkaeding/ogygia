@@ -71,7 +71,7 @@ export const build: Build = (kit) => {
   roll(0); foam.frustumCulled = false; kit.add(foam); if (!quality.calm) kit.tick((_, t) => roll(t));
   const lava = stone({ colour: '#4a4540', contrast: 0.5, size: 1.4, bump: 0.05, growth: '#8c8a63', grown: 0.12 });
   const rocks: Spot[] = []; for (const q of seaway) for (let i = 0; i < (low ? 1 : 3); i++) { if (Math.hypot(q.x - AHU.x, q.z - AHU.z) > 420) continue; const off = between(r, -13, 4), x = q.x + q.nx * off + between(r, -5, 5), z = q.z + q.nz * off + between(r, -5, 5); rocks.push({ x, z, y: h(x, z) - 0.2, size: between(r, 0.6, 2.4) ** 1.3, turn: r() * 360 }); }
-  kit.add(many(boulder(2, r, { detail: 1, flat: 0.62, rough: 0.5 }), lava, rocks));
+  const shoreRocks = many(boulder(2, r, { detail: 1, flat: 0.62, rough: 0.5 }), lava, rocks); kit.add(shoreRocks);
 
   // ---- Ahu Tongariki ----
   const tuff = (worn = 0.3) => stone({ colour: '#8c8272', contrast: 0.85, size: 2.3, bump: 0.03, growth: '#cfccba', grown: worn, streaks: 1 }), skin = tuff(), scoria = stone({ colour: '#7d4534', contrast: 0.6, size: 0.9, bump: 0.06, growth: '#c4b79a', grown: 0.1, streaks: 0.3 }), basalt = stone({ colour: '#6e675f', contrast: 0.5, size: 1.3, bump: 0.03, growth: '#b5b093', grown: 0.24, streaks: 0.45 });
@@ -136,7 +136,7 @@ export const build: Build = (kit) => {
     for (const q of ropes) {
       const k = down ? 0 : q.side === 0 ? 0.8 : Math.min(1, pull[q.side < 0 ? 0 : 1]! * 2.2); knot.set(q.side * H * 0.115, H * 0.86, q.side ? 0 : -H * 0.06); copy.localToWorld(knot); road.worldToLocal(knot);
       const six = crew.filter((c) => c.side === q.side), first = six[0]!, last = six[5]!; lead.set((first.x + six[1]!.x) / 2, 1.12, (first.z + six[1]!.z) / 2);
-      const path = [knot.clone()]; for (let i = 1; i < 6; i++) { const u = i / 6; path.push(a3.copy(knot).lerp(lead, u).clone().setY(lerp(knot.y, lead.y, u) - (1 - k) * 0.9 * Math.sin(Math.PI * u))); } path.push(lead.clone(), new THREE.Vector3((last.x + six[4]!.x) / 2, 0.98, (last.z + six[4]!.z) / 2));
+      const path = [knot.clone()]; for (let i = 1; i < 6; i++) { const u = i / 6; path.push(a3.copy(knot).lerp(lead, u).clone().setY(Math.max(0.05, lerp(knot.y, lead.y, u) - (1 - k) * 0.9 * Math.sin(Math.PI * u)))); } path.push(lead.clone(), new THREE.Vector3((last.x + six[4]!.x) / 2, 0.98, (last.z + six[4]!.z) / 2));
       q.parts.forEach((c, i) => { a3.copy(path[i]!); b3.copy(path[i + 1]!).sub(a3); const l = b3.length(); c.position.copy(a3).addScaledVector(b3, 0.5); c.scale.set(1, l, 1); c.quaternion.setFromUnitVectors(up, b3.normalize()); });
     }
   };
@@ -164,7 +164,7 @@ export const build: Build = (kit) => {
   const head = (x: number, z: number, size: number, turn: number, deep = 0.55, tip = 0, roll = 0) => sunk.push({ x, z, y: h(x, z) - size * 8 * deep, size, turn, tip, roll });
   head(-987, 62, 1.25, 168, 0.52, -4, 3); head(-997.5, 55, 1.05, 190, 0.56, 3, -7); head(-979, 53, 0.95, 160, 0.54, -9, 5); head(-1005, 68, 0.8, 200, 0.5, 6, 6); head(-991, 41, 1.35, 176, 0.56, -2, -4); head(-970, 63, 0.8, 150, 0.55, 2, -10);
   for (let i = 0; i < 900 && sunk.length < 46; i++) { const x = between(r, -1175, -935), z = between(r, 12, 110); if (h(x, z) > 78 || sunk.some((s) => Math.hypot(s.x - x, s.z - z) < 11) || (Math.abs(x + 984) < 15 && z > 64) || (x > -1090 && x < -1046 && z > 18)) continue; head(x, z, between(r, 0.6, 1.3), 180 + between(r, -45, 45), between(r, 0.42, 0.66), between(r, -12, 12), between(r, -14, 14)); }
-  const quarryG = new THREE.Group(); kinds.forEach((g, k) => { const mine = sunk.filter((_, i) => i % kinds.length === k), m = new THREE.InstancedMesh(g, quarrySkin, mine.length); mine.forEach((s, i) => { o.position.set(s.x, s.y, s.z); o.rotation.set(s.tip * RAD, -s.turn! * RAD + Math.PI, s.roll * RAD, 'YXZ'); o.scale.setScalar(s.size!); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.castShadow = m.receiveShadow = true; m.computeBoundingSphere(); quarryG.add(m); });
+  const quarryG = new THREE.Group(); sunk.forEach((s, i) => { const m = solid(kinds[i % kinds.length]!, quarrySkin); m.position.set(s.x, s.y, s.z); m.rotation.set(s.tip * RAD, -s.turn! * RAD + Math.PI, s.roll * RAD, 'YXZ'); m.scale.setScalar(s.size!); quarryG.add(m); });
   o.rotation.set(0, 0, 0, 'XYZ');
   // Unfinished ones on their backs, cut free on all sides but the keel.
   const lying = moai({ height: 1, worn: 0.1, nose: 1.1, fine: low ? 0.6 : 1 }, r), rockSkin = stone({ colour: '#85765b', contrast: 0.7, size: 3, bump: 0.06, growth: '#8c8d5f', grown: 0.22, streaks: 0.8, beds: 0.4 });
@@ -180,12 +180,14 @@ export const build: Build = (kit) => {
   const spill: Spot[] = []; for (let i = 0; i < 3000 && spill.length < 90; i++) { const x = between(r, -1230, -920), z = between(r, -70, 26), y = h(x, z), steep = Math.hypot(h(x + 2, z) - h(x - 2, z), h(x, z + 2) - h(x, z - 2)) / 4; if (y < 70 || y > 113 || steep < 0.62 || Math.abs(x - GX) < 13) continue; const size = between(r, 0.6, 2.2); spill.push({ x, z, y: y - size * 1.15, size, turn: between(r, -30, 30) }); }
   const ledges = many(boulder(6, r, { detail: 2, flat: 0.62, rough: 0.7 }), rockSkin, spill, { shade: 0.15 }); quarryG.add(ledges);
   kit.add(quarryG);
+  // Too small to see from the bay, and there are many.
+  kit.tick(() => { quarryG.visible = Math.hypot(rig.camera.position.x - GX, rig.camera.position.z - GZ) < 750; });
   const stand = (list: [number, number, number?][], colour: string) => people(list.map(([x, z, turn]) => ({ x, z, y: h(x, z), turn: turn ?? 0 })), colour);
   kit.add(stand([[-983, 68.5, 330], [-1066, 34, 330], [-1078.5, 33, 20], [-1080, 25, 60]], '#b98a4a'), stand([[-981.8, 68, 300], [-1064, 28, 300]], '#8d5a3a'));
 
   // ---- the lost palms ----
-  const stand0 = spots(quality.amount * 4200, [-955, -430, -60, 380], r, (x, z) => { if (r() > Math.exp(-Math.hypot(x + 900, z - 70) / 330)) return null; const y = h(x, z); return y > 2 && y < 46 && Math.hypot(x + 958, z - 74) > 42 && flat.every((l) => outside(l, x, z) > 0) && lumps(x * 0.012, 3, z * 0.012) > -0.45 ? y - 0.3 : null; });
-  for (const s of stand0) s.size! *= 1.12; const forest = many(palm(r), dress(new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true, side: THREE.DoubleSide }), { sway: 0.05 }), stand0, { shade: 0.3 }); forest.visible = false; kit.add(forest);
+  const stand0 = spots(quality.amount * 3900, [-955, -430, -60, 380], r, (x, z) => { if (r() > Math.exp(-Math.hypot(x + 900, z - 70) / 330)) return null; const y = h(x, z); return y > 2 && y < 46 && Math.hypot(x + 958, z - 74) > 42 && flat.every((l) => outside(l, x, z) > 0) && lumps(x * 0.012, 3, z * 0.012) > -0.45 ? y - 0.3 : null; });
+  for (const s of stand0) s.size! *= 1.12; const forest = many(palm(r, low), dress(new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true, side: THREE.DoubleSide }), { sway: 0.05 }), stand0, { shade: 0.3 }); forest.visible = false; kit.add(forest);
   let when = 1200; const grow = (year: number) => { when = year; forest.count = Math.round(stand0.length * palmsLeft(year)); };
 
   // ---- the fitted wall of Vinapu, which really stands 14 km away ----
@@ -223,7 +225,7 @@ export const build: Build = (kit) => {
   let clear = false, state = 'stand', angle = 0;
   const show = (v: string) => { state = v; const down = v === 'wave'; if (stop === 'fifteen') { const e = at(...(down ? [47, 58] : [33, 24]) as [number, number]), f = at(...(down ? [2, 14] : [8, 0]) as [number, number]); rig.fly(a3.set(e[0], h(...e) + (down ? 17 : 4.6), e[1]).clone(), b3.set(f[0], h(...f) + (down ? 0 : 4.4), f[1]).clone()); } built.visible = !down; ruin.visible = down; for (const m of row) { m.g.position.copy((down ? m.down : m.home).p); m.g.quaternion.copy((down ? m.down : m.home).q); } };
   kit.arrive((s) => {
-    stop = s; forest.visible = s === 'forest'; vinapu.visible = s === 'vinapu' && compare === 'vinapu'; cusco.visible = s === 'vinapu' && compare !== 'vinapu'; vp.visible = s === 'vinapu'; road.visible = s === 'walk' || s === 'fifteen';
+    stop = s; forest.visible = s === 'forest'; shoreRocks.castShadow = s !== 'forest'; quarryG.traverse((x) => { x.castShadow = s !== 'forest'; }); vinapu.visible = s === 'vinapu' && compare === 'vinapu'; cusco.visible = s === 'vinapu' && compare !== 'vinapu'; vp.visible = s === 'vinapu'; road.visible = s === 'walk' || s === 'fifteen';
     if (s === 'walk') { again(); moved = 0; place(); } if (s === 'forest') grow(when);
   });
 

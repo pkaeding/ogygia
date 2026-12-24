@@ -84,11 +84,12 @@ export function topknot(w: number, h: number, r: Rng): THREE.BufferGeometry {
   g.computeVertexNormals(); return tint(g.toNonIndexed());
 }
 /** The lost palm: like its living cousin in Chile, thick in the trunk and heavy in the head. */
-export function palm(r: Rng): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [], trunk = new THREE.CylinderGeometry(0.34, 0.5, 9, 9, 5, true).translate(0, 4.5, 0), p = trunk.getAttribute('position');
+export function palm(r: Rng, lean = false): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [], trunk = new THREE.CylinderGeometry(0.34, 0.5, 9, lean ? 5 : 8, lean ? 2 : 3, true).translate(0, 4.5, 0), p = trunk.getAttribute('position');
   for (let i = 0; i < p.count; i++) { const k = 1 + 0.14 * Math.sin((p.getY(i) / 9) * Math.PI); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } trunk.computeVertexNormals(); parts.push(tint(trunk, new THREE.Color('#6d6455')));
   for (let i = 0; i < 24; i++) {
-    const long = between(r, 3.2, 4.3), up = i < 8 ? between(r, 0.9, 1.4) : i < 17 ? between(r, 0.3, 0.8) : between(r, -0.5, 0.1), g = new THREE.PlaneGeometry(1.15, long, 2, 4).rotateX(-Math.PI / 2).translate(0, 0, long / 2), q = g.getAttribute('position');
+    if (lean && i % 4 === 3) continue;
+    const long = between(r, 3.2, 4.3), up = i < 8 ? between(r, 0.9, 1.4) : i < 17 ? between(r, 0.3, 0.8) : between(r, -0.5, 0.1), g = new THREE.PlaneGeometry(1.15, long, lean ? 1 : 2, 3).rotateX(-Math.PI / 2).translate(0, 0, long / 2), q = g.getAttribute('position');
     for (let k = 0; k < q.count; k++) { const t = q.getZ(k) / long, x = q.getX(k); q.setXYZ(k, x * (0.35 + 1.3 * t * (1.15 - t)) * 1.5, up * long * t * 0.8 - 2.4 * t * t - Math.abs(x) * 0.65, q.getZ(k) * (1 - 0.12 * t)); }
     g.computeVertexNormals(); parts.push(tint(g.rotateY(i * 2.399).translate(0, 9, 0), new THREE.Color('#566f3c').multiplyScalar(i > 16 ? between(r, 0.7, 0.95) : between(r, 0.9, 1.3))));
   }
