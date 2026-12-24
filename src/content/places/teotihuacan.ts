@@ -73,7 +73,7 @@ const place: Place = {
       text: [
         'In the 1970s the engineer Hugh Harleston Jr. measured the city and saw the solar system. Put the Sun at the Feathered Serpent, walk north, and the planets fall on the buildings, all the way out past the Moon pyramid.',
         'It would mean somebody here knew of Uranus, Neptune and Pluto, which nobody saw through a telescope until 1781, 1846 and 1930.',
-        'So try it. Slide Earth’s distance until the planets land on something. Then read the last line: how often a street with its marks strewn at random does as well.',
+        'So try it. Slide Earth’s distance until the planets land on something. Then read the last line: how often a street with its marks strewn at random does as well. The workshop called Pi in the pyramid, and in the shed plays the same game with a garden shed.',
       ],
       claims: ['solar-street', 'orion', 'unit'],
     },
