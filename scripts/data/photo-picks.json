@@ -294,5 +294,77 @@
   "title": "File:Triskele pattern on orthostat C10 at Newgrange.jpg",
   "caption": "The real three spirals, on a stone in the end recess.",
   "alt": "Three joined spirals carved on a pale upright stone"
+ },
+ {
+  "id": "terrace",
+  "place": "gunung-padang",
+  "stop": "hill",
+  "title": "File:Situs Megalitikum Gunung Padang Cianjur.jpg",
+  "caption": "Looking over the terraces today. The dark heaps and lines are all stone columns.",
+  "alt": "A green hilltop crossed by lines and heaps of long dark stones, with jungle hills behind"
+ },
+ {
+  "id": "gate",
+  "place": "gunung-padang",
+  "stop": "terraces",
+  "title": "File:Situs Megalithikum Gunung Padang.jpg",
+  "caption": "Two columns stood on end, with the stone-covered slope behind them.",
+  "alt": "Two tall upright stones like gateposts, in front of a slope strewn with dark stones"
+ },
+ {
+  "id": "columns",
+  "place": "gunung-padang",
+  "stop": "lava",
+  "title": "File:Situs Gunung Padang, Kabupaten Cianjur, Jawa Barat, 13042013.jpg",
+  "caption": "The real columns. The flat sides are the lava’s own work.",
+  "alt": "Long many-sided stone columns lying in a heap on a hilltop above misty green valleys"
+ },
+ {
+  "id": "equinox",
+  "place": "chichen-itza",
+  "stop": "serpent",
+  "title": "File:ChichenItzaEquinox.jpg",
+  "caption": "The real thing, at the March equinox of 2009. Follow the light down the edge of the stair.",
+  "alt": "A stepped stone pyramid in low sunlight, with a wavy line of light along the side of its stair"
+ },
+ {
+  "id": "west",
+  "place": "chichen-itza",
+  "stop": "castillo",
+  "title": "File:Chichen Itza, El Castillo (14180679857).jpg",
+  "caption": "The west side today. The person in red gives the scale.",
+  "alt": "A square stepped pyramid with a broad stair and a temple on top, seen straight on"
+ },
+ {
+  "id": "jaguar",
+  "place": "chichen-itza",
+  "stop": "throne",
+  "title": "File:Chichen Itza Red Jaguar Throne.jpg",
+  "caption": "The throne in its room, photographed before the stair was closed.",
+  "alt": "A bench-shaped red jaguar with green spots and bared teeth, against a stained plaster wall"
+ },
+ {
+  "id": "cenote",
+  "place": "chichen-itza",
+  "stop": "cenote",
+  "title": "File:Sacred Cenote Chichen Itza.JPG",
+  "caption": "The Sacred Cenote, with trees growing down its walls.",
+  "alt": "A round sinkhole with pale rock walls and green water, ringed by trees"
+ },
+ {
+  "id": "chacmool",
+  "place": "chichen-itza",
+  "stop": "warriors",
+  "title": "File:Chichen-Itza-Chac-Mool-2010.jpg",
+  "caption": "The reclining man between the two serpent columns, on top of the temple.",
+  "alt": "A reclining stone figure between two tall columns with serpent heads at their feet"
+ },
+ {
+  "id": "tower",
+  "place": "chichen-itza",
+  "stop": "caracol",
+  "title": "File:El Caracol observatory Chichen Itza 03 2011 1491.jpg",
+  "caption": "The Caracol in 2011, with its broken dome.",
+  "alt": "A round stone tower with a broken domed top, on a wide stepped platform"
  }
 ]
