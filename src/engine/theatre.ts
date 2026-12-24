@@ -17,7 +17,7 @@ export interface Stage {
 }
 export class Theatre {
   readonly renderer: THREE.WebGLRenderer; readonly quality: Quality;
-  stage: Stage | null = null; frames = 0;
+  stage: Stage | null = null; frames = 0; private stale = true;
   private composer: EffectComposer | null = null; private bloom: UnrealBloomPass | null = null; private pass: RenderPass | null = null;
   private last = 0; private t = 0; private slow = 0; private scale = 1; private exposure = 1;
   constructor(readonly canvas: HTMLCanvasElement) {
@@ -39,11 +39,14 @@ export class Theatre {
   resize(): void {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return;
     const dpr = this.quality.dpr * this.scale;
-    this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false); this.composer?.setPixelRatio(dpr); this.composer?.setSize(w, h); this.stage?.resize(w, h);
+    this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false); this.composer?.setPixelRatio(dpr); this.composer?.setSize(w, h); this.stage?.resize(w, h); this.stale = true;
   }
   private frame(now: number): void {
     const real = (now - this.last) / 1000, dt = Math.min(0.1, real || 0.016); this.last = now;
     const s = this.stage; if (!s || document.hidden) return;
+    // While a photograph covers the scene, leave the last picture up. A resize wipes it, so then draw once more.
+    if (this.frames && !this.stale && document.querySelector('dialog[open]')) return;
+    this.stale = false;
     this.t += dt; if (!this.quality.calm) AIR.uTime.value = this.t;
     // Too slow for two seconds: draw fewer pixels. It never goes back up, so it cannot flicker. Before drawing, because a resize wipes the canvas.
     if (this.frames > 30) { this.slow = real > 1 / 26 ? this.slow + real : Math.max(0, this.slow - real); if (this.slow > 2 && this.scale > 0.55) { this.scale *= 0.8; this.slow = 0; this.resize(); } }

@@ -59,7 +59,7 @@ const place: Place = {
       claims: ['pull', 'merlin'],
     },
     {
-      id: 'midsummer', title: 'The longest day', eye: [-2.14, 1.65, 1.34], look: [60, 3.4, -49], when: { hour: 3.965, day: 91 },
+      id: 'midsummer', title: 'The longest day', stay: true, eye: [-2.14, 1.65, 1.34], look: [60, 3.4, -49], when: { hour: 3.965, day: 91 },
       text: [
         'Stand in the middle and look out along the Avenue. On the longest day the Sun comes up beside the Heel Stone, that rough giant outside the ring.',
         'Under the Avenue, diggers found ridges and gullies left by the Ice Age, running along almost the same line. The land itself may have pointed at the Sun, thousands of years before anybody marked it.',

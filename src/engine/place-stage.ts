@@ -41,7 +41,7 @@ export class PlaceStage implements Stage {
   go(stop: Stop, instant = false): void {
     this.stop = stop.id; const eye = this.spot(stop.eye), look = this.spot(stop.look);
     // On a tall screen, step back so the same things fit.
-    if (this.camera.aspect < 1) eye.sub(look).multiplyScalar(1.25).add(look);
+    if (this.camera.aspect < 1 && !stop.stay) eye.sub(look).multiplyScalar(1.25).add(look);
     if (instant) this.rig.jump(eye, look); else this.rig.fly(eye, look);
     const to = { ...this.place.when, ...stop.when };
     if (instant || this.quality.calm) this.setMoment(to); else this.fade = { from: { ...this.moment }, to, t: 0 };

@@ -32,6 +32,8 @@ export interface Stop {
   eye: V3;
   look: V3;
   when?: Partial<When>;
+  /** Stand exactly here on a tall screen too, where the camera would otherwise step back. For spots with stones close behind. */
+  stay?: boolean;
   /** Ids of claims shown at this stop. */
   claims?: string[];
 }
