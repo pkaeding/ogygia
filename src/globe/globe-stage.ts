@@ -123,6 +123,6 @@ export class GlobeStage implements Stage {
     this.onFrame(this.lights.map((light) => { const p = toVec(light); v.set(...p); const front = v.dot(eye) > 1.02; v.project(this.camera); return { light, x: (v.x * 0.5 + 0.5) * this.w, y: (0.5 - v.y * 0.5) * this.h, front, lit: this.lit(light) }; }));
   }
   exposure(): number { return 1.15; }
-  resize(w: number, h: number): void { this.w = w; this.h = h; this.camera.aspect = w / h; if (this.shift && w > h) this.camera.setViewOffset(w, h, w * this.shift, 0, w, h); else if (this.shift) this.camera.setViewOffset(w, h, 0, h * 0.2, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); }
+  resize(w: number, h: number): void { this.w = w; this.h = h; this.camera.aspect = w / h; if (this.shift && w > h) this.camera.setViewOffset(w, h, w * this.shift, 0, w, h); else if (this.shift) this.camera.setViewOffset(w, h, 0, h * 0.2, w, h); else if (h > w) this.camera.setViewOffset(w, h, 0, h * 0.09, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); }
   dispose(): void { this.off.abort(); this.scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose(); }); for (const k of ['uDay', 'uRelief', 'uShelf', 'uIceMap'] as const) this.u[k].value?.dispose(); }
 }
