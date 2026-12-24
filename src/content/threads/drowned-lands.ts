@@ -21,7 +21,7 @@ const thread: Thread = {
   hook: 'Plato said that a great land sank beneath the ocean about 9600 BC. At about that time, great lands really were sinking beneath the ocean. As far as we can tell, he had no way to know.',
   intro: [
     'Turn the clock on the globe back to 19,000 BC and look at the coasts. The sea is 134 metres lower. Britain is a hill in Europe. Java, Sumatra and Borneo are one land. You can walk from Siberia to Alaska.',
-    'Then the ice melts. An area about the size of South America or more goes under, most of it flat, warm, coastal country: just where people like to live. We have hardly looked at it.',
+    'Then the ice melts. An area about the size of South America goes under, most of it flat, warm, coastal country: just where people like to live. We have hardly looked at it.',
     'Now read Plato again. His island was "larger than Libya and Asia put together". It vanished "in a single day and night of misfortune", 9,000 years before his hero Solon. When Solon lived, that meant about 9600 BC.',
   ],
   ties: [

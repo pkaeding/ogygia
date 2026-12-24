@@ -7,12 +7,12 @@ const manu = { title: 'Satapatha Brahmana: the flood and the fish', by: 'Transla
 const nunn = { title: 'Aboriginal memories of inundation of the Australian coast dating from more than 7000 years ago', by: 'Patrick Nunn and Nicholas Reid', url: 'https://rune.une.edu.au/web/handle/1959.11/22097', year: 2016 };
 const sciNews = { title: 'Handed-down tales tell of ancient sea level rise', by: 'Science News', url: 'https://www.sciencenews.org/article/handed-down-tales-tell-ancient-sea-level-rise' };
 const wu = { title: 'China’s legendary flood may have been real', by: 'National Geographic, on Wu Qinglong and others', url: 'https://nationalgeographic.com/science/article/china-yellow-river-great-flood-xia-dynasty-yu', year: 2016 };
-const wuNo = { title: 'Comment on the outburst flood paper', by: 'Science', url: 'https://ui.adsabs.harvard.edu/abs/2017Sci...355Q1382W', year: 2017 };
+const wuNo = { title: 'Comment on “Outburst flood at 1920 BCE supports historicity of China’s Great Flood and the Xia dynasty”', by: 'Science', url: 'https://ui.adsabs.harvard.edu/abs/2017Sci...355Q1382W', year: 2017 };
 const beckwith = { title: 'Hawaiian Mythology: Era of Overturning', by: 'Martha Beckwith', url: 'https://sacred-texts.com/pac/hm/hm24.htm', year: 1940 };
 const witzel = { title: 'Comparative mythology papers', by: 'Michael Witzel, Harvard', url: 'https://sites.harvard.edu/witzel/files/2022/05/Comp_Myth.pdf' };
 const witzelNo = { title: 'Review of The Origins of the World’s Mythologies', by: 'Journal of Folklore Research Reviews', url: 'https://scholarworks.iu.edu/journals/index.php/jfrr/article/view/38998' };
 const whoi = { title: 'Noah’s Not-so-big Flood', by: 'Woods Hole Oceanographic Institution', url: 'https://www.whoi.edu/oceanus/feature/noahs-not-so-big-flood' };
-const pulse = { title: 'Meltwater pulse 1A: about 18 metres of sea rise in some 500 years', by: 'PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8016857', year: 2021 };
+const pulse = { title: 'A reconciled solution of Meltwater Pulse 1A sources using sea-level fingerprinting', by: 'Yucheng Lin and others, Nature Communications', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8016857', year: 2021 };
 const hancock = { title: 'Magicians of the Gods', by: 'Graham Hancock', url: 'https://us.macmillan.com/books/9781466846067', year: 2015 };
 
 const thread: Thread = {
