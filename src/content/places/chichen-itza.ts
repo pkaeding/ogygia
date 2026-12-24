@@ -41,7 +41,7 @@ const place: Place = {
   when: { hour: 16.4, day: 0, year: 1000 },
   stops: [
     {
-      id: 'serpent', title: 'The serpent of light', eye: [-3.1, 1.9, -50.5], look: [3, 8.2, -23.5], when: { hour: 17.2, day: 0 },
+      id: 'serpent', title: 'The serpent of light', eye: [-12.9, 1.9, -58.5], look: [9.2, 8.5, -29.7], when: { hour: 17.4, day: 0 },
       text: [
         'Look along the side of the stair. The Sun is low behind your shoulder, and the corner of the pyramid throws its steps across the stone. What is left in the light is a snake, and it runs down to a stone head with its jaws open.',
         'This is not a picture we painted on. It is the real shape, the real bearing and the real Sun. Slide the minute, and watch seven triangles split, shrink and climb away.',
@@ -59,7 +59,7 @@ const place: Place = {
       claims: ['size', 'steps', 'built', 'colour', 'doomsday'],
     },
     {
-      id: 'clap', title: 'The pyramid that answers', eye: [16.9, 2.1, -53.5], look: [9.3, 8, -24.3], when: { hour: 9.5 },
+      id: 'clap', title: 'The pyramid that answers', eye: [26.2, 2.4, -48.8], look: [4.8, 8, -28.1], when: { hour: 9.5 },
       text: [
         'Stand at the foot of the stair and clap once. The pyramid chirps back.',
         'Each step returns a small copy of your clap, a moment after the step below it. Low down, the copies come quickly. High up, they come more slowly. Your ear joins them into one falling note, very like the call of the quetzal, the bird whose green tail feathers were worn by lords and gods.',
@@ -77,7 +77,7 @@ const place: Place = {
       claims: ['second', 'third', 'water', 'navel'],
     },
     {
-      id: 'throne', title: 'The red jaguar', eye: [0.55, 1.12, 1.05], look: [0, 0.5, -0.5], when: { hour: 12 },
+      id: 'throne', title: 'The red jaguar', eye: [0.72, 1.05, 1.35], look: [-0.24, 0.36, -0.4], when: { hour: 12 },
       text: [
         'This is what the tunnellers found in the buried temple: a jaguar the red of fresh blood, with spots and eyes of green stone. It had been shut in the dark for perhaps a thousand years.',
         'On its back lay a disc of turquoise mosaic. The back is flat. It is a seat.',
@@ -86,7 +86,7 @@ const place: Place = {
       claims: ['jaguar', 'seat'],
     },
     {
-      id: 'court', title: 'The court that keeps talking', eye: [-160.6, 1.9, -155.8], look: [-129, 4.6, -194.3], when: { hour: 10 },
+      id: 'court', title: 'The court that keeps talking', eye: [-141.1, 1.9, -171.8], look: [-125.6, 4.6, -184.9], when: { hour: 10 },
       text: [
         'The Great Ball Court is 168 metres long, longer than a football pitch and far larger than any other the Maya built. The players struck a heavy rubber ball, most likely with the hip. High on each wall is a stone ring with two snakes wound about it.',
         'Clap here and the walls will not let it go. The sound crosses, comes back, crosses again, for two and a half seconds. And people in the temple at one end have talked quietly with people at the other, 140 metres off.',
@@ -95,7 +95,7 @@ const place: Place = {
       claims: ['flutter', 'whisper'],
     },
     {
-      id: 'cenote', title: 'The well', eye: [66, 6.5, -484], look: [98, -12, -541], when: { hour: 12.6 },
+      id: 'cenote', title: 'The well', eye: [60.0, 14, -503.0], look: [96.0, -13, -541.0], when: { hour: 12.6 },
       text: [
         'There are no rivers here. Rain sinks straight through the limestone, and the only water is below, where the roof of a cave has fallen in. The Maya word gave us ours: cenote.',
         'A white road runs from the pyramid to this one. Into it went gold, jade, incense, rubber, and people.',
@@ -104,7 +104,7 @@ const place: Place = {
       claims: ['offerings', 'boys', 'boys-why', 'kin'],
     },
     {
-      id: 'warriors', title: 'The twin, 1,100 kilometres away', eye: [144, 13.9, -40], look: [139, 12.9, -35], when: { hour: 9 },
+      id: 'warriors', title: 'The twin, 1,100 kilometres away', eye: [134.1, 13.9, -42.2], look: [140.7, 13, -34.1], when: { hour: 9 },
       text: [
         'A stone man lies back on his elbows with a dish on his belly, waiting. Behind him two feathered serpents hold up a door that has gone.',
         'Now the odd part. At Tula, far away in the highlands of central Mexico, there is a smaller temple with the same halls of pillars, the same warriors, and the same reclining men. One of these cities was looking hard at the other.',
@@ -113,7 +113,7 @@ const place: Place = {
       claims: ['tula', 'tula-first', 'kukulcan', 'teacher', 'atlantis'],
     },
     {
-      id: 'caracol', title: 'The tower and the evening star', eye: [-173.7, 17, 434.1], look: [-210.6, 14, 392.3], when: { hour: 18.6, day: 40, year: 1000 },
+      id: 'caracol', title: 'The tower and the evening star', eye: [-178.9, 14, 422.4], look: [-218.2, 14, 407.0], when: { hour: 18.6, day: 40, year: 1000 },
       text: [
         'The Maya wrote about Venus with more care than anyone else we know of before the telescope. In one of their few surviving books, five of its cycles of 584 days are laid against eight years.',
         'This round tower, the Caracol, is turned away from everything round it. Its stair looks out to the north-west. The orange line is where it points.',

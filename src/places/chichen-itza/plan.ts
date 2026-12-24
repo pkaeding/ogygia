@@ -15,7 +15,7 @@ export const into = (f: Frame, x: number, z: number): { x: number; z: number } =
 export const CLEAR: readonly (readonly [number, number])[][] = [
   [[-205, -112], [-168, -262], [-96, -282], [-84, -178], [-40, -122], [4, -152], [44, -148], [62, -106], [120, -100], [186, -84], [196, 20], [150, 46], [96, 62], [30, 74], [-42, 64], [-96, 28], [-150, -22]],
   [[-300, 300], [-236, 262], [-206, 196], [-150, 170], [-128, 214], [-168, 272], [-150, 344], [-140, 440], [-190, 470], [-300, 470]],
-  [[52, -520], [66, -470], [104, -462], [130, -500], [140, -540], [130, -575], [90, -580], [52, -560]],
+  [[56, -524], [62, -470], [96, -462], [118, -492], [100, -503], [74, -512]],
 ];
 export const within = (p: readonly (readonly [number, number])[], x: number, z: number): boolean => { let on = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i]!, [c, d] = p[j]!; if (b > z !== d > z && x < ((c - a) * (z - b)) / (d - b) + a) on = !on; } return on; };
 /** The white road from the plaza to the Sacred Cenote. */

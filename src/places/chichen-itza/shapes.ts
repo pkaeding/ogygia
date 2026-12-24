@@ -15,15 +15,16 @@ const outline = (a: number): [number, number][] => { const q = cornerAt(a), o: [
 function stack(f: Faces, t: readonly { y0: number; y1: number; a0: number; a1: number }[], gap: number, wall: string, panel: string, panels = true): void {
   t.forEach((s, i) => {
     const p = outline(s.a0), q = outline(s.a1), n = p.length, next = t[i + 1] ? outline(t[i + 1]!.a0) : null, shade = 0.95 + (i % 3) * 0.03;
-    for (let k = 0; k < n; k++) { const j = (k + 1) % n; f.quad([p[j]![0], s.y0, p[j]![1]], [p[k]![0], s.y0, p[k]![1]], [q[k]![0], s.y1, q[k]![1]], [q[j]![0], s.y1, q[j]![1]], wall, shade);
+    for (let k = 0; k < n; k++) { const j = (k + 1) % n; const yb = s.y0 + (s.y1 - s.y0) * 0.86, B = (u: number, v: number) => u + (v - u) * 0.86, lo = [B(p[j]![0], q[j]![0]), yb, B(p[j]![1], q[j]![1])] as P3, hi = [B(p[k]![0], q[k]![0]), yb, B(p[k]![1], q[k]![1])] as P3; f.quad([p[j]![0], s.y0, p[j]![1]], [p[k]![0], s.y0, p[k]![1]], hi, lo, wall, shade * 0.9).quad(lo, hi, [q[k]![0], s.y1, q[k]![1]], [q[j]![0], s.y1, q[j]![1]], wall === RED ? CREAM : wall, 1.16);
       if (next) f.quad([q[j]![0], s.y1, q[j]![1]], [q[k]![0], s.y1, q[k]![1]], [next[k]![0], s.y1, next[k]![1]], [next[j]![0], s.y1, next[j]![1]], CREAM, 1.02); else f.quad([q[j]![0], s.y1, q[j]![1]], [q[k]![0], s.y1, q[k]![1]], [0, s.y1, 0], [0, s.y1, 0.001], CREAM, 1.02); }
     if (!panels) return;
+    // The ends of the panels are left open: at sunset they would catch the light and spoil the serpent.
     // 26 raised panels to each half of a side, 52 in all: three to a terrace, two on the last.
-    const H = s.y1 - s.y0, m = i === t.length - 1 ? 2 : 3, from = gap + 0.55, to = s.a0 - 1.9, w = (to - from) / m, lo = 0.36 * H, hi = 0.86 * H, out = 0.13, at = (y: number) => s.a0 - ((s.a0 - s.a1) * y) / H;
+    const H = s.y1 - s.y0, m = i === t.length - 1 ? 2 : 3, from = gap + 0.55, to = s.a0 - 1.9, w = (to - from) / m, lo = 0.36 * H, hi = 0.86 * H, out = 0.07, at = (y: number) => s.a0 - ((s.a0 - s.a1) * y) / H;
     for (let side = 0; side < 4; side++) for (const g of [-1, 1]) for (let k = 0; k < m; k++) {
       const a = from + k * w + 0.22, b = from + (k + 1) * w - 0.22; if (b - a < 0.4) continue; const l = g > 0 ? a : -b, r = g > 0 ? b : -a;
       const P = (u: number, y: number, o: number): P3 => { const d = at(y) + o; return side === 0 ? [u, s.y0 + y, d] : side === 1 ? [d, s.y0 + y, -u] : side === 2 ? [-u, s.y0 + y, -d] : [-d, s.y0 + y, u]; };
-      f.quad(P(l, lo, out), P(r, lo, out), P(r, hi, out), P(l, hi, out), panel, 1.06).quad(P(l, hi, out), P(r, hi, out), P(r, hi, 0), P(l, hi, 0), CREAM, 1.1).quad(P(l, lo, 0), P(l, lo, out), P(l, hi, out), P(l, hi, 0), panel, 0.95).quad(P(r, lo, out), P(r, lo, 0), P(r, hi, 0), P(r, hi, out), panel, 0.95).quad(P(l, lo, 0), P(r, lo, 0), P(r, lo, out), P(l, lo, out), DARK, 0.6);
+      f.quad(P(l, lo, out), P(r, lo, out), P(r, hi, out), P(l, hi, out), panel, 1.06).quad(P(l, hi, out), P(r, hi, out), P(r, hi, 0), P(l, hi, 0), CREAM, 1.1).quad(P(l, lo, 0), P(r, lo, 0), P(r, lo, out), P(l, lo, out), DARK, 0.6);
     }
   });
 }
@@ -119,26 +120,29 @@ export function chacmool(step: number): THREE.BufferGeometry {
   };
   return sculpt(f, [-0.85, -0.04, -0.4], [0.86, 1.26, 0.4], step, (_, y) => (y > 1.1 ? BLUE : y < 0.13 ? RED : '#b98a5c'));
 }
-/** The jaguar that is a seat: flat back, long head turned to the front (+z), teeth showing. About 0.85 long, 0.66 high. */
+/** The jaguar that is a seat: flat back, long flat head held forward (+z), jaws open on its fangs. About 1.05 long, 0.66 high. */
 export function jaguar(step: number): THREE.BufferGeometry {
   const f: Field = (x0, y, z) => {
-    const x = Math.abs(x0), p = [x, y, z] as const; let d = box(x0, y - 0.38, z + 0.05, 0.17, 0.115, 0.34, 0.07); d = blend(d, ball(x0, y - 0.35, z + 0.02, 0.18, 0.13, 0.32), 0.05);
-    for (const q of [0.2, -0.3]) { d = blend(d, rod(p, [0.12, 0.36, q], [0.13, 0.08, q + 0.01], 0.075, 0.05), 0.04); d = blend(d, box(x - 0.13, y - 0.035, z - q - 0.05, 0.055, 0.035, 0.1, 0.025), 0.03); }
-    d = blend(d, rod(p, [0, 0.42, 0.26], [0, 0.54, 0.4], 0.12, 0.115), 0.05); d = blend(d, ball(x0, y - 0.56, z - 0.44, 0.135, 0.12, 0.145), 0.04); d = blend(d, box(x0, y - 0.525, z - 0.58, 0.075, 0.06, 0.09, 0.04), 0.04); d = Math.min(d, box(x0, y - 0.435, z - 0.53, 0.066, 0.024, 0.09, 0.02));
-    d = Math.min(d, ball(x - 0.1, y - 0.68, z - 0.38, 0.045, 0.055, 0.025)); d = blend(d, ball(x0, y - 0.565, z - 0.67, 0.035, 0.024, 0.02), 0.01); for (const q of [0.018, 0.052]) d = Math.min(d, rod(p, [q, 0.475, 0.655], [q, 0.445, 0.655], 0.014, 0.008)); d = Math.min(d, ball(x - 0.068, y - 0.6, z - 0.55, 0.03, 0.03, 0.026));
-    return blend(d, rod(p, [0, 0.36, -0.36], [0.0, 0.12, -0.43], 0.035, 0.03), 0.03);
+    const x = Math.abs(x0), p = [x, y, z] as const; let d = box(x0, y - 0.385, z + 0.05, 0.165, 0.1, 0.4, 0.055); d = blend(d, ball(x, y - 0.34, z - 0.22, 0.185, 0.14, 0.17), 0.06); d = blend(d, ball(x, y - 0.35, z + 0.33, 0.185, 0.13, 0.16), 0.06);
+    // Haunch and shoulder, short thick legs, broad paws with toes.
+    for (const q of [0.25, -0.34]) { d = blend(d, rod(p, [0.125, 0.33, q], [0.135, 0.07, q + 0.02], 0.072, 0.055), 0.04); d = blend(d, box(x - 0.135, y - 0.035, z - q - 0.07, 0.062, 0.036, 0.1, 0.028), 0.02); for (const t of [-0.032, 0, 0.032]) d = blend(d, ball(x - 0.135 - t, y - 0.03, z - q - 0.17, 0.019, 0.028, 0.03), 0.008); }
+    d = blend(d, rod(p, [0, 0.42, 0.28], [0, 0.5, 0.42], 0.125, 0.11), 0.05); d = blend(d, box(x0, y - 0.555, z - 0.48, 0.118, 0.066, 0.115, 0.05), 0.04); d = blend(d, box(x0, y - 0.55 + (z - 0.6) * 0.18, z - 0.63, 0.084, 0.046, 0.1, 0.034), 0.025); d = blend(d, ball(x - 0.045, y - 0.53, z - 0.71, 0.048, 0.034, 0.035), 0.012);
+    d = blend(d, box(x0, y - 0.415 + (z - 0.6) * 0.12, z - 0.58, 0.072, 0.022, 0.125, 0.02), 0.02); d = carve(d, box(x0, y - 0.47, z - 0.68, 0.2, 0.021, 0.13, 0.012), 0.012);
+    d = blend(d, ball(x0, y - 0.578, z - 0.735, 0.03, 0.018, 0.018), 0.008); d = blend(d, ball(x - 0.085, y - 0.615, z - 0.52, 0.045, 0.02, 0.05), 0.015); d = carve(d, ball(x - 0.098, y - 0.57, z - 0.56, 0.03, 0.026, 0.04), 0.01);
+    d = Math.min(d, ball(x - 0.1, y - 0.635, z - 0.4, 0.038, 0.048, 0.02)); for (const [q, w] of [[0.055, 0.735], [0.066, 0.66], [0.066, 0.62]] as const) d = Math.min(d, rod(p, [q, 0.51, w], [q, w > 0.7 ? 0.432 : 0.46, w], w > 0.7 ? 0.014 : 0.012, 0.005)); d = Math.min(d, rod(p, [0.04, 0.42, 0.69], [0.04, 0.475, 0.7], 0.011, 0.004));
+    return blend(d, rod(p, [0, 0.4, -0.44], [0.0, 0.1, -0.5], 0.034, 0.028), 0.03);
   };
-  return sculpt(f, [-0.26, -0.03, -0.5], [0.26, 0.78, 0.74], step, (_, y, z) => (y < 0.482 && y > 0.44 && z > 0.6 ? WHITE : '#9c1f14'));
+  return sculpt(f, [-0.26, -0.03, -0.58], [0.26, 0.74, 0.8], step, (x, y, z) => (y < 0.5 && y > 0.432 && z > 0.6 && Math.abs(x) > 0.03 && Math.abs(x) < 0.082 ? WHITE : y < 0.5 && y > 0.43 && z > 0.5 ? '#3a0a08' : '#8d1a12'));
 }
 /** The jaguar's spots: discs set flat on its sides, back and brow; and its eyes. */
 export function spots(r: Rng, skinAt: THREE.BufferGeometry, n: number): THREE.BufferGeometry {
   const p = skinAt.getAttribute('position'), q = skinAt.getAttribute('normal'), v = new THREE.Vector3(), m = new THREE.Vector3(), took: THREE.Vector3[] = [], list: THREE.BufferGeometry[] = [], up = new THREE.Vector3(0, 1, 0);
-  for (let k = 0; k < 9000 && took.length < n; k++) { const i = Math.floor(r() * p.count); v.fromBufferAttribute(p, i); m.fromBufferAttribute(q, i); if (v.y < 0.2 || m.y < -0.25 || v.z > 0.56 || took.some((o) => o.distanceTo(v) < 0.068)) continue; took.push(v.clone()); const s = between(r, 0.016, 0.024); list.push(new THREE.CylinderGeometry(s, s, 0.012, 10).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, m)).translate(v.x, v.y, v.z)); }
-  for (const s of [-1, 1]) list.push(new THREE.SphereGeometry(0.023, 10, 8).translate(s * 0.078, 0.603, 0.565)); return merge(list);
+  for (let k = 0; k < 9000 && took.length < n; k++) { const i = Math.floor(r() * p.count); v.fromBufferAttribute(p, i); m.fromBufferAttribute(q, i); if (v.y < 0.2 || m.y < -0.25 || v.z > 0.4 || (v.y > 0.57 && v.z > 0.34) || (v.y > 0.47 && v.z < 0.2 && Math.hypot(v.x, v.z + 0.04) < 0.17) || took.some((o) => o.distanceTo(v) < 0.078)) continue; took.push(v.clone()); const s = between(r, 0.02, 0.028); list.push(new THREE.CylinderGeometry(s, s, 0.012, 10).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, m)).translate(v.x, v.y, v.z)); }
+  for (const s of [-1, 1]) list.push(new THREE.SphereGeometry(0.027, 14, 10).translate(s * 0.111, 0.576, 0.572)); return merge(list);
 }
 /** One stone ring of the ball court, its hole facing along the wall, with two snakes wound round it. Fixed to a wall behind (-z). */
 export function ring(): THREE.BufferGeometry {
-  const parts = [paint(new THREE.TorusGeometry(0.4, 0.17, 8, 28).scale(1, 1, 1.0), OCHRE)]; for (const s of [0, Math.PI]) { const c = new THREE.CatmullRomCurve3(Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2, b = a * 7 + s; return new THREE.Vector3(Math.cos(a) * (0.4 + 0.17 * Math.cos(b)), Math.sin(a) * (0.4 + 0.17 * Math.cos(b)), 0.17 * Math.sin(b)); }), true); parts.push(paint(new THREE.TubeGeometry(c, 150, 0.035, 5, true), s ? GREEN : BLUE)); }
+  const parts = [paint(new THREE.TorusGeometry(0.45, 0.14, 8, 28).scale(1, 1, 1.0), OCHRE)]; for (const s of [0, Math.PI]) { const c = new THREE.CatmullRomCurve3(Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2, b = a * 7 + s; return new THREE.Vector3(Math.cos(a) * (0.45 + 0.14 * Math.cos(b)), Math.sin(a) * (0.45 + 0.14 * Math.cos(b)), 0.14 * Math.sin(b)); }), true); parts.push(paint(new THREE.TubeGeometry(c, 150, 0.035, 5, true), s ? GREEN : BLUE)); }
   const f = new Faces(); f.box(-0.78, -0.18, 0, 0.6, 0.36, 0.26, OCHRE); parts.push(f.build()); return merge(parts);
 }
 /** The round tower, from the floor of its lower platform: a round foot, a drum with four doors, and the broken turret with its windows. */
