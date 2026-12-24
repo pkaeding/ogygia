@@ -1,3 +1,5 @@
+/** Whether the visitor has turned sound on. A scene with a noise of its own asks here first. */
+export const SOUND = { on: false };
 /** Wind and slow surf, made from filtered noise. Silent until asked for. */
 export class Sound {
   private ctx: AudioContext | null = null; private out: GainNode | null = null; private wind: GainNode | null = null; private sea: GainNode | null = null; private on = false; private levels: [number, number] = [0.8, 0.2];
@@ -12,6 +14,6 @@ export class Sound {
     };
     this.wind = voice('bandpass', 420, 1.1, 0.07, 420); this.sea = voice('lowpass', 520, 0.3, 0.11, 500);
   }
-  toggle(): boolean { this.on = !this.on; if (this.on && !this.ctx) this.build(); if (this.on) void this.ctx!.resume(); this.out?.gain.setTargetAtTime(this.on ? 0.5 : 0, this.ctx!.currentTime, 0.6); this.mood(...this.levels); return this.on; }
+  toggle(): boolean { this.on = SOUND.on = !this.on; if (this.on && !this.ctx) this.build(); if (this.on) void this.ctx!.resume(); this.out?.gain.setTargetAtTime(this.on ? 0.5 : 0, this.ctx!.currentTime, 0.6); this.mood(...this.levels); return this.on; }
   mood(sea: number, wind: number): void { this.levels = [sea, wind]; if (!this.ctx) return; this.sea!.gain.setTargetAtTime(sea * 0.7, this.ctx.currentTime, 1.5); this.wind!.gain.setTargetAtTime(wind * 1.2, this.ctx.currentTime, 1.5); }
 }
