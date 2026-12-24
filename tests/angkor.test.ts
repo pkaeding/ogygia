@@ -10,10 +10,10 @@ describe('the ages of the world', () => {
   it('stand as one, two, three, four', () => { const a = AGES[3].hat / 4; AGES.forEach((x, i) => expect(Math.abs(x.hat / a - i - 1)).toBeLessThan(0.02)); });
 });
 describe('the equinox Sun and the tower', () => {
-  it('the tip stands about 7 degrees up from the gate', () => expect(tipHeight(526)).toBeCloseTo(6.86, 1));
-  it('falls about two days after the equinox from the gate', () => { const d = dayOnTip(526, 2026); expect(d).toBeGreaterThan(1); expect(d).toBeLessThan(3); expect(Math.abs(sunAtTip(d, 2026, 526).side)).toBeLessThan(0.01); });
-  it('hardly changes in nine centuries', () => expect(Math.abs(dayOnTip(526, 1150) - dayOnTip(526, 2026))).toBeLessThan(0.1));
-  it('the Sun moves most of its own width in a day', () => { const s = Math.abs(sunAtTip(3, 2026, 526).side - sunAtTip(2, 2026, 526).side) / 0.53; expect(s).toBeGreaterThan(0.6); expect(s).toBeLessThan(1); });
+  it('the tip stands about 7 degrees up from the gate', () => expect(tipHeight(518)).toBeCloseTo(6.96, 1));
+  it('falls about two days after the equinox from the gate', () => { const d = dayOnTip(518, 2026); expect(d).toBeGreaterThan(1); expect(d).toBeLessThan(3); expect(Math.abs(sunAtTip(d, 2026, 518).side)).toBeLessThan(0.01); });
+  it('hardly changes in nine centuries', () => expect(Math.abs(dayOnTip(518, 1150) - dayOnTip(518, 2026))).toBeLessThan(0.1));
+  it('the Sun moves most of its own width in a day', () => { const s = Math.abs(sunAtTip(3, 2026, 518).side - sunAtTip(2, 2026, 518).side) / 0.53; expect(s).toBeGreaterThan(0.6); expect(s).toBeLessThan(1); });
 });
 it('Bakheng has 108 towers round one', () => { const t = bakhengTowers(), n = (r: string) => t.filter((x) => x.ring === r).length; expect([n('foot'), n('steps'), n('top'), n('middle')]).toEqual([44, 60, 4, 1]); expect(new Set(t.map((x) => `${x.x.toFixed(2)},${x.z.toFixed(2)}`)).size).toBe(109); });
 it('puts temples where they are', () => { for (const t of TEMPLES) expect(Math.hypot(...onGround(t)) / 1000).toBeCloseTo(distanceKm(t, TEMPLES[0]!), 1); });

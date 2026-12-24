@@ -5,7 +5,7 @@ const wheeler = { title: 'Temple occupation and the tempo of collapse at Angkor 
 const canals = { title: 'Mystery of Angkor Wat Temple’s huge stones solved', by: 'NBC News, on Etsuo Uchida and Ichita Shimoda’s survey', url: 'https://www.nbcnews.com/id/wbna49642111', year: 2012 };
 const colours = { title: 'Study on the pigments in the cruciform gallery of Angkor Wat, Cambodia', by: 'ResearchGate', url: 'https://www.researchgate.net/publication/262867940_Study_on_the_pigments_in_the_cruciform_gallery_of_Angkor_Wat_Cambodia' };
 const looked = { title: 'Imagining Angkor: how ancient civilisation looked', by: 'Phnom Penh Post', url: 'https://phnompenhpost.com/lifestyle/imagining-angkor-how-ancient-civilisation-looked' };
-const stencel = { title: 'Astronomy and Cosmology at Angkor Wat', by: 'Robert Stencel, Fred Gifford and Eleanor Morón, Science 193', url: 'https://doi.org/10.1126/science.193.4250.281', year: 1976 };
+const stencel = { title: 'Astronomy and Cosmology at Angkor Wat', by: 'Robert Stencel, Fred Gifford and Eleanor Morón, Science 193', year: 1976 };
 const kak = { title: 'The Solar Numbers in Angkor Wat', by: 'Subhash Kak', url: 'https://arxiv.org/pdf/physics/9811040', year: 1998 };
 const kakTime = { title: 'Time, Space, and Astronomy in Angkor Wat', by: 'Subhash Kak', url: 'https://www.ece.lsu.edu/kak/ang3.pdf', year: 2001 };
 const cubit = { title: 'Bloodshed and bravery by the cubit, for the Gods', by: 'Phnom Penh Post, on Eleanor Mannikka’s measurements', url: 'https://phnompenhpost.com/national/bloodshed-and-bravery-cubit-gods/' };
@@ -51,7 +51,7 @@ const place: Place = {
   when: { hour: 16.6, day: 270, year: 2026 },
   stops: [
     {
-      id: 'mountain', title: 'The mountain in the sea', eye: [-283.6, 1.7, -72], look: [0, 17, -13], when: { hour: 16.7, day: 262 },
+      id: 'mountain', title: 'The mountain in the sea', eye: [-283.6, 1.7, -72], look: [-267.6, 5.76, -68.7], when: { hour: 16.7, day: 262 },
       text: [
         'Five towers, shaped like lotus buds: the five peaks of Mount Meru, where the gods live. Round them, a moat for the ocean. You are looking at a model of the universe, and it is 1.5 kilometres wide.',
         'It was made in the 1100s, for the king Suryavarman II and the god Vishnu. There is no mortar in it. The stone came by water, in millions of blocks.',
@@ -60,7 +60,7 @@ const place: Place = {
       claims: ['built', 'meru', 'canal', 'paint'],
     },
     {
-      id: 'equinox', title: 'The Sun on the tip', eye: [-526, 3.2, -6.9], look: [0, 33, 0], when: { hour: 6.62, day: 2 },
+      id: 'equinox', title: 'The Sun on the tip', eye: [-518, 3.2, -6.8], look: [-482, 5.27, -6.3], when: { hour: 6.62, day: 2 },
       text: [
         'You are at the western gate, soon after sunrise, a day or two past the spring equinox. Walk your eye along the serpent rails to the middle tower.',
         'The Sun has just come up behind it and is standing on the very tip. It does this twice a year, and only for someone standing about here.',
@@ -105,9 +105,9 @@ const place: Place = {
       claims: ['towers', 'precession108', 'calendar'],
     },
     {
-      id: 'dragon', title: 'A dragon on the ground', eye: [2350, 9300, 1900], look: [2350, 0, -2900], when: { hour: 17.8, day: 262 },
+      id: 'dragon', title: 'A dragon on the ground', eye: [2300, 10700, 2300], look: [2300, 0, -2900], when: { hour: 10, day: 285 },
       text: [
-        'From nine kilometres up, the gold rings are sixteen of the great temples, over three centuries of building. In Heaven’s Mirror, Graham Hancock and John Grigsby drew a line through them and saw Draco, the dragon that coils round the pole, as it stood in 10,500 BC.',
+        'From far up, the gold rings are sixteen of the great temples, over three centuries of building. In Heaven’s Mirror, Graham Hancock and John Grigsby drew a line through them and saw Draco, the dragon that coils round the pole, as it stood in 10,500 BC.',
         'Here is their dragon in blue, laid down as kindly as arithmetic can. The red lines show how far each star is from its temple.',
         'Then try the Scorpion. Then try stars nobody ever gave a name to.',
       ],
@@ -150,7 +150,7 @@ const place: Place = {
       claims: ['grid', 'spirals', 'sprawl', 'population'],
     },
     {
-      id: 'water', title: 'The city that ran on water', eye: [-788, 2.3, 88], look: [-300, 24, 22], when: { hour: 17.35, day: 262 },
+      id: 'water', title: 'The city that ran on water', eye: [-787, 3.2, 27], look: [-757, 9.5, 24], when: { hour: 17.35, day: 262 },
       text: [
         'A thousand square kilometres of canals, banks and basins, some of them kilometres long, caught the monsoon and saved it for the dry months. It worked for five centuries.',
         'Tree rings in Vietnam remember what came next. Thirty years of drought in the middle of the 1300s. Then floods. Then drought again, worse, in the early 1400s.',

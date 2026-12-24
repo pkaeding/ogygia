@@ -38,8 +38,8 @@ function leaves(colour: THREE.ColorRepresentation = '#6f8f3e', sway = 0): THREE.
   m.onBeforeCompile = (s, r) => { before.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); }; const key = m.customProgramCacheKey(); m.customProgramCacheKey = () => `${key}leaf`; return m;
 }
 /** Forest as crowns only, in squares so that those out of view cost nothing. */
-export function canopy(at: readonly Spot[], cell = 900): THREE.Group {
-  const g = new THREE.Group(), r = rng('canopy'), shapes = [crown(r), crown(r), crown(r)], m = sweeping(leaves('#64853a')), bins = new Map<string, Spot[]>();
+export function canopy(at: readonly Spot[], cards = 14, cell = 900): THREE.Group {
+  const g = new THREE.Group(), r = rng('canopy'), card = cards < 12 ? 6.4 : 5.4, shapes = [crown(r, cards, card), crown(r, cards, card), crown(r, cards, card)], m = sweeping(leaves('#64853a')), bins = new Map<string, Spot[]>();
   for (const s of at) { const k = `${Math.floor(s.x / cell)},${Math.floor(s.z / cell)}`; bins.set(k, [...(bins.get(k) ?? []), s]); }
   let i = 0; for (const list of bins.values()) { const x = many(shapes[i++ % 3]!, m, list, { shade: 0.34, shadow: false, seed: i }); g.add(x); } return g;
 }

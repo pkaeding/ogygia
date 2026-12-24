@@ -4,14 +4,13 @@ import { between, rng } from '../../core/rng';
 import { decodeStars, type Figures, type Stars } from '../../core/stars';
 import { yearText } from '../../core/time';
 import { DEG, smooth } from '../../core/vec';
-import { house, thatch, type HouseSpec } from '../../engine/build';
 import { dress } from '../../engine/dress';
 import type { Build, Toy } from '../../engine/kit';
 import { grass, many, people, spots, trees, type Spot } from '../../engine/scatter';
 import { block, merge, put, solid } from '../../engine/stones';
 import { beast, churning, faceTower, painted } from './carving';
 import { canopy, giants, head, strangler, SWEEP } from './forest';
-import { bay, box, COAT, crossing, hall, join, khmer, place, stairs, tower } from './khmer';
+import { bay, box, COAT, crossing, hall, join, khmer, place, run, stairs, tower } from './khmer';
 import { bared, plots, pondCount } from './lidar';
 import { mirrorWater, sheets } from './mirror';
 import { base, crowd, FLOOR, into, ISLE, MOAT, out, PONDS, stuff, WALL, wat } from './wat';
@@ -39,7 +38,7 @@ export const build: Build = async (kit) => {
       for (const p of PONDS) h -= 3.2 * smooth(-1, 5, Math.min(p.w / 2 - Math.abs(u - p.u), p.d / 2 - Math.abs(v - p.v))); return h;
     },
     paint: { size: 1720, px: 2048, draw: (c, m, k) => { c.save(); const [ox, oz] = m(0, 0); c.translate(ox, oz); c.rotate(AXIS * DEG); c.scale(k, k); c.lineCap = 'round';
-      c.fillStyle = 'rgba(152,128,92,.62)'; c.fillRect(-160, -122, 278, 244); c.fillStyle = 'rgba(158,132,94,.8)'; c.fillRect(-1100, -7, 330, 14); c.fillRect(MOAT.u0 - 22, -640, 12, 1270); c.fillRect(WALL.u0 - 24, -120, 20, 240); c.fillRect(WALL.u0 + 8, -8, 370, 16); c.fillRect(515, -7, 420, 14); c.strokeStyle = 'rgba(150,122,84,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-540, 9); c.lineTo(-300, 100); c.lineTo(-150, 118); c.moveTo(-540, -9); c.lineTo(-290, -98); c.lineTo(-150, -118); c.stroke(); c.restore(); } },
+      c.fillStyle = 'rgba(122,98,68,.94)'; c.beginPath(); for (const [q, e] of [[MOAT, 1], [ISLE, 0]] as const) c.rect(q.u0 + e, q.v0 + e, q.u1 - q.u0 - 2 * e, q.v1 - q.v0 - 2 * e); c.fill('evenodd'); c.fillStyle = 'rgba(152,128,92,.62)'; c.fillRect(-160, -122, 278, 244); c.fillStyle = 'rgba(158,132,94,.8)'; c.fillRect(-1100, -7, 330, 14); c.fillRect(MOAT.u0 - 22, -640, 12, 1270); c.fillRect(WALL.u0 - 24, -120, 20, 240); c.fillRect(WALL.u0 + 8, -8, 370, 16); c.fillRect(515, -7, 420, 14); c.strokeStyle = 'rgba(150,122,84,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-540, 9); c.lineTo(-300, 100); c.lineTo(-150, 118); c.moveTo(-540, -9); c.lineTo(-290, -98); c.lineTo(-150, -118); c.stroke(); c.restore(); } },
   });
   kit.haze(9000, 260, G); kit.clouds(0.5); const h = kit.height, m = stuff();
   const at = (u: number, v: number, turn = 0, size = 1): Spot => { const [x, z] = out(u, v); return { x, z, y: h(x, z), turn, size }; };
@@ -56,22 +55,22 @@ export const build: Build = async (kit) => {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); const q = new THREE.Mesh(g, (kit.ground.group.children[0] as THREE.Mesh).material as THREE.Material); q.receiveShadow = true; kit.scene.add(q); }
 
   // ---- forest: two weaves, fine near by and coarse far off ----
-  const yard: Spot[] = [], wild: Spot[] = [], tr = rng('trees'), sow = (reach: number, from: number, gap: number, size: number) => { for (let x = -reach; x < reach; x += gap) for (let z = -reach; z < reach; z += gap) {
+  const yard: Spot[] = [], wild: Spot[] = [], outer: Spot[] = [], tr = rng('trees'), sow = (reach: number, from: number, gap: number, size: number) => { for (let x = -reach; x < reach; x += gap) for (let z = -reach; z < reach; z += gap) {
     if (Math.max(Math.abs(x), Math.abs(z)) < from) continue; const X = x + tr() * gap, Z = z + tr() * gap, [u, v] = into(X, Z); if (!wooded(X, Z) || tr() < smooth(2100, 3000, Math.hypot(X, Z))) continue; const isle = inside(WALL, u, v); if (inside(MOAT, u, v) > -9 && isle < 5) continue; if (isle >= 5 && ((u > -172 && u < 132 && Math.abs(v) < 130) || (u < -150 && Math.abs(v) < 112))) continue; if (Math.hypot(X - HILL.x, Z - HILL.z) < 118 || Math.hypot(X - TX, Z - TZ) < 60) continue;
-    (isle >= 5 ? yard : wild).push({ x: X, z: Z, y: h(X, Z) - between(tr, 0, 2.5) * size, turn: tr() * 360, size: size * between(tr, 0.75, 1.35) }); } };
-  sow(1500, 0, low ? 20 : quality.tier === 'medium' ? 15 : 12, low ? 1.55 : 1.15); sow(2920, 1500, low ? 50 : 30, low ? 3.1 : 2.1);
-  const yardTrees = canopy(yard), wildTrees = canopy(wild); kit.add(yardTrees, wildTrees);
+    (isle >= 5 ? yard : from ? outer : wild).push({ x: X, z: Z, y: h(X, Z) - between(tr, 0, 2.5) * size, turn: tr() * 360, size: size * between(tr, 0.75, 1.35) }); } };
+  sow(1500, 0, low ? 29 : quality.tier === 'medium' ? 15 : 12, low ? 2 : 1.15); sow(2920, 1500, low ? 60 : 30, low ? 3.5 : 2.1);
+  const yardTrees = canopy(yard), wildTrees = canopy(wild); const rimTrees = canopy(outer, 9, 1500); wildTrees.add(rimTrees); kit.add(yardTrees, wildTrees);
   const edge = spots(low ? 90 : 220, 700, rng('edge'), (x, z) => { const [u, v] = into(x, z), q = inside(WALL, u, v); return q > 6 && u < 140 && u > -540 && Math.abs(v) > 118 && Math.abs(v) < 150 ? h(x, z) - 0.3 : null; }), giant = giants(edge.map((s) => ({ ...s, size: (s.size ?? 1) * 0.95 }))); kit.add(giant);
   const palms = trees([[-282, -98], [-296, -92], [-262, -101], [-228, -96], [-206, -100], [-300, 96], [-270, 101], [-236, 97], [-205, 104], [-400, -52], [-412, -60], [-436, 48], [-470, -44], [-478, -52], [-500, 55], [-388, 62], [-352, -92], [-364, 88], [-824, -60], [-832, 70], [-820, 210], [-830, -180], [-826, 330], [-818, -300]].map(([u, v], i) => ({ ...at(u!, v!, i * 71, 1.1 + (i % 5) * 0.16) })), 'palm', '#56702f'); kit.add(palms);
   const turf = new THREE.Group(); turf.add(grass(spots(quality.amount * 16000, [-330, -108, -190, 20], r, (x, z) => { const [u, v] = into(x, z); return PONDS.some((p) => Math.abs(u - p.u) < p.w / 2 + 2.5 && Math.abs(v - p.v) < p.d / 2 + 2.5) || Math.abs(v) < 9.5 || (Math.abs(u + 335) < 24 && Math.abs(v) > 48) ? null : h(x, z) - 0.03; }), { colour: '#7f9a45', height: 0.3 }), grass(spots(quality.amount * 5000, [-545, -50, -400, 50], r, (x, z) => (Math.abs(into(x, z)[1]) < 9.5 ? null : h(x, z) - 0.03)), { colour: '#8a9a4a', height: 0.32 })); kit.add(turf);
 
   // ---- the town of wood and thatch that stood inside the walls ----
-  const town = new THREE.Group(), spec: HouseSpec = { width: 7.5, depth: 5, height: 2.1, gable: 2.4, stone: 2.4, thick: 0.12, door: 1.4, lean: true }, tr2 = rng('town'), lots = plots().filter((p) => !p.pond && (!low || Math.abs(p.v) < 300)), stilts = merge([house(tr2, { ...spec, style: 'coursed' }).translate(0, 1.7, 0), ...[-3.2, 0, 3.2].flatMap((x) => [-2.1, 2.1].map((z) => box(0.24, 1.8, 0.24, x, 0, z, 0.7)))]), wood = dress(new THREE.MeshStandardMaterial({ color: '#7a5636', roughness: 1, vertexColors: true }), { grain: { contrast: 0.6, size: 0.6, bump: 0.02 } }), straw = dress(new THREE.MeshStandardMaterial({ color: '#a58a55', roughness: 1, vertexColors: true }), { grain: { contrast: 0.7, size: 0.5, bump: 0.05 } });
-  const homes = lots.map((p) => at(p.u + between(tr2, -3, 3), p.v + between(tr2, -3, 3), AXIS + (tr2() < 0.5 ? 0 : 90), between(tr2, 0.85, 1.15))); town.add(many(stilts, wood, homes), many(thatch(tr2, spec).translate(0, 1.7, 0), straw, homes)); const shade = trees(lots.filter((_, i) => i % 3 === 0).map((p) => at(p.u + 9, p.v + 7, p.u * 7, 1.1)), 'round', '#4f6b2c'), palms2 = trees(lots.filter((_, i) => i % 7 === 0).map((p) => at(p.u - 8, p.v + 8, p.u, 1)), 'palm'); town.add(shade, palms2); town.visible = false; kit.add(town);
+  const town = new THREE.Group(), tr2 = rng('town'), lots = plots().filter((p) => !p.pond && (!low || Math.abs(p.v) < 300)), stilts = merge([box(7.2, 2.1, 4.6, 0, 1.7, 0, 1), box(8.2, 0.2, 5.6, 0, 1.55, 0, 0.8), box(1.3, 1.7, 0.1, 0.8, 1.75, 2.3, 0.2), ...[-3.2, 0, 3.2].flatMap((x) => [-2.1, 2.1].map((z) => box(0.24, 1.8, 0.24, x, 0, z, 0.7)))]), wood = dress(new THREE.MeshStandardMaterial({ color: '#7a5636', roughness: 1, vertexColors: true }), { grain: { contrast: 0.6, size: 0.6, bump: 0.02 } }), straw = dress(new THREE.MeshStandardMaterial({ color: '#a58a55', roughness: 1, vertexColors: true }), { grain: { contrast: 0.7, size: 0.5, bump: 0.05 } });
+  const homes = lots.map((p) => at(p.u + between(tr2, -3, 3), p.v + between(tr2, -3, 3), AXIS + (tr2() < 0.5 ? 0 : 90), between(tr2, 0.85, 1.15))); town.add(many(stilts, wood, homes), many(run([[3.5, 3.3], [3.5, 3.55], [1.7, 5.2], [0.25, 6.6], [-0.25, 6.6], [-1.7, 5.2], [-3.5, 3.55], [-3.5, 3.3]], 8.6), straw, homes)); const shade = trees(lots.filter((_, i) => i % 3 === 0).map((p) => at(p.u + 9, p.v + 7, p.u * 7, 1.1)), 'round', '#4f6b2c'), palms2 = trees(lots.filter((_, i) => i % 7 === 0).map((p) => at(p.u - 8, p.v + 8, p.u, 1)), 'palm'); town.add(shade, palms2); town.visible = false; kit.add(town);
 
   // ---- Phnom Bakheng on its hill: 108 towers round one ----
   const read = { value: 'none' }, hillTop = new THREE.Group(), HY = h(HILL.x, HILL.z); hillTop.position.set(HILL.x, HY, HILL.z); { const list: THREE.BufferGeometry[] = [], step = 2.6; for (let i = 0; i < 5; i++) { const k = 38.4 - i * 4.6; list.push(...base(-k, k, -k, k, step, 0.7, i * step)); } for (let q = 0; q < 4; q++) list.push(put(stairs(4.6, step * 5, 19.5, 26), q === 0 ? 0 : q === 1 ? -39.6 : q === 2 ? 0 : 39.6, 0, q === 0 ? 39.6 : q === 2 ? -39.6 : 0, q * 90)); hillTop.add(solid(merge(list), m.wall)); }
-  const turrets = bakhengTowers(), small = tower(1.25, 5.4, 1.9, { tiers: 5 }), ringMesh = {} as Record<Ring, THREE.InstancedMesh>;
+  const turrets = bakhengTowers(), small = tower(1.25, 5.4, 1.9, { tiers: low ? 4 : 5, leaves: !low }), ringMesh = {} as Record<Ring, THREE.InstancedMesh>;
   for (const ring of ['foot', 'steps', 'top', 'middle'] as const) { const t = turrets.filter((q) => q.ring === ring), size = ring === 'middle' ? 2.5 : ring === 'top' ? 1.5 : ring === 'foot' ? 1.35 : 1; const x = many(small, m.gilt, t.map((q) => ({ x: q.x, y: q.tier * 2.6, z: q.z, size })), { shade: 0.1 }); ringMesh[ring] = x; hillTop.add(x); }
   const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb84d' }), turrets.length); (beads.material as THREE.Material).userData.plain = true; hillTop.add(beads); kit.add(hillTop);
   const count = (v: string) => { const o = new THREE.Object3D(); let n = 0; for (const t of turrets) if (v === 'all' ? t.ring !== 'middle' : v === t.ring) { o.position.set(t.x, t.tier * 2.6 + (t.ring === 'top' ? 8.9 : t.ring === 'foot' ? 8.1 : 6.2), t.z); o.updateMatrix(); beads.setMatrixAt(n++, o.matrix); } beads.count = n; beads.instanceMatrix.needsUpdate = true; beads.computeBoundingSphere(); return n; };
@@ -121,8 +120,13 @@ export const build: Build = async (kit) => {
   // ---- the pull ----
   let pulls = 0, seen = 0; kit.tick((dt) => { if (seen === pulls) return; const gap = pulls - seen; seen = quality.calm || Math.abs(gap) < 0.02 ? pulls : seen + gap * Math.min(1, dt * 2.2); milk.pull(Math.sin(seen * Math.PI * 0.5), seen * DEG); });
   // ---- the equinox ----
-  let day = 0, late = 0; const GATE = 526, EYE = 3.2; const dawn = () => { const s = sunAtTip(day, sky.moment.year, GATE, 90 + AXIS, EYE); kit.setMoment({ day, hour: s.hour + late / 60 }); return s; };
+  let day = 0, late = 0; const GATE = 518, EYE = 3.2; const dawn = () => { const s = sunAtTip(day, sky.moment.year, GATE, 90 + AXIS, EYE); kit.setMoment({ day, hour: s.hour + late / 60 }); return s; };
   let level = 0; const flood = () => { wetland.position.y = level; mirror.level = WET + level; };
+
+  // The hill's 109 towers rest unless they are the subject or the visitor has walked their way.
+  kit.tick(() => { const c = kit.rig.camera.position; hillTop.visible = ['bakheng', 'ages', 'lidar'].includes(where) || Math.hypot(c.x - HILL.x, c.z - HILL.z) < 900; for (const q of hillTop.children) if (low) q.castShadow = where === 'bakheng'; });
+  // Shadows on what the eye goes to, though the camera turns about something nearer.
+  const lit: Record<string, [number, number, number]> = { mountain: [-60, 0, 260], equinox: [-300, 0, 300], water: [-555, 0, 260] }; kit.tick(() => { const s = lit[where], p = s && at(s[0], s[1]); if (p && kit.rig.camera.position.distanceTo(kit.rig.focus) < 60) kit.sky.shadowsAt(new THREE.Vector3(p.x, G + 10, p.z), s[2]); });
 
   let where = ''; const toys: Toy[] = [
     { kind: 'choice', id: 'age', label: 'When', stops: ['mountain', 'faces', 'lidar'], value: age, options: [{ id: 'now', label: 'Today' }, { id: 'then', label: 'The 1100s, as a guess' }], set: (v) => { age = v as Age; wear(); }, note: () => (age === 'now' ? '' : 'Traces of red, white, ochre and gilding survive. How much was covered, and in what pattern, is our guess. So is each house.') },
@@ -138,7 +142,7 @@ export const build: Build = async (kit) => {
     { kind: 'slider', id: 'year', label: 'Year', stops: ['dragon'], min: -12999, max: 2001, step: 250, value: epoch, show: yearText, set: (v) => { epoch = v; spread(); }, note: () => word },
     { kind: 'toggle', id: 'lobes', label: 'Take away the shapes behind it', stops: ['beast'], value: false, set: (v) => { creature.lobes.visible = !v; }, note: () => (creature.lobes.visible ? '' : 'Nobody can do this to the real one. The rounded shapes also fill the roundels above and below.') },
     { kind: 'slider', id: 'sweep', label: 'Fly the laser', stops: ['lidar'], min: 0, max: 100, step: 1, value: 45, show: (v) => (v === 0 ? 'forest' : v === 100 ? 'bare ground' : `${v}% scanned`), set: (v) => { scan.visible = v > 0; SWEEP.value = v === 0 ? -1e6 : -1300 + v * 26.5; }, note: () => (SWEEP.value > 1200 ? `Streets, mounds and ${pondCount()} ponds inside the wall alone.` : '') },
-    { kind: 'slider', id: 'water', label: 'Water in the moat', stops: ['water'], min: -3.6, max: 1.6, step: 0.1, value: 0, show: (v) => (Math.abs(v) < 0.05 ? 'as today' : v < 0 ? `${(-v).toFixed(1)} m down` : `${v.toFixed(1)} m up`), set: (v) => { level = v; flood(); }, note: () => (level < -2.5 ? 'The 1340s and the 1410s: the rains failed for years on end.' : level > 1 ? 'Then years of violent rain, on channels that were choked or broken.' : '') },
+    { kind: 'slider', id: 'water', label: 'Water in the moat', stops: ['water'], min: -3.6, max: 1.6, step: 0.1, value: 0, show: (v) => (Math.abs(v) < 0.05 ? 'as today' : v < 0 ? `${(-v).toFixed(1)} m down` : `${v.toFixed(1)} m up`), set: (v) => { level = v; flood(); }, note: () => (level < -2.5 ? 'In the middle 1300s, and again early in the 1400s, the rains failed for years on end.' : level > 1 ? 'Then years of violent rain, on channels that were choked or broken.' : '') },
   ];
   const turn = (id: string, v: never) => { const t = toys.find((x) => x.id === id) as { value: unknown; set: (v: never) => void }; t.value = v; t.set(v); };
   kit.arrive((stop) => {
@@ -146,10 +150,10 @@ export const build: Build = async (kit) => {
     turn('age', 'now' as never); turn('sweep', (stop === 'lidar' ? 45 : 0) as never); turn('water', 0 as never); turn('stretch', 0 as never); turn('lobes', false as never); turn('towers', 'none' as never); if (stop === 'milk') turn('pull', 0 as never);
     if (stop === 'dragon') { epoch = -10499; how = 'free'; show = 'dragon'; turn('year', epoch as never); turn('hold', how as never); turn('sky', show as never); }
     if (stop === 'equinox') { late = 0; turn('climb', 0 as never); turn('day', 2 as never); }
-    rulers.visible = stop === 'ages'; chart.visible = high; temple.group.visible = !away; bayon.visible = stop === 'faces'; prohm.visible = away && stop !== 'faces'; inner.visible = stop === 'milk' || stop === 'paintings'; turf.visible = !away && !high; mirror.on = ['mountain', 'water', 'equinox'].includes(stop); wildTrees.visible = !high; if (high) yardTrees.visible = false;
+    rulers.visible = stop === 'ages'; chart.visible = high; temple.group.visible = !away; bayon.visible = stop === 'faces'; prohm.visible = away && stop !== 'faces'; inner.visible = stop === 'milk' || stop === 'paintings'; turf.visible = !away && !high && !(low && stop !== 'mountain' && stop !== 'equinox'); mirror.on = ['mountain', 'water'].includes(stop); const indoors = stop === 'milk' || stop === 'paintings'; wildTrees.visible = !high && !(low && indoors); palms.visible = !indoors; rimTrees.visible = !low || ['ages', 'lidar', 'bakheng'].includes(stop); if (high) yardTrees.visible = false;
     kit.haze(high ? 60000 : stop === 'lidar' || stop === 'ages' ? 16000 : 7000, 260, G); kit.clouds(high ? 0 : 0.5);
   });
-  mirror.skip.push(turf, monks, scan, inner, rulers);
+  mirror.skip.push(turf, giant, wildTrees, hillTop, monks, scan, inner, rulers);
   return toys;
 };
 async function skies(): Promise<[Stars, Figures]> {
