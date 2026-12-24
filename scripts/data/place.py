@@ -1,6 +1,7 @@
 """Real ground for a place: heights (Copernicus DEM, 30 m) and colour (Sentinel-2, 10 m).
 
   python3 scripts/data/place.py <id> <lat> <lon> [months e.g. 6,7,8] [year]
+  SCENES=S2B_57NVH_20220127_0_L2A,... uses just these, first on top: for when the clearest scenes all miss the place
 
 Writes public/data/places/<id>/: near.bin, far.bin (uint16 grids, row by row from the north-west),
 near.jpg, far.jpg and ground.json. Needs: pip install rasterio mgrs pyproj numpy pillow
@@ -75,9 +76,11 @@ def tiles():
     return list(seen)
 pics = {k: np.zeros((3, n, n), np.uint8) for k, n in (('near', PN), ('far', PF))}
 used = []
-for t in tiles():
+named = [n for n in os.environ.get('SCENES', '').split(',') if n]
+for t in ['named'] if named else tiles():
     if (pics['far'].max(0) > 0).all() and (pics['near'].max(0) > 0).all(): break
-    found = scenes(t); picks = found[:2]
+    found = [] if named else scenes(t); picks = found[:2]
+    if named: picks = [(0, f"sentinel-s2-l2a-cogs/{int(n[4:-15][:-3])}/{n[4:-15][-3]}/{n[4:-15][-2:]}/{n[-14:-10]}/{int(n[-10:-8])}/{n}/", 0) for n in named]
     # Where a tile is cut by the edge of the satellite's path, the two best share one path. The clearest from the other path fills the hole.
     if picks and picks[0][2] > 5: picks += sorted((f for f in found if abs(f[2] - picks[0][2]) > 15), key=lambda f: f[0] - f[2])[:2]
     for cloud, p, _ in picks:
