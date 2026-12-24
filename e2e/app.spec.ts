@@ -1,7 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { expect, look, open, settled, test } from './helpers';
-const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
-const audit = async (page: import('@playwright/test').Page) => { await page.evaluate(axe); return page.evaluate(async () => { const r = await (window as unknown as { axe: { run: (o: object) => Promise<{ violations: { id: string; nodes: { html: string }[] }[] }> } }).axe.run({ runOnly: ['wcag2a', 'wcag2aa'] }); return r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 120)).join(' | ')}`); }); };
+import { audit, expect, look, open, settled, test } from './helpers';
 
 test('the globe opens, and time moves the sea', async ({ page }) => {
   await open(page); await expect(page.getByRole('heading', { name: 'Ogygia' })).toBeVisible();
