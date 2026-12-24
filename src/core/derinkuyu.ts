@@ -58,3 +58,16 @@ export const sealedFor = (cubic: number, people: number, share: number = AIR.dan
 export const splash = (metres: number): number => Math.sqrt((2 * metres) / G) + metres / 337;
 /** 0 fresh, 1 dangerous: for colours. */
 export const foul = (share: number): number => clamp((share - 0.004) / (AIR.danger - 0.004), 0, 1);
+
+type P3 = [number, number, number];
+/** Where a visitor stands in each room, in that room's own metres: x across, y up from its floor, z towards the visitor. */
+export const VIEWS: Record<string, { eye: P3; look: P3; /** Metres from the ground down to its floor. */ deep: number }> = {
+  wall: { eye: [0.95, 1.5, 2.1], look: [0.05, 0.95, -1.9], deep: 3.2 },
+  stable: { eye: [3.7, 1.55, 2.2], look: [-1.1, 0.8, -1.7], deep: 6 },
+  kitchen: { eye: [1.75, 1.5, 2.0], look: [-0.35, 0.75, -0.8], deep: 11 },
+  door: { eye: [0.95, 1.5, 3.3], look: [-0.55, 0.85, -0.3], deep: 16 },
+  shaft: { eye: [0.12, 40.9, 0.42], look: [0, 30, -0.05], deep: 57 },
+  church: { eye: [0.45, 1.6, 7.6], look: [0, 1.35, -6], deep: 34 },
+};
+/** A room's spot on the place's scale, for a stop. */
+export const inRoom = (id: string, k: 'eye' | 'look'): P3 => { const v = VIEWS[id]!, p = v[k]; return [p[0], p[1] - v.deep, p[2]]; };
