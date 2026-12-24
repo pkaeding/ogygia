@@ -153,7 +153,7 @@ const place: Place = {
     'Choose lines first, by their mounds and offerings, and only then ask where they point. If those lines meet the Sun and the rest do not, Kosok was right after all.',
     'Find soot on a Nazca cloth with a weave tight enough to hold smoke. It would make Jim Woodman the happiest man in archaeology.',
   ],
-  rebuilt: 'The land is measured, and the broad lines and clearings lie where a satellite shows them, to within about ten metres. The hummingbird, condor, spider and monkey stand at their published positions and lengths. Their shapes are our own drawings after the originals, and which way they face is partly a guess. The hands, the tree, the thin spokes, the three small figures and the row of wells are placed by us. Lines are drawn a little wider when you are far off, so that a screen can show them. The horizon is taken as flat when we work out sunsets.',
+  rebuilt: 'The land is measured, and the broad lines and clearings lie where a satellite shows them, to within about ten metres. The hummingbird, condor, spider and monkey stand at their published positions and lengths. Their shapes are our own drawings after the originals, and which way they face is partly a guess. The hands, the tree, the thin spokes, the tower, the three small figures and the row of wells are placed by us. The time to make a figure comes from two small modern trials, and we take one team’s “one morning” as four hours. Lines are drawn a little wider when you are far off, so that a screen can show them. The horizon is taken as flat when we work out sunsets.',
   threads: ['sky-watchers'],
 };
 export default place;

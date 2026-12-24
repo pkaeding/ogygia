@@ -11,11 +11,11 @@ const SITE = 'https://commons.wikimedia.org', UA = { 'User-Agent': 'photo-credit
 const text = (s = '') => s.replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const pageOf = (title) => `${SITE}/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%3A/g, ':').replace(/%2C/g, ',')}`;
 let last = 0;
-/** One request at a time, four seconds apart. Told to slow down, it waits half a minute, once; told again, it stops. */
-async function get(url, again = true) {
-  await wait(Math.max(0, last + 4000 - Date.now())); last = Date.now();
+/** One request at a time, five seconds apart. Told to slow down, it waits half a minute, then three; told a third time, it stops. */
+async function get(url, turn = 0) {
+  await wait(Math.max(0, last + 5000 - Date.now())); last = Date.now();
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(40_000) }); if (r.ok) return r;
-  const ask = Number(r.headers.get('retry-after')) || 0; if (r.status === 429 && again && ask <= 30) { await wait(30_000); return get(url, false); }
+  const ask = Number(r.headers.get('retry-after')) || 0; if (r.status === 429 && turn < 2 && ask <= 30) { await wait([30_000, 180_000][turn]); return get(url, turn + 1); }
   throw new Error(`${r.status} ${url}${r.status === 429 ? ` (asked to wait ${ask} s)` : ''}`);
 }
 async function read(title) {
@@ -32,7 +32,7 @@ if (what === 'list') {
   for (const m of s.matchAll(/data-file-width="(\d+)" data-file-height="(\d+)"[\s\S]*?class="galleryfilename[^"]*" title="([^"]+)"/g)) if (+m[1] >= LARGE && /jpe?g$/i.test(m[3])) console.log(`${text(m[3])} | ${m[1]}x${m[2]}`);
 } else if (what === 'look') {
   const [dir, ...titles] = args; mkdirSync(dir, { recursive: true });
-  for (const [i, t] of titles.entries()) try { const p = await read(t); writeFileSync(`${dir}/${String(i).padStart(2, '0')}.jpg`, Buffer.from(await (await get(p.thumb(SMALL))).arrayBuffer())); console.log(`${i} ${t} | ${p.by.slice(0, 60)} | ${p.licence}${licence(p.licence).ok ? '' : ' REFUSED'} | ${p.about}`); } catch (e) { console.log(`${i} ${t} | ${e.message}`); if (/^429/.test(e.message)) break; }
+  for (const [i, t] of titles.entries()) if (!existsSync(`${dir}/${String(i).padStart(2, '0')}.jpg`)) try { const p = await read(t); writeFileSync(`${dir}/${String(i).padStart(2, '0')}.jpg`, Buffer.from(await (await get(p.thumb(SMALL))).arrayBuffer())); console.log(`${i} ${t} | ${p.by.slice(0, 60)} | ${p.licence}${licence(p.licence).ok ? '' : ' REFUSED'} | ${p.about}`); } catch (e) { console.log(`${i} ${t} | ${e.message}`); if (/^429/.test(e.message)) break; }
 } else if (what === 'get') {
   const had = JSON.parse(readFileSync('src/content/photos.json', 'utf8')), out = [];
   for (const k of JSON.parse(readFileSync('scripts/data/photo-picks.json', 'utf8'))) {

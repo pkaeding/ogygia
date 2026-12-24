@@ -24,14 +24,14 @@ export function photoRow(place: string, stop: string): HTMLElement | null {
 }
 /** Pins in the scene for the stop you are at. They follow the camera. */
 export function pinPhotos(s: PlaceStage, layer: HTMLElement): void {
-  let stop = '', pins: { e: HTMLElement; at: THREE.Vector3 }[] = []; const v = new THREE.Vector3();
+  let stop = '', pins: { e: HTMLElement; at: THREE.Vector3; aside: number }[] = []; const v = new THREE.Vector3();
   s.onFrame = () => {
     if (s.stop !== stop) {
       stop = s.stop; const list = photosAt(s.place.id, stop), look = s.place.stops.find((x) => x.id === stop)?.look ?? [0, 0, 0];
-      pins = list.map((p) => { const at = p.at ?? look; return { at: new THREE.Vector3(at[0], s.ground.height(at[0], at[2]) + at[1], at[2]), e: h('button.pin', { type: 'button', title: p.caption, 'aria-label': `Photograph: ${p.caption}`, onclick: () => showPhoto(list, p) }) }; });
+      pins = list.map((p, k) => { const at = p.at ?? look; return { at: new THREE.Vector3(at[0], s.ground.height(at[0], at[2]) + at[1], at[2]), /* Pins with no spot of their own stand side by side. */ aside: p.at ? 0 : list.slice(0, k).filter((x) => !x.at).length * 50, e: h('button.pin', { type: 'button', title: p.caption, 'aria-label': `Photograph: ${p.caption}`, onclick: () => showPhoto(list, p) }) }; });
       layer.replaceChildren(...pins.map((p) => p.e));
     }
     const w = innerWidth, hi = innerHeight;
-    for (const p of pins) { v.copy(p.at).project(s.camera); const on = s.settled && v.z < 1 && Math.abs(v.x) < 0.97 && Math.abs(v.y) < 0.97; p.e.classList.toggle('away', !on); if (on) p.e.style.transform = `translate(${((v.x * 0.5 + 0.5) * w).toFixed(1)}px, ${((0.5 - v.y * 0.5) * hi).toFixed(1)}px)`; }
+    for (const p of pins) { v.copy(p.at).project(s.camera); const on = s.settled && v.z < 1 && Math.abs(v.x) < 0.97 && Math.abs(v.y) < 0.97; p.e.classList.toggle('away', !on); if (on) p.e.style.transform = `translate(${((v.x * 0.5 + 0.5) * w + p.aside).toFixed(1)}px, ${((0.5 - v.y * 0.5) * hi).toFixed(1)}px)`; }
   };
 }
