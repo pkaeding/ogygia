@@ -157,7 +157,10 @@ export const build: Build = (kit) => {
   const setYear = (y: number) => { year = y; point(y); kit.setMoment({ year: y, day: 273.93, hour: dawn(y) }); }; point(year);
 
   // ---- the lake, far off, and as high as anyone likes ----
-  const lake = water(LAKE_TODAY - GROUND_ZERO, { size: 110000, deep: '#1d5a74', clear: 1 }); kit.add(lake); let rise = 0;
+  const lake = water(LAKE_TODAY - GROUND_ZERO, { size: 110000, deep: '#1d5a74', clear: 1 }); kit.add(lake);
+  // One pair of triangles 110 km wide loses depth near the eye on high quality, and swallows the boats. Smaller cells do not.
+  lake.geometry.dispose(); lake.geometry = new THREE.PlaneGeometry(110000, 110000, 60, 60).rotateX(-Math.PI / 2);
+  let rise = 0;
   const boats = many(reedBoat(), stone({ colour: '#c4a052', contrast: 0.5, size: 0.4, bump: 0.02 }), [{ x: -86.5, y: 0, z: 4, turn: 86 }, { x: -87, y: 0, z: -12, turn: 95 }, { x: -96, y: 0, z: 18, turn: 48 }, { x: -101, y: 0, z: -4, turn: 118 }, { x: -92, y: 0, z: -38, turn: 70 }, { x: -118, y: 0, z: -30, turn: 12 }], { shade: 0.1 }); boats.visible = false; kit.add(boats);
   const HARBOUR = Math.round(lakeRise(-6.2)), setLake = (m: number) => { rise = m; lake.position.y = LAKE_TODAY - GROUND_ZERO + m; boats.visible = m >= HARBOUR; boats.position.y = lake.position.y; };
 
