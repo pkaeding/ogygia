@@ -174,7 +174,7 @@ export const build: Build = (kit) => {
   });
   let read = 'plain'; const evening = () => kit.setMoment({ hour: read === 'plain' ? 13.2 : 18.05 });
   let drawn = true; const figure = () => sky.showFigures(drawn && stop === 'two-skies' ? ['Sgr', 'Sco', 'Oph', 'Lib', 'Lup'] : []);
-  kit.arrive((s) => { const was = stop; stop = s; figure(); plan.visible = planOn && s === 'triangle'; if (s === 'burial' || was === 'burial') heap(); if (s === 'vulture-stone' && read !== 'plain') evening(); kit.clouds(s === 'two-skies' || s === 'sirius' ? 0.04 : 0.24); raise(); chase(); });
+  kit.arrive((s) => { const was = stop; stop = s; figure(); plan.visible = planOn && s === 'triangle'; if (s === 'burial' || was === 'burial') heap(); if (read !== 'plain' && s === 'vulture-stone') { reading.glow(READ[read]!()); evening(); } else if (was === 'vulture-stone') reading.glow(null); kit.clouds(s === 'two-skies' || s === 'sirius' ? 0.04 : 0.24); raise(); chase(); });
 
   // ---- life ----
   const free = (x: number, z: number, m = 1.8) => RINGS.every((g) => beyond(g, x, z) > (g.id === 'C' ? m + 2 : m)) && huts.every((q) => Math.hypot(q.x - x, q.z - z) > 2.6) && Math.hypot(x - cx, z - cz) > 3.4;
@@ -183,7 +183,7 @@ export const build: Build = (kit) => {
   kit.add(trees(spots(quality.amount * 420, 480, r, (x, z) => (Math.hypot(x, z) > 75 ? h(x, z) - 0.2 : null)), 'dry', '#6b7446'));
   kit.add(many(boulder(1.3, r, { flat: 0.5, detail: 2 }), field, spots(quality.amount * 260, 260, r, (x, z) => (Math.hypot(x, z) > 36 && free(x, z) ? h(x, z) - 0.15 : null))));
   const man = (x: number, z: number, turn = 0): Spot => ({ x, y: beyond(D, x, z) < 0.4 || beyond(B, x, z) < 0.4 || beyond(RINGS[2]!, x, z) < 0.4 ? FLOOR + 0.02 : h(x, z), z, turn });
-  kit.add(people([man(3.0, -9.0, 60), man(3.7, -9.7, 75), man(p43.x + 2.5, p43.z + 1.7, 300), man(-10.5, 9.5, 20), man(8.2, 9.4), man(-39.2, -32.4, 120), man(-40.6, -31.9, 200), man(-45.6, -33.6, 90), man(-44, -27.4, 230), man(-14, -21, 130), man(-14.9, -20.2, 130), man(14.5, -9, 270), man(19, 17, 300), man(-36, -33.5, 160)]));
+  kit.add(people([man(3.5, -11.2, 80), man(3.9, -12.1, 95), man(p43.x + 2.5, p43.z + 1.7, 300), man(-10.5, 9.5, 20), man(8.2, 9.4), man(-39.2, -32.4, 120), man(-40.6, -31.9, 200), man(-45.6, -33.6, 90), man(-44, -27.4, 230), man(-14, -21, 130), man(-14.9, -20.2, 130), man(14.5, -9, 270), man(19, 17, 300), man(-36, -33.5, 160)]));
 
   // ---- reading Pillar 43 ----
   const stars = sky['stars'], figures = sky['figures'].figures, YEAR = -10949, upright = (p: P2): P2 => [p[0], -p[1]], sit = (p: P2): P2 => [p[0], -p[1]];
