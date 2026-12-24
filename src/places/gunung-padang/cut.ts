@@ -24,7 +24,7 @@ function face(px: number, s0: number, s1: number, y0: number, y1: number, top: (
   // The lava: columns that fan out from the old throat, each a shade of its own.
   const root = { s: 78, y: -130 }; let a = -1.05;
   while (a < 1.05) {
-    const w = between(r, 0.0052, 0.0105), q = between(r, 0, 1), tone = 88 + q * 40; g.fillStyle = `rgb(${tone + 6},${tone + 2},${tone - 7})`; g.beginPath();
+    const w = between(r, 0.0052, 0.0105), q = between(r, 0, 1), tone = 92 + q * 24 + 12 * Math.sin(a * 7); g.fillStyle = `rgb(${tone + 2},${tone - 6},${tone - 20})`; g.beginPath();
     const ray = (b: number, d: number): [number, number] => [X(root.s + Math.sin(b) * d + Math.sin(d * 0.05) * 1.4), Y(root.y + Math.cos(b) * d)];
     for (let d = 60; d < 230; d += 6) g.lineTo(...ray(a, d)); for (let d = 230; d >= 60; d -= 6) g.lineTo(...ray(a + w, d)); g.closePath(); g.fill(); g.strokeStyle = 'rgba(28,24,22,.75)'; g.lineWidth = Math.max(0.7, 0.05 * k); g.stroke();
     for (let d = 70 + r() * 5; d < 220; d += between(r, 1.5, 7)) { g.beginPath(); g.moveTo(...ray(a, d)); g.lineTo(...ray(a + w, d + between(r, -0.25, 0.25))); g.strokeStyle = 'rgba(30,26,24,.55)'; g.stroke(); }
@@ -32,9 +32,11 @@ function face(px: number, s0: number, s1: number, y0: number, y1: number, top: (
   }
   // Broken, rounded, weathered rock in soil.
   above(edge(2), '#6e4c30');
-  for (let i = 0; i < 5200; i++) {
-    const s = between(r, s0, s1), f = Math.sqrt(r()), hi = edge(1)(s), lo = edge(2)(s) - 0.6, y = hi + (lo - hi) * f, R = between(r, 0.12, 0.34) * (1 + f * 1.5), t = between(r, 0.75, 1.15), rot = r() * 3, x = X(s); r();
-    if (x < -30 || x > px + 30) continue; g.save(); g.translate(x, Y(y)); g.rotate(rot); g.fillStyle = 'rgba(40,26,17,.7)'; g.beginPath(); g.ellipse(0, 0, R * 1.18 * k, R * 0.9 * k, 0, 0, 7); g.fill(); g.fillStyle = `rgb(${138 * t},${122 * t},${98 * t})`; g.beginPath(); g.ellipse(0, 0, R * k, R * 0.72 * k, 0, 0, 7); g.fill(); g.fillStyle = `rgba(${120 * t},${116 * t},${108 * t},.9)`; g.beginPath(); g.ellipse(0, 0, R * 0.62 * k, R * 0.42 * k, 0, 0, 7); g.fill(); g.restore();
+  for (let i = 0; i < 7600; i++) {
+    const s = between(r, CUT.s0, CUT.s1), f = r() ** 0.7, hi = edge(1)(s), lo = edge(2)(s) - 0.5, y = hi + (lo - hi) * f, R = between(r, 0.08, 0.2) * (1 + f * f * 2.6 + (r() < 0.08 ? 1.6 : 0)), t = between(r, 0.62, 1.05), n = 6 + Math.floor(r() * 3), a0 = r() * 6, flat = between(r, 0.6, 0.9), wild = Array.from({ length: n }, () => between(r, 0.8, 1.15)), x = X(s);
+    if (x < -40 || x > px + 40) continue; g.save(); g.translate(x, Y(y)); g.rotate(a0);
+    const lump = (q: number, fill: string) => { g.fillStyle = fill; g.beginPath(); wild.forEach((w, i) => g.lineTo(Math.cos((i / n) * 6.283) * R * q * w * k, Math.sin((i / n) * 6.283) * R * q * w * flat * k)); g.closePath(); g.fill(); };
+    lump(1.2, 'rgba(58,36,20,.75)'); lump(1, `rgb(${146 * t},${112 * t},${76 * t})`); lump(0.74, `rgb(${134 * t},${118 * t},${96 * t})`); lump(0.42, `rgb(${128 * t},${122 * t},${112 * t})`); g.restore();
   }
   const bars = (n: number, hiN: number, loN: number, long: [number, number], tilt: number, keep: number) => {
     for (let i = 0; i < n; i++) {
@@ -90,7 +92,7 @@ export function cutaway(kit: Kit) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, dress(new THREE.MeshStandardMaterial({ map, roughness: 1, side: THREE.DoubleSide }), { grain: { contrast: 0.3, size: 2, bump: 0.05 } })); m.receiveShadow = true; root.add(m);
   };
-  sheet(CUT.s0, CUT.s1, CUT.floor, low ? 2048 : 4096, 0, false); sheet(70, 124, -8, low ? 1536 : 2048, 0.04, true);
+  sheet(CUT.s0, CUT.s1, CUT.floor, low ? 2048 : 4096, 0, false); sheet(70, 124, -8, low ? 1536 : 2048, 0.04, true); sheet(-14, 20, -12, low ? 1024 : 1536, 0.04, true);
   // Bare earth where the slice ends, and a floor.
   const earth = stone({ colour: '#7d5f42', contrast: 0.6, size: 5, bump: 0.08 }), grid = (nu: number, nv: number, f: (u: number, v: number) => [number, number, number]) => { const g = new THREE.PlaneGeometry(1, 1, nu, nv), p = g.getAttribute('position'); for (let j = 0, i = 0; j <= nv; j++) for (let k = 0; k <= nu; k++, i++) p.setXYZ(i, ...f(k / nu, j / nv)); g.computeVertexNormals(); return tint(g); };
   earth.side = THREE.DoubleSide;
@@ -103,10 +105,10 @@ export function cutaway(kit: Kit) {
   };
   const under = (n: number) => (s: number) => top(s) - layersAt(s)[n]!, words = (g: THREE.Group, t: string, s: number, y: number, edge: string, high = 5.6) => { const l = label(t, high, { edge }); l.position.set(-s, y, 2); g.add(l); };
   const team = new THREE.Group(), critics = new THREE.Group(); readings.set('team', team).set('critics', critics); root.add(team, critics); team.visible = critics.visible = false;
-  band(team, top, under(0), '#ffd24a'); band(team, under(0), under(1), '#ff9a3c'); band(team, under(1), under(2), '#e8543a'); band(team, under(2), (s) => Math.max(CUT.floor, top(s) - 34), '#8c63c8', 14, 126);
+  band(team, top, under(0), '#ffd24a'); band(team, under(0), under(1), '#ff9a3c'); band(team, under(1), under(2), '#e8543a'); band(team, under(2), () => CUT.floor, '#8c63c8');
   words(team, 'Unit 1: the terraces\n2000 to 1100 BC', 14, 8.5, '#ffd24a'); words(team, 'Unit 2: laid columns\n6000 to 5500 BC', 62, 17, '#ff9a3c'); words(team, 'Unit 3: older stonework\n25,000 to 14,000 BC', 104, -0.5, '#ff6b50'); words(team, 'Unit 4: lava, shaped by hand', 84, -17, '#b592ee', 3.2);
   { const box = new THREE.Group(), l = 15, t = 10, y = -13, bit = (x: number, yy: number, w: number, hh: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), lit({ color: '#fff0c8' })); m.position.set(x, yy, 0.2); box.add(m); }; const dark = new THREE.Mesh(new THREE.PlaneGeometry(l, t), lit({ color: '#0d0906', transparent: true, opacity: 0.72 })); dark.position.set(-44, y, 0.15); box.add(dark); for (let i = 0; i < 10; i++) for (const e of [-1, 1]) bit(-44 - l / 2 + (i + 0.5) * (l / 10), y + (e * t) / 2, 0.9, 0.22); for (let i = 0; i < 7; i++) for (const e of [-1, 1]) bit(-44 + (e * l) / 2, y - t / 2 + (i + 0.5) * (t / 7), 0.22, 0.85); team.add(box); words(team, 'A chamber?', 44, y, '#fff0c8', 3); }
-  band(critics, top, under(0), '#ffd24a'); band(critics, under(0), under(2), '#5fb98c'); band(critics, under(2), (s) => Math.max(CUT.floor, top(s) - 34), '#6f9ccc', 14, 126);
+  band(critics, top, under(0), '#ffd24a'); band(critics, under(0), under(2), '#5fb98c'); band(critics, under(2), () => CUT.floor, '#6f9ccc');
   words(critics, 'Terraces, built by people\nabout 2,000 years ago', 24, 11, '#ffd24a'); words(critics, 'Lava broken and rotted in place,\nwith old soil washed between', 92, 0, '#7fdcab'); words(critics, 'The throat of a dead volcano', 84, -17, '#9cc4ee', 3.2);
 
   // --- the drill ---
@@ -116,7 +118,7 @@ export function cutaway(kit: Kit) {
   rig.add(mast, engine, head, steel, hole, bit);
   bit.add(new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.6, 12).rotateX(Math.PI), lit({ color: '#ffd9a0' }))); { const halo = document.createElement('canvas'); halo.width = halo.height = 64; const x = halo.getContext('2d')!, g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,190,90,1)'); g.addColorStop(1, 'rgba(255,150,40,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(halo), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); s.scale.setScalar(2.6); s.position.z = 0.3; bit.add(s); }
   const glass = new THREE.Group(), views = new Map<View, THREE.Texture>(), pane = new THREE.Mesh(new THREE.CircleGeometry(2.3, 48), lit({ color: '#ffffff' })), ringM = lit({ color: '#e8d6ae' }), ring = new THREE.Mesh(new THREE.TorusGeometry(2.36, 0.15, 10, 56), ringM), arm = new THREE.Mesh(new THREE.BoxGeometry(1, 0.09, 0.09), ringM); glass.add(pane, ring, arm); rig.add(glass); root.add(rig);
-  const tags = new Map<Hole, THREE.Sprite[]>(); for (const o of HOLES) tags.set(o, o.samples.map((q) => { const l = label(`about ${yearText(q.year)}\n${q.stuff === 'soil' ? 'soil' : 'charcoal, by broken pots'}`, 1.75, { edge: q.stuff === 'soil' ? '#e0a45c' : '#9fe07a' }); l.position.set(-3.1 - l.scale.x / 2 + 2, -q.depth, 1); rig.add(l); return l; }));
+  const tags = new Map<Hole, THREE.Sprite[]>(); for (const o of HOLES) tags.set(o, o.samples.map((q) => { const l = label(`about ${q.year > 0 ? 'AD ' : ''}${yearText(q.year)}\n${q.stuff === 'soil' ? 'soil' : 'charcoal, by broken pots'}`, 1.75, { edge: q.stuff === 'soil' ? '#e0a45c' : '#9fe07a' }); l.position.set(-3.1 - l.scale.x / 2 + 2, -q.depth, 1); rig.add(l); return l; }));
   let hole_ = HOLES[1]!, depth = 7.5, find: Find = 'drill', shown = 7.5, seen: View | null = null;
   const met = (d: number): View => { if (hole_.id === 'wall') return d > 1.1 ? 'sherds' : 'soil'; const [a, b, c] = layersAt(hole_.s); return hole_.samples.some((q) => Math.abs(q.depth - d) < 0.3) ? 'soil' : d < a ? 'soil' : d < b ? 'laid' : d < c ? 'rotten' : 'lava'; };
   const draw = () => {

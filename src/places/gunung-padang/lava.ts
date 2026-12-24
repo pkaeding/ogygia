@@ -17,15 +17,15 @@ export function lavaBlock(calm: boolean) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform float uFront, uHot;').replace('#include <emissivemap_fragment>', /* glsl */ `#include <emissivemap_fragment>
 { float n = texture2D(uNoise, vWorld.xz * .21 + vWorld.y * .13).r - .5, below = uFront - vUp + n * .22, heat = clamp(.5 + below * 1.25, 0., 1.) * uHot;
   float crust = smoothstep(.42, .72, texture2D(uNoise, vec2(vWorld.x + vWorld.z, vWorld.y) * .43).r) * .45 * (1.0 - smoothstep(.0, 1.6, below) * .5);
-  vec3 glow = mix(vec3(.5, .02, .0), vec3(1.0, .22, .02), smoothstep(.15, .6, heat)); glow = mix(glow, vec3(1.0, .62, .16), smoothstep(.72, 1.0, heat));
-  float crack = exp(-abs(below) * 9.0) * uHot; totalEmissiveRadiance += glow * heat * heat * (1.0 - crust) * 3.2 + vec3(1.0, .5, .12) * crack * 1.1; diffuseColor.rgb *= 1.0 - heat * .75; }`);
+  vec3 glow = mix(vec3(.5, .02, .0), vec3(1.0, .22, .02), smoothstep(.15, .6, heat)); glow = mix(glow, vec3(1.0, .5, .09), smoothstep(.72, 1.0, heat));
+  float crack = exp(-abs(below) * 9.0) * uHot; totalEmissiveRadiance += glow * heat * heat * (1.0 - crust) * 1.15 + vec3(1.0, .42, .08) * crack * .7; diffuseColor.rgb *= 1.0 - heat * .75; }`);
   };
   const key = mat.customProgramCacheKey(); mat.customProgramCacheKey = () => `${key}lava`;
   let mesh: THREE.Mesh | null = null, cols: Col[] = [], home = new Float32Array(0), gap = new Float32Array(0), speed = 4, fall = 0, state: 'hot' | 'cooling' | 'cold' | 'falling' | 'wall' = 'hot';
 
   const make = (cmPerDay: number) => {
     speed = cmPerDay; const w = columnWidth(speed), r = rng(`lava${cmPerDay}`), pos: number[] = [], homes: number[] = [], col: number[] = []; cols = [];
-    const cells = polygonal({ width: W, height: D, foot: w, top: w, aspect: 1.12, wander: 0.42 }, r).filter((s) => { const x = (s.at[0] / W - 0.5) * 2, z = (s.at[1] / D - 0.5) * 2; return Math.abs(x) ** 3.2 + Math.abs(z) ** 3.2 < 0.92; });
+    const cells = polygonal({ width: W + 3 * w, height: D + 3 * w, foot: w, top: w, aspect: 1.12, wander: 0.42 }, r).map((s) => ({ at: [s.at[0] - 1.5 * w, s.at[1] - 1.5 * w] as [number, number], poly: s.poly.map(([x, z]) => [x - 1.5 * w, z - 1.5 * w] as [number, number]) })).filter((s) => { const x = (s.at[0] / W - 0.5) * 2, z = (s.at[1] / D - 0.5) * 2; return Math.abs(x) ** 3 + Math.abs(z) ** 3 < 1; });
     const levels = [0, 0.18, 0.36, 0.52, 0.66, 0.8, 0.92, 1];
     for (const s of cells) {
       const from = pos.length / 3, top = H * between(r, 0.965, 1.02) + (w > 0.5 ? between(r, -0.08, 0.08) : 0), t = between(r, 0.82, 1.14), cx = s.at[0] - W / 2, cz = s.at[1] - D / 2, n = s.poly.length;

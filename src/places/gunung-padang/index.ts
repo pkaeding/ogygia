@@ -1,18 +1,19 @@
 import * as THREE from 'three';
-import { AXIS, GEDE, HOLES, STAIR, TERRACES, at, crackSpeed, gedeBearing, local, stairY, upsideDown } from '../../core/gunung-padang';
+import { AXIS, GEDE, HOLES, STAIR, TERRACES, at, crackSpeed, gedeBearing, local, stairY, upsideDown, type Terrace } from '../../core/gunung-padang';
 import { between, rng } from '../../core/rng';
 import { yearText } from '../../core/time';
 import { DEG, clamp, lerp, smooth } from '../../core/vec';
 import { stone } from '../../engine/dress';
 import type { Build } from '../../engine/kit';
 import { grass, many, people, spots, trees, type Spot } from '../../engine/scatter';
-import { boulder, merge, solid, tint } from '../../engine/stones';
+import { boulder, solid, tint } from '../../engine/stones';
+import { SWEEP, canopy, giants } from '../angkor/forest';
 import { lay, type Lie } from './columns';
 import { CUT, cutaway, type Find, type Reading } from './cut';
 import { lavaBlock } from './lava';
 
 /** Where the lava block stands, beside the foot of the stair. */
-const LAVA = { s: -203, v: 15.5, y: -96 };
+const LAVA = { s: -203, v: 15.5, y: -90 };
 const T1 = TERRACES[0]!, T5 = TERRACES[4]!;
 /** On the terraces, by at least this much? */
 const onTop = (s: number, v: number, by = 0) => TERRACES.some((t) => s > t.s0 + by && s < t.s1 - by && Math.abs(v) < t.w / 2 - by);
@@ -21,21 +22,20 @@ const taken = (s: number, v: number) => v > 0 && v < CUT.v && s > CUT.s0 && s < 
 export const build: Build = (kit) => {
   const { r, quality } = kit, low = quality.tier === 'low', h = kit.height, H = (s: number, v: number) => h(...at(s, v));
   kit.land({
-    core: 430, near: ['#4c6a2c', '#66703a'], rock: '#6b5638', gain: 2.3, cover: 0.8,
-    levels: [{ x: at(LAVA.s, LAVA.v)[0], z: at(LAVA.s, LAVA.v)[1], r: 9, y: LAVA.y, soft: 9 }],
+    core: 520, near: ['#4c6a2c', '#66703a'], rock: '#5a5a30', gain: 2.3, cover: 0.8,
     shape: (x, z, y) => {
       const [s, v] = local(x, z); if (s < -230 || s > 260 || Math.abs(v) > 150) return y;
       // The measured heights are of the treetops. Off with the trees round the terraces.
       y -= 6 * smooth(-10, 45, s) * (1 - smooth(200, 260, s)) * (1 - smooth(60, 130, Math.abs(v)));
-      if (s < 0) { y = lerp(stairY(s) - 2.3, y, smooth(7, 42, Math.abs(v - STAIR.v))); if (s > STAIR.foot - 6) y = lerp(stairY(s) - 0.35, y, smooth(1.5, 3.4, Math.abs(v - STAIR.v))); }
+      if (s < 0) { y = lerp(stairY(s) - 2.3, y, Math.max(smooth(7, 42, Math.abs(v - STAIR.v)), smooth(-14, 0, s) * smooth(15, 20, Math.abs(v)))); if (s > STAIR.foot - 6) y = lerp(stairY(s) - 0.35, y, smooth(1.5, 3.4, Math.abs(v - STAIR.v))); return lerp(LAVA.y, y, smooth(8, 19, Math.hypot(s - LAVA.s, v - LAVA.v))); }
       // Five floors, and the slope between the first two.
       const side = (w: number, floor: number, soft: number) => lerp(floor, y, smooth(0, soft, Math.abs(v) - w / 2));
       if (s >= 0 && s < 40) return side(T1.w, 0, 5);
       if (s >= 40 && s < 48) { const k = (s - 40) / 8; return side(lerp(30, 20, k), 9 * k, 5); }
       for (const t of TERRACES) if (s >= t.s0 && s < t.s1) return side(t.w, t.y, 6);
-      return s >= T5.s1 ? lerp(T5.y, y, smooth(0, 14, s - T5.s1)) : y;
+      return s >= T5.s1 ? lerp(T5.y, y, smooth(0, 14, Math.hypot(s - T5.s1, Math.max(0, Math.abs(v) - T5.w / 2)))) : y;
     },
-    paint: { size: 430, px: 2048, draw: (c, m, k) => {
+    paint: { size: 520, px: 2048, draw: (c, m, k) => {
       const spot = (s: number, v: number, R: number, col: string, a: number) => { const [x, y] = m(...at(s, v)), g = c.createRadialGradient(x, y, 0, x, y, R * k); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - R * k, y - R * k, 2 * R * k, 2 * R * k); };
       const quad = (s0: number, s1: number, a: number, b: number, col: string) => { c.fillStyle = col; c.beginPath(); for (const [s, v] of [[s0, -a], [s0, a], [s1, b], [s1, -b]] as const) c.lineTo(...m(...at(s, v))); c.fill(); };
       for (const t of TERRACES) quad(t.s0 - 0.5, t.s1 + 0.5, t.w / 2 + 1, t.w / 2 + 1, 'rgba(96,112,52,.9)'); quad(40, 48, 15, 10, 'rgba(92,72,44,.9)'); quad(STAIR.foot - 4, 0, 1.8, 1.8, 'rgba(96,76,50,0)');
@@ -62,10 +62,11 @@ export const build: Build = (kit) => {
   front(-15, STAIR.v - 1.3); front(STAIR.v + 1.3, 15);
   for (const e of [-1, 1]) { bank(0, e * 15.1, 40, e * 15.1, (t) => Math.min(-0.3, H(t * 40, e * 17.5)) , (t) => 0.4 - Math.min(-0.3, H(t * 40, e * 17.5))); }
   // The slope: columns from side to side, a few hundred of them, with a way up the middle.
-  for (let q = 0; q < 12.1; q += 0.36) { const s = 40 + (q / 12.1) * 8, half = lerp(15, 10, q / 12.1); for (let v = -half; v < half; v += between(r, 0.9, 1.9)) { if (Math.abs(v - 0.2) < 1.3) continue; add(s + between(r, -0.15, 0.15), v, 0.06 + r() * 0.1, { way: ACROSS + between(r, -9, 9) * (r() < 0.12 ? 6 : 1), up: between(r, -4, 4), length: between(r, 1, 2.2), across: between(r, 0.24, 0.38) }); } }
+  for (let q = 0; q < 12.1; q += 0.36) { const s = 40 + (q / 12.1) * 8, half = lerp(15, 10, q / 12.1); for (let v = -half; v < half; v += between(r, 0.9, 1.9)) { if (Math.abs(v - 0.2) < 1.3 || Math.sin(v * 1.1 + q * 0.7) * Math.sin(q * 0.9 - v * 0.35) > 0.62) continue; add(s + between(r, -0.15, 0.15), v, 0.06 + r() * 0.1, { way: ACROSS + between(r, -11, 11) * (r() < 0.16 ? 6 : 1), up: between(r, -7, 7), length: between(r, 1, 2.2), across: between(r, 0.24, 0.38) }); } }
   for (let i = 0; i < 40; i++) add(40 + (i / 40) * 8, 0.2, 0.05, { way: ACROSS, length: 2.3, across: 0.29, roll: 0 });
   // Low walls round the upper terraces.
-  for (const t of TERRACES.slice(1)) { const base = t === TERRACES[1] ? 9 : t.y; bank(t.s0, -t.w / 2 - 0.1, t.s1, -t.w / 2 - 0.1, (q) => Math.max(base - 2.2, Math.min(base - 0.2, H(lerp(t.s0, t.s1, q), -t.w / 2 - 2.6))), () => 2.3); bank(t.s0, t.w / 2 + 0.1, t.s1, t.w / 2 + 0.1, (q) => Math.max(base - 2.2, Math.min(base - 0.2, H(lerp(t.s0, t.s1, q), t.w / 2 + 2.6))), () => 2.3); if (t !== TERRACES[1]) for (const e of [-1, 1]) bank(t.s0 - 0.15, e * 1.2, t.s0 - 0.15, (e * t.w) / 2, () => TERRACES[TERRACES.indexOf(t) - 1]!.y, () => t.y - TERRACES[TERRACES.indexOf(t) - 1]!.y); }
+  const low1 = (t: Terrace, base: number, q: number, e: number) => Math.max(base - 2.2, Math.min(base - 0.2, H(lerp(t.s0, t.s1, q), e * (t.w / 2 + 2.6))));
+  for (const t of TERRACES.slice(1)) { const base = t === TERRACES[1] ? 9 : t.y; bank(t.s0, -t.w / 2 - 0.1, t.s1, -t.w / 2 - 0.1, (q) => low1(t, base, q, -1), (q) => base + 0.35 - low1(t, base, q, -1)); bank(t.s0, t.w / 2 + 0.1, t.s1, t.w / 2 + 0.1, (q) => low1(t, base, q, 1), (q) => base + 0.35 - low1(t, base, q, 1)); if (t !== TERRACES[1]) for (const e of [-1, 1]) bank(t.s0 - 0.15, e * 1.2, t.s0 - 0.15, (e * t.w) / 2, () => TERRACES[TERRACES.indexOf(t) - 1]!.y, () => t.y - TERRACES[TERRACES.indexOf(t) - 1]!.y); }
   /** A row of standing columns: the rooms and lanes. */
   const post = (s: number, v: number, tall: number, across = 0.27, lean = 5) => add(s, v, tall * 0.4, { way: r() * 360, up: 90 + between(r, -lean, lean) * (r() < 0.15 ? 3.5 : 1), length: tall * 1.25, across });
   const row = (s0: number, v0: number, s1: number, v1: number, gap: number, tall: number, skip = 0.12) => { const L = Math.hypot(s1 - s0, v1 - v0), n = Math.round(L / gap); for (let i = 0; i <= n; i++) if (r() > skip) post(lerp(s0, s1, i / n) + between(r, -0.1, 0.1), lerp(v0, v1, i / n) + between(r, -0.1, 0.1), tall * between(r, 0.6, 1.25)); };
@@ -90,24 +91,31 @@ export const build: Build = (kit) => {
 
   // ===== forest, tea, grass, people =====
   const wild = (x: number, z: number): number | null => {
-    const [s, v] = local(x, z), y = h(x, z); if ((s > -9 && s < 136 && Math.abs(v) < 17 + (s < 45 ? 7 : 0)) || (s < 0 && s > -240 && Math.abs(v - STAIR.v) < 5.5 + smooth(-150, -215, s) * 26) || (s > -36 && s <= -9 && Math.abs(v) < 26)) return null;
+    const [s, v] = local(x, z), y = h(x, z); if (Math.hypot(s - LAVA.s, v - LAVA.v) < 15 || (s < LAVA.s + 4 && s > LAVA.s - 40 && v > LAVA.v && v < LAVA.v + 40 && Math.hypot(s - LAVA.s, v - LAVA.v) < 26) || (s > -9 && s < 136 && Math.abs(v) < 17 + (s < 45 ? 7 : 0)) || (s < 0 && s > -240 && Math.abs(v - STAIR.v) < 5.5 + smooth(-150, -215, s) * 26) || (s > -36 && s <= -9 && Math.abs(v) < 26)) return null;
     // Clear the view from above, and thin out the fields below.
     if (s > -95 && s < 60 && v > 38 && v < 66 && r() < 0.6) return null; if (s < -235 && r() < 0.75) return null; return y - 0.4;
   };
-  const grow = (n: number, box: number | [number, number, number, number], a: number, b: number): [Spot[], Spot[]] => { const all = spots(n, box, r, wild).map((t) => ({ ...t, size: between(r, a, b) })), cutOff: Spot[] = [], keep: Spot[] = []; for (const t of all) { const [s, v] = local(t.x, t.z); (taken(s, v + 2) ? cutOff : keep).push(t); } return [keep, cutOff]; };
-  const plant = ([keep, off]: [Spot[], Spot[]], kind: 'round' | 'palm', colour: string) => { kit.add(trees(keep, kind, colour)); if (off.length) gone.add(trees(off, kind, colour)); };
-  plant(grow(quality.amount * 1050, 215, 1, 1.9), 'round', '#35521f'); plant(grow(quality.amount * 620, 210, 0.8, 1.6), 'round', '#4d6a28'); plant(grow(quality.amount * 330, 200, 0.7, 1.15), 'palm', '#5c7a34'); plant(grow(quality.amount * 1500, 700, 1.5, 2.6), 'round', '#34501f');
+  const grow = (n: number, box: number, a: number, b: number, where: (x: number, z: number) => number | null): [Spot[], Spot[]] => { const all = spots(n, box, r, where).map((t) => ({ ...t, size: between(r, a, b) })), cutOff: Spot[] = [], keep: Spot[] = []; for (const t of all) { const [s, v] = local(t.x, t.z); (taken(s, v + 2) ? cutOff : keep).push(t); } return [keep, cutOff]; };
+  // Tall trees where you walk; crowns alone for the rest of the forest. Both are shared with Angkor, whose sweep must stand aside.
+  SWEEP.value = -1e6;
+  const plant = ([keep, off]: [Spot[], Spot[]], f: (at: readonly Spot[]) => THREE.Object3D) => { if (keep.length) kit.add(f(keep)); if (off.length) gone.add(f(off)); };
+  const close = (x: number, z: number) => { const [s, v] = local(x, z); return s > -215 && s < 150 && Math.abs(v) < 48 ? wild(x, z) : null; }, sink = (x: number, z: number) => { const [s, v] = local(x, z), y = wild(x, z); return y === null || (s > -225 && s < 40 && Math.abs(v - STAIR.v) < 40) ? null : y - 2.5; };
+  plant(grow(quality.amount * 420 + 170, 240, 0.4, 0.8, close), (a) => giants(a, low ? 40 : 64)); plant(grow(quality.amount * 200 + 60, 240, 0.55, 1.05, close), (a) => trees(a, 'palm', '#5c7a34'));
+  plant(grow(quality.amount * 7500 + 3800, 330, 0.55, 1.05, sink), (a) => canopy(a, 14, 300)); plant(grow(quality.amount * 8000 + 4200, 1300, 1.7, 2.9, (x, z) => (Math.max(Math.abs(x), Math.abs(z)) > 320 && Math.sin(x * 0.011 + 1) * Math.sin(z * 0.013) + r() * 0.9 > -0.05 ? kit.ground.raw(x, z) - 14 : null)), (a) => canopy(a, 10, 700));
   // Ferns and shrubs along the stair and the terrace edges.
-  const bush = merge([0, 1, 2].map((i) => boulder(0.9, r, { detail: 1, rough: 1.4, flat: 0.8, shade: between(r, 0.8, 1.15) }).translate(i * 0.45 - 0.45, 0.3, (i % 2) * 0.4))), bushM = stone({ colour: '#4c6b26', contrast: 0.7, size: 0.35, bump: 0.05 }), shrubs: Spot[] = [], shrubsE: Spot[] = [];
-  for (let i = 0; i < 1100 * quality.amount + 250; i++) { const st = i % 3 !== 0, s = st ? between(r, -190, -3) : between(r, 0, 128), e = r() < 0.5 ? -1 : 1, v = st ? STAIR.v + e * between(r, 1.9, 7) : e * (between(r, 1.2, 9) + (TERRACES.find((t) => s < t.s1)?.w ?? 15) / 2), [x, z] = at(s, v); (taken(s, v) ? shrubsE : shrubs).push({ x, y: h(x, z) - 0.1, z, size: between(r, 0.6, 1.9), turn: r() * 360 }); }
-  kit.add(many(bush, bushM, shrubs, { shade: 0.35 })); gone.add(many(bush, bushM, shrubsE, { shade: 0.35 }));
+  const under: Spot[] = [], underE: Spot[] = [], stalls = quality.amount * 4200 + 1500;
+  for (let i = 0; i < stalls; i++) {
+    const st = i % 4 !== 0, s = st ? between(r, -192, -2) : between(r, -2, 130), e = r() < 0.5 ? -1 : 1, v = st ? STAIR.v + e * (1.9 + 26 * r() ** 2.2) : e * (between(r, 1.4, 13) + (TERRACES.find((t) => s < t.s1)?.w ?? 15) / 2), [x, z] = at(s, v), size = between(r, 0.12, 0.26) * (1 + (Math.abs(v) > 12 ? 0.8 * r() : 0));
+    if (Math.hypot(s - LAVA.s, v - LAVA.v) < 13 || Math.hypot(s + 184, v) < 8.5 || (s < -120 && Math.abs(v - STAIR.v) < 3.4)) continue; (taken(s, v) ? underE : under).push({ x, y: h(x, z) - 8 * size, z, size, turn: r() * 360 });
+  }
+  kit.add(canopy(under, 14, 60)); gone.add(canopy(underE, 14, 60));
   // Tea in rows on the slopes across the valley floor.
   const tea: Spot[] = []; for (let a = -95; a < 95; a += 2.6) for (let b = -60; b < 60; b += 1.5) { const x = -60 + a, z = -345 + b + Math.sin(a * 0.05) * 9; if (Math.abs(Math.sin(a * 0.11)) < 0.1 || r() < 0.06 + (low ? 0.35 : 0)) continue; tea.push({ x, z, y: h(x, z) - 0.15, size: between(r, 0.95, 1.25), turn: r() * 360 }); }
   kit.add(many(boulder(1.7, r, { detail: 0, flat: 0.62, rough: 0.6 }), stone({ colour: '#5e8a2c', contrast: 0.6, size: 0.4, bump: 0.04 }), tea, { shade: 0.16, shadow: !low }));
   const lawn = (x: number, z: number) => { const [s, v] = local(x, z); return onTop(s, v, 0.3) && Math.abs(v - STAIR.v * (1 - smooth(2, 30, s))) > 1 ? h(x, z) - 0.02 : null; }, c1 = at(60, 0), tufts = spots(quality.amount * 17000 + 3000, [c1[0] - 45, c1[1] - 70, c1[0] + 45, c1[1] + 70], r, lawn), tE: Spot[] = [], tW: Spot[] = []; for (const t of tufts) (taken(...local(t.x, t.z)) ? tE : tW).push(t);
   kit.add(grass(tW, { colour: '#7f9440', height: 0.26 })); gone.add(grass(tE, { colour: '#7f9440', height: 0.26 }));
   const stand = (list: [number, number, number][]) => list.map(([s, v, turn]) => { const [x, z] = at(s, v); return { x, z, y: s < 0 && s > STAIR.foot && Math.abs(v - STAIR.v) < 1.2 ? stairY(s) + 0.05 : h(x, z), turn }; });
-  kit.add(people(stand([[-150, -4.4, 160], [-139, -3.5, 170], [-101, -4.2, 160], [24, -3.4, 140], [57, -3, 10], [85, -4, 60], [LAVA.s + 3.6, LAVA.v - 3.6, 60], [110, -5.2, 330], [116.4, -2.6, 100]]), '#8a4b2e')); gone.add(people(stand([[12, 9.3, 250], [30, 3, 160], [68, 5, 300]]), '#3f6276')); kit.add(gone);
+  kit.add(cut.root, people(stand([[-150, -4.4, 160], [-139, -3.5, 170], [-101, -4.2, 160], [24, -3.4, 140], [57, -3, 10], [85, -4, 60], [LAVA.s + 3.6, LAVA.v - 3.6, 60], [110, -5.2, 330], [116.4, -2.6, 100]]), '#a07c4e')); gone.add(people(stand([[12, 9.3, 250], [30, 3, 160], [68, 5, 300]]), '#3f6276')); kit.add(gone);
 
   // ===== the ringing stones =====
   const ringers = [[7.7, 5.4, 1.15], [8.4, 6.7, 1.3], [9.3, 7.9, 1.05], [10.5, 8.8, 1.45]].map(([s, v, l], i) => { const m = stone({ colour: '#8d877b', contrast: 0.4, size: 0.7, bump: 0.014, growth: '#7d8655', grown: 0.2 }), [x, z] = at(s!, v!), y = H(s!, v!), way = ALONG + 38 + i * 13, props = lay([-1, 1].map((e) => ({ x: x + Math.sin(way * DEG) * e * l! * 0.27, z: z - Math.cos(way * DEG) * e * l! * 0.27, y: y + 0.12, way: way + 90, length: 0.7, across: 0.26 })), andesite, `prop${i}`, 1), g = lay([{ x, z, y: y + 0.4, way, length: l!, across: 0.36, roll: 20 }], m, `ring${i}`, 1); m.emissive.set('#ffb648'); m.emissiveIntensity = 0; gone.add(props, g); return { m, at: new THREE.Vector3(x, y + 0.62, z) }; });
@@ -138,7 +146,7 @@ export const build: Build = (kit) => {
     kit.rig.floor = (x, z) => { const [a, b] = local(x, z), y = h(x, z); return stop !== 'cut' && stop !== 'drill' ? y : b > 0.6 && b < CUT.v && a > CUT.s0 && a < CUT.s1 ? Math.min(y, CUT.floor) : y; }; sky();
   });
   kit.tick((dt, t) => {
-    sky(); lava.tick(dt); cut.tick(dt); ember.intensity = stop === 'lava' ? 130 * lava.hot.value * clamp(lava.front.value / 2, 0.1, 1) * (quality.calm ? 1 : 0.92 + 0.08 * Math.sin(t * 7) * Math.sin(t * 3.1)) : 0;
+    sky(); lava.tick(dt); cut.tick(dt); ember.intensity = stop === 'lava' ? 60 * lava.hot.value * clamp(lava.front.value / 2, 0.1, 1) * (quality.calm ? 1 : 0.92 + 0.08 * Math.sin(t * 7) * Math.sin(t * 3.1)) : 0;
     waves.forEach((w, i) => { if (w.t > 3) return; w.t += dt; const k = clamp(w.t / 1.4, 0, 1), on = w.t > 0; w.m.opacity = on ? 0.8 * (1 - k) : 0; w.w.scale.setScalar(0.3 + k * 2.6); ringers[i]!.m.emissiveIntensity = on ? 0.8 * (1 - clamp(w.t / 1.1, 0, 1)) : 0; });
   });
 

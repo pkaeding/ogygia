@@ -54,7 +54,7 @@ const place: Place = {
       claims: ['stair', 'neck'],
     },
     {
-      id: 'lava', title: 'A volcano makes bricks', eye: P(-196.5, 24.5, 2.6), look: P(-203, 15.5, 1.5), when: { hour: 18.1 }, stay: true,
+      id: 'lava', title: 'A volcano makes bricks', eye: P(-196.8, 21.8, 4.6), look: P(-203, 15.3, 1.3), when: { hour: 6.5 }, stay: true,
       text: [
         'Here is where such stones come from. Lava shrinks as it cools. It cannot shrink sideways without tearing, so it cracks, and the cracks march inwards from the cold side and leave columns behind them.',
         'Fast cooling gives thin columns, slow cooling gives fat ones. Try it. Then take the block apart and build something.',
