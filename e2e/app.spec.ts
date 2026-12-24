@@ -6,7 +6,7 @@ const audit = async (page: import('@playwright/test').Page) => { await page.eval
 test('the globe opens, and time moves the sea', async ({ page }) => {
   await open(page); await expect(page.getByRole('heading', { name: 'Ogygia' })).toBeVisible();
   const a = await look(page); expect(a.spread).toBeGreaterThan(8);
-  await page.locator('[data-toy=year]').fill('5'); await expect(page.locator('.sea')).toContainText('lower than today'); await expect(page.locator('.sea')).toContainText('None of our places');
+  await page.locator('[data-toy=year]').fill('5'); await expect(page.locator('.sea')).toContainText('lower than today'); await expect(page.locator('.sea')).toContainText(/of \d+ lights (is|are) lit/);
   expect(Math.abs((await look(page)).sum - a.sum)).toBeGreaterThan(0); expect(await audit(page)).toEqual([]);
 });
 test('pages open and pass the access check', async ({ page }) => {

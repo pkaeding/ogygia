@@ -96,7 +96,7 @@ export class App {
   private landfall(id: string): void {
     const l = LANDFALLS.find((x) => x.id === id); if (!l) return; this.globe?.turnTo(l, 2.3);
     this.main.querySelector('.card')?.remove();
-    const card = h('aside.card', { 'aria-label': l.name }, h('button.close', { type: 'button', 'aria-label': 'Close', onclick: () => card.remove() }, '×'), h('p.eyebrow', null, `${l.where} · ${yearText(l.from)}`), h('h2', null, l.name), h('p', null, l.hook), h('p', null, badge(l.label)), h('p.small', null, l.source.url ? h('a', { href: l.source.url, target: '_blank', rel: 'noopener' }, l.source.title) : l.source.title));
+    const card = h('aside.card', { 'aria-label': l.name }, h('button.close', { type: 'button', 'aria-label': 'Close', onclick: () => card.remove() }, '×'), h('p.eyebrow', null, `${l.where} · ${yearText(l.from)}`), h('h2', null, l.name), h('p', null, l.hook), h('p', null, badge(l.label)), h('p.small', null, l.source.url ? h('a', { href: l.source.url, target: '_blank', rel: 'noopener' }, l.source.title) : l.source.title, l.source.by ? ` (${l.source.by})` : ''));
     this.main.append(card);
   }
   private home(): void {
