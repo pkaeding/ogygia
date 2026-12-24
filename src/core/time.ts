@@ -14,8 +14,8 @@ export function spanText(from: number, to: number): string {
   const a = yearText(from), b = yearText(to);
   return from <= 0 && to <= 0 ? `${a.replace(' BC', '')} to ${b}` : `${a} to ${b}`;
 }
-/** Rounded to a century before 100 BC, for sliders over deep time. */
-export const aboutYear = (year: number): string => (year > -100 ? yearText(year) : yearText(1 - Math.round((1 - year) / 100) * 100));
+/** Rounded to fifty years before 100 BC, for sliders over deep time. */
+export const aboutYear = (year: number): string => (year > -100 ? yearText(year) : yearText(1 - Math.round((1 - year) / 50) * 50));
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
