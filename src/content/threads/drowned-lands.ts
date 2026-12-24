@@ -18,14 +18,14 @@ const hancock = { title: 'Magicians of the Gods', by: 'Graham Hancock', url: 'ht
 
 const thread: Thread = {
   id: 'drowned-lands', title: 'The countries under the sea',
-  hook: 'Plato said that a great land sank beneath the ocean about 9600 BC. At about that time, great lands really were sinking beneath the ocean. He could not possibly have known.',
+  hook: 'Plato said that a great land sank beneath the ocean about 9600 BC. At about that time, great lands really were sinking beneath the ocean. As far as we can tell, he had no way to know.',
   intro: [
     'Turn the clock on the globe back to 19,000 BC and look at the coasts. The sea is 134 metres lower. Britain is a hill in Europe. Java, Sumatra and Borneo are one land. You can walk from Siberia to Alaska.',
     'Then the ice melts. An area about the size of South America or more goes under, most of it flat, warm, coastal country: just where people like to live. We have hardly looked at it.',
     'Now read Plato again. His island was "larger than Libya and Asia put together". It vanished "in a single day and night of misfortune", 9,000 years before his hero Solon. When Solon lived, that meant about 9600 BC.',
   ],
   ties: [
-    { name: 'Atlantis, outside the Strait of Gibraltar', lat: 35.9, lon: -9.5, when: 'Plato’s date: about 9600 BC', what: 'The real sea then: about 60 metres lower than now, and climbing more than a metre in a lifetime. Plato says the drowned island left an "impassable barrier of mud".' },
+    { name: 'Atlantis, outside the Strait of Gibraltar', lat: 34.5, lon: -15, when: 'Plato’s date: about 9600 BC', what: 'The real sea then: about 60 metres lower than now, and climbing more than a metre in a lifetime. Plato says the drowned island left an "impassable barrier of mud".' },
     { name: 'Ys, Brittany', lat: 48.04, lon: -4.87, when: 'Legend; the real wall is from about 5800 to 5300 BC', what: 'Bretons tell of a city behind a sea wall, lost when a princess took the key to its gate. In 2025 divers reported a stone wall 120 metres long, nine metres down, off the island of Sein. The sea rose over it 7,000 years ago.' },
     { name: 'Doggerland, North Sea', lat: 54.7, lon: 2.5, when: 'Gone by about 5000 BC', what: 'Trawlers kept pulling up harpoons and mammoth teeth from the middle of the sea. It was a land of rivers and lakes and hunters. By 6150 BC only islands were left, and then a giant wave came.' },
     { name: 'Kumari Kandam, India', lat: 7.9, lon: 77.6, when: 'Legend, with real drowned coast', what: 'Old Tamil writers speak of cities and schools of poetry lost to the sea in the south. The sea did take land there at the end of the ice age, and Sri Lanka was joined to India.' },
