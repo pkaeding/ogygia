@@ -69,7 +69,7 @@ input[type=range]::-moz-range-thumb { width: .8rem; height: .8rem; border-radius
 textarea { width: 100%; font: inherit; color: var(--bone); background: #0a1216; border: 1px solid var(--line); border-radius: 3px; padding: .5rem .7rem; margin-top: .7rem; resize: vertical; } textarea::placeholder { color: #a3a396; }
 
 .page { position: fixed; z-index: 3; inset: 0; overflow: auto; background: #0a1216dd; padding: 5.5rem max(1.4rem, calc(50vw - 34rem)) 3rem; } .page > p, .page > blockquote, .page > ul:not(.tiles), .page .legend { max-width: 42rem; } .page h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
-blockquote { margin: 1.4rem 0; padding: 0; font: italic 1.35rem/1.45 var(--display); }
+blockquote { margin: 1.4rem 0; padding: 0; font: italic 1.35rem/1.45 var(--display); } .say { font: 700 1.2rem/1 var(--text); letter-spacing: .02em; }
 .tiles { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.4rem; } .tiles li { margin: 0; } .tile { display: block; height: 100%; padding: 1rem 0 1.2rem; border-top: 1px solid var(--line); color: var(--bone); text-decoration: none; } .tile span { display: block; } .tile strong { display: block; font: 400 1.65rem/1.15 var(--display); margin: .1rem 0 .35rem; } .tile:hover { border-color: var(--gold); } .tile:hover strong { color: var(--gold); } .tile .seen { color: var(--verdigris); font-size: .95rem; margin-top: .3rem; }
 .log { list-style: none; padding: 0; } .log li { padding: .8rem 0; border-top: 1px solid var(--line); } .log a { font: 1.35rem var(--display); } .mine { font-style: italic; } .gauge { position: relative; height: 1px; background: var(--line); margin: .8rem 0; max-width: 16rem; } .gauge i { position: absolute; top: -.3rem; width: .6rem; height: .6rem; margin-left: -.3rem; border-radius: 50%; background: var(--gold); }
 .credits { max-width: 62rem; } .scroll { overflow-x: auto; } table { border-collapse: collapse; font-size: .95rem; } th, td { text-align: left; vertical-align: top; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid var(--line); min-width: 9rem; }
@@ -93,7 +93,7 @@ dialog.photo { width: fit-content; max-width: min(72rem, calc(100vw - 2rem)); ma
   .skybar { top: 3.4rem; bottom: auto; left: .8rem; width: auto; max-width: 17.5rem; } #top { padding: .6rem 1rem; } #top nav { gap: .9rem; font-size: 1rem; } body[data-kind=globe] .mark { display: none; }
   .title { bottom: 8.6rem; } .title h1 { font-size: 4.2rem; }
 }
-@media (max-width: 620px) { .sound { position: fixed; right: .8rem; top: 2.9rem; } }
+@media (max-width: 620px) { .sound { position: fixed; right: .8rem; top: 3.4rem; padding: .5rem .8rem; background: rgb(10 18 22 / .78); } }
 @media (max-width: 480px) { .steps { padding-inline: 1rem; gap: .25rem; } .steps > a, .steps > span { min-width: 3rem; flex: none; } #top { padding-inline: .8rem; gap: .6rem; } #top nav { gap: .55rem; font-size: .93rem; } .mark { font-size: 1.1rem; } .title .lead { display: none; } .title .sub { margin-bottom: .8rem; } }
 @media (max-height: 520px) and (min-width: 600px) { .panel { left: auto; right: 0; top: 0; bottom: 0; height: auto; width: 46vw; padding-top: .6rem; } .skybar:not([open]) { bottom: .6rem; top: auto; } .title { bottom: 6.6rem; } .title .lead { display: none; } .title h1 { font-size: 3.4rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

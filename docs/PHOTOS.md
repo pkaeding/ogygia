@@ -40,3 +40,12 @@ From Wikimedia Commons, made smaller. Written by `scripts/data/photos.mjs`. Each
 | [Newgrange mound tomb.jpg](https://commons.wikimedia.org/wiki/File:Newgrange_mound_tomb.jpg) | David Brossard | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [NewgrangeTombEntrance.jpg](https://commons.wikimedia.org/wiki/File:NewgrangeTombEntrance.jpg) | Allen Karsina | Public domain |
 | [Triskele pattern on orthostat C10 at Newgrange.jpg](https://commons.wikimedia.org/wiki/File:Triskele_pattern_on_orthostat_C10_at_Newgrange.jpg) | O'Dea | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Situs Megalitikum Gunung Padang Cianjur.jpg](https://commons.wikimedia.org/wiki/File:Situs_Megalitikum_Gunung_Padang_Cianjur.jpg) | RaiyaniM | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Situs Megalithikum Gunung Padang.jpg](https://commons.wikimedia.org/wiki/File:Situs_Megalithikum_Gunung_Padang.jpg) | Arie Basuki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Situs Gunung Padang, Kabupaten Cianjur, Jawa Barat, 13042013.jpg](https://commons.wikimedia.org/wiki/File:Situs_Gunung_Padang,_Kabupaten_Cianjur,_Jawa_Barat,_13042013.jpg) | Ardy79 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [ChichenItzaEquinox.jpg](https://commons.wikimedia.org/wiki/File:ChichenItzaEquinox.jpg) | ATSZ56 | Public domain |
+| [Chichen Itza, El Castillo (14180679857).jpg](https://commons.wikimedia.org/wiki/File:Chichen_Itza,_El_Castillo_(14180679857).jpg) | Arian Zwegers from Brussels, Belgium | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Chichen Itza Red Jaguar Throne.jpg](https://commons.wikimedia.org/wiki/File:Chichen_Itza_Red_Jaguar_Throne.jpg) | Robert Nyman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Sacred Cenote Chichen Itza.JPG](https://commons.wikimedia.org/wiki/File:Sacred_Cenote_Chichen_Itza.JPG) | Altairisfar | Public domain |
+| [Chichen-Itza-Chac-Mool-2010.jpg](https://commons.wikimedia.org/wiki/File:Chichen-Itza-Chac-Mool-2010.jpg) | Bjørn Christian Tørrissen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [El Caracol observatory Chichen Itza 03 2011 1491.jpg](https://commons.wikimedia.org/wiki/File:El_Caracol_observatory_Chichen_Itza_03_2011_1491.jpg) | Mariordo (Mario Roberto Durán Ortiz) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
