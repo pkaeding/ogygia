@@ -40,7 +40,7 @@ const place: Place = {
   when: { hour: 8.2, day: 40, year: 650 },
   stops: [
     {
-      id: 'stones', title: 'The same stone, again and again', eye: [6.2, 1.75, -38.6], look: [13.2, 0.75, -32], when: { hour: 15.6, day: 95, year: 2026 },
+      id: 'stones', title: 'The same stone, again and again', eye: [4.4, 1.75, -37.4], look: [11.6, 0.7, -31.8], when: { hour: 16.5, day: 95, year: 2026 },
       text: [
         'You are 3,850 metres up, on a plain with thin air and hard light. In front of you stands a row of grey stones shaped like a capital H. Look for the difference between them.',
         'Each is about a metre tall and weighs some 600 kilos. The faces are flat. The inner corners are square and sharp. Now look along the row.',
@@ -49,7 +49,7 @@ const place: Place = {
       claims: ['alike', 'dates', 'machined', 'corners'],
     },
     {
-      id: 'kit', title: 'A box of bricks', eye: [7.1, 2.35, 11.6], look: [9.6, 0.75, 19.4], when: { hour: 10.4, day: 95, year: 650 },
+      id: 'kit', title: 'A box of bricks', eye: [9.4, 1.95, 13.4], look: [10, 0.85, 20], when: { hour: 10.4, day: 95, year: 650 },
       text: [
         'Here are eight H-blocks. Build a wall with them. Where two meet, one above the other, they make a neat niche.',
         'Then take it down, shuffle, and build it again in another order. It still fits. Most great stone walls of the Andes are the opposite: each stone cut for one place, and useless anywhere else.',
@@ -58,7 +58,7 @@ const place: Place = {
       claims: ['alike', 'master', 'geopolymer'],
     },
     {
-      id: 'slabs', title: 'Metal poured into stone', eye: [29.4, 2.1, 0.6], look: [32.6, 0.4, -4.6], when: { hour: 17.1, day: 20, year: 650 },
+      id: 'slabs', title: 'Metal poured into stone', eye: [34.3, 1.7, -2.5], look: [32.3, 0.25, -6.6], when: { hour: 16.2, day: 20, year: 650 },
       text: [
         'You are at the edge of the great floor. The biggest slab measures 7.8 by 5.2 metres and weighs around 131 tonnes, about as much as twenty elephants.',
         'Look at the joints. Half an I is cut into each edge, so that two slabs side by side make a whole one. Then someone brought fire up here and poured in bronze.',
@@ -67,7 +67,7 @@ const place: Place = {
       claims: ['slab', 'bronze', 'poured', 'quarries'],
     },
     {
-      id: 'doors', title: 'Doors all the way down', eye: [4.6, 1.95, -9.1], look: [26, 1.15, -7.85], when: { hour: 15.9, day: 5, year: 650 },
+      id: 'doors', title: 'Doors all the way down', eye: [7.4, 1.75, -8.2], look: [20, 1.45, -7.98], when: { hour: 15.3, day: 60, year: 650 },
       text: [
         'Pieces of many gateways lie about, in several sizes. Each was cut from one stone. What were they doing here?',
         'Alexei Vranich printed small copies of 157 broken pieces and played with them like a puzzle. He thinks that doors of shrinking size stood in line, so that a small court seemed to run on for ever.',
@@ -76,7 +76,7 @@ const place: Place = {
       claims: ['infinity', 'master', 'peaks'],
     },
     {
-      id: 'sun-gate', title: 'The Gate of the Sun', eye: [668.3, 1.75, -825.1], look: [661.6, 1.95, -822.7], when: { hour: 9.3, day: 30, year: 650 },
+      id: 'sun-gate', title: 'The Gate of the Sun', eye: [666.4, 1.75, -824.9], look: [661.4, 1.7, -822.3], when: { hour: 9.6, day: 60, year: 650 },
       text: [
         'A short walk north-east brings you to one stone, 3.8 metres wide, with a door cut through it. In the middle a figure with rays round its face holds a staff in each hand.',
         'Forty-eight winged runners rush towards it from both sides. The crack is old. The gate has almost surely been moved, and nobody is sure from where.',
@@ -85,7 +85,7 @@ const place: Place = {
       claims: ['runners', 'staff', 'calendar', 'toxodon', 'viracocha', 'june'],
     },
     {
-      id: 'tilt', title: 'Posnansky’s Sun', eye: [766.6, 2.35, -720.9], look: [774.8, 0.62, -716.2], when: { hour: 5.63, day: 273.93, year: 600 },
+      id: 'tilt', title: 'Posnansky’s Sun', eye: [765.2, 2.2, -721.7], look: [774.8, 0.75, -717.9], when: { hour: 5.63, day: 273.93, year: 600 },
       text: [
         'You are inside the Kalasasaya, by its south-east corner, at sunrise in December. Arthur Posnansky believed that this corner was set to mark that sunrise. But it was slightly off.',
         'The Earth’s tilt changes slowly, and sunrise creeps along the wall with it. So he asked: when would the wall have been right? His answer needs a tilt of 23° 8′ 48″, and that gave about 15,000 BC.',
@@ -94,9 +94,9 @@ const place: Place = {
       claims: ['tilt-sum', 'ice-age', 'sunset', 'older-court'],
     },
     {
-      id: 'harbour', title: 'A harbour in the sky', eye: [118, 54, 74], look: [-150, 0, -36], when: { hour: 16.9, day: 40, year: 650 },
+      id: 'harbour', title: 'A harbour in the sky', eye: [-121, 14, 42], look: [-78, 0.5, -4], when: { hour: 16, day: 200, year: 650 },
       text: [
-        'Posnansky looked at this great flat platform and saw a pier, with room for hundreds of ships. Graham Hancock took up the idea. The lake is that thin line in the west, 16 kilometres off and over 40 metres down.',
+        'Posnansky looked at this great flat platform and saw a pier, with room for hundreds of ships. Graham Hancock took up the idea. The lake is behind you, 16 kilometres off and over 40 metres down.',
         'Raise it and see. The land here is measured, so the water goes where it would really go.',
         'The lake did matter to them. Divers have found gold, incense burners and a small puma of blue stone, laid on a reef near the Island of the Sun. They took their gifts out by boat and let them sink.',
       ],

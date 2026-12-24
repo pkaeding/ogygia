@@ -20,15 +20,13 @@ const HALF: P[] = [[-0.045, 0], [-0.045, 0.13], [-0.13, 0.13], [-0.13, 0.215], [
 /** A whole I, middle at the origin, for the metal that fills it. */
 export const CLAMP: P[] = [...HALF, ...[...HALF].map(([x, y]) => [-x, -y] as P)];
 /** A paving slab seen from above, w along x and l along z, with half-sockets in its north and south edges at these places along x. Top at y = 0. */
-export function slab(w: number, l: number, h: number, north: number[], south: number[], shade: number, r: Rng): THREE.BufferGeometry {
+export function slab(w: number, l: number, h: number, north: number[], south: number[], shade: number): THREE.BufferGeometry {
   const pts: P[] = [[-w / 2, -l / 2]];
   for (const x of north) pts.push(...HALF.map(([a, b]) => [x + a, -l / 2 + b] as P));
   pts.push([w / 2, -l / 2], [w / 2, l / 2]);
   for (const x of [...south].reverse()) pts.push(...[...HALF].map(([a, b]) => [x - a, l / 2 - b] as P));
   pts.push([-w / 2, l / 2]);
   const parts = [plate(pts, -0.11, 0, shade, 0.012), box(-w / 2, -h, w / 2, -0.11, -l / 2, l / 2, shade * 0.86)];
-  // Low seats, where the grey stones once stood.
-  if (w > 3 && l > 3) { const a = between(r, 0.7, 1), b = between(r, 0.9, 1.3); parts.push(plate([[-w / 2 + a, -l / 2 + b], [w / 2 - a, -l / 2 + b], [w / 2 - a, -0.35], [-w / 2 + a, -0.35]], 0, 0.045, shade * 1.06, 0.01), plate([[-w / 2 + a, 0.35], [w / 2 - a, 0.35], [w / 2 - a, l / 2 - b], [-w / 2 + a, l / 2 - b]], 0, 0.045, shade * 1.04, 0.01)); }
   return merge(parts);
 }
 /** The H: a rectangular niche with a frame above, a tapering one below, a plain back. Foot at y = 0, faces +z. */
@@ -36,7 +34,7 @@ export function hStone(shade = 1): THREE.BufferGeometry {
   const { w, h, d } = H, a = w / 2;
   const layer = (top: number, deep: number, low: number, up: number, high: number): P[] => [[-a, 0], [-low, 0], [-up, high], [up, high], [low, 0], [a, 0], [a, h], [top, h], [top, h - deep], [-top, h - deep], [-top, h], [-a, h]];
   const dark = 0.42, y = h + 0.0015, sock = (s: number) => merge([box(s * (a - 0.1) - 0.1, -0.03, s * (a - 0.1) + 0.1, 0.03, 0, 0.001, dark), box(s * (a - 0.17) - 0.03, -0.09, s * (a - 0.17) + 0.03, 0.09, 0, 0.001, dark)]).rotateX(-Math.PI / 2).translate(0, y, -0.12);
-  return merge([box(-a, 0, a, h, -d / 2, -d / 2 + 0.13, shade * 0.95), cut(layer(0.19, 0.33, 0.21, 0.18, 0.31), -d / 2 + 0.13, 0.14, shade), cut(layer(0.285, 0.395, 0.3, 0.27, 0.375), 0.14, d / 2, shade * 1.03, 0.006), sock(1), sock(-1)]);
+  return merge([box(-a, 0, a, h, -d / 2, -d / 2 + 0.13, shade), cut(layer(0.19, 0.33, 0.21, 0.18, 0.31), -d / 2 + 0.115, 0.14, shade), cut(layer(0.285, 0.395, 0.3, 0.27, 0.375), 0.125, d / 2, shade), sock(1), sock(-1)]);
 }
 export interface GateSpec { w: number; h: number; d: number; /** Doorway. */ ow: number; oh: number; /** Nothing behind: a blind gate. */ blind?: boolean }
 /** A gateway from one stone, with a stepped frame and a ledge. Foot at y = 0, faces +z. */
@@ -93,7 +91,7 @@ export function frieze(): Frieze {
   god.push(cut([[-0.13, 2.05], [0.13, 2.05], [0.16, 2.33], [-0.16, 2.33]], z - 0.004, z + 0.06, 1.1)); bar(-0.13, 2.14, 0.13, 2.17, 0.07, 0.8);
   for (const s of [-1, 1]) { god.push(cut([[s * 0.15, 2.32], [s * 0.15, 2.24], [s * 0.3, 2.18], [s * 0.31, 2.24]], z - 0.004, z + 0.055, 1.1)); bar(s * 0.31 - 0.02, 2.0, s * 0.31 + 0.02, 2.62, 0.05, 1.12); bar(s * 0.31 - 0.04, 2.58, s * 0.31 + 0.04, 2.67, 0.055, 1.15); bar(s * 0.31 - 0.035, 1.97, s * 0.31 + 0.035, 2.03, 0.055, 1.15); bar(s * 0.06 - 0.03, 2.03, s * 0.06 + 0.03, 2.07, 0.07); }
   bar(-0.115, 2.35, 0.115, 2.58, 0.085, 1.16);
-  for (const s of [-1, 1]) { bar(s * 0.05 - 0.028, 2.475, s * 0.05 + 0.028, 2.53, 0.092, 0.42); bar(s * 0.05 - 0.012, 2.4, s * 0.05 + 0.012, 2.47, 0.09, 0.8); } bar(-0.045, 2.375, 0.045, 2.4, 0.092, 0.42); bar(-0.014, 2.42, 0.014, 2.5, 0.1, 1.2);
+  for (const s of [-1, 1]) { god.push(tint(new THREE.CylinderGeometry(0.026, 0.026, 0.012, 14).rotateX(Math.PI / 2).toNonIndexed(), 1.2).translate(s * 0.052, 2.5, z + 0.088), tint(new THREE.CylinderGeometry(0.014, 0.014, 0.014, 12).rotateX(Math.PI / 2).toNonIndexed(), 0.55).translate(s * 0.052, 2.5, z + 0.09)); bar(s * 0.052 - 0.01, 2.395, s * 0.052 + 0.01, 2.465, 0.091, 0.9); } bar(-0.05, 2.375, 0.05, 2.41, 0.092, 1.15); bar(-0.036, 2.387, 0.036, 2.398, 0.095, 0.55); bar(-0.014, 2.42, 0.014, 2.5, 0.1, 1.2);
   for (let i = 0; i < 19; i++) { const a = (-0.12 + (i / 18) * 1.24) * Math.PI, g = merge([box(0.135, -0.009, 0.195, 0.009, 0, 0.05, 1.08), box(0.19, -0.018, 0.225, 0.018, 0, 0.058, 1.15)]); god.push(g.rotateZ(a).translate(0, 2.465, z - 0.004)); }
   return { people: merge(men), condors: merge(birds), god: merge(god) };
 }
