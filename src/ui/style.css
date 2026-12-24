@@ -93,7 +93,7 @@ dialog.photo { width: fit-content; max-width: min(72rem, calc(100vw - 2rem)); ma
   .skybar { top: 3.4rem; bottom: auto; left: .8rem; width: auto; max-width: 17.5rem; } #top { padding: .6rem 1rem; } #top nav { gap: .9rem; font-size: 1rem; } body[data-kind=globe] .mark { display: none; }
   .title { bottom: 8.6rem; } .title h1 { font-size: 4.2rem; }
 }
-@media (max-width: 620px) { .sound { position: fixed; right: .8rem; top: 2.9rem; } }
+@media (max-width: 620px) { .sound { position: fixed; right: .8rem; top: 3.4rem; padding: .5rem .8rem; background: rgb(10 18 22 / .78); } }
 @media (max-width: 480px) { .steps { padding-inline: 1rem; gap: .25rem; } .steps > a, .steps > span { min-width: 3rem; flex: none; } #top { padding-inline: .8rem; gap: .6rem; } #top nav { gap: .55rem; font-size: .93rem; } .mark { font-size: 1.1rem; } .title .lead { display: none; } .title .sub { margin-bottom: .8rem; } }
 @media (max-height: 520px) and (min-width: 600px) { .panel { left: auto; right: 0; top: 0; bottom: 0; height: auto; width: 46vw; padding-top: .6rem; } .skybar:not([open]) { bottom: .6rem; top: auto; } .title { bottom: 6.6rem; } .title .lead { display: none; } .title h1 { font-size: 3.4rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
