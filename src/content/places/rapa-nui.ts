@@ -41,7 +41,7 @@ const place: Place = {
   when: { hour: 16.4, day: 300, year: 1650 },
   stops: [
     {
-      id: 'fifteen', title: 'The living faces', eye: at(33, 4.6, 24), look: at(8, 4.4, 0),
+      id: 'fifteen', title: 'The living faces', eye: at(50, 4.8, 31), look: at(25.5, 4.8, 0),
       text: [
         'This is Ahu Tongariki. The Rapa Nui call the statues aringa ora, the living faces. Each one stands for an ancestor, and they look in over the land where the family lived.',
         'No two are alike. The heaviest is put at 86 tonnes, more than a dozen elephants. One still has its pukao, a topknot of red stone from another volcano.',

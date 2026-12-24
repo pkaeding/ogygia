@@ -108,7 +108,7 @@ export const build: Build = (kit) => {
 
   // ---- people ----
   const folk = (list: [number, number, number?][], colour?: string) => people(list.map(([u, n, turn]) => { const p = pos(u, n); return { x: p.x, y: h(p.x, p.z), z: p.z, turn: turn ?? r() * 360 }; }), colour);
-  kit.add(folk([[19, 15.4, 120], [20.3, 15.9, 100], [-6, 24, 123], [-30, 30]], '#b98a4a'), folk([[-7.4, 24.8, 100], [36, 27]], '#8d5a3a'));
+  kit.add(folk([[19, 15.4, 120], [20.3, 15.9, 100], [-6, 24, 123], [-30, 30], [27.9, 13.6, 125]], '#b98a4a'), folk([[-7.4, 24.8, 100], [26.6, 13.2, 110]], '#8d5a3a'));
 
   // ---- the walking statue ----
   const walker = new Walker(COPY, 9), START = 92, FULL = 58, TRACK = 7, road = new THREE.Group(), figureG = new THREE.Group(), body = new THREE.Group(); road.rotation.y = AHU.spin + Math.PI; kit.scene.add(road);
@@ -223,7 +223,7 @@ export const build: Build = (kit) => {
 
   const ghost = (on: boolean) => { const m = sheet.material as THREE.MeshStandardMaterial; m.transparent = on; m.opacity = on ? 0.2 : 1; m.depthWrite = !on; m.needsUpdate = true; ledges.visible = !on; clear = on; };
   let clear = false, state = 'stand', angle = 0;
-  const show = (v: string) => { state = v; const down = v === 'wave'; if (stop === 'fifteen') { const e = at(...(down ? [47, 58] : [33, 24]) as [number, number]), f = at(...(down ? [2, 14] : [8, 0]) as [number, number]); rig.fly(a3.set(e[0], h(...e) + (down ? 17 : 4.6), e[1]).clone(), b3.set(f[0], h(...f) + (down ? 0 : 4.4), f[1]).clone()); } built.visible = !down; ruin.visible = down; for (const m of row) { m.g.position.copy((down ? m.down : m.home).p); m.g.quaternion.copy((down ? m.down : m.home).q); } };
+  const show = (v: string) => { state = v; const down = v === 'wave'; if (stop === 'fifteen') { const e = at(...(down ? [47, 58] : [50, 31]) as [number, number]), f = at(...(down ? [2, 14] : [25.5, 0]) as [number, number]); rig.fly(a3.set(e[0], h(...e) + (down ? 17 : 4.8), e[1]).clone(), b3.set(f[0], h(...f) + (down ? 0 : 4.8), f[1]).clone()); } built.visible = !down; ruin.visible = down; for (const m of row) { m.g.position.copy((down ? m.down : m.home).p); m.g.quaternion.copy((down ? m.down : m.home).q); } };
   kit.arrive((s) => {
     stop = s; forest.visible = s === 'forest'; shoreRocks.castShadow = s !== 'forest'; quarryG.traverse((x) => { x.castShadow = s !== 'forest'; }); vinapu.visible = s === 'vinapu' && compare === 'vinapu'; cusco.visible = s === 'vinapu' && compare !== 'vinapu'; vp.visible = s === 'vinapu'; road.visible = s === 'walk' || s === 'fifteen';
     if (s === 'walk') { again(); moved = 0; place(); } if (s === 'forest') grow(when);
