@@ -68,7 +68,7 @@ export const build: Build = (kit) => {
   kit.haze(60000, 2600, -40); kit.clouds(0.28);
 
   const gold = stone({ colour: '#cfae7c', contrast: 0.42, size: 3.4, bump: 0.012, growth: '#8f8468', grown: 0.1, streaks: 0.4, beds: 0.12 });
-  const old = stone({ colour: '#c0a47a', contrast: 0.4, size: 2.1, bump: 0.03, growth: '#7e7763', grown: 0.14, streaks: 0.45, beds: 0.3 });
+  const old = stone({ colour: '#c0a47a', contrast: 0.4, size: 2.1, bump: 0.03, growth: '#7e7763', grown: 0.14, streaks: 0.08, beds: 0.3 });
   const pale = stone({ colour: '#d3bd96', contrast: 0.45, size: 2.8, bump: 0.026, growth: '#9a8f72', grown: 0.16, streaks: 0.3, beds: 0.25 });
   const fresh = stone({ colour: '#cdb488', contrast: 0.26, size: 2, bump: 0.008 });
   const clay = stone({ colour: '#b26f48', contrast: 0.35, size: 2, bump: 0.01 });
@@ -100,7 +100,7 @@ export const build: Build = (kit) => {
   two.add(solid(merge(under), old));
   box(dirt, (WALL.u + east) / 2, 0, long - 2, WALL.half * 2 - 2, Y.foot, Y.bed - 0.25, two);
   const three = TRILITHON.map((l, i) => { const v = -WALL.half + TRILITHON.slice(0, i).reduce((a, b) => a + b, 0) + l / 2, m = solid(megalith(l - 0.07, TRI.high, TRI.deep, r, low ? 12 : 22, [0.9, 1.1, 0.98][i]!), old); m.position.set(WALL.u + TRI.deep / 2, Y.bed, v); m.rotation.y = -Math.PI / 2; two.add(m); return m; });
-  const picked = ['#c98a63', '#d9b25e', '#a9a07c'].map((colour) => stone({ colour, contrast: 0.35, size: 2.1, bump: 0.03, streaks: 0.35 }));
+  const picked = ['#c98a63', '#d9b25e', '#a9a07c'].map((colour) => stone({ colour, contrast: 0.35, size: 2.1, bump: 0.03, streaks: 0.08 }));
   // --- what later hands built on top of the wall ---
   const later = new THREE.Group(); S.add(later);
   later.add(solid(merge([put(wall('coursed', { width: 36, height: 4.6, foot: 0.75, top: 0.5, aspect: 1.6, wander: 0.5 }, r, { depth: 1.4, spread: 0.25 }).translate(-18, 0, 0), WALL.u + 1.9, Y.top - 0.02, -10.8, 90), put(wall('coursed', { width: 9, height: 2.2, foot: 0.7, top: 0.5, aspect: 1.5, wander: 0.5 }, r, { depth: 1.4, spread: 0.25 }).translate(-4.5, 0, 0), WALL.u + 1.9, Y.top - 0.02, 11.6, 90)]), old));

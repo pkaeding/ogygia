@@ -28,7 +28,7 @@ const nimrod = { title: 'Did Nimrod Build Baalbek? Ancient Astronaut Theorists a
 const wilson = { title: 'Picturesque Palestine, Sinai and Egypt', by: 'Charles Wilson (editor)', url: 'https://digi.ub.uni-heidelberg.de/diglit/wilson1881bd1/0512', year: 1881 };
 const twain = { title: 'The Innocents Abroad, chapter 43', by: 'Mark Twain', url: 'https://standardebooks.org/ebooks/mark-twain/the-innocents-abroad/text/chapter-43', year: 1869 };
 const thunder = { title: 'Bronze Horseman', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Bronze_Horseman' };
-const iso = { title: 'ISO 1181:2004, Fibre ropes: Manila and sisal', by: 'International Organization for Standardization', url: 'https://www.iso.org/standard/36582.html', year: 2004 };
+const iso = { title: 'ISO 1181:2004, Fibre ropes, Manila and sisal, 3-, 4- and 8-strand ropes', by: 'International Organization for Standardization', url: 'https://www.iso.org/standard/36582.html', year: 2004 };
 const bacchus = { title: 'Temple of Bacchus', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Temple_of_Bacchus' };
 
 const place: Place = {
@@ -103,11 +103,11 @@ const place: Place = {
     {
       id: 'bacchus', title: 'The small temple', eye: S(88, 118, 3), look: S(28, 80, 13), when: { hour: 10.6 },
       text: [
-        'This is the little one next door, the Temple of Bacchus. It is larger than the Parthenon, and among the best kept Roman temples anywhere.',
+        'This is the little one next door, the Temple of Bacchus. It is as big as the Parthenon, and among the best kept Roman temples anywhere.',
         'Beyond it is the snow on the Lebanon range. The cedars that Gilgamesh went to cut down grew on mountains like those.',
-        'People have come here with questions for a very long time. The emperor Trajan is said to have asked the oracle whether he would come home from his war.',
+        'People have come here with questions for a very long time. The emperor Trajan is said to have tested the oracle by sending it a sealed letter with nothing written inside. A blank sheet came back.',
       ],
-      claims: ['bacchus', 'pleiades'],
+      claims: ['bacchus', 'oracle', 'pleiades'],
     },
   ],
   claims: [
@@ -131,16 +131,17 @@ const place: Place = {
     { id: 'flaw', label: 'debated', text: 'The biggest stone was left behind because it would have cracked on the way.', why: 'The team saw poor stone at one corner. That is a fair reason to stop. So is running out of money, or of patience.', sources: [boulder, wiki2014] },
     { id: 'mound', label: 'measured', text: 'People lived on this spot from about 8000 BC, on a mound that now lies under the temple court.', why: 'The German Archaeological Institute reports layers from before pottery. They may not have stayed without a break. It is a real, very old beginning, and it comes with houses, not giant walls.', sources: [settled] },
     { id: 'podium-one', label: 'debated', text: 'The older podium under the temple was started in the time of Herod the Great, with help from his masons.', why: 'Its edged blocks look like those of the Temple Mount in Jerusalem, and Kropp and Lohmann date it by that likeness. Lohmann also reports walls beneath from before Rome, with no firm date.', by: 'Andreas Kropp and Daniel Lohmann', sources: [master, check] },
-    { id: 'hancock', label: 'speculative', text: 'The great wall is 12,000 years old or more, a work of survivors of a lost civilisation.', why: 'Hancock grants that Romans could have moved the stones. His case rests on their wear and on how the parts meet. Lohmann, whom he went to see, reads the same joints the other way. A date from under the wall would decide it.', by: 'Graham Hancock', sources: [magicians, colavito] },
+    { id: 'hancock', label: 'speculative', text: 'The great wall is 12,000 years old or more, a work of survivors of a lost civilisation.', why: 'Hancock grants that Romans could have moved the stones. His case rests on their wear and on how the parts meet. Lohmann, who wrote to him about it at length, reads the same joints the other way. A date from under the wall would decide it.', by: 'Graham Hancock', sources: [magicians, colavito] },
     { id: 'drum', label: 'debated', text: 'A piece of a column drum built into the lower part of the great wall shows that the wall is younger than some classical temple.', why: 'The piece is there. It is too small for the great columns. Giulio Magli thinks it may come from a temple of Herod’s time, or from a later Arab repair, in which case it tells us nothing.', by: 'Giulio Magli', sources: [magli] },
     { id: 'sitchin', label: 'against', text: 'Baalbek was the Landing Place, a pad for the rockets of the gods, and Gilgamesh came here to board one.', why: 'Zecharia Sitchin told it well in The Stairway to Heaven. The epic has a cedar forest and a great journey. It has no landing place and no rocket, and a Roman temple’s wall is an odd thing to launch from.', by: 'Zecharia Sitchin', sources: [rocket] },
     { id: 'bacchus', label: 'accepted', text: 'The Temple of Bacchus was 66 by 35 metres, with 42 columns about 19 metres high. Nineteen still stand.', why: 'Size and count are from surveys. Its name is a modern guess from the carvings of vines.', sources: [bacchus, { title: 'Baalbek: Temple of Bacchus plan', by: 'Athena Review', url: 'https://athenapub.com/aria1/_Baalbek/baalbek-tmpbacchus-plan.html' }] },
+    { id: 'oracle', label: 'debated', text: 'Trajan then asked if he would come home from war. The god sent back a centurion’s staff, broken in pieces and wrapped in cloth. Trajan died on the campaign, and his bones went home.', why: 'Macrobius tells it, about three hundred years later. That Trajan died in the east in AD 117 is sure. A good story about an oracle often gets its ending afterwards.', by: 'Macrobius', sources: [{ title: 'Zeus: A Study in Ancient Religion, volume 1', by: 'Arthur Bernard Cook', url: 'https://digi.ub.uni-heidelberg.de/diglit/cook1914bd1/0635', year: 1914 }, { title: 'Jupiter Heliopolitanus', by: 'Livius', url: 'https://www.livius.org/articles/religion/jupiter-heliopolitanus/' }] },
     { id: 'pleiades', label: 'speculative', text: 'The temple was turned to face the Pleiades, the Seven Sisters, as they rose in Herod’s day.', why: 'Giulio Magli found that they came up in line with its axis at that time. He allows that it could be chance: with many bright stars and one building, something will often fit.', by: 'Giulio Magli', sources: [magli] },
   ],
   idea: {
     title: 'The wall was here first', by: 'Graham Hancock, with Marco Vigato’s newer case',
     text: [
-      'Stand at the back of the temple and ask the question plainly. Rome was a practical power. It had cranes for blocks of ten tonnes, and it built whole cities from them. Why, here and almost nowhere else, would it reach for 800?',
+      'Stand at the back of the temple and ask the question plainly. Rome was a practical power. It built whole cities from blocks that a crane could lift. Why, here and almost nowhere else, would it reach for 800?',
       'Look at the wear. The giant stones are pitted and rounded. The Roman work above is crisper. If they are of one age, why do they not look it?',
       'Then look at the join. The wall of giants makes a great U, open to the east. It does not carry the temple. It stands round it, like an old rampart round a new house.',
       'Now add that people were already living on this mound ten thousand years ago. On this view they had come to live beside something. Rome did what Rome did everywhere: it found a holy place, admired it, and put its own temple in the middle.',
@@ -150,10 +151,10 @@ const place: Place = {
   },
   settle: [
     'Dig under the footing of the great wall, and carbon-date charcoal or bone sealed beneath it.',
-    'Measure when sand grains under a great stone last saw daylight. The method, called luminescence dating, has been used on buried stone elsewhere.',
-    'Date the tool marks: count how long the hidden faces between two of the stones have been exposed, and compare them with dated Roman faces.',
+    'Measure when sand grains under a great stone last saw daylight. The method, called luminescence dating, has worked on buried stones elsewhere, though limestone makes it hard.',
+    'Measure the wear. Compare the giant stones with dated Roman blocks from the same quarry, facing the same weather.',
     'Try it. One block of concrete of 800 tonnes, six wooden capstans, 144 volunteers, and a great deal of rope.',
   ],
-  rebuilt: 'The ground is measured, with the modern town painted out as fields. The snow is from March 2023. The plan, the number and height of the columns, and the sizes of the three stones and of the quarry blocks follow published figures. We guessed the heights of the court and platform to the nearest metre or so, the smaller masonry, the carving, the roofs, the court and the later wall. In the quarry the stones are true to size, but we set them closer together, and their tilt is by eye. The lines of the drawing are our sketch of a gable corner, not a copy. The capstans, the crew and the road are a reconstruction, and the toy leaves out the force lost in the pulleys. Elephants at 6 tonnes, lorries at 44 and airliners at 575 are round figures.',
+  rebuilt: 'The ground is measured, with the modern town painted out as fields. The snow is from March 2023. The plan, the number and height of the columns, and the sizes of the three stones and of the quarry blocks follow published figures. We guessed the heights of the court and platform to the nearest metre or so, the smaller masonry, the carving, the roofs, the court and the later wall. In the quarry the stones are true to size, but we set them closer together, and their tilt is by eye. The lines of the drawing are our sketch of a gable corner, not a copy. The capstans, the crew and the road are a reconstruction, and the toy leaves out the force lost in the pulleys. How Adam’s total splits between people, bars and pulleys there is our own guess, and so is the drag of greased and dry beams. Elephants at 6 tonnes, lorries at 44 and airliners at 575 are round figures.',
 };
 export default place;
