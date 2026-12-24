@@ -90,7 +90,7 @@ const place: Place = {
       id: 'door', title: 'A door like a wheel', ...room('door'),
       text: [
         'The passage is narrow and low. You must bend, and you must come one at a time. Then somebody rolls this across.',
-        'The stones are up to a metre and a half wide and can weigh half a tonne. They shut from the inside only. The hole in the middle is for a pole, or a spear, or an eye.',
+        'The stones are up to a metre and a half wide and can weigh half a tonne. They shut from the inside only. The hole in the middle is said to be for a pole, or a spear, or an eye.',
         'Each level could be shut off from the next. Lose one floor, and you still had the one below. Roll it, then look through.',
       ],
       claims: ['doors', 'inside'],
@@ -109,7 +109,7 @@ const place: Place = {
       text: [
         'On one of the lowest open floors is a room 20 metres long and nine across, in the shape of a cross. It is a church, and it was not built. Everything that is not church was taken away.',
         'When Arab and Byzantine armies fought over this land, for nearly four centuries, villages went to ground. A Byzantine writer said the people here went under in “holes, clefts, and labyrinths”.',
-        'Cappadocian Greeks were still using rooms like these in 1909. In a nearby village many slept below for some nights when they heard news of the killings at Adana. In 1923 a treaty sent them to Greece, a country most had never seen.',
+        'Cappadocian Greeks were still using rooms like these in 1909. In a nearby village many slept below for some nights when they heard news of the killings at Adana. In 1923 a treaty sent them to Greece, a country many had never seen.',
       ],
       claims: ['church', 'raids', 'dawkins', 'exchange'],
     },
@@ -154,7 +154,7 @@ const place: Place = {
     { id: 'dawkins', label: 'measured', text: 'In 1909 people at nearby Axo “took refuge in these underground chambers, and for some nights did not venture to sleep above ground”.', why: 'The Cambridge scholar R. M. Dawkins was in the region studying its Greek dialects, and wrote it down at the time.', by: 'R. M. Dawkins', sources: [town] },
     { id: 'exchange', label: 'measured', text: 'The treaty signed at Lausanne in January 1923 moved the region’s Orthodox Christians to Greece, and Greece’s Muslims to Turkey.', why: 'The treaty survives, with the records and memories of those who were made to leave. After it the tunnels stood empty.', sources: [duke, town] },
     { id: 'air', label: 'debated', text: 'With its shafts open and a cold day outside, a city this size could stay fresh for ten thousand people. With them blocked it could not last a day.', why: 'This is our own model. Breath and danger levels are published figures. The room sizes, shaft sizes and leaks are guesses, and nobody has published a test on site.', by: 'Ogygia', sources: [breath, niosh, stack] },
-    { id: 'fifty', label: 'debated', text: 'More than fifty air shafts serve the city, and thousands of small holes only ten centimetres wide join its floors.', why: 'Both numbers are repeated without a plan to count them on. The shafts that visitors can see do carry a clear draught.', sources: [engineers, bigThink] },
+    { id: 'fifty', label: 'debated', text: 'More than fifty air shafts serve the city, and thousands of small holes only ten centimetres wide join its floors.', why: 'Both numbers are repeated without a plan to count them on. The open floors are fresh enough for crowds of visitors, so the shafts plainly work.', sources: [engineers, bigThink] },
     { id: 'kaymakli', label: 'debated', text: 'A tunnel eight or nine kilometres long joins Derinkuyu to the underground city of Kaymaklı.', why: 'It is in every guidebook. We found no survey, and nobody we can name has described walking it from end to end.', sources: [wiki] },
     { id: 'comet', label: 'speculative', text: 'The first shelters were dug about 12,800 years ago, against cold and fire from the sky after a comet broke up.', why: 'Nothing found here is anywhere near that old, and whether any comet struck is fiercely argued. The rock cannot rule the date out.', by: 'Graham Hancock', sources: [fatal, holliday, rebuttal, iceAge] },
     { id: 'asikli', label: 'measured', text: 'People were living at Aşıklı Höyük, in the west of Cappadocia, by about 8350 BC.', why: 'Houses, hearths and bones there have been excavated and dated by radiocarbon. Their homes were of mud brick, above ground, and later than the great cold.', sources: [asikli] },
