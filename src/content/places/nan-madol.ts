@@ -33,7 +33,7 @@ const place: Place = {
         'There was no metal here, no wheel, and nothing to pull a load but people. The archaeologist William Ayres puts the stone and coral moved at 500,000 to 750,000 tonnes.',
         'Now use the control below to send the sea back to where it stood when the work began.',
       ],
-      claims: ['count', 'mass', 'dry'],
+      claims: ['count', 'mass', 'fields', 'dry'],
     },
     {
       id: 'tomb-walls', title: 'The house of the dead kings', eye: [39.4, 2.8, 147.2], look: [44.8, 5.4, 84.4], when: { hour: 16.7 },
@@ -83,7 +83,7 @@ const place: Place = {
     {
       id: 'drowned', title: 'Down past the wall', eye: [740, 200, 1030], look: [150, -54, 610], when: { hour: 9.6 },
       text: [
-        'Pohnpeians tell of older cities under the water off this reef: Kahnihmweiso, and Kahnihmw Namkhet. Divers do find basalt columns down there. Graham Hancock, who has published photographs of them, thinks the story could be a memory.',
+        'Pohnpeians tell of older cities under the water off this reef: Kahnihmweiso, and Kahnihmw Namkhet. Divers do find basalt columns down there. Graham Hancock has published photographs of them, and calls it the city beneath the waves.',
         'Send the sea back to the ice age, and wait while it falls.',
         'Twenty thousand years ago this was the top of a cliff, with a wider island behind it. If anybody lived on that shore, their hearths are more than a hundred metres down, and nobody has looked.',
       ],
@@ -113,7 +113,7 @@ const place: Place = {
     { id: 'hancock', label: 'speculative', text: 'Nan Madol stands on, or beside, something far older that drowned when the ice melted.', why: 'The sea did rise, and here the land sank as well, so early shores are under water. That is the strong half. The missing half is a wall, a tool or a hearth from that age. The building so far dates from about the 900s on, and the first signs of people on Pohnpei from about AD 80 to 200.', by: 'Graham Hancock', sources: [photos, underworld, shen, wiki] },
     { id: 'columns', label: 'debated', text: 'The basalt columns on the sea bed off Nan Madol are lost cargo and fallen stones, not a drowned city.', why: 'A team from the University of Oregon dived there in 1988 and 1989. They found columns lying flat. Arthur Saxe had earlier reported upright pillars, crusted with coral, more than 25 metres down. The team drove a steel rod into two of them and met only coral. Two pillars tested is not all of them.', sources: [wiki, photos] },
     { id: 'shore', label: 'accepted', text: 'Signs of the first people on Pohnpei may lie hidden below today’s sea.', why: 'Hancock’s point and the mud’s point are the same one here. The team who measured the sinking say that early villages on the shore would now be under water and mud. They mean thousands of years, not tens of thousands.', by: 'Juliet Sefton and others', sources: [sefton] },
-    { id: 'mu', label: 'against', text: 'Nan Madol was one of the seven sacred cities of Mu, a continent that sank in the Pacific.', why: 'James Churchward wrote it in 1926, from tablets that nobody else ever saw. The Pacific floor is young ocean crust, and it holds no sunken continent. One Pacific island is sinking, though, and he happened to pick that one.', by: 'James Churchward', sources: [{ title: 'Mu (mythical lost continent)', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mu_(mythical_lost_continent)' }, wiki] },
+    { id: 'mu', label: 'against', text: 'Nan Madol was one of the seven sacred cities of Mu, a continent that sank in the Pacific.', why: 'James Churchward wrote it in 1926, from tablets that nobody has been able to check. The floor of the Pacific is ocean crust, no more than about 190 million years old, and no sunken continent has been found in it. One Pacific island is sinking, though, and he happened to pick that one.', by: 'James Churchward', sources: [{ title: 'Mu (mythical lost continent)', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mu_(mythical_lost_continent)' }, { title: 'Geology of the Pacific Ocean', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Geology_of_the_Pacific_Ocean' }, wiki] },
     { id: 'rlyeh', label: 'speculative', text: 'H. P. Lovecraft’s drowned city of R’lyeh, in a story of 1928, owes something to Nan Madol.', why: 'R’lyeh is fiction, and we know of no letter in which he says so. But A. Merritt had set The Moon Pool in these very ruins ten years earlier, and the two stories are often linked.', sources: [{ title: 'The Moon Pool', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/The_Moon_Pool' }, { title: 'R’lyeh', by: 'Wikipedia', url: 'https://www.wikipedia.org/wiki/R%27lyeh' }] },
     { id: 'fields', label: 'debated', text: 'A large system of watered fields, hidden in the forest on Temwen Island behind, helped to feed the city.', why: 'Lasers fired from an aircraft in 2019 saw through the leaves, and people on foot confirmed the plots and channels. They have not been dated, so the link with the city is a good guess.', by: 'Douglas Comer and others', sources: [lidar] },
   ],
