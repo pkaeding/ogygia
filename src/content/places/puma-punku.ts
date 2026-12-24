@@ -84,7 +84,7 @@ const place: Place = {
       id: 'sun-gate', title: 'The Gate of the Sun', eye: [666.4, 1.75, -824.9], look: [661.4, 1.7, -822.3], when: { hour: 9.6, day: 60, year: 650 },
       text: [
         'A short walk north-east brings you to one stone, 3.8 metres wide, with a door cut through it. In the middle a figure with rays round its face holds a staff in each hand.',
-        'Forty-eight winged runners rush towards it from both sides. The crack is old. The gate has almost surely been moved, and nobody is sure from where.',
+        'Forty-eight winged runners rush towards it from both sides. The crack is old. Many who study it think the gate was moved here, and nobody is sure from where.',
         'The people of the lake told the Spanish that the maker of the world, Viracocha, rose from the water near here, made people out of stone, and set the sky going. Every June, Aymara families still come to Tiwanaku before dawn to greet the Sun.',
       ],
       claims: ['runners', 'staff', 'calendar', 'toxodon', 'viracocha', 'june'],
@@ -102,7 +102,7 @@ const place: Place = {
       id: 'harbour', title: 'A harbour in the sky', eye: [-121, 14, 42], look: [-78, 0.5, -4], when: { hour: 16, day: 200, year: 650 },
       text: [
         'Posnansky looked at this great flat platform and saw a pier, with room for hundreds of ships. Graham Hancock took up the idea. The lake is behind you, 16 kilometres off and over 40 metres down.',
-        'Raise it and see. The land here is measured, so the water goes where it would really go.',
+        'Raise it and see. Apart from the soil we dug away round the mound, the land is measured, so the water goes where it would really go.',
         'The lake did matter to them. Divers have found gold, incense burners and a small puma of blue stone, laid on a reef near the Island of the Sun. They took their gifts out by boat and let them sink.',
       ],
       claims: ['harbour', 'offerings', 'peaks', 'descent'],
