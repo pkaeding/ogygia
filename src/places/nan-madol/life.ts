@@ -35,12 +35,12 @@ export function mangroves(at: readonly Spot[], lean = false): THREE.InstancedMes
   return many(merge(parts), dress(new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true })), at, { shade: 0.25 });
 }
 /** The same mangroves with real leaves, for the few you pass close by. */
-export function leafy(at: readonly Spot[]): THREE.InstancedMesh {
+export function leafy(at: readonly Spot[], lean = false): THREE.InstancedMesh {
   const r = rng('leafy'), bark = new THREE.Color('#5a4537'), leaf = new THREE.Color('#4a7034'), parts: THREE.BufferGeometry[] = [rod([0, 1, 0], [0.2, 4, 0.1], 0.12, bark, 7)], pos: number[] = [], nor: number[] = [], col: number[] = [], v = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3();
   for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.28 + r(), d = between(r, 0.8, 2.1), h = between(r, 0.6, 2.1), m: THREE.Vector3Tuple = [Math.cos(a) * d * 0.62, h * 0.74, Math.sin(a) * d * 0.62]; parts.push(rod([0, h, 0], m, 0.045, bark, 5), rod(m, [Math.cos(a) * d, -1.5, Math.sin(a) * d], 0.04, bark, 5)); }
   for (let i = 0; i < 9; i++) {
     const a = i * 2.4, d = i ? between(r, 0.7, 1.9) : 0, c = new THREE.Vector3(Math.cos(a) * d + 0.2, between(r, 2.8, 5), Math.sin(a) * d), s = between(r, 0.9, 1.4); parts.push(rod([0.1, 2.6, 0.05], [c.x, c.y, c.z], 0.05, bark, 4), tint(leafBall(r, s * 0.72, 1).translate(c.x, c.y, c.z), leaf.clone().multiplyScalar(0.42)));
-    for (let k = 0; k < 120; k++) { v.set(r() - 0.5, r() - 0.38, r() - 0.5).normalize(); const o = v.clone().multiplyScalar(s * between(r, 0.72, 1.08)); o.y *= 0.75; o.add(c); u.set(r() - 0.5, r() - 0.7, r() - 0.5).normalize(); w.crossVectors(u, v).normalize(); const l = between(r, 0.16, 0.27), t = between(r, 0.65, 1.5); u.multiplyScalar(l); w.multiplyScalar(l * 0.36); const q = [o.clone().sub(u), o.clone().add(w), o.clone().add(u), o.clone().sub(w)]; for (const j of [0, 1, 2, 0, 2, 3]) { pos.push(...q[j]!.toArray()); nor.push(v.x, v.y + 0.35, v.z); col.push(leaf.r * t, leaf.g * t, leaf.b * t * 0.9); } }
+    for (let k = 0; k < (lean ? 80 : 130); k++) { v.set(r() - 0.5, r() - 0.38, r() - 0.5).normalize(); const o = v.clone().multiplyScalar(s * between(r, 0.72, 1.08)); o.y *= 0.75; o.add(c); u.set(r() - 0.5, r() - 0.7, r() - 0.5).normalize(); w.crossVectors(u, v).normalize(); const l = between(r, 0.16, 0.27), t = between(r, 0.65, 1.5); u.multiplyScalar(l); w.multiplyScalar(l * 0.36); const q = [o.clone().sub(u), o.clone().add(w), o.clone().add(u), o.clone().sub(w)]; for (const j of [0, 1, 2, 0, 2, 3]) { pos.push(...q[j]!.toArray()); nor.push(v.x, v.y + 0.35, v.z); col.push(leaf.r * t, leaf.g * t, leaf.b * t * 0.9); } }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); parts.push(g);
   return many(merge(parts), dress(new THREE.MeshStandardMaterial({ roughness: 0.8, vertexColors: true, side: THREE.DoubleSide }), { sway: 0.05 }), at, { shade: 0.22 });
@@ -69,7 +69,7 @@ export function rain(n: number): THREE.LineSegments {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('end', new THREE.Float32BufferAttribute(Array.from({ length: n * 2 }, (_, i) => i % 2), 1));
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTime: AIR.uTime, uHorizon: AIR.uHorizon },
     vertexShader: /* glsl */ `uniform float uTime; attribute float end; varying float vA; void main(){ vec3 b = vec3(26., 20., 26.), p = position; p.y -= end * .028; p = p * b; p.y -= uTime * 13.0; p = mod(p - cameraPosition, b) + cameraPosition - b * .5; p.y += end * .5; p.x += end * .05; vA = smoothstep(14., 3., distance(p, cameraPosition)); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
-    fragmentShader: 'uniform vec3 uHorizon; varying float vA; void main(){ gl_FragColor = vec4(uHorizon * 1.3 + .12, vA * .34);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+    fragmentShader: 'uniform vec3 uHorizon; varying float vA; void main(){ gl_FragColor = vec4(uHorizon * 1.3 + .12, vA * .5);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
   const l = new THREE.LineSegments(g, m); l.frustumCulled = false; l.visible = false; return l;
 }
 /** The dragon of the story: a long body that follows its own head. */

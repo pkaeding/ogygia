@@ -35,9 +35,9 @@ export const build: Build = (kit) => {
 
   // ---- islets, and the wall against the sea ----
   const all = islets(), flat = platforms(all, r), edge = new Pile(flat.logs, basalt, 'edge', { lean: true });
-  city.add(edge.group, solid(flat.tops, coral), now, then);
+  const tops = solid(flat.tops, coral), leafmould = stone({ colour: '#66683f', contrast: 0.7, size: 1.4, bump: 0.04, growth: '#4d6330', grown: 0.7 }); city.add(edge.group, tops, now, then);
   const guard: Lie[] = []; for (const [a, b, c, d] of SEAWALLS) { const l = Math.hypot(c - a, d - b), yaw = -Math.atan2(d - b, c - a); for (let k = 0; k < 6; k++) for (const side of k > 3 ? [0] : [-1, 1]) for (let u = 0; u < l; ) { const q = Math.min(between(r, 3, 6), l - u), m = (u + q / 2) / l; if (q > 0.7) guard.push({ x: lerp(a, c, m) - Math.sin(-yaw) * side * (2.2 - k * 0.35), z: lerp(b, d, m) + Math.cos(-yaw) * side * (2.2 - k * 0.35), y: 0.25 + k * 0.42, yaw: yaw + between(r, -0.04, 0.04), long: q, across: between(r, 0.42, 0.56) }); u += q; } const n = Math.round(l / 1.1); for (let i = 0; i < n; i++) { const m = (i + 0.5) / n; guard.push({ x: lerp(a, c, m), z: lerp(b, d, m), y: 1.95 + between(r, -0.05, 0.1), yaw: yaw + Math.PI / 2 + between(r, -0.1, 0.1), long: between(r, 3, 4.6), across: between(r, 0.4, 0.6) }); } }
-  city.add(new Pile(guard, basalt, 'guard', { lean: true }).group);
+  const wallOut = new Pile(guard, basalt, 'guard', { lean: true }).group; city.add(wallOut); if (low) for (const o of [...edge.group.children, ...wallOut.children]) o.castShadow = false;
 
   // ---- the tomb ----
   const top = all[0]!.top, outer = ring(TOMB.outer[0], TOMB.outer[1], 3.1, TOMB.low, TOMB.high, top, 4.4, r), inner = ring(TOMB.inner[0], TOMB.inner[1], 1.9, 3, 4.3, top, 3, r);
@@ -58,13 +58,13 @@ export const build: Build = (kit) => {
   // ---- the living city, and the drowned garden ----
   const onIslet = (n: number, pad: number, skip = 1, q = rng(`on${n}`)): Spot[] => Array.from({ length: n }, () => { const s = all[skip + Math.floor(q() * (all.length - skip))]!; return { x: s.x + between(q, -0.5, 0.5) * (s.w - pad * 2), z: s.z + between(q, -0.5, 0.5) * (s.d - pad * 2), y: s.top - 0.05, size: between(q, 0.75, 1.35), turn: q() * 360 }; });
   const plots: Spot[] = []; for (const s of all.slice(1)) { const nx = Math.max(1, Math.floor(s.w / 17)), nz = Math.max(1, Math.floor(s.d / 13)); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (r() < 0.55) plots.push({ x: s.x + ((i + 0.5) / nx - 0.5) * (s.w - 4), z: s.z + ((j + 0.5) / nz - 0.5) * (s.d - 3), y: s.top - 0.05, turn: (r() < 0.5 ? 0 : 180) + between(r, -4, 4) }); }
-  const open1 = (l: Spot[]) => l.filter((s) => !(s.x < 112 && s.x > 60 && s.z > -92 && s.z < 40)), clear = (l: Spot[]) => open1(l).filter((s) => !(s.x > 26 && s.x < 112 && s.z > 40 && s.z < 124));
+  const open1 = (l: Spot[]) => l.filter((s) => !(s.x < 100 && s.x > 60 && s.z > 8 && s.z < 64)), clear = (l: Spot[]) => open1(l).filter((s) => !(s.x > 26 && s.x < 112 && s.z > 40 && s.z < 124));
   // Trees near the path have real leaves.
   const tall = (list: [number, number, number][]): Spot[] => list.map(([x, z, size], i) => ({ x, z, size, y: top + size * 0.9, turn: i * 77 }));
-  then.add(houses(open1(plots).filter(() => !low || r() < 0.8), low), trees(clear(onIslet(low ? 60 : 130, 3)), 'palm'), people(clear(onIslet(low ? 160 : 320, 2, 1, rng('folk'))), '#a5672f'), people([[61, 78], [62.6, 77], [66, 62], [60, 45], [58, 30], [64, 24], [65.4, 25], [61, 8], [67, 88], [59.5, 90], [63, 53], [56, -12]].map(([x, z], i) => ({ x: x!, z: z!, y: 0, turn: i * 97 })), '#b9713a'));
-  now.add(trees(clear(onIslet(low ? 260 : 620, 4, 1, rng('wood')))), trees(onIslet(low ? 90 : 200, 3, 1, rng('palms')), 'palm'), leafy(tall([[-21, -19, 1.7], [-23, 14, 1.3], [-37, 28, 1.9], [-36, -31, 1.5], [-18, 31, 1.6], [20, 52, 1.5], [33, 68, 1.3], [12, 78, 1.9], [44, 92, 1.4], [28, 108, 2], [82, 62, 1.6], [96, 50, 1.9], [84, 88, 1.8], [90, 112, 2], [106, 70, 2.1]])));
-  const roots: Spot[] = [], close: Spot[] = []; for (const s of all.slice(1)) { const n = Math.round(((s.w + s.d) * 2) / (low ? 17 : 9)); for (let i = 0; i < n; i++) { const e = Math.floor(r() * 4), u = r() - 0.5, x = e < 2 ? s.x + u * s.w : s.x + (e === 2 ? 1 : -1) * (s.w / 2 + 1.6), z = e < 2 ? s.z + (e ? 1 : -1) * (s.d / 2 + 1.6) : s.z + u * s.d; if (r() < 0.75 && !(x < 112 && x > 60 && z > -92 && z < 50)) (x > 40 && x < 100 && z > 40 && z < 260 ? close : roots).push({ x, z, y: 0.7, size: between(r, 0.7, 1.35), turn: r() * 360 }); } } const fringe = mangroves(roots, low); fringe.castShadow = !low; now.add(fringe);
-  const jungle: Spot[] = clear(onIslet(low ? 1500 : 3600, 1, 1, rng('jungle'))).map((s) => ({ ...s, y: s.y + between(r, 3, 6.5), size: between(r, 0.6, 1.15) })); now.add(crowns(jungle, low), leafy(close));
+  then.add(houses(open1(plots).filter(() => !low || r() < 0.8), low), trees(clear(onIslet(low ? 45 : 130, 3)), 'palm'), people(clear(onIslet(low ? 110 : 320, 2, 1, rng('folk'))), '#a5672f'), people([[61, 78], [62.6, 77], [66, 62], [60, 45], [58, 30], [64, 24], [65.4, 25], [61, 8], [67, 88], [59.5, 90], [63, 53], [56, -12]].map(([x, z], i) => ({ x: x!, z: z!, y: 0, turn: i * 97 })), '#b9713a'));
+  now.add(trees(clear(onIslet(low ? 60 : 420, 4, 1, rng('wood')))), trees(clear(onIslet(low ? 70 : 200, 3, 1, rng('palms'))), 'palm'), leafy(tall([[-21, -19, 1.7], [-23, 14, 1.3], [-37, 28, 1.9], [-36, -31, 1.5], [-18, 31, 1.6], [20, 52, 1.5], [33, 68, 1.3], [12, 78, 1.9], [44, 92, 1.4], [28, 108, 2], [82, 62, 1.6], [96, 50, 1.9], [84, 88, 1.8], [90, 112, 2], [106, 70, 2.1]]), low));
+  const roots: Spot[] = [], close: Spot[] = []; for (const s of all.slice(1)) { const n = Math.round(((s.w + s.d) * 2) / (low ? 23 : 9)); for (let i = 0; i < n; i++) { const e = Math.floor(r() * 4), u = r() - 0.5, x = e < 2 ? s.x + u * s.w : s.x + (e === 2 ? 1 : -1) * (s.w / 2 + 1.6), z = e < 2 ? s.z + (e ? 1 : -1) * (s.d / 2 + 1.6) : s.z + u * s.d; if (r() < 0.75 && !(x < 112 && x > 60 && z > -92 && z < 50)) (x > 40 && x < 100 && z > 40 && z < 260 ? close : roots).push({ x, z, y: 0.7, size: between(r, 0.7, 1.35), turn: r() * 360 }); } } const fringe = mangroves(roots, low); fringe.castShadow = !low; now.add(fringe);
+  const jungle: Spot[] = clear(onIslet(low ? 1300 : 3600, 1, 1, rng('jungle'))).map((s) => ({ ...s, y: s.y + between(r, 3, 6.5), size: between(r, 0.6, 1.15) })); now.add(crowns(jungle, low), leafy(close, low)); if (low) now.children.at(-2)!.castShadow = false;
   now.add(grass(spots(quality.amount * 2600, [-30, -24, 30, 24], rng('turf'), (x, z) => (Math.abs(x) > 15 || Math.abs(z) > 12.5 ? (Math.abs(x) < 27 && Math.abs(z) < 22 && !(Math.abs(z) < 2.3 && x > 0) ? top - 0.04 : null) : Math.abs(x) > 4 || Math.abs(z) > 3.6 ? top - 0.04 : null)), { colour: '#6d8a3e', height: 0.3 }));
   const wood = crowns(spots(low ? 2200 : 4200, [-1500, -1000, 260, 1000], rng('hill'), (x, z) => { const y = h(x, z), [s, t] = into(x, z); return y > SEA_Y + 3 && !(s > -90 && s < 1140 && t > -120 && t < 325) ? y - 1.5 : null; }).map((s) => ({ ...s, size: (s.size ?? 1) * 1.25 })), low); wood.castShadow = false; kit.add(wood);
   kit.add(city);
@@ -80,18 +80,20 @@ export const build: Build = (kit) => {
   make();
 
   // ---- the sea ----
-  const mirror = mirrorWater(new THREE.PlaneGeometry(48000, 48000).rotateX(-Math.PI / 2), SEA_Y, low ? 384 : 768, '#1f3a2e'), open = water(SEA_Y, { deep: '#17606a', clear: 0.42 }); mirror.skip.push(wood); (mirror.mesh.material as THREE.MeshStandardMaterial).opacity = 0.74; mirror.mesh.renderOrder = open.renderOrder = 1; kit.add(mirror.mesh, open);
-  const foam = surf(CREST, SEA_Y + 0.35), shower = rain(low ? 1600 : 3600); kit.add(foam); kit.scene.add(shower);
+  // Small cells near the middle: one square 48 km wide loses its depth by a hand's breadth, and here that is the difference between wet and dry.
+  const sheet = () => { const cells = [0, 60, 120, 200, 300, 450, 700, 1100, 1800, 3000, 6000, 12000, 24000], n = cells.length - 1, g = new THREE.PlaneGeometry(1, 1, n * 2, n * 2).rotateX(-Math.PI / 2), p = g.getAttribute('position'), at = (v: number) => { const k = Math.round(v * n * 2); return Math.sign(k) * cells[Math.abs(k)]!; }; for (let i = 0; i < p.count; i++) p.setXYZ(i, at(p.getX(i)), 0, at(p.getZ(i))); return g; };
+  const mirror = mirrorWater(sheet(), SEA_Y, low ? 384 : 768, '#1f3a2e'), open = water(SEA_Y, { deep: '#17606a', clear: 0.42 }); open.geometry.dispose(); open.geometry = sheet(); mirror.skip.push(wood); (mirror.mesh.material as THREE.MeshStandardMaterial).opacity = 0.74; mirror.mesh.renderOrder = open.renderOrder = 1; kit.add(mirror.mesh, open);
+  const foam = surf(CREST, SEA_Y + 0.35), shower = rain(low ? 5000 : 9000); kit.add(foam); kit.scene.add(shower);
   // The reef as dry land: shown only when the sea has gone a long way down.
   const N = low ? 180 : 300, X0 = -3000, Z0 = -3000, SPAN = 6000, g = new THREE.PlaneGeometry(SPAN, SPAN, N, N).rotateX(-Math.PI / 2).translate(X0 + SPAN / 2, 0, Z0 + SPAN / 2), p = g.getAttribute('position'), tone = new Float32Array(p.count * 3), c0 = new THREE.Color(), green = new THREE.Color('#566b3c'), woods = new THREE.Color('#33502a'), pale = new THREE.Color('#a59c84');
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y0 = h(x, z), e = beyond(x, z), wet = y0 < SEA_Y + 0.6, cliff = Math.max(0, SEA_Y - 4 - y0), ledge = Math.floor(cliff / 19 + Math.sin(x * 0.011) * 0.4) * 19, y = cliff > 0 ? y0 - (cliff - lerp(ledge, ledge + 19, smooth(0.25, 0.75, clamp((cliff - ledge) / 19, 0, 1)))) * -0.7 + between(r, -2.4, 2.4) : y0, deep = Math.max(e.ocean, e.harbour); p.setY(i, y); c0.copy(wet ? green : woods).lerp(pale, clamp((wet ? 1 : 0) * smooth(-12, 25, deep) * smooth(190, 60, e.ocean) + between(r, -0.15, 0.25), 0, 1)); tone.set(c0.toArray(), i * 3); }
-  g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(tone, 3)); const dry = new THREE.Mesh(g, stone({ colour: '#ffffff', contrast: 0.8, size: 26, bump: 1.6, streaks: 0.8, beds: 0.5, growth: '#48602f', grown: 0.25 })); dry.receiveShadow = dry.castShadow = true; kit.add(dry);
+  g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(tone, 3)); const dry = new THREE.Mesh(g, stone({ colour: '#ffffff', contrast: 0.45, size: 26, bump: 1.6, streaks: 0.8, beds: 0.5, growth: '#48602f', grown: 0.25 })); dry.receiveShadow = dry.castShadow = true; kit.add(dry);
   const wild = crowns(spots(low ? 5200 : 9000, [-1300, -200, 460, 1700], rng('ice'), (x, z) => { const y = h(x, z), e = beyond(x, z); return y < SEA_Y + 0.6 && Math.max(e.ocean, e.harbour) < -4 ? y + 1.5 : null; }), low); wild.castShadow = !low; kit.add(wild);
 
   let stop = '', era: Era = 'now', hours = 0.6, sea = seaAt(YEARS.now), pour = false; const goal = () => seaAt(YEARS[era]) + (era === 'ice' ? 0 : tideAt(hours));
   const mirrored = () => { const on = !['reef', 'drowned'].includes(stop) && sea > FLOOR + 0.02; mirror.on = on; mirror.mesh.visible = on; open.visible = !on; };
   const level = () => { const y = SEA_Y + sea; for (const m of [mirror.mesh, open]) m.position.y = y; mirror.level = y; foam.position.y = y + 0.3; foam.visible = sea > -1.3; const afloat = Math.max(sea - FLOOR, 0); fleet.position.y = Math.max(0.24, afloat); paddlers.position.y = fleet.position.y - 0.05; dry.visible = wild.visible = sea < -4; kit.ground.group.children.forEach((c, i) => { if (i < 2) c.visible = sea >= -4; }); mirrored(); };
-  const show = () => { const ice = era === 'ice'; city.visible = !ice; now.visible = era === 'now'; then.visible = era === 'built'; raft.visible = crew.visible = stop === 'raft'; fleet.visible = paddlers.visible = era === 'built' || stop === 'tomb-walls'; };
+  const show = () => { const ice = era === 'ice'; city.visible = !ice; now.visible = era === 'now'; then.visible = era === 'built'; tops.material = era === 'now' ? leafmould : coral; raft.visible = crew.visible = stop === 'raft'; fleet.visible = paddlers.visible = era === 'built' || stop === 'tomb-walls'; };
   const sit = () => { // where the raft rests
     const f = float(load, layers, carry), wet = Math.max(0, sea - FLOOR), y = !f.floats ? f.need - f.draught : Math.max(wet - f.draught, f.need - f.draught); raft.position.set(LANE.s, lerp(raft.position.y, y, rafted ? 0.12 : 1), at); rafted = true; crew.position.z = at; };
 
@@ -116,10 +118,11 @@ export const build: Build = (kit) => {
     shower.visible = pour;
   });
   const endStory = () => { telling = -1; dragon.mesh.visible = false; apart = 0; fill.visible = true; spread(); };
+  const weather = (v: boolean) => { pour = v; kit.clouds(v ? 1 : 0.4); kit.haze(v ? 1500 : 24000, 520, SEA_Y); };
   const HOME: Record<string, Era> = { reef: 'now', 'tomb-walls': 'now', crypt: 'now', flight: 'built', raft: 'now', streets: 'now', drowned: 'now' };
   kit.arrive((s) => {
-    stop = s; era = HOME[s] ?? 'now'; hours = s === 'raft' ? 2.2 : 0.6; at = LANE.from; going = false; rafted = false; endStory(); sea = goal();
-    for (const x of toys) { if (x.id === 'era' && x.kind === 'choice') x.value = era; if (x.id === 'tide' && x.kind === 'slider') x.value = hours; if (x.id === 'apart' && x.kind === 'slider') x.value = 0; }
+    stop = s; era = HOME[s] ?? 'now'; hours = s === 'raft' ? 2.2 : 0.6; at = LANE.from; going = false; rafted = false; endStory(); sea = goal(); if (pour) weather(false);
+    for (const x of toys) { if (x.id === 'era' && x.kind === 'choice') x.value = era; if (x.id === 'tide' && x.kind === 'slider') x.value = hours; if (x.id === 'apart' && x.kind === 'slider') x.value = 0; if (x.id === 'rain' && x.kind === 'toggle') x.value = false; }
     kit.clouds(s === 'crypt' ? 0.5 : 0.4); show(); level();
   });
   const cm = (v: number) => (v >= 0.995 ? `${v.toFixed(1)} m` : `${Math.round(v * 100)} cm`), clock = (v: number) => { const k = v % TURN; return `${v.toFixed(1)} h after high tide${k < 0.8 || k > TURN - 0.8 ? ' (high)' : Math.abs(k - TURN / 2) < 0.8 ? ' (low)' : k < TURN / 2 ? ' (falling)' : ' (rising)'}`; };
@@ -134,7 +137,7 @@ export const build: Build = (kit) => {
     { kind: 'choice', id: 'era', label: 'The sea of', stops: ['reef', 'raft', 'streets', 'drowned'], value: era, options: [{ id: 'ice', label: 'The ice age' }, { id: 'built', label: 'AD 1190' }, { id: 'now', label: 'Today' }], set: (v) => { era = v as Era; show(); level(); }, note: seaNote },
     { kind: 'slider', id: 'tide', label: 'Tide', stops: ['tomb-walls', 'raft', 'streets'], min: 0, max: 12.4, step: 0.1, value: hours, show: clock, set: (v) => { hours = v; }, note: () => { if (stop !== 'raft') return stop === 'tomb-walls' ? seaNote() : ''; const f = float(load, layers, carry), v = voyage(f, wet()), n = hoursOver(YEARS[era], f.need); return v === 'sunk' ? 'Straight to the bottom.' : era === 'ice' ? 'There is no water within a day’s climb.' : `It needs ${cm(f.need)}; the canal has ${cm(wet())}. ${v === 'through' ? `It floats, and will for ${n.toFixed(1)} hours of every tide.` : n > 0 ? `Aground. Wait: it floats for ${n.toFixed(1)} hours of every tide.` : 'Aground, and no ordinary tide will lift it.'}`; } },
     { kind: 'button', id: 'push', label: 'Push off', stops: ['raft'], press: () => { at = LANE.from; going = true; } },
-    { kind: 'toggle', id: 'rain', label: 'Let it rain', stops: ['tomb-walls', 'crypt', 'streets'], value: false, set: (v) => { pour = v; kit.clouds(v ? 1 : 0.4); kit.haze(v ? 1500 : 24000, 520, SEA_Y); } },
+    { kind: 'toggle', id: 'rain', label: 'Let it rain', stops: ['tomb-walls', 'crypt', 'streets'], value: false, set: weather },
   ];
   return toys;
 };
