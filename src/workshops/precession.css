@@ -1,0 +1,10 @@
+/* The slowest wheel. */
+#wheel { position: fixed; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } #wheel:active { cursor: grabbing; }
+.own-marks #marks { display: none; }
+#wheel-says { position: fixed; z-index: 2; left: 1.6rem; bottom: 1.4rem; max-width: 24rem; pointer-events: none; text-shadow: 0 1px 10px #0a1216; } #wheel-says b { display: block; font: 400 3.4rem/1 var(--display); color: var(--gold); } #wheel-says p { margin: .25rem 0 0; }
+.stops { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; } .stops button { font: inherit; color: var(--bone); background: none; border: 1px solid var(--line); border-radius: 3px; padding: .3rem .7rem; cursor: pointer; } .stops button:hover { border-color: var(--gold); color: var(--gold); }
+.draw { display: block; width: 100%; height: auto; margin: .3rem 0; } .draw text { font: 400 14px var(--text); fill: var(--bone); } .draw .soft { fill: var(--dim); }
+.codes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; } .codes button { font: 700 1.1rem/1 var(--text); color: var(--bone); background: none; border: 1px solid var(--line); border-radius: 3px; padding: .5rem .65rem; cursor: pointer; } .codes button:hover { border-color: var(--gold); } .codes button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; min-height: 8.5rem; } .two h3 { margin: .3rem 0 .2rem; } .two p { margin: .2rem 0; } .two .sum { font: 700 1.1rem/1.35 var(--text); }
+@media (max-width: 900px) { #wheel { height: 48dvh; } #wheel-says { left: .8rem; top: calc(48dvh - 4.6rem); bottom: auto; } #wheel-says b { font-size: 1.8rem; } #wheel-says p { font-size: .95rem; margin: 0; } #wheel-says .extra { display: none; } }
+@media (max-height: 520px) and (min-width: 600px) { #wheel { height: 100%; } #wheel-says { top: auto; bottom: .6rem; } }
