@@ -146,6 +146,6 @@ const place: Place = {
     'Put a camera down a borehole into the hollow under the first slope.',
     'Drill the next hill along. If it has the same old soil between the same broken columns, the hill makes such layers by itself.',
   ],
-  rebuilt: 'The land is measured, and we took the trees off the top. The terraces have their published sizes and stand on the hill as well as the height data allows. Individual stones, walls and trees are ours, placed after descriptions. The slice is a simplified drawing: thicknesses vary from core to core, the depth of the "chamber" is our guess, and we do not know exactly where the second core was drilled. The drill, its bit and the glass are drawn larger than life. The lava block is a model, and its cooling is speeded up.',
+  rebuilt: 'The land is measured, and we took the trees off the top. The terraces have their published sizes and stand on the hill as well as the height data allows. Individual stones, walls, trees and tea rows are ours, placed after descriptions. The slice is a simplified drawing: thicknesses vary from core to core, the depths of the "chamber" and of the charcoal on the lowest terrace are our guesses, and we do not know exactly where the second core was drilled. The drill, its bit and the glass are drawn larger than life. The lava block is a model, and its cooling is speeded up.',
 };
 export default place;
