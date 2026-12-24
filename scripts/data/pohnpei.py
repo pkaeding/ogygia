@@ -40,6 +40,9 @@ for key, size, n in (('far', 48000, 1024), ('near', 6000, 768)):
     im = np.zeros((3, n, n), np.float32)
     for q in (.22, .3, .38):
         i = np.take_along_axis(order, np.clip((have * q).astype(int), 0, len(got) - 1)[None], 0)[0]; im += np.take_along_axis(st, i[None, None], 0)[0] / 3
+    # What cloud is left sits on the mountains: paint it as forest.
+    h = np.fromfile(f'{out}/{key}.bin', '<u2').reshape(meta[key]['n'], -1) * meta[key]['step'] + meta[key]['min']; h = np.asarray(Image.fromarray(h.astype(np.float32)).resize((n, n), Image.BILINEAR))
+    lum = im.sum(0); cloud = np.clip((lum - 95) / 45, 0, 1) * np.clip((h - 60) / 60, 0, 1); im = im * (1 - cloud) + np.array([22, 42, 21], np.float32)[:, None, None] * cloud
     # Glint makes the deep sea grey and patchy, in stripes from pass to pass: paint it one deep blue.
     deep = np.clip((im[2] - im[1] + 3) / 6, 0, 1) * np.clip((300 - im.sum(0)) / 60, 0, 1); im = im * (1 - deep) + np.array([9, 32, 48], np.float32)[:, None, None] * deep
     Image.fromarray(np.moveaxis(np.clip(im, 0, 255).astype(np.uint8), 0, 2)).save(f'{out}/{key}.jpg', quality=82, optimize=True, progressive=True); print(key, len(got), have.min(), have.max())

@@ -39,7 +39,7 @@ export function stand(logs: readonly Log[], x: number, y: number, z: number, yaw
 /** Rubble packed between the two faces of a wall, following its sweep. */
 export function core(length: number, thick: number, height: (x: number) => number, gaps: readonly [number, number][] = []): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = []; let from = 0;
-  for (const [a, b] of [...gaps, [length, length]] as [number, number][]) { const l = a - from, g = new THREE.BoxGeometry(l, 1, thick, Math.max(1, Math.round(l / 2)), 1, 1).translate(from + l / 2, 0.5, 0), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) * (height(p.getX(i)) - 0.35)); g.computeVertexNormals(); parts.push(tint(g.toNonIndexed(), 0.62)); from = b; }
+  for (const [a, b] of [...gaps, [length, length]] as [number, number][]) { const l = a - from - (from ? 0 : 0.5) - (a === length ? 0.5 : 0), g = new THREE.BoxGeometry(l, 1, thick, Math.max(1, Math.round(l / 2)), 1, 1).translate(from + (from ? 0 : 0.5) + l / 2, 0.5, 0), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) * (height(p.getX(i)) - 0.35)); g.computeVertexNormals(); parts.push(tint(g.toNonIndexed(), 0.62)); from = b; }
   return merge(parts);
 }
 export interface Ring { near: Lie[]; rest: Lie[]; fill: THREE.BufferGeometry }

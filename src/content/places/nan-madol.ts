@@ -27,7 +27,7 @@ const place: Place = {
   when: { hour: 15.6, day: 330, year: 2020 },
   stops: [
     {
-      id: 'reef', title: 'A city on a coral reef', eye: [330, 125, 420], look: [-120, 4, 120], when: { hour: 9.2 },
+      id: 'reef', title: 'A city on a coral reef', eye: [225, 128, 392], look: [-120, 0, 120], when: { hour: 9.2 },
       text: [
         'Ninety-eight islands, every one made by hand. Walls of black basalt columns, filled with coral, set out in blocks with channels between them. Beyond the last wall is the open Pacific.',
         'There was no metal here, no wheel, and nothing to pull a load but people. The archaeologist William Ayres puts the stone and coral moved at 500,000 to 750,000 tonnes.',
@@ -36,7 +36,7 @@ const place: Place = {
       claims: ['count', 'mass', 'dry'],
     },
     {
-      id: 'tomb-walls', title: 'The house of the dead kings', eye: [2, 3.4, 143], look: [44, 5.2, 84], when: { hour: 15.9 },
+      id: 'tomb-walls', title: 'The house of the dead kings', eye: [39.4, 2.8, 147.2], look: [44.8, 5.4, 84.4], when: { hour: 15.9 },
       text: [
         'This is Nandauwas. The walls stand 5.5 to 7.6 metres high, laid like a log cabin and swept up at the corners like the prow of a canoe. Look for the people at the door.',
         'Lava did the cutting. When a thick flow cools slowly it shrinks and cracks into long columns with five or six sides. The builders took nature’s bricks and stacked them. (You can cool some lava yourself at Gunung Padang.)',
@@ -45,7 +45,7 @@ const place: Place = {
       claims: ['walls', 'cornerstone', 'source', 'rlyeh'],
     },
     {
-      id: 'crypt', title: 'Coral keeps a clock', eye: [39.5, 4.6, 78], look: [58, 2.2, 72.5], stay: true, when: { hour: 14.2 },
+      id: 'crypt', title: 'Coral keeps a clock', eye: [44.9, 4.7, 73.7], look: [58, 2.2, 72], stay: true, when: { hour: 14.2 },
       text: [
         'Two walls deep, and a low vault roofed with stone beams. People here say the first lords of the whole island were laid in it.',
         'The builders packed coral among the basalt, and that was a gift to us. Living coral takes in uranium from the sea. When it dies, a clock starts. In 2016 Mark McCoy’s team read it: about AD 1180.',
@@ -54,7 +54,7 @@ const place: Place = {
       claims: ['dated', 'phases', 'kings'],
     },
     {
-      id: 'flight', title: 'The stones that flew', eye: [-31, 5.4, 101], look: [32, 5.5, 90], when: { hour: 17.35 },
+      id: 'flight', title: 'The stones that flew', eye: [-29.6, 5, 95.2], look: [39.6, 5.5, 88], when: { hour: 17.35 },
       text: [
         'Two brothers came over the sea in a great canoe: Olisihpa and Olosohpa. They wanted a place to build an altar. They found this reef, and with chants, and in some tellings a flying dragon, they sent the stones through the air.',
         'Let them do it. Then take the wall apart, and see why it is still standing.',
@@ -63,7 +63,7 @@ const place: Place = {
       claims: ['brothers', 'flew', 'memory'],
     },
     {
-      id: 'raft', title: 'Load the raft', eye: [15.5, 4.8, 145], look: [30, 1.3, 110], stay: true, when: { hour: 15.2 },
+      id: 'raft', title: 'Load the raft', eye: [26.0, 4, 141.0], look: [28.6, 1.7, 117.8], stay: true, when: { hour: 15.2 },
       text: [
         'Most people who study the place think that the stones came round the island by raft. Some match a volcanic plug on the far side of Pohnpei.',
         'It is harder than it sounds. Rufino Mauricio, the Pohnpeian archaeologist, says his team once put a basalt log on a bamboo raft. It went straight to the bottom. A television crew in 1995 is said to have failed with a stone of only a tonne.',
@@ -72,7 +72,7 @@ const place: Place = {
       claims: ['raft', 'raft-failed', 'slung', 'weights'],
     },
     {
-      id: 'streets', title: 'Venice, or a town with the tide in it?', eye: [-83, 3, -8], look: [16, 2.6, 88], when: { hour: 16.1 },
+      id: 'streets', title: 'Venice, or a town with the tide in it?', eye: [-57.2, 2.7, 28.4], look: [13.6, 4, 92.8], when: { hour: 16.1 },
       text: [
         'Everyone calls it the Venice of the Pacific. In 2022 a team who had been coring mangrove mud on this island said: perhaps not.',
         'Pohnpei is sinking. Mud laid down year after year at the edge of the tide shows the sea rising against it by 4.3 metres in 5,700 years. Take that back to the time of the builders, and the water is 94 centimetres lower.',
@@ -81,7 +81,7 @@ const place: Place = {
       claims: ['sinking', 'dry', 'canals', 'danger'],
     },
     {
-      id: 'drowned', title: 'Down past the wall', eye: [640, 62, 1010], look: [60, -38, 560], when: { hour: 9.6 },
+      id: 'drowned', title: 'Down past the wall', eye: [770, 208, 1010], look: [150, -42, 600], when: { hour: 9.6 },
       text: [
         'Pohnpeians tell of older cities under the water off this reef: Kahnihmweiso, and Kahnihmw Namkhet. Divers do find basalt columns down there. Graham Hancock came to look, and asked the plain question: how old is the deepest one?',
         'Send the sea back to the ice age, and wait while it falls.',
