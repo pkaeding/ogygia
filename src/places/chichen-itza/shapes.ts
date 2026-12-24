@@ -107,7 +107,7 @@ export function serpentHead(step: number): THREE.BufferGeometry {
 /** A column that is a feathered serpent: head on the floor to the front, body upright, rattle holding the lintel. */
 export function serpentColumn(h: number): THREE.BufferGeometry {
   const parts = [serpentHead(0.12).scale(0.62, 0.62, 0.62).translate(0, 0, 0.2)], n = 7, f = new Faces(); f.box(0, 0, 0, 0.8, 0.5, 0.8, GREEN); parts.push(f.build());
-  for (let i = 0; i < n; i++) parts.push(paint(new THREE.CylinderGeometry(0.38, 0.42, (h - 1.1) / n - 0.02, 12, 1).translate(0, 0.5 + ((i + 0.5) * (h - 1.1)) / n, 0), i % 2 ? GREEN : BLUE)); const g = new Faces(); g.box(0, h - 0.6, 0.32, 0.72, 0.6, 1.35, OCHRE); parts.push(g.build()); return merge(parts);
+  for (let i = 0; i < n; i++) parts.push(paint(new THREE.CylinderGeometry(0.38, 0.42, (h - 1.1) / n - 0.02, 12, 1).translate(0, 0.5 + ((i + 0.5) * (h - 1.1)) / n, 0), i % 2 ? GREEN : BLUE)); const g = new Faces(); g.box(0, h - 0.64, 0.32, 0.72, 0.64, 1.35, OCHRE).quad([-0.36, h - 0.64, -0.355], [0.36, h - 0.64, -0.355], [0.36, h - 0.64, 0.995], [-0.36, h - 0.64, 0.995], OCHRE, 0.7); parts.push(g.build()); return merge(parts);
 }
 /** A chacmool: a man lying back on his elbows, knees up, a dish on his belly, his head turned to the side. Along x, about 1.5 long and 1.05 high. */
 export function chacmool(step: number): THREE.BufferGeometry {
