@@ -100,10 +100,10 @@ export const build: Build = (kit) => {
   SWEEP.value = -1e6;
   const plant = ([keep, off]: [Spot[], Spot[]], f: (at: readonly Spot[]) => THREE.Object3D) => { if (keep.length) kit.add(f(keep)); if (off.length) gone.add(f(off)); };
   const close = (x: number, z: number) => { const [s, v] = local(x, z); return s > -215 && s < 150 && Math.abs(v) < 48 ? wild(x, z) : null; }, sink = (x: number, z: number) => { const [s, v] = local(x, z), y = wild(x, z); return y === null || (s > -225 && s < 40 && Math.abs(v - STAIR.v) < 40) ? null : y - 2.5; };
-  plant(grow(quality.amount * 480 + 70, 240, 0.4, 0.8, close), (a) => giants(a, low ? 32 : 56)); plant(grow(quality.amount * 200 + 60, 240, 0.55, 1.05, close), (a) => trees(a, 'palm', '#5c7a34'));
-  plant(grow(quality.amount * 7500 + 3800, 330, 0.55, 1.05, sink), (a) => canopy(a, 14, 300)); plant(grow(quality.amount * 9000 + 2900, 1300, 1.7, 2.9, (x, z) => (Math.max(Math.abs(x), Math.abs(z)) > 320 && Math.sin(x * 0.011 + 1) * Math.sin(z * 0.013) + r() * 0.9 > -0.05 ? kit.ground.raw(x, z) - 14 : null)), (a) => canopy(a, 10, 700));
+  plant(grow(quality.amount * 500 + 45, 240, 0.4, 0.8, close), (a) => giants(a, low ? 26 : 56)); plant(grow(quality.amount * 215 + 42, 240, 0.55, 1.05, close), (a) => trees(a, 'palm', '#5c7a34'));
+  plant(grow(quality.amount * 8100 + 3020, 330, 0.55, 1.05, sink), (a) => canopy(a, 14, 300)); plant(grow(quality.amount * 9500 + 2300, 1300, 1.7, 2.9, (x, z) => (Math.max(Math.abs(x), Math.abs(z)) > 320 && Math.sin(x * 0.011 + 1) * Math.sin(z * 0.013) + r() * 0.9 > -0.05 ? kit.ground.raw(x, z) - 14 : null)), (a) => canopy(a, 10, 700));
   // Ferns and shrubs along the stair and the terrace edges.
-  const under: Spot[] = [], underE: Spot[] = [], stalls = quality.amount * 4800 + 750;
+  const under: Spot[] = [], underE: Spot[] = [], stalls = quality.amount * 4950 + 540;
   for (let i = 0; i < stalls; i++) {
     const st = i % 4 !== 0, s = st ? between(r, -192, -2) : between(r, -2, 130), e = r() < 0.5 ? -1 : 1, v = st ? STAIR.v + e * (1.9 + 26 * r() ** 2.2) : e * (between(r, 1.4, 13) + (TERRACES.find((t) => s < t.s1)?.w ?? 15) / 2), [x, z] = at(s, v), size = between(r, 0.12, 0.26) * (1 + (Math.abs(v) > 12 ? 0.8 * r() : 0));
     if (Math.hypot(s - LAVA.s, v - LAVA.v) < 13 || Math.hypot(s + 184, v) < 8.5 || (s < -120 && Math.abs(v - STAIR.v) < 3.4)) continue; (taken(s, v) ? underE : under).push({ x, y: h(x, z) - 8 * size, z, size, turn: r() * 360 });
