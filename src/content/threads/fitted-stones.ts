@@ -29,6 +29,7 @@ const thread: Thread = {
     { name: 'Baalbek, Lebanon', lat: 34.0069, lon: 36.2039, when: 'About the first century BC or AD', place: 'baalbek', what: 'Three blocks of roughly 800 tonnes each lie end to end in the podium of a Roman temple. Bigger ones wait in the quarry, up to about 1,650 tonnes.' },
     { name: 'Alaca Höyük, Türkiye', lat: 40.2344, lon: 34.6953, when: '1300s to 1200s BC', what: 'Beside a gate guarded by sphinxes runs a short stretch of Hittite wall in many-sided blocks. Put a photograph of it next to one from Cusco and most people cannot tell which is which.' },
     { name: 'Delphi, Greece', lat: 38.4824, lon: 22.501, when: '500s BC', what: 'The wall below Apollo’s temple is built of blocks with flowing, curved joints, like a jigsaw cut from dough. About 800 inscriptions were later carved across it, most of them freeing slaves.' },
+    { name: 'The Osireion, Egypt', lat: 26.1842, lon: 31.9187, when: 'About 1280 BC, or older', place: 'osireion', what: 'Ten bare granite pillars of some fifty tonnes, standing in ground water behind a painted temple. Keys shaped like swallows’ tails held the blocks together, and some carry the name of a king.' },
   ],
   cases: {
     contact: [
