@@ -1,6 +1,6 @@
 import { expect, open, test } from './helpers';
 interface Feet { camera: { position: { x: number; y: number; z: number } }; focus: { set: (x: number, y: number, z: number) => void }; hollow: ((x: number, y: number, z: number) => number) | null; go: (right: number, forward: number) => number }
-const ROOMS: [place: string, stops: string[]][] = [['derinkuyu', ['wall', 'stable', 'kitchen', 'door', 'shaft', 'church']], ['hal-saflieni', ['found', 'hall', 'oracle', 'hum', 'holy', 'lower']], ['newgrange', ['dawn', 'sun', 'triple', 'vault']], ['teotihuacan', ['underworld']], ['chichen-itza', ['throne']], ['kailasa', ['hall']]];
+const ROOMS: [place: string, stops: string[]][] = [['derinkuyu', ['wall', 'stable', 'kitchen', 'door', 'shaft', 'church']], ['hal-saflieni', ['found', 'hall', 'oracle', 'hum', 'holy', 'lower']], ['newgrange', ['dawn', 'sun', 'triple', 'vault']], ['teotihuacan', ['underworld']], ['chichen-itza', ['throne']], ['kailasa', ['hall']], ['karahan-tepe', ['down', 'midwinter']]];
 for (const [place, stops] of ROOMS) test(`walk: ${place} has room to move and no way out through the rock`, async ({ page }) => {
   test.setTimeout(240_000); await open(page, `#/place/${place}/${stops[0]}`);
   for (const stop of stops) {
