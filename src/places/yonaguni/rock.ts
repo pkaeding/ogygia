@@ -39,7 +39,7 @@ export function crag(o: CragLook): THREE.BufferGeometry {
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     const y = h[j * nx + i]!; if (Number.isNaN(y)) continue;
     const x0 = xs[i]!, x1 = xs[i + 1]!, z0 = zs[j]!, z1 = zs[j + 1]!, us = split(x0, x1), vs = split(z0, z1), n = us.length, m = vs.length;
-    const near = [at(i - 1, j), at(i + 1, j), at(i, j - 1), at(i, j + 1)] as const, drop = near.map((q) => (Number.isNaN(q) || q > y + 0.01 ? 0 : q > y - 0.01 ? bevel * 0.22 : bevel));
+    const seam = (k: number, w: number) => hash(k, w, 13) > 0.25, near = [at(i - 1, j), at(i + 1, j), at(i, j - 1), at(i, j + 1)] as const, drop = near.map((q, k) => (Number.isNaN(q) || q > y + 0.01 ? 0 : q > y - 0.01 ? (seam(k < 2 ? i + k : j + k - 2, k < 2 ? 1 : 2) ? bevel * 0.2 : 0) : bevel));
     const sink = (u: number, v: number) => Math.max(u === 0 ? drop[0]! : 0, u === n - 1 ? drop[1]! : 0, v === 0 ? drop[2]! : 0, v === m - 1 ? drop[3]! : 0);
     const dark = (x: number, z: number) => { let s = 1; const e = [x - x0, x1 - x, z - z0, z1 - z]; near.forEach((q, k) => { if (q > y + 0.2) s *= 1 - 0.5 * smooth(1.6, 0, e[k]!); }); return s; };
     // The upper face.
@@ -49,12 +49,12 @@ export function crag(o: CragLook): THREE.BufferGeometry {
     // The sides, wherever the neighbour stands lower.
     for (let s = 0; s < 4; s++) {
       const q = near[s]!; if (Number.isNaN(q) || q > y - 0.01) continue; const along = s < 2 ? vs : us, w = along.length, mid = s < 2 ? [s ? x1 : x0, (z0 + z1) / 2] : [(x0 + x1) / 2, s === 3 ? z1 : z0], low = Math.max(q - 0.25, foot(mid[0]!, mid[1]!));
-      if (low >= y - 0.05) continue; const [ox, oz] = [[-1, 0], [1, 0], [0, -1], [0, 1]][s] as [number, number], rows: [number, number, number][] = [];
+      if (low >= y - 0.05) continue; const ends = s < 2 ? [seam(j, 2), seam(j + 1, 2)] : [seam(i, 1), seam(i + 1, 1)], [ox, oz] = [[-1, 0], [1, 0], [0, -1], [0, 1]][s] as [number, number], rows: [number, number, number][] = [];
       // Each bed bulges or draws back a little, with a dark parting between.
       const line = (k: number) => (k + 0.42 * hash(k, 17, 4)) * bed, bulge = (k: number) => rough * (0.3 + 1.1 * hash(k, 11, 2)); let first = Math.floor(low / bed) - 1; while (line(first) < low + 0.05) first++; let last = first - 1; while (line(last + 1) < y - bevel - 0.12) last++; rows.push([low, bulge(first - 1), 0.5]);
       for (let k = first; k <= last; k++) { const g = Math.min(0.06, bed * 0.1), cutIn = Math.max(0, hash(k, 1, 1) + 0.35), b = line(k), up1 = line(k + 1); rows.push([b - g, bulge(k - 1), tone(k - 1)], [b, Math.min(bulge(k - 1), bulge(k)) - 0.13 * cutIn, 0.88 - 0.42 * Math.min(1, cutIn)], [b + g, bulge(k), tone(k)]); if (up1 - b > 0.9) rows.push([(b + up1) / 2, bulge(k), tone(k)]); }
       const ys = rows.filter((r, k) => r[0] < y - bevel - 0.03 && r[0] >= low && (!k || r[0] > low + 0.04)); const at0 = pos.length / 3;
-      for (const [yy, out, t] of ys) for (let a = 0; a < w; a++) { const edge = a === 0 || a === w - 1 ? 0.25 : 1, k = out * edge, deep = q > -1e6 ? 1 - 0.5 * smooth(1.8, 0, yy - q) : 1; put((s < 2 ? mid[0]! : along[a]!) + ox * k, yy, (s < 2 ? along[a]! : mid[1]!) + oz * k, sd, t * deep * (a === 0 || a === w - 1 ? 0.82 : 1)); }
+      for (const [yy, out, t] of ys) for (let a = 0; a < w; a++) { const edge = 1, k = out * edge, deep = q > -1e6 ? 1 - 0.5 * smooth(1.8, 0, yy - q) : 1; put((s < 2 ? mid[0]! : along[a]!) + ox * k, yy, (s < 2 ? along[a]! : mid[1]!) + oz * k, sd, t * deep * ((a === 0 && ends[0]) || (a === w - 1 && ends[1]) ? 0.8 : 1)); }
       for (let a = 0; a < w; a++) { const e = s < 2 ? sink(s ? n - 1 : 0, a) : sink(a, s === 3 ? m - 1 : 0); put(s < 2 ? mid[0]! : along[a]!, y - e, s < 2 ? along[a]! : mid[1]!, sd, 1.15); }
       const flip = s === 0 || s === 3; for (let r = 0; r < ys.length; r++) for (let a = 0; a < w - 1; a++) { const p = at0 + r * w + a, b = p + 1, c = p + w, d = c + 1; if (flip) idx.push(p, b, c, b, d, c); else idx.push(p, c, b, b, c, d); }
     }

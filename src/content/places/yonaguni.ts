@@ -27,7 +27,7 @@ const place: Place = {
   when: { hour: 13.2, day: 330, year: 2020 },
   stops: [
     {
-      id: 'cliffs', title: 'The last cape of Japan', eye: [-92, 17, -72], look: [-14, 9, -146], when: { hour: 15.4 },
+      id: 'cliffs', title: 'The last cape of Japan', eye: [-78, 21, -66], look: [-18, 5, -138], when: { hour: 15.4 },
       text: [
         'You are off Arakawabana, the south cape of Yonaguni. On a clear day you can see Taiwan from this island. Tokyo is 2,000 kilometres the other way.',
         'Look at the rock before you go under. It was laid down flat, bed on bed of sandstone and mud, then cracked by straight joints. Where the waves pull it apart, it leaves ledges.',
@@ -54,7 +54,7 @@ const place: Place = {
       claims: ['twins', 'one-block', 'odds'],
     },
     {
-      id: 'terrace', title: 'The great steps', eye: [-21, 18.6, 23.4], look: [2, 15.6, 2], stay: true,
+      id: 'terrace', title: 'The great steps', eye: [15, 20.4, 27.5], look: [-7, 15.4, 3], stay: true,
       text: [
         'This is the picture that went round the world. A floor as big as a school hall, two steps each as high as a door, corners you could cut yourself on. The divers show you the size.',
         'Kimura sees a stepped monument cut from living rock, with roads, drains and a temple. The whole mass is given as about 150 metres long and 40 wide, and Kimura’s own paper counts more.',
@@ -63,22 +63,22 @@ const place: Place = {
       claims: ['carved', 'natural', 'size', 'tools'],
     },
     {
-      id: 'road', title: 'Who swept the road?', eye: [-29.5, 2.1, 22.1], look: [2, 4.6, 20.8], stay: true,
+      id: 'road', title: 'Who swept the road?', eye: [-30, 2.2, 22.5], look: [-4, 9.4, 23.4], stay: true,
       text: [
         'You are 25 metres down, at the foot of the wall. A flat path about three metres wide runs along it, with a low bank on the far side. Kimura calls it a road.',
         'He asks a very good question. If the sea broke all that rock off the terrace above, where is it? It ought to be lying here. Put it back with the control below and see.',
         'The sea has an answer too. A current runs hard past this wall, and typhoons stir it to the bottom. People have watched blocks loosen and gravel form down here. Small pieces go. It is the big ones that need explaining.',
+        'In winter, look up. The hammerheads are still here.',
       ],
-      claims: ['rubble', 'swept', 'road'],
+      claims: ['rubble', 'swept', 'road', 'sharks'],
     },
     {
-      id: 'pool', title: 'A turtle and a pool', eye: [29.5, 23.6, 6.5], look: [33, 18.4, -16], stay: true, when: { hour: 12.4 },
+      id: 'pool', title: 'A turtle and a pool', eye: [34, 25, 0.5], look: [36, 19.6, -16], stay: true, when: { hour: 12.4 },
       text: [
         'Up on the roof, five metres under the waves, two shapes stop everyone. One is a low platform with points like a star, about ten metres across. Kimura calls it a turtle, and turtles matter in these islands.',
         'The other is a three-cornered basin with two round holes beside it. Kimura’s view is that it held water. Holes like that also drill themselves: a pebble caught in a hollow, turning in the surf for years.',
-        'In winter, look up. The hammerheads are still here.',
       ],
-      claims: ['turtle', 'potholes', 'pool', 'sharks'],
+      claims: ['turtle', 'potholes', 'pool'],
     },
     {
       id: 'mason', title: 'Nature or mason?', eye: [35, 25, 257], look: [-1, 8.5, 214], stay: true,
@@ -90,7 +90,7 @@ const place: Place = {
       claims: ['model', 'model-limits', 'surf'],
     },
     {
-      id: 'ice', title: 'Pull out the plug', eye: [54, 36, 62], look: [3, 12, 2], stay: true, when: { hour: 16.1 },
+      id: 'ice', title: 'Pull out the plug', eye: [50, 34, 58], look: [2, 12, 2], stay: true, when: { hour: 15.2 },
       text: [
         'This is about 7150 BC, with the ice sheets melting and the sea at the foot of the rock. Slide forward and it drowns. Slide back and it stands on a hill above the shore.',
         'So people could have stood here, and there were people. Folk were buried in a cave on Ishigaki, two islands east, about 27,000 years ago. Others made fish hooks from shell on Okinawa 23,000 years ago. To reach any of these islands you had to be good at boats.',

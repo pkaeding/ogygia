@@ -19,7 +19,7 @@ export function drench(o: THREE.Object3D): void {
   diffuseColor.rgb *= 1.0 - .45 * smoothstep(3.2, .4, up) * step(0.0, up) * uFoam; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .9, .9), fo); }`)
         .replace('#include <lights_fragment_end>', /* glsl */ `#include <lights_fragment_end>
 { float deep = max(uSea - vWorld.y, 0.0); if (deep > .01) { vec3 soak = exp(-deep * vec3(.05, .017, .008)); float c = ripple(vWorld.xz + uSun.xz / max(uSun.y, .35) * deep * .7), up = clamp(vWorldN.y, 0.0, 1.0);
-  reflectedLight.directDiffuse *= soak * vec3(1.05, 1.02, .96) * (.62 + 1.9 * c * exp(-deep * .022) * min(deep, 1.0)); reflectedLight.indirectDiffuse *= soak * vec3(.42, .8, 1.15) * (.5 + .5 * up); reflectedLight.directSpecular *= .1; } }`)
+  reflectedLight.directDiffuse *= soak * vec3(1.05, 1.02, .96) * (.78 + 1.35 * c * exp(-deep * .022) * min(deep, 1.0)); reflectedLight.indirectDiffuse *= soak * vec3(.42, .8, 1.15) * (.5 + .5 * up); reflectedLight.directSpecular *= .1; } }`)
         .replace('#include <opaque_fragment>', /* glsl */ `{ float far = length(vWorld - cameraPosition); outgoingLight *= mix(vec3(1.0), exp(-far * vec3(.03, .009, .002)), uUnder); }
 #include <opaque_fragment>`);
     };
