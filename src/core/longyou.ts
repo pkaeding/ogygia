@@ -25,7 +25,7 @@ export function shell(x: number, y: number, z: number): number {
   const hall = Math.max((y - roofAt(z)) / L, -up, HALL.x0 + lean - x, x - HALL.x1 + lean, HALL.z0 - z, (z - HALL.z1 + 0.21 * Math.max(0, up)) * 0.98);
   // The pond's mouth widens downward to the north, so light falls far in.
   const d = Math.max(0, -y - 0.9), qx = Math.abs(x) - MOUTH.x - d * 0.22 + 0.7, n = -MOUTH.z - d * 0.95, s = MOUTH.z + 0.2 * Math.min(d, 1), qz = Math.max(n - z, z - s) + 0.7;
-  const shaft = Math.max((Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(0, Math.max(qx, qz)) - 0.7) * 0.72, y - 2, -7.5 - y);
+  const shaft = Math.max((Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(0, Math.max(qx, qz)) - 0.7) * 0.72, y - 2, -8.4 - y);
   let a = Math.min(hall, shaft);
   a = Math.max(a, -Math.max(STAIR.z - z, (y - stairAt(x)) * 0.72, x - STAIR.x - 0.6));
   return a;

@@ -27,7 +27,7 @@ export function body(pose: Pose, { shirt, legs, hat }: Look): THREE.BufferGeomet
 }
 /** Many of one figure for the cave's own light. */
 export function group(g: THREE.BufferGeometry, m: THREE.Material, at: readonly Spot[]): THREE.InstancedMesh {
-  if (!g.getAttribute('ao')) { const c = g.getAttribute('color'); g = dressUp(g, [1, 1, 1]); g.setAttribute('color', c); }
+  if (!g.getAttribute('ao')) { g = g.index ? g.toNonIndexed() : g; const c = g.getAttribute('color'); g = dressUp(g, [1, 1, 1]); g.setAttribute('color', c); }
   const mesh = new THREE.InstancedMesh(g, m, Math.max(1, at.length)), o = new THREE.Object3D(), c = new THREE.Color(), r = rng('folk'); mesh.count = at.length;
   at.forEach((s, i) => { o.position.set(s.x, s.y, s.z); o.rotation.y = (-(s.turn ?? 0) * Math.PI) / 180; o.scale.setScalar(s.size ?? 1); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); const k = 0.82 + 0.36 * r(); mesh.setColorAt(i, c.setRGB(k, k * (0.96 + 0.08 * r()), k * 0.97)); }); mesh.frustumCulled = false; return mesh;
 }

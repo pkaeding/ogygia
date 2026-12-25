@@ -63,7 +63,7 @@ const place: Place = {
       claims: ['marks', 'masons', 'machines', 'bronze'],
     },
     {
-      id: 'wall', title: 'Half a metre of rock', eye: [-26, 100, 92], look: [-26, 49, 18], when: { hour: 9.6, day: 60 },
+      id: 'wall', title: 'Half a metre of rock', eye: [-22, 88, 74], look: [-25, 47, 19], when: { hour: 9.6, day: 60 },
       text: [
         'We have lifted two halls out of the hill and taken off their roofs. Between caves 1 and 2 the wall is thin: 50 centimetres at the thinnest place that was measured.',
         'Neither gang could see the other. Yet nobody broke through.',
@@ -81,7 +81,7 @@ const place: Place = {
       claims: ['soot', 'mirror', 'lamps', 'daylight'],
     },
     {
-      id: 'rock', title: 'Where did it go?', eye: [-430, 95, 800], look: [130, 8, 420], when: { hour: 10, day: 60 },
+      id: 'rock', title: 'Where did it go?', eye: [146, 30, 742], look: [224, 9, 540], when: { hour: 14.5, day: 60 },
       text: [
         'You cannot hide a hole without hiding what came out of it. Here is all the rock in one block, on the river island beside the hill.',
         'No heap of waste has been reported. But the Qu River runs past the foot of the hill, and a stone put on a boat here can float to the sea.',
@@ -108,7 +108,7 @@ const place: Place = {
       claims: ['relief-old', 'relief-new'],
     },
     {
-      id: 'stars', title: 'Seven stars on the ground', eye: [-60, 150, 560], look: [-46, 92, -100], when: { hour: 21, day: 50 },
+      id: 'stars', title: 'Seven stars on the ground', eye: [-385, 174, 368], look: [-90, 177, -30], when: { hour: 19.1, day: 350 },
       text: [
         'Seven of the caves are said to lie in the shape of the Dipper, the seven stars that turn about the pole. In China that is where heaven keeps its clock.',
         'It would mean that the whole hill was planned from the start. So we ran a test. These lights are 24 ponds thrown at a hill by chance.',

@@ -56,7 +56,7 @@ vec3 chisel(vec3 p, inout vec3 n, float cut, float far, out float gloss) {
   return col;
 }
 vec3 wetGlint(vec3 p, vec3 n, float gloss) { if (gloss < .02) return vec3(0.); vec3 v = normalize(cameraPosition - p), c = vec3(0.); vec3 m = normalize(vec3(0., -1.5, -.8) - p), h = normalize(v + m); float r2 = dot(p, p); c += uSkyCol * pow(max(dot(n, h), 0.), 26.) * 1.3 * 30. / (r2 + 30.); h = normalize(v + normalize(uSpot - p)); c += uSpotCol * pow(max(dot(n, h), 0.), 30.) * .8 / (dot(uSpot - p, uSpot - p) + 4.);
-  for (int i = 0; i < ${LAMPS}; i++) { vec3 l = uLampAt[i].xyz - p; if (uLampAt[i].w <= 0.) continue; h = normalize(v + normalize(l)); c += uLampCol * uLampAt[i].w * pow(max(dot(n, h), 0.), 34.) * .9 / (dot(l, l) + .3); } return c * gloss; }
+  for (int i = 0; i < ${LAMPS}; i++) { vec3 l = uLampAt[i].xyz - p; if (uLampAt[i].w <= 0.) continue; h = normalize(v + normalize(l)); c += uLampCol * uLampAt[i].w * pow(max(dot(n, h), 0.), 34.) * .9 / (dot(l, l) + .3); } return c * gloss * smoothstep(-1.5, -7., p.y); }
 `;
 const vert = /* glsl */ `attribute float ao; varying vec3 vP, vN, vC; varying float vAo;
 void main() { vec4 p = vec4(position, 1.); vec3 n = normal; vC = color; vAo = ao;
@@ -75,7 +75,7 @@ const uniforms = (own: Record<string, THREE.IUniform> = {}) => { noise(); return
 /** Cut rock. */
 export function rock(): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({ vertexColors: true, uniforms: uniforms(), vertexShader: vert, fragmentShader: /* glsl */ `varying vec3 vP, vN, vC; varying float vAo; ${LIGHT}
-void main() { if (vP.y > -.5) discard; vec3 n = normalize(vN); float far = length(vP - cameraPosition), gloss; vec3 base = chisel(vP, n, vC.g, far, gloss); base *= vC.r; vec3 c = base * lightAt(vP, n, vAo, gloss) + wetGlint(vP, n, gloss); c = sight(c, vP); ${END} }` });
+void main() { if (vP.y > -.46) discard; vec3 n = normalize(vN); float far = length(vP - cameraPosition), gloss; vec3 base = chisel(vP, n, vC.g, far, gloss); base *= vC.r; vec3 c = (base * lightAt(vP, n, vAo, gloss) + wetGlint(vP, n, gloss)) * mix(.3, 1., smoothstep(-1.5, -9., vP.y)); c = sight(c, vP); ${END} }` });
 }
 /** People and things down there: plain colours, the same light. */
 export function thing(side: THREE.Side = THREE.FrontSide): THREE.ShaderMaterial {
@@ -92,10 +92,10 @@ vec3 seen(vec3 o, vec3 d) {
   float w = (d.x > 0. ? ${f(x1 - 0.5)} : ${f(x0 + 0.5)}) - o.x; w /= d.x; if (w > 0. && w < t) { t = w; n = vec3(-sign(d.x), 0., 0.); } w = ((d.z > 0. ? ${f(z1 - 1)} : ${f(z0)}) - o.z) / d.z; if (w > 0. && w < t) { t = w; n = vec3(0., 0., -sign(d.z)); }
   for (int i = 0; i < 4; i++) { vec2 e = o.xz - uPillars[i].xy; float r = uPillars[i].z * .9, a = dot(d.xz, d.xz), b = dot(e, d.xz), q = b * b - a * (dot(e, e) - r * r); if (q > 0.) { float s = (-b - sqrt(q)) / a; if (s > 0. && s < t) { t = s; vec3 h = o + d * s; n = vec3((h.xz - uPillars[i].xy) / r, 0.).xzy; } } }
   vec3 p = o + d * t; float open = max(abs(p.x) - 3.2, max(-6.2 - p.z, p.z - 2.2)); if (n.y < -.5 && open < 0.) { vec3 s = d; return (airColour(s) * 1.1 + uSkyCol * .1) * step(.4, d.y); }
-  float gl; vec3 base = chisel(p, n, 1., t + 6., gl); return base * lightAt(p, n, .85, gl); }
-void main() { vec3 v = normalize(vP - cameraPosition); float far = length(vP - cameraPosition); vec2 q = vP.xz; vec2 g = vec2(texture2D(uNoise, q * .11 + uT * .006).r - texture2D(uNoise, q * .11 + .02 + uT * .006).r, texture2D(uNoise, q * .13 - uT * .005).r - texture2D(uNoise, q * .13 + .02 - uT * .005).r); float rough = .30 / (1. + far * .03);
+  float gl; vec3 base = chisel(p, n, .7, t * 1.6 + 9., gl); return base * lightAt(p, n, .85, gl); }
+void main() { vec3 v = normalize(vP - cameraPosition); float far = length(vP - cameraPosition); vec2 q = vP.xz; vec2 g = vec2(texture2D(uNoise, q * .11 + uT * .006).r - texture2D(uNoise, q * .11 + .02 + uT * .006).r, texture2D(uNoise, q * .13 - uT * .005).r - texture2D(uNoise, q * .13 + .02 - uT * .005).r); float rough = .10 / (1. + far * .03);
   vec3 n = normalize(vec3(g.x * rough, 1., g.y * rough)); float fr = .025 + .975 * pow(1. - max(dot(-v, n), 0.), 5.); vec3 r = reflect(v, n); r.y = abs(r.y) + 1e-3;
   float out_ = smoothstep(-2.6, -1.2, vP.y); vec3 deep = mix(vec3(.018, .030, .020), vec3(.045, .075, .036), out_) * (lightAt(vP + vec3(0., .05, 0.), vec3(0., 1., 0.), 1., 0.) * .55 + .01);
   vec3 up = vP.y > -1.6 ? airColour(r) * .8 : seen(vP + n * .02, r); if (vP.y > -1.6) { float leaf = texture2D(uNoise, r.xz / r.y * .33 + .1).r * .7 + texture2D(uNoise, r.xz / r.y * 1.7).g * .4; up = mix(up, vec3(.03, .05, .015), smoothstep(.95, .35, r.y) * smoothstep(.42, .55, leaf)); }
-  vec3 c = mix(deep, up, clamp(fr + .05, 0., 1.)); float duck = smoothstep(.62, .66, texture2D(uNoise, q * .22 + .15).r + .16 * texture2D(uNoise, q * 3.1).g - .06) * out_ * step(-1.3, vP.y); c = mix(c, vec3(.17, .26, .05) * lightAt(vP, vec3(0., 1., 0.), 1., 0.), duck * .85); c = sight(c, vP); float a = mix(mix(.72, .97, fr), 1., smoothstep(2., 10., far)); gl_FragColor = vec4(max(c, 0.) * uEye, a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
+  vec3 c = mix(deep, up, clamp(fr + .05, 0., 1.)); float duck = smoothstep(.62, .66, texture2D(uNoise, q * .22 + .15).r + .16 * texture2D(uNoise, q * 3.1).g - .06) * out_ * step(-1.3, vP.y); c = mix(c, vec3(.17, .26, .05) * lightAt(vP, vec3(0., 1., 0.), 1., 0.), duck * .85); c = sight(c, vP); float a = mix(mix(.9, .98, fr), 1., smoothstep(2., 10., far)); gl_FragColor = vec4(max(c, 0.) * uEye, a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
 }
