@@ -45,6 +45,6 @@ export function citadel(): { group: THREE.Group; then: THREE.Group; now: THREE.G
   { const m = new Mason(r, 0.1), [sx, sz] = C.stupa, q = new THREE.ConeGeometry(34, 6, 26, 5, false).translate(sx, 2.6, sz), p = q.getAttribute('position'); for (let i = 0; i < p.count; i++) { const y = Math.min(p.getY(i), 4.4 + between(r, 0, 0.25)); p.setXYZ(i, p.getX(i) + between(r, -1, 1), y + between(r, -0.2, 0.2), p.getZ(i) + between(r, -1, 1)); } q.computeVertexNormals(); q.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(p.count * 3).fill(1), 3)); const hill = new THREE.Mesh(q, earth('#a97a58')); hill.castShadow = hill.receiveShadow = true;
     m.box(sx - 9, 3.4, sz - 9, sx + 9, 5.2, sz + 9); m.ring(sx, sz, 0.4, 6.2, 5.2, 9.6, { n: 32 }); m.ring(sx, sz, 0.4, 5.7, 9.6, 10.6, { n: 32 }); m.ring(sx, sz, 0.4, 4.4, 10.6, 11.3, { n: 24 }); for (let i = 0; i < 30; i++) { const x = sx + (i % 2 ? 14 : -14.5) , z = sz - 15 + i; m.box(x, 2, z, x + 0.7, between(r, 3.6, 5.4), z + 1.9); }
     for (const [x, z, a, c, k] of [[30, -34, 9, 60, 1.6], [-30, -80, 34, 24, 1.4], [24, 70, 24, 40, 1.7], [-52, 60, 30, 26, 1.2]] as const) for (const s of [-1, 1]) { m.box(x + (s * a) / 2 - 0.5, 0, z - c / 2, x + (s * a) / 2 + 0.5, k, z + c / 2); m.box(x - a / 2, 0, z + (s * c) / 2 - 0.5, x + a / 2, k * 0.8, z + (s * c) / 2 + 0.5); }
-    now.add(hill, m.mesh(brick({ colour: '#b98063', worn: 1 }))); }
+    now.add(hill, m.mesh(brick({ colour: '#b08e76', worn: 1 }))); }
   now.visible = false; return { group, then, now };
 }

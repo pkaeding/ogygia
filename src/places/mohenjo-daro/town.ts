@@ -44,7 +44,7 @@ function plain(m: Trades, p: Plot, r: Rng): void {
 /** The house whose water we follow. Its bathroom is upstairs, open to the sky, over the lane. */
 function hero(m: Trades): void {
   const { x0, x1, z0, z1 } = HERO, c = DRAIN.chute, s = 1.02, up = STOREY;
-  wing(m, x0, z0, -14.2, 6.4, up, { n: [[x1 - x0 - 14, 2.2, 0.4, 0.32]], s: [door(4.6 - 1.4)], w: [[2, 2.2, 0.4, 0.3]] }, s, { n: -0.02, s: -0.02, e: -0.02, w: 0.9 });
+  wing(m, x0, z0, -14.2, 6.4, up, { n: [[x1 - x0 - 14, 2.2, 0.4, 0.32]], s: [door(4.6 - 1.4)], w: [[2, 2.2, 0.4, 0.3]] }, s, { n: 0, s: 0, e: 0, w: 0.9 });
   // The low wall round the bathroom, with a gap for the water, and one for the door from the stair.
   m.brick.wall('x', x0 + T, -14.2, z0, z0 + 0.3, up, up + 0.62, [[c - x0 - T, 0, 0.26, 0.3]], s); m.brick.wall('x', x0, -14.2, 6.1, 6.4, up, up + 1.1, [[5.6, 0, 1.1, 1.1]], s); m.brick.box(-19.4, up, z0 + 0.3, -19.15, up + 1.5, 6.1, { shade: s });
   wing(m, -14.2, z0, x1, 6.4, up * 2, { n: [door(4.4), window(2, up + 1.15), window(7, up + 1.15)], s: [door(3), door(4.6, up), [2, 0, 0.01, 0.01]], e: [window(2, up + 1.15)], w: [door(2.6, up)] }, s);
@@ -83,7 +83,7 @@ function floors(low: boolean): THREE.Group {
   // The platform on which the whole city stands.
   b.wall('x', x0, x1, z1 - 0.8, z1, PLAIN - 0.6, 0, [[D.x - x0, -2.4 - PLAIN + 0.6, 0.62, 1.3]]); b.box(x0, PLAIN - 0.6, z0, x1, 0, z0 + 0.8, { skip: 'bst' }); b.box(x0, PLAIN - 0.6, z0, x0 + 0.8, 0, z1, { skip: 'bent' }); b.box(x1 - 0.8, PLAIN - 0.6, z0, x1, 0, z1, { skip: 'bwnt' });
   for (const k of [0, 1, 2]) { b.box(x0 - 2 + k * 0.6, PLAIN - 0.6, z1, D.x - 1.4, PLAIN + 1 + k * 0.9, z1 + 2.1 - k * 0.7); b.box(D.x + 1.4, PLAIN - 0.6, z1, x1 + 2 - k * 0.6, PLAIN + 1 + k * 0.9, z1 + 2.1 - k * 0.7); b.box(x1, PLAIN - 0.6, z0, x1 + 2.1 - k * 0.7, PLAIN + 1 + k * 0.9, z1 + 2.1 - k * 0.7); }
-  g.add(soil.mesh(earth()), b.mesh(brick({ colour: '#ad765a', wet: 0.1 })), dark.mesh(brick({ colour: '#8a5f48', wet: 0.5 }))); void low;
+  g.add(soil.mesh(earth()), b.mesh(brick({ colour: '#a67c66', wet: 0.1 })), dark.mesh(brick({ colour: '#8a5f48', wet: 0.5 }))); void low;
   for (let z = D.dark + 14; z < z1 - 8; z += 19) { const m = new THREE.MeshBasicMaterial({ color: '#ffe2b0' }); m.userData.plain = true; const o = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.45).rotateX(Math.PI / 2), m); o.position.set(D.x, -1.75 - ((z - D.dark) / 108) * 0.75 + 1.23, z); g.add(o); }
   return g;
 }
@@ -97,13 +97,13 @@ export function town(low: boolean): { floor: THREE.Group; then: THREE.Group; plo
 export const WELLS: readonly [number, number, number][] = [[-13.4, 10.2, 5.6], [18, 22, 6.8], [31, -8, 4.6], [-28, 34, 5.2], [22, -22, 3.4], [-44, -14, 6.1], [44, 40, 4.4], [-60, 30, 4.9], [9, 72, 5.4], [-22, 49, 6.6]];
 export function ruins(plots: readonly Plot[]): THREE.Group {
   const r = rng('ruins'), m = new Mason(r, 0.12), g = new THREE.Group(), near = plots.filter((p) => Math.abs((p.x0 + p.x1) / 2) < 90 && Math.abs((p.z0 + p.z1) / 2) < 100);
-  const worn = (axis: 'x' | 'z', a: number, b: number, at: number, id: number, seed: number, door = false) => { let u = a, h = stump(id, seed), k = 0; while (u < b - 0.05) { const e = Math.min(b, u + between(r, 1.1, 2.6)); h = Math.min(3.4, Math.max(0.35, h + between(r, -0.7, 0.6))); if (!(door && k === 1)) { const t = 0.5; if (axis === 'x') m.box(u, 0, at, e, h, at + t); else m.box(at, 0, u, at + t, h, e); if (h > 0.9 && r() < 0.7) { const q = u + (e - u) * between(r, 0.2, 0.6), v = h + between(r, 0.12, 0.4); if (axis === 'x') m.box(q, h, at + 0.04, e - 0.1, v, at + t - 0.06); else m.box(at + 0.04, h, q, at + t - 0.06, v, e - 0.1); } } u = e; k++; } };
+  const worn = (axis: 'x' | 'z', a: number, b: number, at: number, id: number, seed: number, door = false) => { let u = a, h = stump(id, seed), k = 0, run = 0; while (u < b - 0.05) { const e = Math.min(b, u + between(r, 0.5, 1.5)); if (run-- <= 0) { run = Math.floor(between(r, 0, 4)); h += between(r, -0.8, 0.7); } h = Math.min(3.3, Math.max(0.3, h + between(r, -0.17, 0.15))); if (!(door && k === 1)) { const t = 0.5; if (axis === 'x') m.box(u, 0, at, e, h, at + t); else m.box(at, 0, u, at + t, h, e); if (h > 0.9 && r() < 0.7) { const q = u + (e - u) * between(r, 0.2, 0.6), v = h + between(r, 0.12, 0.4); if (axis === 'x') m.box(q, h, at + 0.04, e - 0.1, v, at + t - 0.06); else m.box(at + 0.04, h, q, at + t - 0.06, v, e - 0.1); } } u = e; k++; } };
   for (const p of near) {
     const d = 3.7, i = p.id; worn('x', p.x0, p.x1, p.z0, i, 1, true); worn('x', p.x0, p.x1, p.z1 - 0.5, i, 2); worn('z', p.z0, p.z1, p.x0, i, 3); worn('z', p.z0, p.z1, p.x1 - 0.5, i, 4);
     worn('x', p.x0, p.x1, p.z0 + d, i, 5, true); worn('x', p.x0, p.x1, p.z1 - d, i, 6, true); worn('z', p.z0 + d, p.z1 - d, p.x0 + d, i, 7, true); worn('z', p.z0 + d, p.z1 - d, p.x1 - d, i, 8, true); if (r() < 0.6) worn('z', p.z0, p.z0 + d, (p.x0 + p.x1) / 2, i, 9);
   }
   for (const [x, z, h] of WELLS) { m.ring(x, z, 0.52, 0.86, 0, h, { n: 26 }); for (let k = 0; k < 7; k++) { const a = (k / 7) * 6.28 + 0.4; m.box(x + Math.cos(a) * 0.69 - 0.12, h, z + Math.sin(a) * 0.69 - 0.12, x + Math.cos(a) * 0.69 + 0.12, h + between(r, 0.05, 0.4), z + Math.sin(a) * 0.69 + 0.12); } }
-  g.add(m.mesh(brick({ colour: '#b98063', worn: 1 })));
+  g.add(m.mesh(brick({ colour: '#b08e76', worn: 1 })));
   // Dust and fallen brick banked against the walls.
   const heap = new THREE.SphereGeometry(1, 9, 5, 0, 6.2832, 0, 1.5708), pile = new THREE.InstancedMesh(heap, earth('#ac7d5c'), 260), o = new THREE.Object3D(); heap.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(heap.getAttribute('position').count * 3).fill(1), 3));
   for (let k = 0; k < 260; k++) { const p = near[Math.floor(r() * near.length)]!; o.position.set(between(r, p.x0, p.x1), -0.1, r() < 0.5 ? p.z0 + 0.4 : p.z1 - 0.5); o.scale.set(between(r, 0.8, 3), between(r, 0.2, 0.9), between(r, 0.6, 1.6)); o.updateMatrix(); pile.setMatrixAt(k, o.matrix); }

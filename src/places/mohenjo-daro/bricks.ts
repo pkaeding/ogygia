@@ -14,8 +14,8 @@ export class Mason {
     for (const i of [0, 1, 2, 0, 2, 3]) { this.pos.push(...p[i]!); this.nor.push(...n); this.uv.push(...uv[i]!); this.col.push(shade, shade, shade); }
   }
   /** Sides to leave out: any of n s e w t b. The underside is left out unless asked for. */
-  box(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, { shade = 1, skip = 'b' }: { shade?: number; skip?: string } = {}): void {
-    const s = shade * (1 + between(this.r, -this.spread, this.spread)), f = (k: string, p: number[][], n: number[], uv: number[][]) => { if (!skip.includes(k)) this.face(p, n, uv, s); };
+  box(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, { shade = 1, skip = 'b', exact = false }: { shade?: number; skip?: string; exact?: boolean } = {}): void {
+    const s = exact ? shade : shade * (1 + between(this.r, -this.spread, this.spread)), f = (k: string, p: number[][], n: number[], uv: number[][]) => { if (!skip.includes(k)) this.face(p, n, uv, s); };
     f('s', [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [0, 0, 1], [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
     f('n', [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], [0, 0, -1], [[x1, y0], [x0, y0], [x0, y1], [x1, y1]]);
     f('e', [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], [1, 0, 0], [[z1, y0], [z0, y0], [z0, y1], [z1, y1]]);
@@ -24,8 +24,9 @@ export class Mason {
     f('b', [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]);
   }
   /** A straight wall along x or z, with openings. */
-  wall(axis: 'x' | 'z', a: number, b: number, at0: number, at1: number, y0: number, y1: number, holes: readonly Hole[] = [], shade = 1): void {
-    const put = (u0: number, v0: number, u1: number, v1: number, skip = 'b') => { if (u1 - u0 < 0.01 || v1 - v0 < 0.01) return; if (axis === 'x') this.box(u0, v0, at0, u1, v1, at1, { shade, skip }); else this.box(at0, v0, u0, at1, v1, u1, { shade, skip }); };
+  wall(axis: 'x' | 'z', a: number, b: number, at0: number, at1: number, y0: number, y1: number, holes: readonly Hole[] = [], tone = 1): void {
+    const shade = tone * (1 + between(this.r, -this.spread, this.spread));
+    const put = (u0: number, v0: number, u1: number, v1: number, skip = 'b') => { if (u1 - u0 < 0.01 || v1 - v0 < 0.01) return; if (axis === 'x') this.box(u0, v0, at0, u1, v1, at1, { shade, skip, exact: true }); else this.box(at0, v0, u0, at1, v1, u1, { shade, skip, exact: true }); };
     const list = [...holes].map(([m, f, w, h]) => ({ u0: a + m - w / 2, u1: a + m + w / 2, v0: y0 + f, v1: Math.min(y1, y0 + f + h) })).filter((h) => h.u0 > a && h.u1 < b).sort((p, q) => p.u0 - q.u0); let u = a;
     for (const h of list) { if (h.u0 < u) continue; put(u, y0, h.u0, y1); put(h.u0, y0, h.u1, h.v0); put(h.u0, h.v1, h.u1, y1, ''); u = h.u1; }
     put(u, y0, b, y1);
@@ -48,7 +49,7 @@ export class Mason {
 
 export interface BrickLook { colour?: string; /** 0 crisp and new, 1 four thousand years old. */ worn?: number; /** How much mud plaster still hides the bricks, 0..1. */ mud?: number; /** Damp and slippery, 0..1. */ wet?: number }
 /** Baked brick of 28 by 14 by 7 cm, laid in rows of long sides and rows of ends, drawn in the shader. */
-export function brick({ colour = '#b27a58', worn = 0, mud = 0, wet = 0 }: BrickLook = {}): THREE.MeshStandardMaterial {
+export function brick({ colour = '#b98a6b', worn = 0, mud = 0, wet = 0 }: BrickLook = {}): THREE.MeshStandardMaterial {
   const m = stone({ colour, contrast: 0.34 + worn * 0.25, size: 1.4, bump: 0.006 + worn * 0.008, streaks: 0.25 + worn * 0.25, rough: 0.94 - wet * 0.5 }), before = m.onBeforeCompile, key = m.customProgramCacheKey();
   m.defines = { ...m.defines, USE_UV: '' };
   m.onBeforeCompile = (s, q) => {
@@ -60,8 +61,8 @@ vec3 brickAt(vec2 uv) { float row = floor(uv.y / .077), ends = mod(row, 2.0), le
   float px = max(fwidth(uv.y), fwidth(uv.x) * .5), clear = 1.0 - smoothstep(.018, .06, px); float joint = smoothstep(.002, .0055 + px * .8, min(e.x, e.y)); return vec3(bHash(vec2(col, row)), joint, clear); }
 float bMud;`)
       .replace('#include <roughnessmap_fragment>', /* glsl */ `{ vec3 b = brickAt(vUv); float n = texture2D(uNoise, vUv * .11 + .3).r, n2 = texture2D(uNoise, vUv * .5).r; bMud = smoothstep(.5, .56, n * .6 + n2 * .4 + (uWorn.y - .5) * .7) * step(.01, uWorn.y);
-  float t = mix(.5, b.x, b.z); vec3 c = diffuseColor.rgb * (.8 + .42 * t); c = mix(c, c * vec3(1.12, .92, .82), step(.8, t) * b.z); c = mix(c, c * vec3(.94, 1.02, .98) * 1.12, step(t, .16) * b.z);
-  c = mix(c, diffuseColor.rgb * mix(.42, .62, uWorn.x), (1.0 - b.y) * b.z); c = mix(c, diffuseColor.rgb * vec3(1.28, 1.38, 1.36), bMud * .82); diffuseColor.rgb = c; }
+  float t = mix(.5, b.x, b.z); vec3 c = diffuseColor.rgb * (.82 + .36 * t); c = mix(c, c * vec3(1.1, .9, .82), step(.84, t) * b.z); c = mix(c, c * vec3(.94, 1.02, .98) * 1.12, step(t, .16) * b.z);
+  c = mix(c, diffuseColor.rgb * mix(.6, .72, uWorn.x), (1.0 - b.y) * b.z); c = mix(c, diffuseColor.rgb * vec3(1.16, 1.2, 1.16), bMud * .82); diffuseColor.rgb = c; }
 #include <roughnessmap_fragment>`)
       .replace('#include <emissivemap_fragment>', /* glsl */ `{ vec2 e = vec2(.004, 0.0); vec3 b = brickAt(vUv); float h0 = b.y * (1.0 + uWorn.x * (b.x - .5)); float g = (1.0 - bMud) * b.z; vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); vec2 dh = vec2(dFdx(h0), dFdy(h0)) * .0045 * g; vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 nn = abs(det) * normal - sign(det) * (dh.x * r1 + dh.y * r2); if (dot(nn, nn) > 1e-16) normal = normalize(nn); }
 #include <emissivemap_fragment>`);

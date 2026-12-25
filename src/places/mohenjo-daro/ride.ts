@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { along, DRAIN, LENGTH, pace, type Leg } from '../../core/mohenjo-daro';
+import { along, LENGTH, pace, type Leg } from '../../core/mohenjo-daro';
 import type { Kit } from '../../engine/kit';
 import { dress } from '../../engine/dress';
 import { jar, leaf } from './things';
@@ -13,7 +13,7 @@ export class Ride {
   private marks: number[] = []; private stream: THREE.Mesh; private leaf: THREE.Mesh; private pot: THREE.Mesh; private wet: THREE.MeshStandardMaterial;
   constructor(private kit: Kit) {
     for (let s = 0; s < LENGTH; s += s < 62 ? 0.12 : 0.5) this.marks.push(s); this.marks.push(LENGTH);
-    this.wet = new THREE.MeshStandardMaterial({ color: '#5d7f86', roughness: 0.12, transparent: true, opacity: 0.82, side: THREE.DoubleSide }); dress(this.wet, { grain: { contrast: 0.35, size: 0.22, bump: 0.012 } });
+    this.wet = new THREE.MeshStandardMaterial({ color: '#6f8076', roughness: 0.3, transparent: true, opacity: 0.82, side: THREE.DoubleSide }); dress(this.wet, { grain: { contrast: 0.35, size: 0.22, bump: 0.012 } });
     this.stream = new THREE.Mesh(this.ribbon(1), this.wet); this.stream.frustumCulled = false; this.stream.receiveShadow = true;
     // The neighbours' water is always in the street drain.
     const always = new THREE.Mesh(this.ribbon(0.92, 17.5), this.wet); always.position.y = -0.02; always.receiveShadow = true;
@@ -23,7 +23,7 @@ export class Ride {
   }
   private ribbon(k: number, from = 0): THREE.BufferGeometry {
     const pos: number[] = [], uv: number[] = [], idx: number[] = []; let side = new THREE.Vector3(1, 0, 0);
-    this.marks.forEach((s, i) => { const q = along(Math.max(s, from)), a = v(along(s - 0.15).at), d = v(along(s + 0.15).at).sub(a); d.y = 0; if (d.length() > 0.05) side = side.clone().lerp(new THREE.Vector3(-d.z, 0, d.x).normalize(), i ? 0.45 : 1).normalize(); const p = v(q.at), w = q.wide * 0.5 * k; pos.push(p.x - side.x * w, p.y, p.z - side.z * w, p.x + side.x * w, p.y, p.z + side.z * w); uv.push(0, s, 1, s); if (i) { const o = i * 2; idx.push(o - 2, o - 1, o, o - 1, o + 1, o); } });
+    this.marks.forEach((s, i) => { const q = along(Math.max(s, from)), a = v(along(s - 0.15).at), d = v(along(s + 0.15).at).sub(a); d.y = 0; if (d.length() > 0.05) side = side.clone().lerp(new THREE.Vector3(-d.z, 0, d.x).normalize(), i ? 0.45 : 1).normalize(); const p = v(q.at); if (q.where === 'bath') p.y += 0.03; const w = q.wide * 0.5 * k; pos.push(p.x - side.x * w, p.y, p.z - side.z * w, p.x + side.x * w, p.y, p.z + side.z * w); uv.push(0, s, 1, s); if (i) { const o = i * 2; idx.push(o - 2, o - 1, o, o - 1, o + 1, o); } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const n = g.getAttribute('normal'); for (let i = 0; i < n.count; i++) if (n.getY(i) < 0) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); return g;
   }
   private view(s: number): [THREE.Vector3, THREE.Vector3] {
@@ -49,11 +49,10 @@ export class Ride {
   }
 }
 export const NOTES: Record<Leg, string> = {
-  bath: 'The floor is brick set on edge, tight as a drum, and it slopes to one corner. Two hundred generations ago, somebody thought about where the water would go.',
+  bath: 'The floor is brick set on edge, tight as a drum, and it slopes to one corner. Some 170 generations ago, somebody thought about where the water would go.',
   chute: 'Out through the wall and down an open brick chute. Clay pipes did the same job inside some walls.',
   lane: 'Every lane has a drain. Loose bricks lie across the top, so that they can be lifted off and the mud scooped out.',
   street: 'Now you are in the big one, under First Street. Your neighbours’ baths are in here with you.',
   dark: 'Under the paving. The bricks step inward to close over your head. Some drains here were tall enough to walk in.',
   out: 'Out into the sun. We send it to the river. Where the water really went, to a field, a pit or the plain, is still argued over.',
 };
-export const START = DRAIN.chute;
