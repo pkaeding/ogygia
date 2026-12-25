@@ -52,7 +52,7 @@ const place: Place = {
   id: 'newgrange', name: 'Newgrange', where: 'Boyne valley, Ireland', lat: 53.6947, lon: -6.4755, people: 'Farmers of Neolithic Ireland', from: -3199, to: -2499,
   hook: 'At midwinter, for seventeen minutes, a blade of sunlight crosses the dark at the heart of this hill. The appointment was made five thousand years ago.',
   question: 'Who did they build it for, if the only people inside were the dead?',
-  when: { hour: 9.3, day: 276, year: -3199 }, threads: ['sky-watchers'],
+  when: { hour: 9.3, day: 276, year: -3199 }, threads: ['sky-watchers', 'underground'],
   stops: [
     {
       id: 'front', title: 'The white wall', eye: T(-31, -15, 3), look: T(0, -1, 3), when: { hour: 9.9 },

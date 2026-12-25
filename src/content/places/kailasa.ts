@@ -161,6 +161,6 @@ const place: Place = {
     'Send a small camera down the narrow holes, publish a plan, and see whether they are drains.',
   ],
   rebuilt: 'The land is measured, except for the hill close round the temple. That we drew: its height at the back is published, and the rest of its slope is our guess. The pit follows the published length, width and depth, and the tower the figure of 96 feet. The places and sizes of the hall, porches, shrines, pillars, galleries and pavilion are our own, set out from descriptions, not from a surveyed plan. The carving is far plainer than the real thing. Figures, elephants, lions, the lotus and lions on the hall roof, and the Ravana panel are ours, and so are all colours, plaster scraps, birds and people. A bridge from the hall to the southern cliff has fallen, and we leave it out. In the slider, the order of work follows the usual reading, and the timing is a guess. The heap of lost rock is a sum, not something anybody has found. The neighbouring caves are only sketched.',
-  threads: [],
+  threads: ['underground'],
 };
 export default place;

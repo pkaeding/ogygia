@@ -4,10 +4,10 @@ import type { Thread } from '../src/content/types';
 import { bc } from '../src/core/time';
 
 const threads = Object.values(import.meta.glob<Thread>('../src/content/threads/*.ts', { eager: true, import: 'default' }));
-const wanted = ['crossings', 'drowned-lands', 'fitted-stones', 'floods', 'great-year', 'handbags', 'pyramids', 'serpents', 'seven-sages', 'seven-sisters', 'sky-watchers'];
+const wanted = ['crossings', 'drowned-lands', 'fitted-stones', 'floods', 'great-year', 'handbags', 'pyramids', 'serpents', 'seven-sages', 'seven-sisters', 'sky-watchers', 'underground'];
 
 describe('threads', () => {
-  it('has all eleven', () => {
+  it('has all twelve', () => {
     expect(threads.map((t) => t.id).sort()).toEqual(wanted);
   });
   it.each(threads.map((t) => [t.id, t] as const))('%s is fair and in range', (_, t) => {

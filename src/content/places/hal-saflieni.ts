@@ -197,5 +197,6 @@ const place: Place = {
     'A careful search of the drowned valleys between Malta and Sicily, for one worked stone.',
   ],
   rebuilt: 'Heights are measured, and the modern towns are painted out. The temple is a typical one with a front like those at Tarxien and Ġgantija, not a copy. The rooms follow descriptions, because we could not reach a surveyed plan. Published sizes used: the Oracle Room a little over five metres long, its niche and its spirals, a pit two metres deep, seven steps and a two-metre drop, a depth of 10.6 metres, and the Sleeping Lady. All other sizes, the ceiling’s pattern, the furniture and the lamps are ours. The cut-open hill puts the rooms on one line and is a diagram. The stone shrine over its door is a guess. The bands of light in the Oracle Room come from our own sum. The ruts are modelled on those near the Dingli Cliffs, and set on a headland where we know of none.',
+  threads: ['underground'],
 };
 export default place;

@@ -132,6 +132,6 @@ const place: Place = {
     'If the 2025 reading of the signs is right, it should make sense of signs it has never seen. A single ruler’s name would do.',
   ],
   rebuilt: 'The land, the bearing and the places and sizes of the three pyramids and the Ciudadela are real, good to about ten metres. The number, size and order of the street’s platforms, the homes, the temples, the painted bands and the crowd are ours, and the side of the street shown as it is today has those same platforms in bare stone. The serpent’s front is cleared of the platform that covers much of it, and shown bare by default; its painted colours are partly our guess. The chamber underground is a simple version of the real ones, and its hills, pools and lamps are placed by us.',
-  threads: ['pyramids', 'serpents', 'sky-watchers'],
+  threads: ['pyramids', 'serpents', 'sky-watchers', 'underground'],
 };
 export default place;
