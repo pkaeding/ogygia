@@ -75,21 +75,22 @@ export type Cut = (typeof CUTS)[number];
 /** How many cuts are still open after filling one in, or null if that one is not the newest. */
 export const fill = (open: number, cut: Cut): number | null => (open > 0 && CUTS[CUTS.length - open] === cut ? open - 1 : null);
 
-export const YARD = { x0: -8.2, x1: 10.5, z: 9, high: -6, low: -15, z1: 5.6, left: -12.6, right: 5.6 } as const;
+export const YARD = { x0: -8.2, x1: 10.5, z: 9, high: -6, low: -15, z1: 5.6, left: -11.6, right: 5.6 } as const;
 /** The cliff at Gabriel-Rufael as a sum of cuts, after Figure 4 of Fauvelle-Aymar and others. Sizes but for the nine metres are ours. `open` is how many cuts have been made. Negative is air. Returns the distance and which cut is nearest: 0 the hill. */
 export function cutsAir(x: number, y: number, z: number, open: number): [d: number, by: number] {
   const Y = YARD, r = 0.12 * Math.sin(y * 1.9 + x * 0.6) * Math.sin(x * 0.8 + z) + 0.05 * Math.sin(y * 5 + x * 2.2), top = 0.25 * Math.sin(x * 0.31 + 1) + 0.18 * Math.sin(z * 0.5 + x * 0.15) - 0.03 * z; let d = top - y, by = 0;
+  // The old stair, down along the face from the left. When the yard was lowered, the lower half of it was left hanging.
+  const s = Math.min(1, Math.max(0, (x - Y.left) / 7.2)), st = 14, tread = Y.high * ((Math.floor(s * st) + smooth(0.8, 1, s * st - Math.floor(s * st))) / st), hung = open >= 3, flight = open >= 2 ? Math.max(z - 1.5 + r * 0.4, y - tread, Y.left - x, x - Y.left - (hung ? 5.7 + 0.25 * Math.sin(y * 4) : 7.3), hung ? Y.high * s - 1.5 - y : -9) : 9;
   const take = (e: number, k: number) => { if (e < d) { d = e; by = k; } };
-  if (open >= 1) take(Math.min(Math.hypot(Math.max(Math.abs(x - 7.6) - 0.25, 0), Math.max(Math.abs(y + 3.6) - 0.25, 0), 0) - 0.62 + (z > 1.4 || z < -6 ? 9 : 0) + r * 0.3, ball(x - 7.6, y + 3.3, z + 4.6, 1.9, 1.5, 1.9), Math.max(Math.hypot(x - 7.6, (z - 1.1) * 0.9 - (y + 3.6) * 0.35) - 0.62, -4 - y)), 1);
+  if (open >= 1) take(Math.min(Math.hypot(Math.max(Math.abs(x - 7.6) - 0.25, 0), Math.max(Math.abs(y + 3.6) - 0.25, 0), 0) - 0.62 + (z < -6 ? 9 : 0) + r * 0.3, ball(x - 7.6, y + 3.3, z + 4.6, 1.9, 1.5, 1.9), Math.max(Math.hypot(x - 7.6, (z - 1.1) * 0.9 - (y + 3.6) * 0.35) - 0.62, -4 - y)), 1);
   if (open >= 2) {
-    take(Math.max(Y.left + 3.6 - x, x - Y.right, Math.abs(z - Y.z1 / 2) - Y.z1 / 2 + r, Y.high - y), 2);
-    // The stair, down along the face from the left.
-    const s = Math.min(1, Math.max(0, (x - Y.left) / 7.2)), st = 14, tread = Y.high * ((Math.floor(s * st) + smooth(0.8, 1, s * st - Math.floor(s * st))) / st); take(Math.max(Y.left - x, x - Y.left - 7.6, Math.abs(z - 0.75) - 0.75 + r * 0.4, tread - y), 2);
+    take(Math.max(Y.left + 3.4 - x, x - Y.right, r * 0.25 - 0.08 - z, z - Y.z1 + r, Y.high - y, -flight), 2);
+    take(Math.max(Y.left - x, x - Y.left - 7.6, Math.abs(z - 0.75) - 0.75 + r * 0.4, tread - y), 2);
     // The door and the hall behind it, with two windows.
     take(box(x + 1.2, y - Y.high - 1.15, z + 0.9, 0.62, 1.15, 1.3, 0.02), 2); take(box(x, y - Y.high - 1.75, z + 4.6, 5, 1.75, 2.9, 0.1), 2); for (const u of [-4, 1.8]) take(box(x - u, y - Y.high - 1.85, z + 0.9, 0.36, 0.42, 1.2, 0.02), 2);
   }
-  if (open >= 3) take(Math.max(Y.x0 - x + r, x - Y.x1 + r, -z - 0.02 + r * 0.6, z - Y.z + r, Y.low - y), 3);
-  if (open >= 4) take(Math.max(Math.abs(x - 5) - 1.9, Math.abs(z - 4.6) - 1.4, Y.low - 2.4 - y) + r * 0.2, 4);
+  if (open >= 3) take(Math.max(Y.x0 - x + r, x - Y.x1 + r, -z - 0.02 + r * 0.25, z - Y.z + r, Y.low - y, -flight), 3);
+  if (open >= 4) take(Math.max(Math.abs(x - 5) - 1.9, Math.abs(z - 3) - 1.3, Y.low - 2.4 - y) + r * 0.2, 4);
   return [d, by];
 }
 
@@ -124,10 +125,10 @@ const D = -CROSS.deep;
 /** In the metres of each scene: the pit's are the place's own, the others count from their own floor. */
 export const VIEWS: Record<'down' | 'foot' | 'inside' | 'dark' | 'open' | 'cuts' | 'clock', View> = {
   down: { eye: [-3.4, wayFloor(WAY_LONG - 13.5) + 1.7, 23.6], look: [-9, wayFloor(WAY_LONG - 13.5) + 1.2, 18.6] },
-  foot: { eye: [-9.3, D + 1.65, 8.9], look: [-3.2, D + 6.2, 2.2] },
+  foot: { eye: [-9.5, D + 1.65, 9.3], look: [-4.4, D + 5.2, 2.2] },
   inside: { eye: [-4.2, 1.6, 0.9], look: [1.4, 2.6, -0.3] },
   dark: { eye: [0.2, 1.55, bend(0.2)], look: [2.2, 1.45, bend(2.2)] },
-  open: { eye: [13, 7, 38], look: [20, 1.5, 0], tall: [[14, 13, 74], [21, 1, 0]] },
-  cuts: { eye: [-5, 3.5, 27], look: [-0.5, -7.4, 0], tall: [[-4, 6, 42], [-1, -8, 0]] },
-  clock: { eye: [106, 78, 178], look: [103, 0, -28], tall: [[106, 200, 400], [103, 0, -20]] },
+  open: { eye: [15, 6, 32], look: [19, 1.5, 0], tall: [[14, 13, 74], [21, 1, 0]] },
+  cuts: { eye: [4, 3, 24], look: [-1, -6.6, 0], tall: [[-4, 6, 42], [-1, -8, 0]] },
+  clock: { eye: [106, 78, 178], look: [122, 0, -28], tall: [[106, 200, 400], [103, 0, -20]] },
 };

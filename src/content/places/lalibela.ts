@@ -45,7 +45,7 @@ const place: Place = {
   threads: ['underground'],
   stops: [
     {
-      id: 'highland', title: 'Nothing here', eye: [-44, 1.7, 12], look: [0, 1.4, -2], when: { hour: 8.4 },
+      id: 'highland', title: 'Nothing here', eye: [-35, 1.75, -17], look: [0, 0.6, 0.5], when: { hour: 8.4 },
       text: [
         'You are 2,400 metres up in northern Ethiopia. The air is thin and still cold. There is red rock, dry grass, a thorn tree, and a few people in white cotton standing about on a hillside.',
         'What are they looking at? There is no tower and no wall. There is only a dark line in the ground.',
@@ -63,7 +63,7 @@ const place: Place = {
       claims: ['one-stone', 'removed', 'youngest', 'alvares'],
     },
     {
-      id: 'down', title: 'The way down', eye: [-3.4, 1, 23.6], look: [-9, 0, 18.6], stay: true, when: { hour: 10.2 },
+      id: 'down', title: 'The way down', eye: [-3.4, 1, 23.6], look: [-9, 0, 18.6], stay: true, when: { hour: 14.8 },
       text: [
         'You cannot jump, so you must go round. The way in is a crooked trench that starts on the grass, well away from the church, and sinks as it goes.',
         'Pull the slider, or walk. The rock rises to your knee, your shoulder, over your head. The wind stops. The sky shrinks to a strip. You lose the church completely.',
@@ -72,7 +72,7 @@ const place: Place = {
       claims: ['spoil'],
     },
     {
-      id: 'foot', title: 'Under the cross', eye: [-9.3, 1.65, 8.9], look: [-3.2, 6.2, 2.2], stay: true, when: { hour: 11.4 },
+      id: 'foot', title: 'Under the cross', eye: [-9.5, 1.65, 9.3], look: [-4.4, 5.2, 2.2], stay: true, when: { hour: 11.4 },
       text: [
         'Now the church is a tower, and you are the one looking up.',
         'Look at the bands that run round it, and at the lowest windows. Blocks poke out at their corners, like the ends of wooden beams. There is no wood. It is a picture of a much older kind of building, one layer of timber and one of stone, and it is carved in the rock like a memory.',
@@ -99,7 +99,7 @@ const place: Place = {
       claims: ['tunnel', 'prison'],
     },
     {
-      id: 'cuts', title: 'The stair to nowhere', eye: [-5, 3.5, 27], look: [-0.5, -7.4, 0], stay: true, when: { hour: 10 },
+      id: 'cuts', title: 'The stair to nowhere', eye: [4, 3, 24], look: [-1, -6.6, 0], stay: true, when: { hour: 10 },
       text: [
         'How do you date a building that has no bricks, no mortar and no layers of soil? A French and Ethiopian team saw a way in 2010. Every cut removes something. So if one cut slices through another, you know which came second.',
         'Here is a cliff like the one at Gabriel-Rufael, made simple. A round hole. A grand door, high up. A stair that stops in mid-air. A deep yard with a pool. Four cuts, by four sets of people.',
@@ -108,7 +108,7 @@ const place: Place = {
       claims: ['sequence', 'hanging', 'charcoal', 'no-dates'],
     },
     {
-      id: 'clock', title: 'Three clocks', eye: [106, 78, 178], look: [103, 0, -28], stay: true, when: { hour: 9 },
+      id: 'clock', title: 'Three clocks', eye: [106, 78, 178], look: [122, 0, -28], stay: true, when: { hour: 9 },
       text: [
         'We have lifted all eleven churches out of the rock, like teeth. St George stands alone on the left. The rest are in two crowds, really more than twice as far off, joined by trenches and tunnels.',
         'Now, when were they cut? Tradition says in 24 years, by one king. David Phillipson of Cambridge says over some 500 years, with three of them begun as forts or palaces before any king called Lalibela was born. The team who read the cuts says: slowly, in many phases, and please do not ask us for dates yet.',
@@ -117,7 +117,7 @@ const place: Place = {
       claims: ['phillipson', 'twenty-four', 'no-dates', 'people-before'],
     },
     {
-      id: 'stela', title: 'They had done this before', eye: [-15, 4, -14], look: [6, 5, -22], when: { hour: 10.4 },
+      id: 'stela', title: 'They had done this before', eye: [33, 7, 5], look: [5, 9, -20], when: { hour: 10.4 },
       text: [
         'This stone does not belong here. It lies 240 kilometres to the north, at Axum, where it fell. We have borrowed it, so that you can see the two side by side.',
         'It is 33 metres of one rock, about 520 tonnes, and it is carved as a house: a door with its bolt, thirteen floors, rows of beam ends, windows. Ethiopians cut it in the 300s, some 900 years before King Lalibela.',
@@ -126,7 +126,7 @@ const place: Place = {
       claims: ['stela', 'wooden', 'templars', 'taken-away'],
     },
     {
-      id: 'night', title: 'The night shift', eye: [-19, 6.4, 20], look: [0, -1, 0], when: { hour: 5.1, day: 293, year: 2026 },
+      id: 'night', title: 'The night shift', eye: [-16.5, 9, 17.5], look: [0, -3, 0], when: { hour: 5.1, day: 293, year: 2026 },
       text: [
         'It is before dawn on 7 January: Genna, the Ethiopian Christmas. Pilgrims have walked for days to be here. They stand round the edge all night in white, with candles, and the priests sway to the slow drums.',
         'They tell this story. The king’s brother gave him poison. While he lay as if dead, angels took him up and showed him churches cut from single stones, and God sent him back to make them. So he did, with people working all day. And at night, when the people slept, the angels came down and went on with the job.',
@@ -184,6 +184,6 @@ const place: Place = {
     'Someone to date when each rock face last saw daylight, or was first bared to the sky. The heaps have buried some that nobody has touched since.',
     'More digging at Qedemt and under the town. If there was a rich place here before 1000, its houses and kitchens should be somewhere.',
   ],
-  rebuilt: 'The hills are measured by satellite, and the modern shelters over the other churches are painted out. St George has his published size (12.4 metres across, 11.4 deep); the ledges, steps, niches and lichen follow photographs, by eye, and the crooked way down follows a plan printed by Simon in 1885, bent to fit. Inside, the plan without pillars, the twelve high windows and the curtain are real, but the furniture, the cloths and the exact height are ours. We have not modelled the holy place. The tunnel has its real length and darkness, and bends that we made up. The cliff with the stair is a lesson, not a survey: we took the 9 metres and the order of the cuts from the archaeologists, and made up the shape, the round hole and the pool. The eleven blocks are plain, and we moved the two crowds of them to less than half their true distance. Only Medhane Alem and St George have published sizes, and the years for most of them are our guess. The stela has its true length and thirteen floors, and simplified carving. All the people, trees, round houses and candles are imagined.',
+  rebuilt: 'The hills are measured by satellite, and the modern shelters over the other churches are painted out. St George has his published size (12.4 metres across, 11.4 deep); the ledges, steps, niches and lichen follow photographs, by eye, and the crooked way down follows a plan printed by Simon in 1885, bent to fit. Inside, the plan without pillars, the twelve high windows and the curtain are real, but the furniture, the cloths and the exact height are ours. We have not modelled the holy place. The tunnel has its real length and darkness, and bends that we made up. The cliff with the stair is a lesson, not a survey: we took the 9 metres and the order of the cuts from the archaeologists, and made up the shape, the round hole and the pool. The eleven blocks are plain, and we moved the two crowds of them to less than half their true distance and drew all of them half as big again. Only Medhane Alem and St George have published sizes, and the years for most of them are our guess. The stela has its true length and thirteen floors, and simplified carving. All the people, trees, round houses and candles are imagined.',
 };
 export default place;
