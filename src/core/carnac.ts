@@ -72,7 +72,7 @@ export const SHORE = 5200;
 /** Where to stand so that the Moon sets behind the great stone. */
 export function backsight(az: number, far = SHORE): [x: number, z: number] { const a = (az - 180) * DEG; return [STONE.x + Math.sin(a) * far, STONE.z - Math.cos(a) * far]; }
 /** How many metres to the side of the turning-night spot you must stand on another night. Along the shore, to the north-east. */
-export const stake = (days: number, year: number): number => Math.tan(turnDiff(moonSets(moonDec(0, year)), moonSets(moonDec(days, year))) * DEG) * -SHORE;
+export const stake = (days: number, year: number): number => Math.tan(turnDiff(moonSets(moonDec(0, year)), moonSets(moonDec(days, year))) * DEG) * SHORE;
 
 /** Er Lannic: heights above today's sea. An island now; the south side runs down under the water. */
 export const LANNIC = { x: 11085, z: 2965, north: { x: 0, z: -4, r: 27 }, south: { x: 6, z: 52, r: 27 } } as const;
