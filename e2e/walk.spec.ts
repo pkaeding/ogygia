@@ -13,6 +13,7 @@ const ROOMS: [place: string, stops: string[]][] = [
   ['longyou', ['hall', 'strokes', 'light', 'purpose', 'picture', 'crack']],
   ['newgrange', ['dawn', 'sun', 'triple', 'vault']],
   ['osireion', ['colour', 'dark', 'lintel', 'kings', 'mound']],
+  ['palenque', ['stair', 'king', 'queen']],
   ['serapeum', ['tunnel', 'box', 'edge', 'names', 'blank', 'burial']],
   ['teotihuacan', ['underworld']],
 ];
