@@ -24,6 +24,7 @@ const thread: Thread = {
   ties: [
     { name: 'Valhalla, Iceland', lat: 64.2559, lon: -21.1295, when: 'Written down in the 1200s', what: 'The hall of the dead has 540 doors, and 800 fighters will march out of each on the last day. Multiply. You get 432,000.' },
     { name: 'The Great Pyramid, Egypt', lat: 29.9792, lon: 31.1342, when: 'About 2560 BC', place: 'giza', what: 'Make it 43,200 times bigger and its height comes close to the Earth’s radius at the pole, and its edge close to the equator.' },
+    { name: 'Dendera, Egypt', lat: 26.1418, lon: 32.6702, when: 'About 50 BC', place: 'dendera', what: 'A round ceiling with the whole sky on it. In Paris people read ages from 2,000 to 15,000 years off it, by asking where spring began among its signs.' },
     { name: 'Hipparchus, Rhodes', lat: 36.4341, lon: 28.2176, when: 'About 130 BC', what: 'He compares his own star positions with ones 150 years old, finds that everything has shifted, and works out that the sky turns by at least one degree in a century.' },
     { name: 'Berossus, Babylon', lat: 32.5421, lon: 44.421, when: 'About 280 BC, from older lists', what: 'Ten kings ruled before the flood, he says, for 120 sars. A sar is 3,600 years. That makes 432,000.' },
     { name: 'The fire altar, India', lat: 28.6, lon: 77.2, when: 'Before about 500 BC', what: 'It is to be built with 10,800 bricks, one for every moment in the year. The verses of the Rig Veda are counted at 432,000 syllables. The present age of the world will last 432,000 years.' },

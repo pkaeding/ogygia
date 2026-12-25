@@ -1735,5 +1735,102 @@
   "caption": "The first good survey: Markham Kittoe’s plans of the caves, 1847.",
   "alt": "A page of old ink plans showing long rooms, some with a round room at the end",
   "by": "Markham Kittoe"
+ },
+ {
+  "id": "de-front",
+  "place": "dendera",
+  "stop": "glare",
+  "title": "File:Dendera Tempel 45.jpg",
+  "caption": "The real front. Most of the six faces are gone.",
+  "alt": "A wide sandstone temple front with six columns topped by battered faces"
+ },
+ {
+  "id": "de-hall",
+  "place": "dendera",
+  "stop": "sistrum",
+  "title": "File:26934- Hathor hypostyle hall, Dendera.jpg",
+  "caption": "Between the columns. Look for the person at the foot.",
+  "alt": "Huge carved columns with faces at the top, and one small person far below"
+ },
+ {
+  "id": "de-ceiling",
+  "place": "dendera",
+  "stop": "ceiling",
+  "title": "File:26903- Dendera ceiling reliefs, freshly cleaned.jpg",
+  "caption": "The real ceiling after cleaning.",
+  "alt": "A blue painted ceiling with rows of gods, boats and stars between column tops"
+ },
+ {
+  "id": "de-stair",
+  "place": "dendera",
+  "stop": "stairs",
+  "title": "File:Dendera roof stairs 1.jpg",
+  "caption": "The foot of the real west stair. Its steps have worn almost flat here.",
+  "alt": "A narrow carved stone passage with a sagging, worn stair and a lamp at the top"
+ },
+ {
+  "id": "de-kiosk",
+  "place": "dendera",
+  "stop": "newyear",
+  "title": "File:26930- Kiosk on the roof of Temple of Hathor, Dendera.jpg",
+  "caption": "The real chapel on the roof.",
+  "alt": "A small open stone building with face-topped columns on a paved roof under a blue sky"
+ },
+ {
+  "id": "de-zodiac",
+  "place": "dendera",
+  "stop": "zodiac",
+  "title": "File:Zodiaque de Dendéra - Musée du Louvre Antiquités Egyptiennes D 38 ; E 13482.jpg",
+  "caption": "The real slab, in the Louvre.",
+  "alt": "A dark stone slab carved with a disc full of figures, held up by gods",
+  "by": "Shonagon"
+ },
+ {
+  "id": "de-bulb",
+  "place": "dendera",
+  "stop": "crypt",
+  "title": "File:Dendera Krypta 48 (cropped).jpg",
+  "caption": "One of the real “bulbs”.",
+  "alt": "A stone relief: a long bulb with a wavy snake inside, coming from a flower, with people beneath"
+ },
+ {
+  "id": "de-crypt",
+  "place": "dendera",
+  "stop": "crypt",
+  "title": "File:Dendera Krypta 45.jpg",
+  "caption": "Two more on the wall of the crypt, with the text above them.",
+  "alt": "A narrow stone room with two crossed bulb shapes and columns of signs carved on the wall"
+ },
+ {
+  "id": "pa-temple",
+  "place": "palenque",
+  "stop": "city",
+  "title": "File:Lord Pacal's temple.jpg",
+  "caption": "The Temple of the Inscriptions today, bare of its plaster and paint.",
+  "alt": "A grey stepped pyramid with a long temple on top, in front of green forest"
+ },
+ {
+  "id": "pa-above",
+  "place": "palenque",
+  "stop": "city",
+  "title": "File:Palenque desde arriba.jpg",
+  "caption": "The city from above, with the forest pressing in.",
+  "alt": "Small grey temples on lawns among trees, below a steep wooded hill"
+ },
+ {
+  "id": "pa-side",
+  "place": "palenque",
+  "stop": "dig",
+  "title": "File:El lugar del eterno descanso.JPG",
+  "caption": "The same pyramid from its corner. The stair goes down inside it.",
+  "alt": "A tall grey stepped pyramid seen from one corner against a blue sky"
+ },
+ {
+  "id": "pa-lid",
+  "place": "palenque",
+  "stop": "king",
+  "title": "File:Lapida palenque 1.jpg",
+  "caption": "The real lid, in its room under the pyramid.",
+  "alt": "A great carved stone lid in low light, filling a dark narrow room"
  }
 ]

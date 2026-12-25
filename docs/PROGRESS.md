@@ -10,9 +10,9 @@ Working notes so a fresh context can pick up. Newest state first.
 ## Done
 - Engine: sky with precession, real ground, stone and earth shaders, masonry, camera, quality tiers.
 - Globe with deep-time slider. Panels, claims, logbook, pages, sound, tests.
-- Places: Giza, Machu Picchu, Göbekli Tepe, Stonehenge, Sacsayhuamán, Rapa Nui, Nazca, Puma Punku, Angkor, Baalbek, Teotihuacan, Newgrange, Gunung Padang, Chichén Itzá, Derinkuyu, Nan Madol, Serpent Mound, Yonaguni, Ħal Saflieni, Kuhikugu, the Kailasa, Karahan Tepe, Chankillo, the Eye of the Sahara, La Venta, the Serapeum, Mohenjo-daro, Lalibela, Abydos and the Osireion, the Longyou caves, the Barabar caves, Carnac.
+- Places: Giza, Machu Picchu, Göbekli Tepe, Stonehenge, Sacsayhuamán, Rapa Nui, Nazca, Puma Punku, Angkor, Baalbek, Teotihuacan, Newgrange, Gunung Padang, Chichén Itzá, Derinkuyu, Nan Madol, Serpent Mound, Yonaguni, Ħal Saflieni, Kuhikugu, the Kailasa, Karahan Tepe, Chankillo, the Eye of the Sahara, La Venta, the Serapeum, Mohenjo-daro, Lalibela, Abydos and the Osireion, the Longyou caves, the Barabar caves, Carnac, Dendera, Palenque.
 - Twelve threads, 45 landfalls, and five workshops: great circles, number hunting, precession, moving great stones, rooms and sound.
 
 ## Next
-- 216 photographs, at least one for every place.
-- Places: Dholavira, Ollantaytambo, Malta’s temples above ground.
+- 228 photographs, at least one for every place.
+- Places not begun: Dholavira, Ollantaytambo, Malta’s temples above ground.
