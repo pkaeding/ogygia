@@ -14,5 +14,5 @@ Working notes so a fresh context can pick up. Newest state first.
 - Twelve threads, 45 landfalls, and five workshops: great circles, number hunting, precession, moving great stones, rooms and sound.
 
 ## Next
-- 172 photographs, at least one for every place.
+- 195 photographs, at least one for every place.
 - Places: Barabar caves, Carnac, Dholavira, Ollantaytambo, Malta’s temples above ground.

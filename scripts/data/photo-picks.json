@@ -1379,5 +1379,191 @@
   "title": "File:A Collection of Ethiopian Liturgical Drums (3424574812).jpg",
   "caption": "Church drums at rest in Ethiopia.",
   "alt": "Four large drums laced with hide, lying on red patterned carpets"
+ },
+ {
+  "id": "os-columns",
+  "place": "osireion",
+  "stop": "colour",
+  "title": "File:Temple of Seti I, Columns, Abydos, Egypt.jpg",
+  "caption": "The real columned hall of Seti’s temple, by lamplight.",
+  "alt": "Tall carved stone columns lit gold from below in a dark hall"
+ },
+ {
+  "id": "os-heli",
+  "place": "osireion",
+  "stop": "lintel",
+  "title": "File:Hieroglif z Abydos.jpg",
+  "caption": "The beam itself. No one has altered the shapes.",
+  "alt": "Carved signs on a golden stone beam; some look like a helicopter, a submarine and a jet"
+ },
+ {
+  "id": "os-kings",
+  "place": "osireion",
+  "stop": "kings",
+  "title": "File:SFEC-ABYDOS-2010-056.JPG",
+  "caption": "The real wall of names, or part of it.",
+  "alt": "A limestone wall covered in rows of carved oval name rings"
+ },
+ {
+  "id": "os-pit",
+  "place": "osireion",
+  "stop": "glare",
+  "title": "File:Osireion 08.jpg",
+  "caption": "The pit behind the temple, with the modern stair we left out.",
+  "alt": "A deep pit of pale stone with broken pillars, green water and a wooden stair"
+ },
+ {
+  "id": "os-water",
+  "place": "osireion",
+  "stop": "water",
+  "title": "File:Osireion 03.JPG",
+  "caption": "Green water round the pillars. The level is different from year to year.",
+  "alt": "Huge square stone pillars and beams standing in bright green water"
+ },
+ {
+  "id": "os-dry",
+  "place": "osireion",
+  "stop": "name",
+  "title": "File:SFEC-ABYDOS-2010-064.JPG",
+  "caption": "A drier year. The island’s paving can be seen between the pillars.",
+  "alt": "Massive bare stone pillars on a paved floor with only a little green water"
+ },
+ {
+  "id": "ly-hall",
+  "place": "longyou",
+  "stop": "hall",
+  "title": "File:Longyou Xiaonanhai Shishi 2016.12.11 16-07-13.jpg",
+  "caption": "Cave 2 today, with its lamps lit. The bright opening is the way in.",
+  "alt": "A vast amber-lit rock hall with a sloping striped roof, tall pillars and daylight at one corner"
+ },
+ {
+  "id": "ly-stroke",
+  "place": "longyou",
+  "stop": "strokes",
+  "title": "File:Longyou Xiaonanhai Shishi 2016.12.11 16-09-45.jpg",
+  "caption": "The strokes close up, in cave 2.",
+  "alt": "Slanting parallel chisel lines on orange rock, cut by rough level ridges"
+ },
+ {
+  "id": "ly-wall",
+  "place": "longyou",
+  "stop": "strokes",
+  "title": "File:Longyou Xiaonanhai Shishi 2016.12.11 16-12-50.jpg",
+  "caption": "A wall in cave 1. Each band is one floor the cutters stood on, if we read it rightly.",
+  "alt": "A tall lamp-lit rock wall with wide level bands, each filled with fine slanting lines"
+ },
+ {
+  "id": "ly-lamps",
+  "place": "longyou",
+  "stop": "light",
+  "title": "File:衢州龍游石窟.jpg",
+  "caption": "Electric light does what nobody can explain: it lights the far end.",
+  "alt": "A striped rock roof and a pillar mirrored in dark water edged with blue light"
+ },
+ {
+  "id": "ly-steel",
+  "place": "longyou",
+  "stop": "crack",
+  "title": "File:Longyou Xiaonanhai Shishi 2016.12.11 16-03-33.jpg",
+  "caption": "Steel round a pillar in cave 3, and pale cracks in the roof above it.",
+  "alt": "A rock pillar inside a ring of steel posts, under a roof veined with cracks"
+ },
+ {
+  "id": "ly-pond",
+  "place": "longyou",
+  "stop": "pond",
+  "title": "File:Longyou Xiaonanhai Shishi 2016.12.11 16-37-25.jpg",
+  "caption": "Cave 24, still full of water. The roof fell in here in 2010.",
+  "alt": "A still green pool with floating leaves under a broken red rock overhang"
+ },
+ {
+  "id": "lv-sixteen",
+  "place": "la-venta",
+  "stop": "offering-4",
+  "title": "File:Olmec Statues & Celts, Offering 4, La Venta, Tabasco - (2).jpg",
+  "caption": "The real sixteen, and their six axes, in Mexico City.",
+  "alt": "A group of small green and dark stone figures standing in front of six tall polished axes"
+ },
+ {
+  "id": "ck-sun",
+  "place": "chankillo",
+  "stop": "read",
+  "title": "File:Alineación perfecta.jpg",
+  "caption": "A real sunrise over the towers, close to the equinox of September.",
+  "alt": "The low Sun flares between dark blocks along the crest of a hill"
+ },
+ {
+  "id": "ck-stars",
+  "place": "chankillo",
+  "stop": "moon",
+  "title": "File:Vía Láctea sobre Las 13 Torres de Chankillo.jpg",
+  "caption": "The towers under the Milky Way.",
+  "alt": "A starry sky with the Milky Way above a dark ridge with a row of blocks"
+ },
+ {
+  "id": "ck-towers",
+  "place": "chankillo",
+  "stop": "towers",
+  "title": "File:ThirteenTowersOfChanquilloFromFortress.JPG",
+  "caption": "All thirteen, seen from the fortress.",
+  "alt": "A row of thirteen low square towers along a grey desert ridge"
+ },
+ {
+  "id": "rr-sleepers",
+  "place": "rapa-nui",
+  "stop": "giant",
+  "title": "File:Gigantes dormidos en la cantera de Rano Raraku.jpg",
+  "caption": "Unfinished statues, still lying in the quarry.",
+  "alt": "Huge stone figures lying on their backs in a grassy hollow under a cliff"
+ },
+ {
+  "id": "se-cart",
+  "place": "serapeum",
+  "stop": "burial",
+  "title": "File:Louvre relief transporting Apis mummy E 3887 mp3h8843 (cropped).jpg",
+  "caption": "A small carving in the Louvre, from the last three centuries BC: the mummy of an Apis is carted to its burial.",
+  "alt": "A worn limestone relief of a wheeled cart carrying a shrine, with people on each side",
+  "by": "Rama"
+ },
+ {
+  "id": "kt-vulture",
+  "place": "karahan-tepe",
+  "stop": "skyline",
+  "title": "File:Karahan Tepe vulture. Şanlıurfa - Archeology Museum, July 2025.jpg",
+  "caption": "A stone vulture from Karahan Tepe, now in the museum at Şanlıurfa.",
+  "alt": "A pale stone sculpture of a bird with a heavy hooked beak"
+ },
+ {
+  "id": "kt-over",
+  "place": "karahan-tepe",
+  "stop": "faced",
+  "title": "File:Karahan Tepe overview.jpg",
+  "caption": "The round buildings of the hill, opened to the Sun.",
+  "alt": "A dig full of rough stone walls and round hollows in dry red earth"
+ },
+ {
+  "id": "bb-roberts",
+  "place": "baalbek",
+  "stop": "order",
+  "title": "File:Circular Temple at Baalbec. May 5th..1839. (BM 1889,0603.104).jpg",
+  "caption": "Baalbek in May 1839, after a drawing by David Roberts.",
+  "alt": "A tinted old print of a small round ruined temple with a larger walled one behind",
+  "by": "Louis Haghe, after David Roberts"
+ },
+ {
+  "id": "mp-windows",
+  "place": "machu-picchu",
+  "stop": "wall",
+  "title": "File:Machu Picchu Three windows temple - panoramic view.jpg",
+  "caption": "The Temple of the Three Windows, a short walk from here. Great blocks at the foot, as in our wall.",
+  "alt": "A three-sided ruin of large fitted blocks under a cloudy mountain sky"
+ },
+ {
+  "id": "kk-park",
+  "place": "kuhikugu",
+  "stop": "forest",
+  "title": "File:The Xingu Indigenous Park, Mato Grosso, Brazil (MODIS 2019-05-22).jpg",
+  "caption": "From space, in 2019. The dark, whole forest is the Xingu Indigenous Park. The pale ground round it has been cleared.",
+  "alt": "Satellite picture: a solid dark green area surrounded by patchy brown and green farmland"
  }
 ]
