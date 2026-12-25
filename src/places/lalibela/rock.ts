@@ -7,7 +7,7 @@ import { extend, type P3 } from '../derinkuyu/cave';
 export interface ScoriaLook extends StoneLook { /** Depth of the pick marks, 0..1. */ picks?: number; /** Yellow and grey lichen, 0..1. */ crust?: number }
 /** Red volcanic rock, full of small holes, scarred by picks, with a crust of yellow and grey lichen where the weather reaches it. */
 export function scoria({ picks = 0.6, crust = 0.5, ...look }: ScoriaLook = {}): THREE.MeshStandardMaterial {
-  return extend(stone({ colour: '#9c5f4e', contrast: 0.42, size: 2.2, bump: 0.045, streaks: 0.5, grown: 0, ...look }), 'scoria', { uPick: { value: new THREE.Vector2(picks, crust) } }, (s) => {
+  return extend(stone({ colour: '#9c5f4e', contrast: 0.42, size: 2.2, bump: 0.02, streaks: 0.5, grown: 0, ...look }), 'scoria', { uPick: { value: new THREE.Vector2(picks, crust) } }, (s) => {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uPick; vec3 pickN = vec3(0.);')
       .replace('#include <roughnessmap_fragment>', /* glsl */ `{ float d = length(vWorld - cameraPosition), up = abs(vWorldN.y); bool ex = abs(vWorldN.x) > abs(vWorldN.z); vec2 q = up > .8 ? vWorld.xz : vec2(ex ? vWorld.z : vWorld.x, vWorld.y); float near = 1. / (1. + d * d * .004), mid = 1. / (1. + d * .02);
   // Pits left by gas in the lava, and short slanting strokes of a pick.
@@ -28,5 +28,5 @@ export function skin(air: (x: number, y: number, z: number) => number, lo: P3, h
     // Corners and hollows are darker: less sky reaches them.
     let o = 0; for (const d of [0.25, 0.8, 2]) o += Math.min(1, Math.max(0, -air(x + u * d, y + v * d, z + w * d) / d)); const k = 0.42 + 0.58 * Math.min(1, o / 2.5), c = colour?.(x, y, z, v) ?? [1, 1, 1]; col.set([c[0] * k, c[1] * k, c[2] * k], i * 3);
   }
-  g.setAttribute('position', new THREE.BufferAttribute(net.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); g.setIndex(new THREE.BufferAttribute(net.index, 1)); return g;
+  g.setAttribute('position', new THREE.BufferAttribute(net.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); for (let i = 0; i < net.index.length; i += 3) { const q = net.index[i + 1]!; net.index[i + 1] = net.index[i + 2]!; net.index[i + 2] = q; } g.setIndex(new THREE.BufferAttribute(net.index, 1)); return g;
 }
