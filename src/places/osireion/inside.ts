@@ -1,0 +1,66 @@
+/** Inside the temple of Seti I: the second columned hall with its seven doors, the gallery of the kings, and the first hall, just inside the entrance. */
+import * as THREE from 'three';
+import { between, rng } from '../../core/rng';
+import { COLUMN, columns, HYPO, LIST, PORCH, type P3 } from '../../core/osireion';
+import { stone } from '../../engine/dress';
+import { people } from '../../engine/scatter';
+import { block, merge, put, solid, tint } from '../../engine/stones';
+import { columnSkin, kingList, painted, scene, type Who } from './art';
+
+const box = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number, shade = 1): THREE.BufferGeometry => tint(new THREE.BoxGeometry(u1 - u0, y1 - y0, v1 - v0).translate((u0 + u1) / 2, (y0 + y1) / 2, (v0 + v1) / 2), shade);
+/** A flat sheet facing +u (turn 90), -u (-90), +v (0) or -v (180), its foot at y. */
+const pane = (w: number, h: number, u: number, y: number, v: number, turn: number): THREE.BufferGeometry => tint(new THREE.PlaneGeometry(w, h).rotateY((turn * Math.PI) / 180).translate(u, y + h / 2, v), 1);
+/** A roof with holes in it: [u0, u1, v0, v1] each. */
+function roof(u0: number, u1: number, v0: number, v1: number, y: number, holes: readonly [number, number, number, number][]): THREE.BufferGeometry {
+  const s = new THREE.Shape([new THREE.Vector2(u0, v0), new THREE.Vector2(u1, v0), new THREE.Vector2(u1, v1), new THREE.Vector2(u0, v1)]); for (const [a, b, c, d] of holes) s.holes.push(new THREE.Path([new THREE.Vector2(a, c), new THREE.Vector2(a, d), new THREE.Vector2(b, d), new THREE.Vector2(b, c)]));
+  return tint(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, y + 0.5, 0), 0.8);
+}
+/** Light standing in dusty air under each hole. The shape is swept along the light, and cut off by the floor. */
+export interface Shafts { mesh: THREE.InstancedMesh; aim: (dir: THREE.Vector3, power: number) => void; uT: { value: number } }
+function shafts(at: readonly P3[], floor: number, r: number): Shafts {
+  const uT = { value: 0 }, uP = { value: 0 }, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT, uP },
+    vertexShader: 'varying vec3 vL; varying vec3 vN; varying vec3 vW; void main(){ vL = position; vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix * instanceMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'varying vec3 vL, vN, vW; uniform float uT, uP; float h(vec3 p){ return .5 + .5 * sin(p.x * 2.1 + uT * .22) * sin(p.y * 1.3 - uT * .16 + p.z) * sin(p.z * 1.9 + uT * .1); } void main(){ vec3 v = normalize(cameraPosition - vW); float edge = pow(abs(dot(v, vN)), 1.6); float k = edge * (.4 + .6 * vL.y) * (.55 + .7 * h(vW)); gl_FragColor = vec4(vec3(1., .82, .55) * k * uP, 1.); }' });
+  const g = new THREE.CylinderGeometry(1, 1.15, 1, 14, 1, true).translate(0, 0.5, 0), mesh = new THREE.InstancedMesh(g, m, at.length); mesh.frustumCulled = false; mesh.renderOrder = 5; const o = new THREE.Matrix4(), q = new THREE.Vector3();
+  return { mesh, uT, aim(dir, power) { uP.value = power; at.forEach((p, i) => { const t = (p[1] - floor) / Math.max(0.12, dir.y); q.copy(dir).multiplyScalar(t); o.set(r, q.x, 0, p[0] - q.x, 0, q.y, 0, p[1] - q.y, 0, q.z, r, p[2] - q.z, 0, 0, 0, 1); mesh.setMatrixAt(i, o); }); mesh.instanceMatrix.needsUpdate = true; } };
+}
+export const GODS: { id: string; name: string; who: Who; v: number }[] = [{ id: 'osiris', name: 'Osiris', who: 'osiris', v: 3.6 }, { id: 'isis', name: 'Isis', who: 'isis', v: -3.6 }, { id: 'horus', name: 'Horus', who: 'horus', v: -10.8 }, { id: 'ptah', name: 'Ptah', who: 'ptah', v: 10.8 }];
+export interface Inside { group: THREE.Group; hall: THREE.Group; list: THREE.Group; porch: THREE.Group; shafts: Shafts[]; walker: THREE.Object3D; ghosts: THREE.Group; smoke: THREE.Group }
+export function inside(low: boolean): Inside {
+  const group = new THREE.Group(), hall = new THREE.Group(), list = new THREE.Group(), porch = new THREE.Group(), r = rng('temple'), H = HYPO, ch = H.chapel, px = low ? 110 : 170; group.position.y = 8; group.add(hall, list, porch);
+  const plain = stone({ colour: '#b79d74', contrast: 0.3, size: 1.5, bump: 0.008 }), floor = stone({ colour: '#a08a69', contrast: 0.5, size: 1.2, bump: 0.014 }), pave = (u0: number, u1: number, v0: number, v1: number): THREE.BufferGeometry => { const parts: THREE.BufferGeometry[] = []; for (let u = u0; u < u1 - 0.01; u += (u1 - u0) / Math.max(1, Math.round((u1 - u0) / 1.7))) { const du = (u1 - u0) / Math.max(1, Math.round((u1 - u0) / 1.7)); let v = v0; while (v < v1 - 0.01) { const dv = Math.min(v1 - v, between(r, 1.2, 2.6)); parts.push(put(block(du - 0.02, 0.3, dv - 0.02, r, { round: 0.1, rough: 0.004, parts: 1, shade: between(r, 0.82, 1.12) }), u + du / 2, -0.3 + between(r, -0.008, 0.008), v + dv / 2)); v += dv; } } return merge(parts); };
+  // ---- the hall of thirty-six columns ----
+  const skin = painted(columnSkin(low ? 96 : 150), { metres: 6, lift: 0.014 }), shaft = tint(new THREE.LatheGeometry([[1.28, 0], [1.28, 0.42], [1.2, 0.5], [0.86, 0.52], [0.95, 1.0], [0.96, 2.4], [0.88, 4.3], [0.8, 4.95], [0.98, 5.1], [0.97, 5.5], [0.78, 6.1], [0.78, 6.15]].map(([x, y]) => new THREE.Vector2(x! * (COLUMN / 0.98), y)), low ? 18 : 28), 1), uv = shaft.getAttribute('uv'), sp = shaft.getAttribute('position'); for (let i = 0; i < uv.count; i++) uv.setY(i, Math.min(1, sp.getY(i) / 6.2));
+  const cols = new THREE.InstancedMesh(shaft, skin, columns.length), o = new THREE.Object3D(); columns.forEach(([u, v], i) => { o.position.set(u, 0, v); o.rotation.y = i * 1.7; o.updateMatrix(); cols.setMatrixAt(i, o.matrix); }); cols.castShadow = cols.receiveShadow = true; hall.add(cols);
+  hall.add(solid(merge([...columns.map(([u, v]) => box(u - 0.82, u + 0.82, 6.12, 6.5, v - 0.82, v + 0.82, 0.95)), ...H.rows.map((u) => box(u - 0.85, u + 0.85, 6.5, H.high, -H.half, H.half, 0.9))]), plain));
+  const doors = [-3, -2, -1, 0, 1, 2, 3].map((k) => k * H.pitch), w: THREE.BufferGeometry[] = [], back = H.u0 - ch.wall;
+  for (const v of doors) { const a = v + ch.door / 2, b = Math.min(H.half + 0.6, v + H.pitch - ch.door / 2); w.push(box(back, H.u0, 0, H.high, a, b)); w.push(box(back, H.u0, ch.doorHigh, H.high, v - ch.door / 2, a)); w.push(box(H.u0 - 0.1, H.u0 + 0.16, 0, ch.doorHigh + 0.35, a, a + 0.3, 1.1), box(H.u0 - 0.1, H.u0 + 0.16, 0, ch.doorHigh + 0.35, v - ch.door / 2 - 0.3, v - ch.door / 2, 1.1), box(H.u0 - 0.1, H.u0 + 0.22, ch.doorHigh, ch.doorHigh + 0.4, v - ch.door / 2 - 0.3, a + 0.3, 1.15)); }
+  w.push(box(back, H.u0, 0, H.high, -H.half - 0.6, doors[0]! - ch.door / 2), box(H.u1, H.u1 + 0.6, 0, H.high, -H.half, H.half), box(H.u0, H.u1, 0, H.high, -H.half - 0.6, -H.half), box(H.u0, H.u1, 0, H.high, H.half, H.half + 0.6)); hall.add(solid(merge(w), plain));
+  // Pictures on the walls between the doors, and round the rest of the hall.
+  const pier = H.pitch - ch.door - 0.6, order: Who[] = ['horus', 'amun', 'isis', 'osiris', 'ptah', 'amun'], who = (v: number): Who => GODS.find((g) => Math.abs(g.v - v) < 0.1)?.who ?? 'amun'; void order;
+  for (const j of [-3, -2, -1, 0, 1, 2]) { const v = j * H.pitch + H.pitch / 2, near = Math.abs(v) < 12; hall.add(solid(pane(pier, H.high - 0.9, H.u0 + 0.02, 0, v, 90), painted(scene(pier, H.high - 0.9, near ? px * 1.4 : px * 0.7, [who(v)], `pier${j}`), { metres: pier }))); }
+  const long = scene(13, H.high, px * 0.7, ['osiris', 'isis', 'horus'], 'long'), far = painted(long, { metres: 13 }); for (const v of [-19.5, -6.5, 6.5, 19.5]) hall.add(solid(pane(13, H.high, H.u1 - 0.02, 0, v, -90), far)); for (const s of [-1, 1]) hall.add(solid(pane(13, H.high, 64, 0, s * (H.half - 0.02), s < 0 ? 0 : 180), far));
+  // Seven chapels, vaulted, each ending in a false door.
+  const vault = new THREE.CylinderGeometry(ch.wide / 2, ch.wide / 2, ch.deep, 16, 1, true, 0, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI / 2).rotateX(0).scale(1, 0.62, 1), side = painted(scene(ch.deep, 3.7, px * 0.6, ['osiris', 'amun', 'isis'], 'chapel'), { metres: ch.deep }), vg = tint(vault.toNonIndexed(), 0.75), dark = stone({ colour: '#8e7b5e', contrast: 0.4 }); dark.side = THREE.DoubleSide;
+  const mid = back - ch.deep / 2, bits: THREE.BufferGeometry[] = [], sides: THREE.BufferGeometry[] = []; for (const v of doors) { bits.push(vg.clone().translate(mid, 3.62, v), pane(ch.wide, ch.high + 0.2, back - ch.deep, 0, v, 90), box(back - ch.deep, back - ch.deep + 0.25, 0, 3.0, v - 1.2, v - 0.9, 1.3), box(back - ch.deep, back - ch.deep + 0.25, 0, 3.0, v + 0.9, v + 1.2, 1.3), box(back - ch.deep, back - ch.deep + 0.25, 3.0, 3.4, v - 1.3, v + 1.3, 1.4), box(back - ch.deep, back - ch.deep + 0.12, 0, 3.0, v - 0.55, v - 0.05, 1.2), box(back - ch.deep, back - ch.deep + 0.12, 0, 3.0, v + 0.05, v + 0.55, 1.2)); sides.push(pane(ch.deep, 3.7, mid, 0, v - ch.wide / 2, 0), pane(ch.deep, 3.7, mid, 0, v + ch.wide / 2, 180)); }
+  hall.add(solid(merge(bits), dark), solid(merge(sides), side), solid(merge([pave(back - ch.deep, H.u0, -H.half, H.half), pave(H.u0, H.u1, -H.half, H.half)]), floor));
+  // Holes high in the roof: over each aisle, between the rows of beams.
+  const holes: [number, number, number, number][] = [], lit: P3[] = []; for (const v of doors) for (const u of [58.4, 63, 66.6]) { const s = 0.24; holes.push([u - s, u + s, v - s, v + s]); if (Math.abs(v) < 15) lit.push([u, H.high, v]); } hall.add(solid(roof(back, H.u1 + 0.6, -H.half - 0.6, H.half + 0.6, H.high, holes), plain), solid(box(back - ch.deep - 0.5, back, ch.high + 0.4, ch.high + 0.9, -H.half, H.half), plain));
+  const beams = shafts(lit, 0, 0.27); hall.add(beams.mesh);
+  // A bowl of incense on a stand in the middle aisle.
+  const smoke = new THREE.Group(); hall.add(solid(merge([put(tint(new THREE.CylinderGeometry(0.07, 0.2, 0.95, 12).toNonIndexed(), 0.8), 58.6, 0.47, 0), put(tint(new THREE.CylinderGeometry(0.24, 0.1, 0.16, 14).toNonIndexed(), 1), 58.6, 1.02, 0)]), stone({ colour: '#8a6a3a' })), smoke);
+  const walker = people([{ x: 0, y: 0, z: 0, size: 0.95 }], '#ddd2bd'); walker.visible = false; hall.add(walker); const priests = people([{ x: 59.1, y: 0, z: -0.75, turn: 35 }, { x: 58.3, y: 0, z: 1.0, turn: 160 }], '#e6dcc6'); priests.name = 'priests'; hall.add(priests);
+
+  // ---- the gallery of the kings ----
+  const G = LIST, wid = G.n * G.cell, hi = G.row * 3, wall = painted(kingList(low ? 52 : 96, low ? 203 : 374, G.n), { metres: wid, lift: 0.009 }); wall.map!.repeat.set(1, 1);
+  list.add(solid(pane(wid, hi, G.mid, G.foot, G.v0 + 0.03, 0), wall), solid(merge([box(G.u0, G.u1, 0, G.high, G.v0 - 0.5, G.v0), box(G.u0, G.u1, 0, G.high, G.v1, G.v1 + 0.5), box(G.u0 - 0.5, G.u0, 0, G.high, G.v0, G.v1), box(G.u1, G.u1 + 0.5, 0, G.high, G.v0, G.v1), box(G.mid - wid / 2 - 0.12, G.mid + wid / 2 + 0.12, G.foot + hi, G.foot + hi + 0.12, G.v0, G.v0 + 0.07, 1.1), box(G.mid - wid / 2 - 0.12, G.mid + wid / 2 + 0.12, G.foot - 0.12, G.foot, G.v0, G.v0 + 0.07, 1.1)]), plain), solid(pave(G.u0, G.u1, G.v0, G.v1), floor));
+  // Seti and his young son stand at the head of the list.
+  list.add(solid(pane(3.6, 3.5, G.mid - wid / 2 - 2, 0, G.v0 + 0.03, 0), painted(scene(3.6, 3.5, px * 1.1, ['king'], 'father'), { metres: 3.6 })), solid(pane(12, G.high, 44, 0, G.v1 - 0.03, 180), painted(scene(12, G.high, px * 0.6, ['osiris', 'horus', 'ptah'], 'over'), { metres: 12 })));
+  const lh: [number, number, number, number][] = [38.6, 41.6, 45.4, 49.5].map((u) => [u - 0.22, u + 0.22, G.v0 + 1.4, G.v0 + 1.84]); list.add(solid(roof(G.u0 - 0.5, G.u1 + 0.5, G.v0 - 0.5, G.v1 + 0.5, G.high, lh), plain)); const lb = shafts(lh.map(([a, b, c, d]) => [(a + b) / 2, G.high, (c + d) / 2] as P3), 0, 0.24); list.add(lb.mesh); const ghosts = new THREE.Group(); list.add(ghosts); list.add(people([{ x: 38.4, y: 0, z: 33.0, turn: 200 }], '#d9cdb6'));
+
+  // ---- just inside the entrance: the beam with two names ----
+  const P = PORCH, B = P.beam, posts = new THREE.InstancedMesh(shaft, skin, 2); P.posts.forEach(([u, v], i) => { o.position.set(u - 0.1, 0, v); o.rotation.y = i * 2 + 1; o.updateMatrix(); posts.setMatrixAt(i, o.matrix); }); posts.castShadow = posts.receiveShadow = true; posts.scale.y = 4 / 6.15; porch.add(posts);
+  porch.add(solid(merge([box(77.45, B.u, B.foot - 0.1, B.foot + B.high + 0.1, -P.half, -B.wide / 2), box(77.45, B.u, B.foot - 0.1, B.foot + B.high + 0.1, B.wide / 2, P.half), box(77.45, B.u - 0.02, B.foot - 0.1, B.foot + B.high + 0.1, -B.wide / 2, B.wide / 2, 0.95), box(77.3, B.u + 0.05, B.foot + B.high + 0.1, P.high, -P.half, P.half, 1.05), box(P.u0 - 0.5, P.u0, 0, P.high, -P.half, P.half, 0.7), box(P.u1, P.u1 + 0.5, 0, P.high, -P.half, P.half), box(P.u0, P.u1, 0, P.high, -P.half - 0.5, -P.half), box(P.u0, P.u1, 0, P.high, P.half, P.half + 0.5)]), plain), solid(pave(P.u0, P.u1, -P.half, P.half), floor));
+  const ph: [number, number, number, number][] = [[80.6, 81.05, -2.4, -1.95], [80.6, 81.05, 2.2, 2.65]]; porch.add(solid(roof(P.u0 - 0.5, P.u1 + 0.5, -P.half - 0.5, P.half + 0.5, P.high, ph), plain)); const pb = shafts(ph.map(([a, b, c, d]) => [(a + b) / 2, P.high, (c + d) / 2] as P3), 0, 0.25); porch.add(pb.mesh);
+  return { group, hall, list, porch, shafts: [beams, lb, pb], walker, ghosts, smoke };
+}
