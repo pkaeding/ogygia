@@ -18,6 +18,7 @@
 | Outlines of the signs on the "helicopter" beam at Abydos | traced by hand from [Hieroglif z Abydos.jpg](https://commons.wikimedia.org/wiki/File:Hieroglif_z_Abydos.jpg) by Olek95 (public domain), and [Abydos-Hieroglyphen Tempel Sethos I. 03 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Abydos-Hieroglyphen_Tempel_Sethos_I._03_(cropped).jpg) by Olaf Tausch, simplified and split into two layers here | public domain; [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Lettering | [IM Fell](https://fonts.google.com/specimen/IM+Fell+English) by Igino Marini, from type cut in the 1600s; [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Juan Pablo del Peral | [OFL 1.1](https://openfontlicense.org/) |
 | Old signs at Barabar | Outlines of Brahmi letters from [Noto Sans Brahmi](https://fontsource.org/fonts/noto-sans-brahmi/about) by the Noto Project Authors | [OFL 1.1](https://openfontlicense.org/) |
+| Where the figures stand on the round sky of Dendera | read off by hand from [Zodiaque de Dendéra - Musée du Louvre Antiquités Egyptiennes D 38 ; E 13482.jpg](https://commons.wikimedia.org/wiki/File:Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_;_E_13482.jpg) by Shonagon; the drawings are ours | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 Sources for what we say about each place and thread are listed with the claims themselves.
 

@@ -34,6 +34,7 @@ const thread: Thread = {
     { name: 'Chankillo, Peru', place: 'chankillo', lat: -9.559, lon: -78.2315, when: 'About 300 to 250 BC', what: 'Thirteen towers stand along a ridge like teeth. From the right spot, the rising Sun moves along them from one end in June to the other in December. You could read the date to within two or three days.' },
     { name: 'Nazca, Peru', lat: -14.739, lon: -75.13, when: 'About 200 BC to AD 600', place: 'nazca', what: 'Hundreds of dead-straight lines cross the desert. Maria Reiche gave her life to them, sweeping them clean and measuring, because some of them meet the Sun on the shortest day of the year.' },
     { name: 'Chichén Itzá, Mexico', lat: 20.6829, lon: -88.5686, when: 'About AD 1000', place: 'chichen-itza', what: 'Near the equinoxes, late in the afternoon, seven triangles of light run down the stair of the great pyramid and join a serpent’s stone head.' },
+    { name: 'Dendera, Egypt', lat: 26.1418, lon: 32.6702, when: 'About 50 BC', place: 'dendera', what: 'The temple is said to have been founded on the morning Sirius came back. At New Year the goddess was carried to the roof to meet the first light.' },
   ],
   cases: {
     contact: [
