@@ -78,10 +78,10 @@ export interface View { in: 'c' | 't'; eye: P3; look: P3; /** On a tall screen. 
 export const MOUTH = { e: -62, s: -26 } as const;
 export const TABLET = { e: 16, s: -20, y: 8.6 } as const;
 export const VIEWS: Record<string, View> = {
-  city: { in: 'c', eye: [96, 31, -62], look: [-22, 9, 34], tall: [[106, 40, -78], [-24, 8, 32]] },
+  city: { in: 'c', eye: [92, 40, -62], look: [-20, 7, 30], tall: [[100, 46, -76], [-24, 8, 32]] },
   water: { in: 'c', eye: [-60, 4.2, -5], look: [-66, 3.7, -26], tall: [[-56, 5.4, 6], [-62.6, 3.2, -26]] },
   dusk: { in: 'c', eye: [-4, 11.3, 12], look: [-60, 24.6, 76], tall: [[-4.5, 11.3, 12.5], [-60, 23, 76]] },
-  dig: { in: 't', eye: [-3, 15, -37], look: [-4, 9.6, 0], tall: [[-5, 17, -50], [-5.5, 7, 0]] },
+  dig: { in: 't', eye: [-1.6, 15, -39], look: [-2.4, 7.2, 0], tall: [[-4, 20, -62], [-4.5, 11.5, 0]] },
   stair: { in: 't', eye: [-6.1, STAIR.footY + 1.62, 1.08], look: [-2.7, STAIR.footY + 1.0, 0.98], tall: [[-6.9, STAIR.footY + 2.35, 1.05], [-2.9, STAIR.footY + 0.55, 1]] },
   king: { in: 't', eye: [0.75, 0.55, 1.25], look: [0, -1.05, -2.9], tall: [[0.35, 0.95, 1.5], [0, -1.5, -2.7]] },
   lid: { in: 't', eye: [0, 0, 5.2], look: [0, 0, 0] },
