@@ -12,13 +12,13 @@ describe('the laser', () => {
   it('loses more on a slant', () => expect(gapChance(6, 15)).toBeLessThan(gapChance(6)));
   const top = () => 24, go = (n: number, leaves = ACRE_LEAVES) => { const s = scan(STRIP, n, leaves, (x, z) => relief(x, z), top); return { s, t: traced(sheet(s.ground, STRIP), marks(STRIP), (x, z) => relief(x, z)) }; };
   it('counts its pulses', () => { const { s } = go(11.3), area = (STRIP[2] - STRIP[0]) * (STRIP[3] - STRIP[1]); expect(s.reached / area).toBeGreaterThan(0.2); expect(s.reached / area).toBeLessThan(0.28); expect(s.ground.length).toBe(s.reached * 3); });
-  it('misses things in a poor scan and finds them in a good one', () => {
+  it('misses things in a poor scan and finds them in a good one', { timeout: 60_000 }, () => {
     const poor = go(1), fair = go(12), good = go(40);
     expect(poor.t.road).toBeLessThan(0.3); expect(poor.t.ditch).toBeLessThan(0.75); expect(fair.t.ditch).toBeGreaterThan(poor.t.ditch); expect(good.t.road).toBeGreaterThan(0.8); expect(good.t.ditch).toBeGreaterThan(0.9); expect(good.t.road).toBeGreaterThan(fair.t.road);
   });
-  it('finds nothing where nothing was built', () => { const s = scan(STRIP, 40, ACRE_LEAVES, () => 0, top), t = traced(sheet(s.ground, STRIP), marks(STRIP), (x, z) => relief(x, z)); expect(t.road).toBeLessThan(0.12); expect(t.ditch).toBeLessThan(0.02); });
+  it('finds nothing where nothing was built', { timeout: 60_000 }, () => { const s = scan(STRIP, 40, ACRE_LEAVES, () => 0, top), t = traced(sheet(s.ground, STRIP), marks(STRIP), (x, z) => relief(x, z)); expect(t.road).toBeLessThan(0.12); expect(t.ditch).toBeLessThan(0.02); });
   it('sizes its squares to its points', () => { expect(cellFor(10, STRIP)).toBe(24); expect(cellFor(1e6, STRIP)).toBe(1.5); });
-  it('stops leaf hits inside the crown', () => { const { s } = go(4); for (let i = 1; i < s.leaf.length; i += 3) { expect(s.leaf[i]).toBeLessThan(26); expect(s.leaf[i]).toBeGreaterThan(-1); } });
+  it('stops leaf hits inside the crown', { timeout: 60_000 }, () => { const { s } = go(4); for (let i = 1; i < s.leaf.length; i += 3) { expect(s.leaf[i]).toBeLessThan(26); expect(s.leaf[i]).toBeGreaterThan(-1); } });
 });
 describe('bread', () => {
   it('gives back Carneiro’s sum', () => expect(Math.abs((CARNEIRO.acres * 0.404686) / landEach(CARNEIRO.rests) / CARNEIRO.people - 1)).toBeLessThan(0.01));

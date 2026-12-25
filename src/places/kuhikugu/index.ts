@@ -159,7 +159,7 @@ export const build: Build = (kit) => {
       const dim = (v: THREE.Vector3, a: number, b: number, c: number) => v.set(v.x * lerp(1, a, k), v.y * lerp(1, b, k), v.z * lerp(1, c, k)); dim(AIR.uHorizon.value, 0.1, 0.17, 0.11); dim(AIR.uZenith.value, 0.25, 0.42, 0.3); dim(AIR.uGlow.value, 0.13, 0.15, 0.08);
       sky.exposure *= lerp(1, 1.55, k); sky.fill.intensity = lerp(1, 0.42, k); kit.haze(Math.exp(lerp(Math.log(14000), Math.log(95), k)), lerp(500, 60, k), lerp(-20, 0, k));
     }
-    shaftMat.uniforms.uK!.value = 0.5 * dark; shaft.visible = dark > 0.01; if (shaft.visible) shaft.quaternion.setFromUnitVectors(UP, beam.set(...sky.sunDir));
+    shaftMat.uniforms.uK!.value = (low ? 0.5 : 0.27) * dark; shaft.visible = dark > 0.01; if (shaft.visible) shaft.quaternion.setFromUnitVectors(UP, beam.set(...sky.sunDir));
   });
 
   const pct = (v: number) => `${Math.round(v * 100)}%`;
