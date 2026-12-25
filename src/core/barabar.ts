@@ -105,7 +105,7 @@ export const VIEWS: Record<string, { cave: 'sudama' | 'lomas'; eye: P3; look: P3
   polish: { cave: 'sudama', eye: [0.75, 1.55, -1.98], look: [0.5, 1.47, -2.97], tall: { eye: [0.75, 1.55, -1.85], look: [0.66, 1.45, -2.97] } },
   match: { cave: 'sudama', eye: [-2.2, 1.5, -1.75], look: [-2.42, 1.44, -2.97], tall: { eye: [-2.2, 1.5, -1.6], look: [-2.42, 1.44, -2.97] } },
   echo: { cave: 'sudama', eye: [4.55, 1.55, 0.85], look: [-4.9, 1.2, -0.75] },
-  thread: { cave: 'sudama', eye: [-6.6, 1.75, 1.0], look: [-9.2, 0.25, 0] },
+  thread: { cave: 'sudama', eye: [-6.6, 1.75, 1.0], look: [-9.2, 0.62, 0] },
   names: { cave: 'sudama', eye: [2.25, 1.5, 3.95], look: [3.9, 1.42, 3.92], tall: { eye: [0.7, 1.5, 3.93], look: [3.9, 1.42, 3.92] } },
   unfinished: { cave: 'lomas', eye: [4.5, 1.5, -0.9], look: [-5, 1.75, 0.3], tall: { eye: [4.6, 1.5, -0.9], look: [-5, 1.6, 2.2] } },
 };

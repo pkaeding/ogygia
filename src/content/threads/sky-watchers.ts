@@ -22,6 +22,7 @@ const thread: Thread = {
     'Did they teach each other? Or does the Sun teach everyone?',
   ],
   ties: [
+    { name: 'Carnac and the Gulf of Morbihan, France', lat: 47.5966, lon: -3.0599, when: 'From about 4600 BC', place: 'carnac', what: 'Alexander Thom thought that one great stone was the pointer of a Moon observatory, watched from eight places round the bay. The sums work. The watching places are in doubt.' },
     { name: 'Newgrange, Ireland', lat: 53.6947, lon: -6.4755, when: 'About 3200 BC', place: 'newgrange', what: 'A slot above the door lets in the midwinter sunrise and nothing else. The beam narrows to a blade and reaches the heart of the mound. Michael O’Kelly sat there on 21 December 1967 and was the first person in modern times to see it happen.' },
     { name: 'Stonehenge, England', lat: 51.1789, lon: -1.8262, when: 'About 2500 BC', place: 'stonehenge', what: 'The whole monument faces along one line: midsummer sunrise one way, midwinter sunset the other.' },
     { name: 'Goseck, Germany', lat: 51.1983, lon: 11.8646, when: 'About 4900 BC', what: 'A ring of ditch and timber with three gates. Stand in the middle on the shortest day, and the Sun rises in one southern gate and sets in the other. It is some 2,400 years older than the great stones at Stonehenge.' },
