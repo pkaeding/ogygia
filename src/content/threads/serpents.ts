@@ -25,7 +25,7 @@ const thread: Thread = {
     { name: 'The Rainbow Serpent, Australia', lat: -12.5, lon: 133.8, when: 'Painted for about 6,000 years', what: 'Maker of rivers, bringer of floods, still sacred. Rock paintings in Arnhem Land show it from about the time the rising sea was drowning the plains. The oldest ones look oddly like a seahorse’s cousin, the pipefish.' },
     { name: 'Kukulcán, Chichén Itzá', lat: 20.6829, lon: -88.5686, when: 'About AD 1000', place: 'chichen-itza', what: 'The feathered serpent comes down the pyramid as a line of light.' },
     { name: 'The Feathered Serpent, Teotihuacan', lat: 19.6816, lon: -98.8466, when: 'About AD 150 to 250', place: 'teotihuacan', what: 'Its stone heads burst from collars of feathers all up the temple front. More than two hundred people were buried beneath and around it when it was built.' },
-    { name: 'Serpent Mound, Ohio', lat: 39.0253, lon: -83.4303, when: '300 BC or AD 1070: still argued', what: 'About 400 metres of earth, coiled at one end, with jaws open round an egg at the other. It lies on the rim of a vast and very ancient impact crater.' },
+    { name: 'Serpent Mound, Ohio', lat: 39.0253, lon: -83.4303, when: '300 BC or AD 1070: still argued', place: 'serpent-mound', what: 'About 400 metres of earth, coiled at one end, with jaws open round an egg at the other. It lies on the rim of a vast and very ancient impact crater.' },
     { name: 'Jörmungandr, Iceland', lat: 64.2559, lon: -21.1295, when: 'Written down in the 1200s', what: 'Thrown into the ocean by Odin, it grew until it circled the world and bit its own tail. Thor once hooked it while fishing. At the end of all things they kill each other.' },
   ],
   cases: {
