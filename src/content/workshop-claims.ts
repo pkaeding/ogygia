@@ -101,3 +101,36 @@ export const WHEEL_CLAIMS: Record<'wheel' | 'found' | 'myth', Claim[]> = {
       why: 'Berossus gives his 432,000 years as 120 sars of 3,600, and that is plain Babylonian counting. The Satapatha Brahmana ties 10,800 to the hours of a 360-day year. A calendar explains them without any wobble. Valhalla fits less well: if its hundreds are Norse long ones of 120, the sum is 614,400.', sources: [berossus, satapatha, valholl] },
   ],
 };
+
+const iceRoad: Source = { title: 'Ice lubrication for moving heavy stones to the Forbidden City in 15th- and 16th-century China', by: 'Jiang Li, Haosheng Chen and Howard Stone, PNAS', url: 'https://collaborate.princeton.edu/en/publications/ice-lubrication-for-moving-heavy-stones-to-the-forbidden-city-in-/', year: 2013 };
+const iceNews: Source = { title: 'Cool move: 300-ton Chinese stone carving likely transported on ice', by: 'Princeton University', url: 'https://engineering.princeton.edu/news/2013/11/21/cool-move-300-ton-chinese-stone-carving-likely-transported-ice', year: 2013 };
+const wetSand: Source = { title: 'Sliding Friction on Wet and Dry Sand', by: 'Fall, Bonn and others, Physical Review Letters 112', url: 'https://www.doi.org/10.1103/PHYSREVLETT.112.175502', year: 2014 };
+const carrying: Source = { title: '‘Carrying Water by the House of Eternity’ or Again about Djehutihotep’s tomb painting of “earliest water lubrication”', by: 'Michael Nosonovsky', url: 'https://sites.uwm.edu/nosonovs/?p=665' };
+const bougon: Source = { title: 'Human Transport of Megaliths', by: 'Tim Daw, sarsen.org', url: 'https://www.sarsen.org/2023/07/human-transport-of-megaliths.html', year: 2023 };
+const thunderStone: Source = { title: 'Bronze Horseman', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Bronze_Horseman' };
+const kjellson: Source = { title: 'The Tibetan Levitation Event', by: 'Reprint of the Henry Kjellson story', url: 'https://tibetan-levitation-event.blogspot.com/2018/12/the-tibetan-levitation-event-henry.html' };
+const bigSphere: Source = { title: 'Acoustic levitation of a large solid sphere', by: 'Marco Andrade and others, Applied Physics Letters', url: 'https://www.osti.gov/scitech/biblio/22594454', year: 2016 };
+const pressure: Source = { title: 'Sound pressure', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Sound_pressure' };
+const surid: Source = { title: 'Following Up on the Westford Knight and Levitating Pyramid Stones', by: 'Jason Colavito', url: 'https://www.jasoncolavito.com/blog/following-up-on-the-westford-knight-and-levitating-pyramid-stones' };
+const puma: Source = { title: 'Puma Punku: This Ancient Andean Site Keeps Everyone Guessing', by: 'Ancient Origins', url: 'https://www.ancient-origins.net/node/2' };
+const coral: Source = { title: 'Mystery of the Coral Castle Explained', by: 'Live Science', url: 'https://www.livescience.com/41075-coral-castle.html' };
+const coralWiki: Source = { title: 'Coral Castle', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Coral_Castle' };
+
+export const STONE_CLAIMS: Record<'moved' | 'sound' | 'tales', Claim[]> = {
+  moved: [
+    { id: 'skill', label: 'debated', text: 'How you move a stone matters far more than how many of you there are.', why: 'In the trials above each person shifts from 60 kilograms to over three tonnes. The roads, slopes and speeds differed, so it is not a fair race. The best check is Bougon: one block, two methods, and an eighth of the people.', by: 'Ogygia', sources: [bougon, thunderStone] },
+    { id: 'wet-sand', label: 'measured', text: 'A little water makes a sledge much easier to pull over sand. Too much makes it harder again.', why: 'Pulled and measured in a laboratory. Damp grains cling together, so the sand does not heap up in front. It suits the Egyptian painting very well, though others read the pouring there as a rite.', by: 'Daniel Bonn’s group', sources: [wetSand, carrying] },
+    { id: 'ice-road', label: 'accepted', text: 'Great stones for the Forbidden City went by sledge in winter, over a road of ice.', why: 'A record from 1557 gives the weight and the 28 days. The figure of 46 people is a sum, with water poured on the ice. The same sum asks for 338 people on dry ice.', by: 'Jiang Li, Haosheng Chen and Howard Stone', sources: [iceRoad, iceNews] },
+    { id: 'lifted-in', label: 'debated', text: 'People and simple tools were enough for every stone here.', why: 'For moving along the ground, the trials make a strong case. For lifting, turning and fitting the largest, nobody has shown the whole job at full size. The stone in Baalbek’s quarry is heavier than any we know to have been moved by muscle.', sources: [thunderStone, bougon] },
+  ],
+  sound: [
+    { id: 'sound-lifts', label: 'measured', text: 'Sound can hold things up. A plastic foam ball five centimetres wide has floated on it.', why: 'Three ultrasonic speakers did it in 2016, a few millimetres above themselves. The ball was nearly all air. Nothing close to the density of stone and the size of a brick has been lifted.', by: 'Marco Andrade and others', sources: [bigSphere] },
+    { id: 'sound-limit', label: 'measured', text: 'A smooth sound wave in our air cannot be louder than about 191 decibels.', why: 'At that point the thin half of the wave is a vacuum, and there is no more air to take away. Louder things are shock waves. Our sum of what it could lift uses the simple rule for gentle waves, so near the limit it is only a rough guide.', sources: [pressure] },
+    { id: 'monks', label: 'against', text: 'In the 1930s, Tibetan monks raised blocks up a cliff with 13 drums, 6 trumpets and chanting.', why: 'The story comes from a Swedish engineer’s book, about what a friend is said to have seen and filmed. No film, photograph or second witness is known. By our sum, the instruments fall short by thousands of millions of times.', by: 'Henry Kjellson, for a Dr Jarl', sources: [kjellson] },
+  ],
+  tales: [
+    { id: 'papyrus', label: 'against', text: 'The pyramid stones moved by themselves when a written paper was laid on them and they were struck.', why: 'It is in an Arabic book of wonders from about AD 1000, some 3,500 years after the pyramids. It is often credited to the historian al-Mas’udi, whose own account is different. The text speaks of moving, and not of flying.', by: 'The Akhbar al-zaman', sources: [surid] },
+    { id: 'tiwanaku-air', label: 'speculative', text: 'The first people of Tiwanaku carried their stones through the air by sound.', why: 'It is told as an old tradition of the lake. We found it only in modern books and pages, and could not trace who first wrote it down.', sources: [puma] },
+    { id: 'coral-castle', label: 'accepted', text: 'Edward Leedskalnin built Coral Castle in Florida, about a thousand tonnes of rock, almost alone.', why: 'He worked from the 1920s to 1951, by night, and said he knew the secret of the pyramids. Photographs show a tall tripod of poles, chains and pulleys. Whether that rig could manage his heaviest pieces is still argued over.', sources: [coral, coralWiki] },
+  ],
+};
