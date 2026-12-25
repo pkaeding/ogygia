@@ -10,7 +10,7 @@ import { grass, many, people, spots, trees, type Spot } from '../../engine/scatt
 import { block, merge, put, solid, tint } from '../../engine/stones';
 import { hewn } from '../karahan-tepe/rock';
 import { Forest } from '../kuhikugu/forest';
-import { head, sculpt, serpent, throne } from './carve';
+import { caveLord, head, sculpt, serpent, throne } from './carve';
 import { council } from './council';
 import { COURT, TOMB, fence, floor, mounds, tomb } from './court';
 import { pyramid } from './pyramid';
@@ -54,7 +54,7 @@ export const build: Build = (kit) => {
   const three = new THREE.Group(); [[H4, 12.5, -214, 174], [H2, 0, -215, 180], [H3, -12.5, -214, 186]].forEach(([k, u, w, t]) => { const q = k as (typeof HEADS)[number], m = solid(head(q.high, q.wide, q.deep, 0.04, { smile: q.id === 2 ? 1 : 0, stripe: q.id === 4 ? 1 : 0 }), rock); m.position.y = -0.06; m.position.set(u as number, -0.06, w as number); m.rotation.y = (-(t as number) * Math.PI) / 180; three.add(m); }); site.add(three);
 
   // ---- the throne, and the serpent with the bag ----
-  const seat = solid(sculpt(throne, [-1.86, -0.08, -1.08], [1.86, 1.95, 1.3], 0.036, { crease: 0.05 }), rock); put3(seat, -34, 118); const ruler = people([{ x: 0, y: 0, z: 0, turn: 0 }], '#8f2f24');
+  const seat = solid(sculpt(throne, [-1.86, -0.08, -1.08], [1.86, 1.95, 1.3], 0.036, { crease: 0.05 }), rock); seat.add(solid(sculpt(caveLord, [-0.5, -0.06, 0.3], [0.5, 1.1, 1.15], 0.015, { crease: 0.03 }), rock)); put3(seat, -34, 118); const ruler = people([{ x: 0, y: 0, z: 0, turn: 0 }], '#8f2f24');
   const lord = new THREE.Group(); { const cloth = stone({ colour: '#b24a34', contrast: 0.3, size: 0.3, bump: 0.004 }), skin = stone({ colour: '#8a583c', contrast: 0.12, size: 0.3, bump: 0.001 }), plume = dress(new THREE.MeshStandardMaterial({ color: '#2f8f6a', roughness: 0.6, side: THREE.DoubleSide, vertexColors: true })); void ruler;
     const body: THREE.BufferGeometry[] = [tint(new THREE.CapsuleGeometry(0.19, 0.3, 4, 12).scale(1, 1, 0.7).translate(0, 0.36, 0).toNonIndexed()), tint(new THREE.SphereGeometry(0.105, 14, 12).scale(0.9, 1.2, 1).translate(0, 0.82, 0.02).toNonIndexed())]; for (const s of [-1, 1]) { const leg = (a: number[], b: number[], q: number) => { const A = new THREE.Vector3(...(a as [number, number, number])), B = new THREE.Vector3(...(b as [number, number, number])), g = new THREE.CapsuleGeometry(q, A.distanceTo(B), 3, 8).toNonIndexed(); g.applyMatrix4(new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()), new THREE.Vector3(1, 1, 1))); body.push(tint(g)); }; leg([s * 0.1, 0.12, 0.05], [s * 0.4, 0.1, 0.24], 0.078); leg([s * 0.4, 0.1, 0.24], [s * 0.04, 0.07, 0.36], 0.058); leg([s * 0.21, 0.56, 0], [s * 0.32, 0.32, 0.1], 0.052); leg([s * 0.32, 0.32, 0.1], [s * 0.3, 0.17, 0.3], 0.044); }
     lord.add(solid(merge(body), skin), solid(merge([tint(new THREE.CylinderGeometry(0.16, 0.36, 0.42, 14, 1, true).translate(0, 0.42, -0.07).toNonIndexed()), tint(new THREE.CylinderGeometry(0.13, 0.115, 0.13, 14).translate(0, 0.93, 0).toNonIndexed())]), cloth)); const f: THREE.BufferGeometry[] = []; for (let i = 0; i < 15; i++) { const a = ((i - 7) / 7) * 1.05; f.push(tint(new THREE.PlaneGeometry(0.07, 0.46, 1, 3).translate(0, 0.28, 0).rotateZ(-a).translate(Math.sin(a) * 0.05, 0.96, -0.05).toNonIndexed(), 0.75 + (i % 3) * 0.25)); } lord.add(solid(merge(f), plume)); lord.position.set(0, 1.53, 0.1); lord.visible = false; seat.add(lord); }

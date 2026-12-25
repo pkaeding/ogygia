@@ -48,8 +48,8 @@ const sitter = (x: number, y: number, z: number, reach: number): number => {
   const s = Math.abs(x), p: P3 = [s, y, z]; let d = blend(ball(x, y - 0.36, z, 0.2, 0.28, 0.14), ball(x, y - 0.14, z + 0.02, 0.21, 0.14, 0.17), 0.08);
   d = blend(d, rod(p, [0.1, 0.54, 0], [0.22, 0.5, 0], 0.075, 0.07), 0.05); d = blend(d, rod(p, [0.23, 0.5, 0], [0.29, 0.28, 0.08], 0.062, 0.054), 0.03); d = blend(d, rod(p, [0.29, 0.28, 0.08], [0.25 + reach, 0.07, 0.27], 0.052, 0.045), 0.02);
   d = blend(d, rod(p, [0.13, 0.09, 0.05], [0.36, 0.08, 0.2], 0.095, 0.075), 0.04); d = blend(d, rod(p, [0.36, 0.08, 0.2], [0.02, 0.06, 0.3], 0.068, 0.05), 0.03);
-  d = blend(d, rod([x, y, z], [0, 0.58, 0], [0, 0.66, 0.02], 0.065, 0.06), 0.03); d = blend(d, ball(x, y - 0.77, z - 0.035, 0.128, 0.15, 0.135), 0.02); d = blend(d, rod([x, y, z], [0, 0.79, 0.165], [0, 0.742, 0.182], 0.017, 0.028), 0.015); d = carve(d, ball(s - 0.055, y - 0.795, z - 0.163, 0.033, 0.016, 0.022), 0.01);
-  d = blend(d, rod([s, y, z], [0, 0.695, 0.155], [0.045, 0.69, 0.138], 0.018, 0.01), 0.006); return d;
+  d = blend(d, rod([x, y, z], [0, 0.58, 0], [0, 0.66, 0.02], 0.065, 0.06), 0.03); d = blend(d, ball(x, y - 0.77, z - 0.035, 0.128, 0.15, 0.135), 0.02); d = blend(d, rod([x, y, z], [0, 0.8, 0.095], [0, 0.744, 0.115], 0.018, 0.03), 0.015); d = carve(d, ball(s - 0.055, y - 0.79, z - 0.098, 0.042, 0.024, 0.045), 0.006); d = blend(d, ball(s - 0.055, y - 0.787, z - 0.068, 0.024, 0.012, 0.03), 0.004); d = carve(d, rod([s, y, z], [0, 0.708, 0.108], [0.05, 0.7, 0.085], 0.014, 0.009), 0.004);
+  return d;
 };
 /** Altar 4: about 3.48 m wide, 1.6 m high and 1.93 m deep. A lord leans out of a cave with a rope in his hand. */
 export const THRONE = { wide: 3.48, high: 1.6, deep: 1.93 };
@@ -63,10 +63,16 @@ export const throne: Solid = (x, y, z) => {
   if (y < 1.05 && z > 0.5) { const q = Math.hypot(s, Math.max(0, y - 0.42)) - 0.68; d += line(q, 0.013); const v = Math.hypot((s - 1.05) / 0.2, (y - 0.42) / 0.14); d += line(v - 1, 0.09); d += line(Math.hypot((s - 0.86) / 0.1, (y - 0.78) / 0.07) - 1, 0.12); }
   // The rope, along the foot and round the side.
   const twist = 0.012 * Math.sin(s * 38 + y * 26); d = blend(d, Math.hypot(y - 0.09, z - (F - 0.05)) - 0.062 + twist + Math.max(0, s - 1.36), 0.015); d = blend(d, Math.hypot(y - 0.09, s - 1.4) - 0.062 + 0.012 * Math.sin(z * 38 + y * 26) + Math.max(0, Math.abs(z + 0.05) - F + 0.1), 0.015);
-  // The lord, with a crest like the ledge above him; and on the west side a prisoner in low relief.
-  d = Math.min(d, sitter(x / 1.02, (y - 0.06) / 1.02, (z - 0.68) / 1.02, 0.07) * 1.02); d = Math.min(d, blend(box(x, y - 0.985, z - 0.72, 0.17, 0.05, 0.16, 0.03), box(x, y - 1.05, z - 0.77, 0.11, 0.05, 0.12, 0.03), 0.03));
+  // On the west side, a prisoner in low relief. The lord is carved apart, more finely: see `caveLord`.
   if (x < -1) d = blend(d, sitter(z / 1.15, (y - 0.12) / 1.15, (-x - 1.4) / 0.5, -0.12) * 0.55, 0.02);
   return Math.max(d + worn(x, y, z), -y - 0.05);
+};
+/** The lord of the cave, in the throne's own space: a sitting body, and a head like the great ones, with a crest. */
+const face = headSolid();
+export const caveLord: Solid = (x, y, z) => {
+  const Y = (y - 0.06) / 1.02, body = Math.max(sitter(x / 1.02, Y, (z - 0.68) / 1.02, 0.07) * 1.02, y - 0.72), k = 0.31, neck = rod([x, y, z], [0, 0.6, 0.68], [0, 0.78, 0.7], 0.08, 0.075);
+  const d = blend(blend(body, neck, 0.04), face(x / 0.29, (y - 0.7) / 0.36, (z - 0.73) / 0.29) * k, 0.012);
+  return Math.max(Math.min(d, blend(box(x, y - 1.0, z - 0.78, 0.075, 0.05, 0.1, 0.02), ball(x, y - 0.96, z - 0.9, 0.05, 0.03, 0.04), 0.02)) + worn(x, y, z) * 0.4, -y - 0.05);
 };
 /** Monument 19: a great crested rattlesnake curls round a seated man, who holds out a bag. About 0.95 m high. */
 export const serpent: Solid = (x, y, z) => {
