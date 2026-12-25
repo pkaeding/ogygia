@@ -71,7 +71,7 @@ const place: Place = {
     { id: 'lid', title: 'The lid', eye: eye('lid'), look: look('lid'), stay: true, text: [
       'Here is the carving from the top of that stone. Stand it on its side and look with fresh eyes. A man leans forward in a cramped cabin. Hands on something. A foot on something. Fire behind.',
       'In 1968 Erich von Däniken showed this to the world, and millions saw a rocket. You see it too, don’t you? It is a wonderful thing to see.',
-      'Now turn it the way it lay, and let people who can read Maya tell you what each part is. Then make up your own mind.',
+      'Then turn it the way it lay, and let people who can read Maya tell you what each part is. Then make up your own mind.',
     ], claims: ['astronaut', 'engineers', 'reborn', 'falling', 'other-lids'] },
     { id: 'queen', title: 'The Red Queen', eye: eye('queen'), look: look('queen'), stay: true, text: [
       'Next door to the king, in a smaller pyramid, there is another secret room. Fanny López Jiménez and Arnoldo González Cruz found the way in, in 1994.',
