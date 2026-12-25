@@ -38,13 +38,10 @@ export function headSolid({ smile = 0, stripe = 0 }: { smile?: number; stripe?: 
     d = Math.max(d, -z - 0.43); return Math.max(d, -y);
   };
 }
-/** Paint for the head: plain stone in x-y-z shares, darker in hollows. */
+/** A head of published height, width and depth. */
 export function head(high: number, wide: number, deep: number, fine: number, look: { smile?: number; stripe?: number } = {}): THREE.BufferGeometry {
   const f = headSolid(look), W = wide / 0.99, D = deep / 0.94, k = Math.min(high, W, D), g: Solid = (x, y, z) => f(x / W, y / high, z / D) * k + worn(x * 1.3, y * 1.3, z * 1.3) * 1.1;
-  // How much of each spot was painted, if it was: kept in the uv, for the material to read.
-  const geo = sculpt(g, [-wide * 0.56, -0.06, -deep * 0.52], [wide * 0.56, high * 1.08, deep * 0.62], fine, { crease: 0.05, deep: () => 1 }), p = geo.getAttribute('position'), uv = new Float32Array(p.count * 2);
-  for (let i = 0; i < p.count; i++) { const x = Math.abs(p.getX(i)) / W, y = p.getY(i) / high, z = p.getZ(i) / D; uv[i * 2] = y > 0.575 || (x > 0.36 && y > 0.3) ? (Math.abs(y - 0.617) < 0.036 && x < 0.52 ? 1 : 0.5) : Math.abs(y - 0.225 + 0.12 * x * x) < 0.072 && x < 0.17 && z > 0.36 ? 0.75 : x < 0.29 && x > 0.08 && Math.abs(y - 0.487) < 0.043 && z > 0.25 ? 0.25 : 0; }
-  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geo;
+  return sculpt(g, [-wide * 0.56, -0.06, -deep * 0.52], [wide * 0.56, high * 1.08, deep * 0.62], fine, { crease: 0.05 });
 }
 /** A person sitting with crossed legs, 0.95 m from seat to crown, looking along +z. */
 const sitter = (x: number, y: number, z: number, reach: number): number => {
@@ -107,5 +104,5 @@ export const giant: Solid = (x, y, z) => {
   h = blend(h, Math.max(ball(x, Y - 0.2, Z + 0.14, 0.86, 1.03, 1.03), 0.42 - Y - (Z < 0.1 ? 1.1 : 0)), 0.03); d = blend(d, h, 0.12);
   return blend(d, Math.max(rod(q, [0, 3.3, -2.6], [0, 4.1, -2.1], 1.6, 1.45), -9), 0.1);
 };
-export const giantPaint: Paint = (x, y, z) => { const c = Math.cos(0.75), t = Math.sin(0.75), Y = (y - 9.25) * c + (z - 1.75) * t, Z = (z - 1.75) * c - (y - 9.25) * t; if (y > 7.9 && Y > 0.4 - (Z < 0.1 ? 1.1 : 0) && Math.abs(x) < 1.2) return [0.09, 0.07, 0.06]; if (y > 7.9 && Math.hypot(Y + 0.4, Z + 0.02) < 0.22 && Math.abs(x) > 0.8) return [0.24, 0.5, 0.36]; if (y > 7.9 && Math.abs(Y - 0.045) < 0.06 && Math.abs(Math.abs(x) - 0.3) < 0.13 && Z > 0.6) return Math.abs(Math.abs(x) - 0.3) < 0.05 ? [0.05, 0.03, 0.02] : [0.8, 0.76, 0.7]; if (y < 4.6 && z < -0.6 && Math.hypot(y - 3.7, z + 2.35) < 1.75) return [0.8, 0.74, 0.62]; return [0.52, 0.32, 0.21]; };
+export const giantPaint: Paint = (x, y, z) => { const c = Math.cos(0.75), t = Math.sin(0.75), Y = (y - 9.25) * c + (z - 1.75) * t, Z = (z - 1.75) * c - (y - 9.25) * t; if (y > 7.9 && Y > 0.4 - (Z < 0.1 ? 1.1 : 0) && Math.abs(x) < 1.2) return [0.09, 0.07, 0.06]; if (y > 7.9 && Math.hypot(Y + 0.4, Z + 0.02) < 0.22 && Math.abs(x) > 0.8) return [0.24, 0.5, 0.36]; if (y > 7.9 && Math.abs(Y - 0.045) < 0.06 && Math.abs(Math.abs(x) - 0.3) < 0.13 && Z > 0.6) return Math.abs(Math.abs(x) - 0.3) < 0.05 ? [0.05, 0.03, 0.02] : [0.8, 0.76, 0.7]; if (y < 4.9 && z < 1.1 && x < 1.87 && x > -2.4) return [0.34, 0.13, 0.08]; return [0.36, 0.2, 0.125]; };
 export { sculpt };

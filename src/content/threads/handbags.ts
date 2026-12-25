@@ -24,7 +24,7 @@ const thread: Thread = {
     { name: 'Pillar 43, Göbekli Tepe', lat: 37.2232, lon: 38.9225, when: 'About 9500 BC', place: 'gobekli-tepe', what: 'Three arches on three blocks, along the top of the famous Vulture Stone. A small animal stands beside each one. Nobody is holding them.' },
     { name: 'The palace at Nimrud, Iraq', lat: 36.0992, lon: 43.3278, when: '883 to 859 BC', what: 'Winged sages line the walls of King Ashurnasirpal, a cone in the right hand and a bucket in the left. Here we know the words: the bucket is a banduddu, the cone a mullilu, a "purifier".' },
     { name: 'Jiroft, Iran', lat: 28.677, lon: 57.74, when: 'About 2700 to 2200 BC', what: 'These you could pick up. Solid pieces of dark green stone in the shape of a handbag, carved with scorpions, eagles and snakes. One in Tehran has wear marks on its handle.' },
-    { name: 'Monument 19, La Venta, Mexico', lat: 18.1033, lon: -94.0319, when: 'Between 1200 and 400 BC', what: 'A man sits in the curve of a great crested rattlesnake, one of the first feathered serpents in Mexico. He holds out a small bag by its handle.' },
+    { name: 'Monument 19, La Venta, Mexico', place: 'la-venta', lat: 18.1042, lon: -94.0407, when: 'Between 1200 and 400 BC', what: 'A man sits in the curve of a great crested rattlesnake, one of the first feathered serpents in Mexico. He holds out a small bag by its handle.' },
   ],
   cases: {
     contact: [

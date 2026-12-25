@@ -23,7 +23,7 @@ export function pyramid(): Pyramid {
   const wear = (k: number) => {
     let o = 0; for (let j = 0; j < m - 1; j++) for (let i = 0; i < n; i++) {
       const a = at(i, j, k), b = at(i + 1, j, k), d = at(i, j + 1, k), e = at(i + 1, j + 1, k), kind = j % 3, z = Math.sin(i * 1.7 + j * 4.1) * 0.05;
-      c.copy(kind === 0 ? clay : kind === 1 ? slab : pale).multiplyScalar(1 + z); if (j === m - 2) c.copy(pale); q.copy(turf).lerp(bare, clamp(0.35 + 0.5 * Math.sin(i * 0.41) * Math.sin(j * 0.9 + i * 0.13), 0, 1)); { const t = angles[i]!, moss = clamp(0.32 + 0.5 * lumps(Math.sin(t) * 9, j * 0.55, Math.cos(t) * 9) + 0.35 * lumps(Math.sin(t) * 31, j * 1.3, Math.cos(t) * 31), 0, 1) * (kind === 0 ? 0.42 : 0.85); c.lerp(moss1, moss); } c.lerp(q, smooth(0.05, 0.8, k));
+      c.copy(kind === 0 ? clay : kind === 1 ? slab : pale).multiplyScalar(1 + z); if (j === m - 2) c.copy(pale); q.copy(turf).lerp(bare, j === m - 2 ? 0.3 : clamp(0.35 + 0.5 * Math.sin(i * 0.41) * Math.sin(j * 0.9 + i * 0.13), 0, 1)); { const t = angles[i]!, moss = clamp(0.32 + 0.5 * lumps(Math.sin(t) * 9, j * 0.55, Math.cos(t) * 9) + 0.35 * lumps(Math.sin(t) * 31, j * 1.3, Math.cos(t) * 31), 0, 1) * (j === m - 2 ? 0 : kind === 0 ? 0.42 : 0.85); c.lerp(moss1, moss); } c.lerp(q, smooth(0.05, 0.8, k));
       for (const v of [a, b, e, a, e, d]) { pos.set(v, o); c.toArray(col, o); o += 3; }
     }
     g.getAttribute('position').needsUpdate = g.getAttribute('color').needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); steps.visible = k < 0.35; steps.position.y = -k * 2;
