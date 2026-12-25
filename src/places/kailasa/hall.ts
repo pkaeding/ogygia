@@ -1,4 +1,4 @@
-/** The pillared hall inside the temple: 57 by 55 feet, sixteen pillars in fours, and the shrine beyond. Metres from the middle of its floor. */
+/** The pillared hall inside the temple, its size our guess: sixteen pillars in fours, and the shrine beyond. Metres from the middle of its floor. */
 import * as THREE from 'three';
 import { HALL } from '../../core/kailasa';
 import { box } from '../../core/nets';

@@ -82,5 +82,5 @@ export const ROOM = Math.floor((PIT.long * PIT.wide) / 4);
 export function heap(cubic: number): { r: number; h: number } { const k = Math.tan((35 * Math.PI) / 180), r = Math.cbrt((3 * cubic * 1.5) / (Math.PI * k)); return { r, h: r * k }; }
 
 type P3 = [number, number, number];
-/** The pillared hall inside: 57 by 55 feet, sixteen pillars in fours. Metres from the middle of its floor. */
+/** The pillared hall inside, its size our guess: sixteen pillars in fours. Metres from the middle of its floor. */
 export const HALL = { x: 1.5, y: PLINTH, w: 17.4, d: 16.8, h: 4.9, eye: [-7.9, 1.6, 0.75] as P3, look: [4, 1.9, -0.6] as P3 };
