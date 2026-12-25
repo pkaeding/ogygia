@@ -6,7 +6,6 @@ const S = {
   world: { title: 'Discovering a New Neolithic World', by: 'Archaeology Magazine', url: 'https://archaeology.org/issues/march-april-2024/features/discovering-a-new-neolithic-world/', year: 2024 },
   live: { title: 'Human head carvings and phallus-shaped pillars discovered at 11,000-year-old site in Turkey', by: 'Live Science', url: 'https://www.livescience.com/human-head-carving-pillars-turkey-karahantepe', year: 2021 },
   heads: { title: 'The Carved Heads', by: 'karahan-tepe.com, citing Karul 2021', url: 'https://karahan-tepe.com/structures/head-sculptures/' },
-  figures: { title: 'Human Figures', by: 'karahan-tepe.com, citing Karul 2021', url: 'https://karahan-tepe.com/structures/human-figures/' },
   secrets: { title: 'Secrets of Karahan Tepe: The Discovery of a Stunning Winter Solstice Alignment (Part 1)', by: 'Hugh Newman and JJ Ainsworth, grahamhancock.com', url: 'https://grahamhancock.com/newmanainsworth1/' },
   part2: { title: 'Karahan Tepe: The Winter Solstice, Fertility and the Genesis of Agriculture (Part 2)', by: 'Hugh Newman and JJ Ainsworth, grahamhancock.com', url: 'https://grahamhancock.com/newmanainsworth2/' },
   roof: { title: 'Reconstructing Karahan Tepe’s 11,400-year-old Winter Solstice Alignment (With and Without a Roof)', by: 'Hugh Newman and JJ Ainsworth, Megalithomania', url: 'https://megalithomania.substack.com/p/reconstructing-karahan-tepes-11400' },
