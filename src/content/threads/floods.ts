@@ -31,6 +31,7 @@ const thread: Thread = {
     { name: 'Port Phillip Bay, Australia', lat: -38.1, lon: 144.87, when: 'Perhaps 7,000 or more years old', what: 'The people of Melbourne’s bay said it was once dry ground where they hunted kangaroo. It was. Twenty other places round the coast have stories like it.' },
     { name: 'Nuʻu, Hawaiʻi', lat: 19.8207, lon: -155.4681, when: 'Written down in the 1800s', what: 'Nuʻu rides out the sea in a house on a great canoe, and comes to rest on Mauna Kea. He thanks the Moon by mistake.' },
     { name: 'Unu Pachakuti, the Andes', lat: -15.84, lon: -69.33, when: 'Written down after 1532', what: 'Viracocha is displeased with his first people and sends the water that turns the world over. In one telling, a man and a woman live through it in a box.' },
+    { name: 'Mohenjo-daro, Pakistan', lat: 27.3274, lon: 68.1395, when: 'About 2500 to 1900 BC', place: 'mohenjo-daro', what: 'No story has come down to us from here, or none that we can read. But the city raised itself on brick platforms again and again to stay above its river, and its ships knew the way to the land of Ziusudra.' },
   ],
   cases: {
     contact: [

@@ -34,6 +34,7 @@ const thread: Thread = {
     { name: 'Callao, Peru', lat: -12.05, lon: -77.15, when: '28 April 1947', what: 'Kon-Tiki, nine great balsa logs tied with rope, drifts out on the current. It reaches the reef at Raroia after 101 days, with a parrot fewer.' },
     { name: 'Rapa Nui', lat: -27.1127, lon: -109.3497, when: 'Mixing about AD 1250 to 1430', place: 'rapa-nui', what: 'DNA from fifteen early islanders shows about a tenth Native American ancestry. These sailors found one of the loneliest islands on Earth. South America is rather harder to miss.' },
     { name: 'Mangaia, Cook Islands', lat: -21.92, lon: -157.92, when: 'By about AD 1400', what: 'Burnt sweet potato, from a cooking fire. The plant is South American. So, it seems, is its name: kumara here, kumara or something like it in the Andes.' },
+    { name: 'Mohenjo-daro, Pakistan', lat: 27.3274, lon: 68.1395, when: 'About 2300 to 2000 BC', place: 'mohenjo-daro', what: 'A crossing that did happen. Indus seals and beads turn up in the cities of Iraq, whose kings boasted of ships from Meluhha, and one man there had a seal that made him an interpreter of its language.' },
   ],
   cases: {
     contact: [
