@@ -42,7 +42,7 @@ const place: Place = {
     {
       id: 'raft', title: 'Bring him home', eye: [173, 5.2, 226.5], look: [193, 2, 213.6], when: { hour: 8.6, day: 300 },
       text: [
-        'The stone comes from the Tuxtla volcanoes, far beyond the edge of the swamp. No wheels for carts. No oxen, no horses. Rivers, ropes, and people who agreed to do it.',
+        'The stone comes from the Tuxtla volcanoes, far beyond the edge of the swamp. No wheels for carts. No oxen, no horses. Rivers, ropes, and people.',
         'Build a raft. Too few logs and a king goes to the bottom. Then land him, and see how many hands it takes.',
         'Nobody has ever found an Olmec raft. Engineers who worked out the forces doubt that logs could do it on open water or against the current. So how?',
       ],
@@ -161,7 +161,7 @@ const place: Place = {
     'Core the old river beds between here and the Tuxtlas for a sunken stone, a raft, or a buried road.',
     'Find signs like those of the Cascajal block in a layer that can be dated.',
   ],
-  rebuilt: 'The land is measured, with the modern town and forest taken off by guesswork, and the swamp filled with water. The creek and landing are invented. The pyramid has its real height, but its steps, stair and colours follow recent ideas and our own taste. Heads, throne, tomb and offerings have published sizes. Their carving is ours, made from photographs, and heads that nobody can see here today stand about where they were found. The throne and the serpent have been moved close together. The size of the serpent stone is a guess. The pit is a little tidier than the real one, the colours and depths of its clays are ours, and so is the exact pattern of the mosaic. In Offering 4 the sizes are right as a range, but who stands exactly where is our reading. The houses, clothes and paint are invented.',
+  rebuilt: 'The land is measured, with the modern town and forest taken off by guesswork, and the swamp filled with water. The creek and landing are invented. The pyramid has its real height, but its steps, stair and colours follow recent ideas and our own taste. Heads, throne, tomb and offerings have published sizes. Their carving is ours, made from photographs, and heads that nobody can see here today stand about where they were found. The throne and the serpent have been moved close together. The size of the serpent stone is a guess. The pit is a little tidier than the real one, the colours and depths of its clays are ours, and so is the exact pattern of the mosaic. In Offering 4 the sizes are right as a range, but who stands exactly where, which way the group faces, and the colours and depths of the sand are our reading. The cut in front of the tomb is there to let you in. The houses, clothes and paint are invented.',
   threads: ['handbags', 'serpents', 'crossings', 'sky-watchers', 'pyramids'],
 };
 export default place;
