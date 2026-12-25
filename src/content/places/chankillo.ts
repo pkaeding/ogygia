@@ -144,7 +144,7 @@ const place: Place = {
     text: [
       'Nobody builds this on the first try. To place thirteen towers so that they catch every sunrise of the year, you must already know where the Sun turns back. You must have stood on one spot, on many mornings, over many years.',
       'So the towers are not the beginning. They are what the knowledge looked like once it was old enough to be built in stone. Before them there were posts, or piles of rock, or a notch in the hills that a grandmother had pointed out.',
-      'The signs are there. An older building for watching the sky has just turned up under the same sand. Half a day’s walk away, people were laying out great round plazas 3,000 years earlier. Farther south, a temple at Buena Vista seems to have been lined up on the solstice Sun more than 4,000 years ago.',
+      'The signs are there. An older building for watching the sky has just turned up under the same sand. About ten kilometres away by the map, people were laying out great round plazas 3,000 years earlier. Farther south, a temple at Buena Vista seems to have been lined up on the solstice Sun more than 4,000 years ago.',
       'If that is right, the coast of Peru had sky watchers for thousands of years before the first tower. And what was lost when the temple was smashed was a very long memory.',
     ],
     claims: ['came-from', 'first', 'inca'],
