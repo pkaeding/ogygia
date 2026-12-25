@@ -63,7 +63,7 @@ const place: Place = {
       claims: ['one-stone', 'removed', 'youngest', 'alvares'],
     },
     {
-      id: 'down', title: 'The way down', eye: [-3.4, 1, 23.6], look: [-9, 0, 18.6], stay: true, when: { hour: 14.8 },
+      id: 'down', title: 'The way down', eye: [-3.4, 1, 23.6], look: [-9, 0, 18.6], stay: true, when: { hour: 13.2 },
       text: [
         'You cannot jump, so you must go round. The way in is a crooked trench that starts on the grass, well away from the church, and sinks as it goes.',
         'Pull the slider, or walk. The rock rises to your knee, your shoulder, over your head. The wind stops. The sky shrinks to a strip. You lose the church completely.',

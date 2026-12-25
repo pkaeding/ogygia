@@ -8,7 +8,7 @@ import { lights, rock, shell, type Lamp } from '../derinkuyu/cave';
 import { crowd } from './folk';
 import { scoria, skin } from './rock';
 
-const MOST = 56;
+const MOST = 72;
 export interface Tunnel { group: THREE.Group; /** Feels the walls from where the head is. */ feel: (p: THREE.Vector3, dt: number, always?: boolean) => void; lamp: (on: boolean) => void; carry: (p: THREE.Vector3) => void; clear: () => void; light: ReturnType<typeof lights> }
 export function tunnel(low: boolean): Tunnel {
   const L = DARK.long, e = bend(L), lamps: Lamp[] = [{ at: [L + 3.4, 1.2, e + 3.4], power: 26 }, { at: [L + 3.0, 1.5, e + 0.3], power: 5 }], light = lights(lamps, '#000000'), m = rock(light, { colour: '#a06a55' }); light.uTint.value.setRGB(1, 0.86, 0.66);
@@ -28,13 +28,13 @@ export function tunnel(low: boolean): Tunnel {
   const feel = (at: THREE.Vector3, dt: number) => {
     // The hands go first: an arm's length ahead of the eyes, down the middle of the way.
     const p = at.clone(); if (at.x > 0 && at.x < DARK.long - 1.2) { p.x += 0.75; p.z = bend(p.x); }
-    tick += dt; for (const q of touch.value) if (q.w > 0) q.w = Math.max(0, q.w - dt * 0.075);
-    if (p.distanceTo(last) < 0.17 && tick < 2.6) return; last = p.clone(); tick = 0; const ax = bend(p.x + 0.3) - bend(p.x - 0.3), l = Math.hypot(0.6, ax), fx = 0.6 / l, fz = ax / l, w = 0.2 * Math.sin(p.x * 3.1);
+    tick += dt; for (const q of touch.value) if (q.w > 0) q.w = Math.max(0, q.w - dt * 0.05);
+    if (p.distanceTo(last) < 0.3 && tick < 2.6) return; last = p.clone(); tick = 0; const ax = bend(p.x + 0.3) - bend(p.x - 0.3), l = Math.hypot(0.6, ax), fx = 0.6 / l, fz = ax / l, w = 0.2 * Math.sin(p.x * 3.1);
     // The right hand along the wall, the left on the roof, and now and then an elbow.
     const right = reach(p.clone().setY(p.y - 0.28 + w), -fz + fx * 0.5, -0.05, fx + fz * 0.5, 1.6), roof = reach(p, fx * 0.5, 1, fz * 0.5, 1.4), left = Math.sin(p.x * 1.7) > -0.3 ? reach(p.clone().setY(p.y - 0.5), fz + fx * 0.2, 0, -fx + fz * 0.2, 1.6) : null;
     if (right) put_(...right, 1); if (roof) put_(...roof, 0.8); if (left) put_(...left, 0.75);
     // Fingertips, a little farther on: what a narrow window can still see.
-    if (at.x > 0 && at.x < DARK.long - 2.4) { const f = new THREE.Vector3(at.x + 1.75, at.y, bend(at.x + 1.75)), up = reach(f, 0, 1, 0, 1.4), side = reach(f.clone().setY(f.y - 0.3 + w), 0, 0, 1, 1.6); if (up) put_(...up, 0.7); if (side) put_(...side, 0.6); }
+    for (const more of [1.5, 2.3, 3.1]) if (at.x > 0 && at.x < DARK.long - more - 0.6) { const f = new THREE.Vector3(at.x + more, at.y, bend(at.x + more)), up = reach(f, 0, 1, 0, 1.4), side = reach(f.clone().setY(f.y - 0.3 + w), 0, 0, 1, 1.6); if (up) put_(...up, 0.6); if (side) put_(...side, 0.85 - more * 0.1); }
   };
   return { group, feel, light, lamp: (on) => { carried.value.w = on ? 0.65 : 0; }, carry: (p) => { carried.value.set(p.x + 0.25, p.y - 0.25, p.z + 0.1, carried.value.w); }, clear: () => { for (const q of touch.value) q.w = 0; last.set(0, -99, 0); } };
 }
