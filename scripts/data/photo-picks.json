@@ -857,5 +857,141 @@
   "title": "File:Entrance to the Southwestern Temple at the Tarxien Temples.jpg",
   "caption": "The way into the south-western temple at Tarxien today, under a tent that keeps off the rain.",
   "alt": "Two upright stones with a lintel across them, a walkway leading through, and a white tent roof above"
+ },
+ {
+  "id": "ring",
+  "place": "karahan-tepe",
+  "stop": "hill",
+  "title": "File:Karahan Tepe overview.jpg",
+  "caption": "The great ring today, half dug. The people at the far edge give its size.",
+  "alt": "A wide shallow ring of rough stone walls and stumps of pillars on a bare brown hill"
+ },
+ {
+  "id": "stone-head",
+  "place": "karahan-tepe",
+  "stop": "midwinter",
+  "title": "File:Structure AB, Pillars Shrine with Porthole Window to AD and Carved Head, Karahantepe (Karahan Tepe), Turkey.jpg",
+  "caption": "The head in its wall, on the right, over the flat-topped pillars. Ours is a plain copy.",
+  "alt": "A stone face jutting from a red-brown rock wall above several thick stone pillars"
+ },
+ {
+  "id": "pit",
+  "place": "karahan-tepe",
+  "stop": "eleven",
+  "title": "File:Structure AB, Pillars Shrine with Porthole Window to AD and Carved Head, Karahantepe (Karahan Tepe), Turkey (2).jpg",
+  "caption": "The pit. The head looks in from the wall on the right, and the hole is at the back. The thin, bent pillar in front is the one that was set in.",
+  "alt": "A deep pit cut in red-brown rock, with thick flat-topped pillars and a stone head in the wall"
+ },
+ {
+  "id": "pit-floor",
+  "place": "karahan-tepe",
+  "stop": "sealed",
+  "title": "File:Karahan Tepe stelae.jpg",
+  "caption": "All eleven pillars in one view, after the earth was taken out again.",
+  "alt": "Eleven stone pillars of different heights standing on the floor of a rock-cut pit"
+ },
+ {
+  "id": "seated",
+  "place": "karahan-tepe",
+  "stop": "seated",
+  "title": "File:Karahan Tepe seated man. Şanlıurfa - Archeology Museum, July 2025.jpg",
+  "caption": "The seated man, now in the museum at Şanlıurfa.",
+  "alt": "A tall narrow stone figure of a seated man, worn and cracked, in a museum"
+ },
+ {
+  "id": "vulture",
+  "place": "karahan-tepe",
+  "stop": "seated",
+  "title": "File:Karahan Tepe vulture. Şanlıurfa - Archeology Museum, July 2025.jpg",
+  "caption": "A stone vulture from Karahan Tepe, in the same museum. The wing is all in ridges.",
+  "alt": "A stone bird with a great hooked beak and a ribbed wing"
+ },
+ {
+  "id": "vessel",
+  "place": "karahan-tepe",
+  "stop": "bowl",
+  "title": "File:Karahan Tepe in-situ small stone vessel.jpg",
+  "caption": "A small stone vessel where it was found. This is not the one with the animals.",
+  "alt": "A small square cup of dark stone standing on bare rock in the sun"
+ },
+ {
+  "id": "fox",
+  "place": "karahan-tepe",
+  "stop": "hill",
+  "title": "File:Structure AD, Pillar Carving, Fox, Karahantepe (Karahan Tepe), Turkey (2).jpg",
+  "caption": "A fox on a pillar in the great ring.",
+  "alt": "A faint carving of a running fox on a pale upright stone"
+ },
+ {
+  "id": "court",
+  "place": "kailasa",
+  "stop": "court",
+  "title": "File:Kailasanatha Temple-Ellora-Aurangabad-Maharashtra-IMG 9703.jpg",
+  "caption": "The court today. The pillar and the broken elephant in front of it are one stone with the floor.",
+  "alt": "A rock-cut court with a carved temple, a tall square pillar and small groups of visitors"
+ },
+ {
+  "id": "herd",
+  "place": "kailasa",
+  "stop": "bearers",
+  "title": "File:Kailasa Temple at Ellora Caves.jpg",
+  "caption": "The back of the temple, seen from under the cliff. The dark band of beasts runs all the way round.",
+  "alt": "A dark many-stepped stone tower on a base of carved elephants, framed by a rock overhang"
+ },
+ {
+  "id": "above",
+  "place": "kailasa",
+  "stop": "rim",
+  "title": "File:KailasaTemple-Cave-16-Ellora-Maharashtra-JM33.jpg",
+  "caption": "Looking down from the edge after the rains, when the hill turns green.",
+  "alt": "A carved temple standing in a deep pit in a hillside, seen from above"
+ },
+ {
+  "id": "roof",
+  "place": "kailasa",
+  "stop": "rim",
+  "title": "File:Rock cut stone sculptures on the mandapa roof of the Kailasa Temple.jpg",
+  "caption": "The roof of the hall. Lions walk round a great stone lotus.",
+  "alt": "A round stepped carving on a flat roof, with four stone lions standing on it"
+ },
+ {
+  "id": "ravana",
+  "place": "kailasa",
+  "stop": "ravana",
+  "title": "File:Sculpture Cave 16 Ellora.jpg",
+  "caption": "Ravana, under the mountain, with some of his arms broken away.",
+  "alt": "A battered stone figure with several heads and arms, straining in a dark hollow"
+ },
+ {
+  "id": "epic",
+  "place": "kailasa",
+  "stop": "court",
+  "title": "File:Ellora Ramayana Panel.jpg",
+  "caption": "The wall on the right tells the Ramayana in rows, like a page of pictures.",
+  "alt": "A temple wall covered with rows of small carved figures beside a doorway"
+ },
+ {
+  "id": "plaster",
+  "place": "kailasa",
+  "stop": "snow",
+  "title": "File:Ellora caves by Dinesh Valke (50757843177).jpg",
+  "caption": "The pale patches are what is left of the old plaster.",
+  "alt": "Dark carved temple walls with patches of pale plaster, seen from below"
+ },
+ {
+  "id": "ipatse",
+  "place": "kuhikugu",
+  "stop": "today",
+  "title": "File:Parque Indígena do Xingu.jpg",
+  "caption": "Ipatse, the main village of the Kuikuro. The houses still stand in a ring round a plaza, and the paths still run out of it.",
+  "alt": "A village seen from the air: long thatched houses in a wide ring round bare red ground, with forest beyond"
+ },
+ {
+  "id": "mnajdra",
+  "place": "hal-saflieni",
+  "stop": "tarxien",
+  "title": "File:Mnajdra Temples, Malta. 05.jpg",
+  "caption": "Mnajdra, a temple of the same builders on the south coast, now under a tent.",
+  "alt": "A front of huge rough stones with a square doorway, under a modern canopy"
  }
 ]

@@ -69,12 +69,12 @@ export const hands = (tonnes: number, slope = 0, rub = 0.6, pull = 30): number =
 export function litres(depth: number): number { let v = 0; for (let y = 0.05; y < depth; y += 0.1) v += (Math.PI * PIT.across * PIT.along * 0.93 * (0.86 + 0.14 * smooth(0, 1.2, y)) ** 2 - PILLARS.reduce((s, p) => s + (y < p.h ? Math.PI * p.r * p.r : 0), 0)) * 100; return Math.round(v / 100) * 100; }
 
 export interface Post { x: number; z: number; h: number; r: number }
-/** Four tall and six short, all one with the floor; heights after Karul as others report them. Their places are ours. The eleventh was set in. */
+/** Four tall and six short, all one with the floor; heights after Karul as others report them, thickness judged from photographs. Their places are ours. The eleventh was set in. */
 export const PILLARS: Post[] = [
-  { x: -2.15, z: -1.15, h: 1.68, r: 0.23 }, { x: -0.92, z: -1.25, h: 1.7, r: 0.25 }, { x: 0.95, z: -1.3, h: 1.65, r: 0.24 }, { x: 2.15, z: -1.0, h: 1.6, r: 0.23 },
-  { x: -2.45, z: 0.35, h: 1.2, r: 0.2 }, { x: 0.62, z: 0.05, h: 1.02, r: 0.21 }, { x: 1.5, z: 0.35, h: 1.32, r: 0.21 }, { x: 2.55, z: 0.5, h: 1.15, r: 0.2 }, { x: 1.2, z: 1.45, h: 1.08, r: 0.19 }, { x: 2.0, z: 1.6, h: 1.38, r: 0.2 },
+  { x: -2.15, z: -1.2, h: 1.68, r: 0.27 }, { x: -0.95, z: -1.3, h: 1.7, r: 0.29 }, { x: 0.98, z: -1.3, h: 1.65, r: 0.28 }, { x: 2.15, z: -1.0, h: 1.6, r: 0.27 },
+  { x: -2.45, z: 0.42, h: 1.2, r: 0.25 }, { x: 0.68, z: 0.05, h: 1.0, r: 0.28 }, { x: 1.55, z: 0.3, h: 1.3, r: 0.25 }, { x: 2.6, z: 0.45, h: 1.12, r: 0.24 }, { x: 1.15, z: 1.4, h: 0.95, r: 0.27 }, { x: 2.0, z: 1.5, h: 1.38, r: 0.25 },
 ];
-export const ELEVENTH: Post = { x: -1.75, z: 1.45, h: 1.45, r: 0.13 };
+export const ELEVENTH: Post = { x: -1.75, z: 1.45, h: 1.45, r: 0.12 };
 /** Metres outside the cut rock, in pit axes: the pit with its steps, and the ring. */
 export const outside = (x: number, z: number): number => Math.min(Math.hypot(x - Math.min(0, Math.max(-2.8, x)), z) - 5.2, Math.hypot(x, z - RING.z) - 14.4);
 /** Where the smaller scenes stand, metres from the pit: x east, z south, and the height the house stands at. Both spots are ours; reports say only that the quarry is at the western foot of the hill. */

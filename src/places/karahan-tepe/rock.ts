@@ -16,11 +16,15 @@ const inChannel = (x: number, z: number): number => { let d = 9; for (let i = 1;
 const STEPS = 8, STAIR = { z: -0.35, from: -2.75, run: 0.44 };
 const pillars = (x: number, y: number, z: number): number => {
   let d = 9; for (const p of PILLARS) { const h = Math.hypot(x - p.x, z - p.z); if (h > p.r + 0.75) { d = Math.min(d, h - p.r - 0.08); continue; } const w = Math.sin(p.x * 9 + p.z * 5) * 0.05, X = x - p.x - w * (y / p.h), Z = z - p.z;
-    // Thick at the foot, drawn in a little, and a rounded head with a lip.
-    const shaft = rod([X, y, Z], [0, -0.2, 0], [0, p.h - p.r * 1.35, 0], p.r * 1.1, p.r * 0.86), cap = ball(X, y - p.h + p.r * 1.12, Z, p.r * 1.14, p.r * 1.12, p.r * 1.12); d = Math.min(d, blend(shaft, cap, 0.05)); }
+    // As photographs show them: thick, spread at the foot, worn, and flat on top. The tall ones wear a collar like a mushroom's.
+    const q = Math.hypot(X, Z * 1.06), a = Math.atan2(Z, X), worn = 0.018 * Math.sin(a * 3 + p.x * 7) + 0.012 * Math.sin(y * 9 + a * 2 + p.z * 5), tall = p.h > 1.28, lean = p.h + 0.05 * Math.sin(p.x * 5) * (X / p.r) - 0.03 * (q / p.r) ** 2;
+    const wide = p.r * (0.86 + 0.32 * Math.exp(-y / 0.22) + 0.06 * (1 - y / p.h)) + worn, shaft = Math.max(q - wide, y - lean); let one = shaft;
+    if (tall) { const high = p.r * 1.05; one = blend(shaft, Math.hypot(Math.max(q - p.r * 1.12 - worn + 0.06, 0), Math.max(Math.abs(y - lean + high / 2) - high / 2 + 0.06, 0)) - 0.06, 0.03); }
+    d = Math.min(d, one * 0.9); }
   return d;
 };
-export const eleventh: Solid = (x, y, z) => { const { x: a, z: b, h, r } = ELEVENTH, s = (t: number): P3 => [a + 0.16 * Math.sin(t * 4.2), t * h, b + 0.07 * Math.sin(t * 5 + 1)]; let d = 9; for (let i = 0; i < 6; i++) d = blend(d, rod([x, y, z], s(i / 6), s((i + 1) / 6), r * (1.1 - i * 0.05), r * (1.05 - i * 0.05)), 0.03); return blend(d, ball(x - s(1)[0], y - h + 0.06, z - s(1)[2], 0.15, 0.13, 0.13), 0.05); };
+/** A thin slab, broader than it is thick, bent near the top. */
+export const eleventh: Solid = (x, y, z) => { const { x: a, z: b, h, r } = ELEVENTH, s = (t: number): P3 => [a + 0.05 * Math.sin(t * 4.2) + 0.13 * t ** 5, t * h, b]; z = b + (z - b) * 0.62; let d = 9; for (let i = 0; i < 6; i++) d = blend(d, rod([x, y, z], s(i / 6), s((i + 1) / 6), r * (1.1 - i * 0.05), r * (1.05 - i * 0.05)), 0.03); return Math.max(d, y - h); };
 const pit = (x: number, z: number): number => { const e = Math.hypot(x / PIT.across, z / PIT.along), a = Math.atan2(z, x); return (e - 1) * 3.1 + 0.07 * Math.sin(a * 5 + 1) + 0.05 * Math.sin(a * 9); };
 /** Air of the pit, the steps and the hole: negative where there is air. */
 export const pitAir: Solid = (x, y, z) => {
