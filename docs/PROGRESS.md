@@ -14,5 +14,5 @@ Working notes so a fresh context can pick up. Newest state first.
 - Twelve threads, 48 landfalls, and five workshops: great circles, number hunting, precession, moving great stones, rooms and sound.
 
 ## Next
-- 133 photographs, at least one for every place.
+- 157 photographs, at least one for every place.
 - Places: Longyou caves, Lalibela, Dholavira.
