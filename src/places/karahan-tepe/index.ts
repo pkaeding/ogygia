@@ -32,10 +32,10 @@ export const build: Build = (kit) => {
 
   // ---- the pit and the ring, cut from the hill ----
   const site = new THREE.Group(); site.position.y = -PIT.deep; site.rotation.y = -PIT.out * DEG; kit.add(site); site.updateMatrixWorld(true);
-  const rockM = hewn(LIME), fine = low ? 0.085 : 0.062, coarse = low ? 0.2 : 0.14, pale = (x: number, y: number, z: number) => (y < 0.06 && z > -3 ? 0.8 : 0.96 + 0.05 * Math.sin(x * 2.3 + z * 3.1));
+  const rockM = hewn(LIME), fine = low ? 0.085 : 0.062, coarse = low ? 0.2 : 0.14, /** The skin of the hill is pale; cut rock below it is rust-red, as photographs show. */ pale = (x: number, y: number, z: number): [number, number, number] => { const v = y < 0.06 && z > -3 ? 0.86 : 0.96 + 0.05 * Math.sin(x * 2.3 + z * 3.1), k = smooth(0.05, 0.9, top(x, z) - y + 0.2 * Math.sin(x * 1.7 + z * 2.9)) * (z > -4 ? 1 : 0.6); return [v * (1 - 0.1 * k), v * (1 - 0.32 * k), v * (1 - 0.54 * k)]; };
   site.add(mesh(sculpt(solid, [-7.1, -0.35, -4.5], [5.6, 3.9, 6.6], fine, { deep: deepIn, paint: pale }), rockM));
   site.add(mesh(sculpt((x, y, z) => Math.max(solid(x, y, z), Math.min(x + 6.7, 5.2 - x, z + 4.0, 6.2 - z)), [-19, -1.5, -34.2], [19, 3.95, 9.4], coarse, { deep: deepIn, paint: pale }), rockM));
-  const nearby: Solid = (x, y, z) => Math.min(solid(x, y, z), watcher(x, y, z)), headM = hewn({ ...LIME, colour: '#d3bf99', size: 0.35, bump: 0.006, contrast: 0.36 });
+  const nearby: Solid = (x, y, z) => Math.min(solid(x, y, z), watcher(x, y, z)), headM = hewn({ ...LIME, colour: '#cda578', size: 0.35, bump: 0.006, contrast: 0.36 });
   site.add(mesh(sculpt(watcher, [-0.42, 0.68, 1.62], [0.78, 1.8, 3.2], low ? 0.0125 : 0.0095, { deep: deepIn, light: nearby, soft: 0.006, crease: 0.028 }), headM));
   site.add(mesh(sculpt(eleventh, [ELEVENTH.x - 0.4, -0.1, ELEVENTH.z - 0.4], [ELEVENTH.x + 0.4, 1.6, ELEVENTH.z + 0.4], 0.03, { deep: deepIn }), headM));
 
