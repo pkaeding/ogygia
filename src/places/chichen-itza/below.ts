@@ -1,5 +1,7 @@
 /** What the cut shows: rubble fill, bedrock, the flooded cave, and the small room with the red jaguar. */
 import * as THREE from 'three';
+import { box } from '../../core/nets';
+import type { Hollow } from '../../core/walk';
 import { terraces, SHAPE, STAIR } from '../../core/chichen';
 import { between, rng } from '../../core/rng';
 import { stone } from '../../engine/dress';
@@ -36,7 +38,7 @@ export function fills(): { group: THREE.Group; at: (outer: number, middle: numbe
   return { group: g, at: (o, m) => { set(a, o + 0.02, o > 40 ? [] : section(o, terraces, { side: STAIR.side, foot: STAIR.foot, top: SHAPE.top / 2, all: true })); set(b, m + 0.06, m > 18 ? [] : section(m, sub, { side: 3.7, foot: 19.25, top: 6.25, all: false })); } };
 }
 /** The room of the red jaguar, looking in from its doorway (+z). Floor at y = 0. */
-export function throneRoom(low: boolean): { group: THREE.Group; lamp: THREE.PointLight } {
+export function throneRoom(low: boolean): { group: THREE.Group; lamp: THREE.PointLight; /** Negative where there is air. */ air: Hollow } {
   const g = new THREE.Group(), r = rng('throne'), plaster = skin({ colour: '#a89a80', course: 0.27, long: 0.5, grown: 0, streaks: 0.6, contrast: 0.5, bump: 0.008, size: 1.1 }); plaster.side = THREE.DoubleSide;
   const f = new Faces(), W = 2.7, B = -1.5, F = 1.15, H = 1.95, T = 3.7, C = '#a9875f'; // Walls, then the two sides lean in to a narrow capstone, as Maya vaults do.
   f.quad([-W, 0, F], [W, 0, F], [W, 0, B], [-W, 0, B], C, 0.8).quad([-W, 0, B], [W, 0, B], [W, H, B], [-W, H, B], C).quad([-W, 0, F], [-W, 0, B], [-W, H, B], [-W, H, F], C).quad([W, 0, B], [W, 0, F], [W, H, F], [W, H, B], C); const m = (B + F) / 2;
@@ -50,5 +52,6 @@ export function throneRoom(low: boolean): { group: THREE.Group; lamp: THREE.Poin
   const tiles: THREE.BufferGeometry[] = [new THREE.CylinderGeometry(0.17, 0.17, 0.02, 36)]; for (const [rad, n] of [[0.15, 26], [0.115, 20], [0.08, 14], [0.045, 8]] as const) for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; tiles.push(put(new THREE.BoxGeometry(((rad * 6.283) / n) * 0.86, 0.012, 0.03), Math.sin(a) * rad, 0.013, Math.cos(a) * rad, (-a * 180) / Math.PI)); }
   const disc = new THREE.Mesh(merge(tiles), new THREE.MeshStandardMaterial({ color: '#3aa7a8', roughness: 0.3 })); disc.position.set(0.125, 0.565, 0); beast.add(disc); beast.position.set(-0.16, 0, -0.62); beast.rotation.y = 0.12; g.add(beast);
   const loose = [0, 1, 2, 3, 4].map((i) => boulder(between(r, 0.05, 0.13), r, { detail: 1 }).translate(-2.3 + i * 0.2 + r() * 0.2, 0.03, -1.1 + r() * 0.7)); g.add(new THREE.Mesh(paint(merge(loose), C), plaster));
-  const lamp = new THREE.PointLight('#ffb066', 6, 9, 1.7); lamp.castShadow = !low; lamp.shadow.bias = -0.004; lamp.position.set(-1, 1.5, 0.6); g.add(lamp); const fill = new THREE.PointLight('#ff9a55', 0.7, 9, 1.6); fill.position.set(0.4, 1.1, 2.4); g.add(fill); return { group: g, lamp };
+  const lamp = new THREE.PointLight('#ffb066', 6, 9, 1.7); lamp.castShadow = !low; lamp.shadow.bias = -0.004; lamp.position.set(-1, 1.5, 0.6); g.add(lamp); const fill = new THREE.PointLight('#ff9a55', 0.7, 9, 1.6); fill.position.set(0.4, 1.1, 2.4); g.add(fill); // The room, its door, and the outer room, all with the jaguar left solid.
+  const air: Hollow = (x, y, z) => { const k = Math.max(0, y - H) / (T - H), vault = Math.max(Math.abs(x) - W, Math.abs(z - m) - ((F - B) / 2) * (1 - k * 0.88), -y, y - T); return Math.max(Math.min(vault, box(x, y - 0.875, z - F - 0.35, 0.95, 0.875, 0.8), box(x, y - 1.6, z - F - 2.7, W, 1.6, 2)), -box(x + 0.16, y - 0.4, z + 0.62, 0.42, 0.5, 0.2)); }; return { group: g, lamp, air };
 }

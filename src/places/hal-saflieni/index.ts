@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indoors } from '../../engine/rig';
 import { answer, DEAD, laid, loudness, modes, nearest, ORACLE, OUT, perYear, RUTS, TEMPLE, VIEWS, village, type Part, type P3 } from '../../core/hypogeum';
 import { rng } from '../../core/rng';
 import type { Build, Toy } from '../../engine/kit';
@@ -41,6 +42,7 @@ export const build: Build = (kit) => {
     if (!s) return; stop = s; const id = roomFor(s); for (const [k, q] of rooms) q.group.visible = k === id; open = id ? roomOf(id) : null; if (open) open.group.visible = true; const dead = s === 'dead';
     if (dead && !cut) { cut = whole(rng('whole'), low); kit.add(cut.group); } if (cut) cut.group.visible = dead; cutGround(dead);
     kit.ground.group.visible = !id; above.visible = !id && !dead; tarxien.visible = s === 'tarxien'; track.group.visible = s === 'ruts';
+    rig.hollow = open ? indoors(open.group, open.air) : null;
     rig.clearance = id ? 0.05 : dead ? 0 : 1.2; rig.minDist = s === 'lady' ? 0.2 : id ? 0.25 : 0.6; rig.floor = id ? () => -VIEWS[s]!.deep + (s === 'lower' ? -3.2 : 0.2) : dead ? (x, z) => (Math.abs(x) < 15 && z > 0.5 && z < 33 ? -12 : 0) : (x, z) => kit.height(x, z);
     // The step from below may have left the eye on the wrong floor.
     const out = OUT[s]; if (out && !rig.flying) { const f = (p: P3) => new THREE.Vector3(p[0], kit.height(p[0], p[2]) + p[1], p[2]), l = f(out.look), e = f(out.eye); if (rig.camera.aspect < 1) e.sub(l).multiplyScalar(1.25).add(l); rig.jump(e, l); }

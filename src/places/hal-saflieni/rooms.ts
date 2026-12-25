@@ -7,7 +7,7 @@ import { boulder, merge, tint } from '../../engine/stones';
 import { flames, HEAD, lights, shell, thing, type Hollow, type Lamp, type Lights, type P3 } from '../derinkuyu/cave';
 import { ceiling, limestone, motes, soundAir, TAIL, wave, type Wave } from './skin';
 
-export interface Room { group: THREE.Group; light: Lights; tick?: (dt: number, t: number) => void }
+export interface Room { group: THREE.Group; light: Lights; /** Negative where there is air. */ air: Hollow; tick?: (dt: number, t: number) => void }
 const lump = (x: number, y: number, z: number) => 0.02 * Math.sin(x * 2.9 + z * 1.3) * Math.sin(y * 2.5 + x * 0.7) + 0.014 * Math.sin(z * 4.1 - y * 2.1) + 0.007 * Math.sin(x * 9 + y * 7 + z * 8);
 const colour = (g: THREE.BufferGeometry, c: THREE.ColorRepresentation) => { const f = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(f.attributes)) if (!['position', 'normal'].includes(k)) f.deleteAttribute(k); tint(f, new THREE.Color(c)); f.deleteAttribute('uv'); return f; };
 interface Who { x: number; y?: number; z: number; turn: number; size?: number; /** Colour of the skirt or coat. */ cloth?: string }
@@ -57,7 +57,7 @@ function found(r: Rng, low: boolean): Found {
   group.add(folk('work', '#5b5a55', { x: -1.12, z: -0.62, turn: 20, y: mound(-1.12, -0.62) - 0.03 }, light), folk('work', '#6d5f4a', { x: 0.85, z: -1.6, turn: 250, y: mound(0.85, -1.6) - 0.03 }, light), flames([[-1.35, 0.98, -0.35]], light, 1.1));
   // Light down the hole, thick with dust.
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.0, 4.4, 40, 1, true).translate(0.1, 2.75, -1.1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uT: light.uT, uNoise: light.uNoise }, vertexShader: 'varying vec3 vP, vV, vN; void main(){ vP = position; vec4 v = modelViewMatrix * vec4(position, 1.); vV = v.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * v; }', fragmentShader: `varying vec3 vP, vV, vN; uniform float uT; uniform sampler2D uNoise; void main(){ float e = abs(dot(normalize(vV), normalize(vN))), n = texture2D(uNoise, vP.xy * vec2(.5, .22) + vec2(uT * .007, uT * .012)).r * .6 + texture2D(uNoise, vP.zy * vec2(.9, .4) - uT * .009).g * .5; gl_FragColor = vec4(vec3(.8, .9, 1.) * pow(e, 1.8) * (.03 + .15 * n) * smoothstep(.5, 1.7, vP.y) * (.45 + .1 * vP.y), 1.);\n${TAIL}` })); beam.renderOrder = 5; group.add(beam);
-  return { group, light, beam };
+  return { group, light, air, beam };
 }
 /** Posts and lintel framing an opening, carved from the wall. `u` along the wall, `v` up, `w` into the rock. Returns the air after carving. */
 function gate(d: number, u: number, v: number, w: number, o: { wide: number; high: number; foot?: number; deep?: number; rise?: number; blind?: boolean }): number {
@@ -81,7 +81,7 @@ function hall(r: Rng, low: boolean): Room {
     d = blend(d, Math.max(box(x - 0.2, y - 1.3, z - 3.6, 1.35, 1.35, 1.9, 0.5), -y), 0.15); return Math.max(d, -y) + lump(x, y, z) * 0.7; };
   group.add(shell(air, [-5.1, -0.25, -6.8], [5.0, 3.5, 5.7], low ? 0.085 : 0.058, lamps, limestone(light, { red: 0.66, from: 0.55 })));
   const pots = [[-1.95, -1.9, 0.34, 0.2], [-1.62, -2.25, 0.24, 0.15], [1.35, -2.35, 0.4, 0.22], [2.1, -1.0, 0.26, 0.17]].map(([x, z, h, w]) => colour(pot(h!, w!).translate(x!, 0, z!), '#6e4632')); const stands = [lamps[0]!.at, lamps[1]!.at].map((p) => colour(boulder(0.34, r, { detail: 2 }).scale(0.8, 1.15, 0.8).translate(p[0], 0.24, p[2]), '#b99a6c'));
-  group.add(new THREE.Mesh(merge([...pots, ...stands, ...lit.map(dish)]), stuff), folk('stand', '#8a4630', { x: 1.0, z: -1.95, turn: 335 }, light), folk('lamp', '#b49a70', { x: -0.62, z: -1.55, turn: 12, size: 0.94 }, light), flames(lit, light)); return { group, light };
+  group.add(new THREE.Mesh(merge([...pots, ...stands, ...lit.map(dish)]), stuff), folk('stand', '#8a4630', { x: 1.0, z: -1.95, turn: 335 }, light), folk('lamp', '#b49a70', { x: -0.62, z: -1.55, turn: 12, size: 0.94 }, light), flames(lit, light)); return { group, light, air };
 }
 export interface Oracle extends Room { wave: Wave; /** Takes the roof off. */ open: (on: boolean) => void; /** Turns the lamps down, so the sound can be seen. */ dim: (on: boolean) => void; /** Moves the singer: 0 at the far end, 1 at the door. */ singer: (k: number) => void }
 /** The Oracle Room, with its niche on the left. */
@@ -98,7 +98,7 @@ function oracle(r: Rng, low: boolean): Oracle {
   const stands = [lamps[1]!.at, lamps[2]!.at].map((p) => colour(boulder(0.2, r, { detail: 2 }).translate(p[0], 0.2, p[2]), '#b99a6c')); group.add(new THREE.Mesh(merge([...lit.map(dish), ...stands]), stuff)); const voice = new THREE.Group(); voice.add(folk('sing', '#8a4630', { x: 0, z: 0, turn: 290 }, light)); voice.position.set(-0.6, 0, -1.05); group.add(voice, flames(lit, light));
   const fog = soundAir(w, light.uNoise, clip, low ? 9 : 18), dust = motes(w, clip, low ? 1800 : 5200, r); group.add(fog, dust);
   const night = new THREE.Mesh(new THREE.SphereGeometry(60, 12, 8), new THREE.MeshBasicMaterial({ color: '#020203', side: THREE.BackSide })); night.material.userData.plain = true; night.visible = false; group.add(night);
-  return { group, light, wave: w, open: (on) => { clip.value = on ? 1.82 : 9; night.visible = on; }, dim: (on) => lamps.forEach((q, i) => { light.uL.value[i]!.w = q.power * (on ? 0.2 : 1); }), singer: (k) => voice.position.set(k > 0.27 && k < 0.31 ? -0.6 : -0.1, 0, -c + 0.35 + k * (ORACLE.along - 0.7)) };
+  return { group, light, air, wave: w, open: (on) => { clip.value = on ? 1.82 : 9; night.visible = on; }, dim: (on) => lamps.forEach((q, i) => { light.uL.value[i]!.w = q.power * (on ? 0.2 : 1); }), singer: (k) => voice.position.set(k > 0.27 && k < 0.31 ? -0.6 : -0.1, 0, -c + 0.35 + k * (ORACLE.along - 0.7)) };
 }
 export interface Holy extends Room { sun: (on: boolean) => void }
 /** The Holy of Holies: a temple front, cut from the rock at full size. */
@@ -119,7 +119,7 @@ function holy(r: Rng, low: boolean): Holy {
   const stands = [lamps[0]!.at, lamps[1]!.at].map((p) => colour(boulder(0.26, r, { detail: 2 }).translate(p[0], 0.24, p[2]), '#b99a6c')), bowl = colour(pot(0.2, 0.17).translate(0.72, 0, -0.7), '#6e4632'); group.add(new THREE.Mesh(merge([...lit.map(dish), ...stands, bowl]), stuff), folk('lamp', '#9a5a3a', { x: 0.84, z: -0.55, turn: 325, size: 0.92 }, light), flames(lit, light));
   // The midwinter Sun through a hole that no longer exists.
   const ray = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.42, 4.9, 24, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uNoise: light.uNoise, uT: light.uT }, vertexShader: 'varying vec3 vP, vV, vN; void main(){ vP = position; vec4 v = modelViewMatrix * vec4(position, 1.); vV = v.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * v; }', fragmentShader: `varying vec3 vP, vV, vN; uniform sampler2D uNoise; uniform float uT; void main(){ float e = abs(dot(normalize(vV), normalize(vN))); gl_FragColor = vec4(vec3(1., .68, .32) * pow(e, 1.5) * (.12 + .4 * texture2D(uNoise, vP.xy * vec2(.6, .3) + uT * .006).r), 1.);\n${TAIL}` })), from = new THREE.Vector3(0.75, 3.05, 2.5), to = new THREE.Vector3(0.0, 0.75, -1.75); ray.position.copy(from).lerp(to, 0.5); ray.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), from.clone().sub(to).normalize()); ray.visible = false; ray.renderOrder = 6; group.add(ray);
-  return { group, light, sun: (on) => { ray.visible = on; light.uL.value[4]!.w = on ? 13 : 0; for (const [i, p] of [2.1, 1.8, 2].entries()) light.uL.value[i]!.w = (on ? 0.3 : 1) * p * 0.46; } };
+  return { group, light, air, sun: (on) => { ray.visible = on; light.uL.value[4]!.w = on ? 13 : 0; for (const [i, p] of [2.1, 1.8, 2].entries()) light.uL.value[i]!.w = (on ? 0.3 : 1) * p * 0.46; } };
 }
 /** The Sleeping Lady: 12.2 cm long and 7 high, of clay. Her couch runs along x, head at the left. */
 export function lady(step: number): THREE.BufferGeometry {
@@ -150,7 +150,7 @@ function pit(r: Rng, low: boolean): Lady {
   const skin = limestone(light, { red: 0.4, from: 0.4, pit: 0.62 }); group.add(shell(air, [-3.4, -2.2, -5.1], [3.4, 2.7, 2.2], low ? 0.08 : 0.055, lamps, skin));
   const fig = new THREE.Mesh(lady(low ? 0.0016 : 0.0012), clay(light)); fig.position.set(0.0, 0.775, 0.3); fig.rotation.y = -0.18; group.add(fig);
   group.add(new THREE.Mesh(merge([...lit.slice(1).map(dish), ...heap(r, 18, 0, -1.45, 0.8, () => -1.98)]), stuff), folk('lamp', '#9a5a3a', { x: -0.75, z: -2.75, turn: 200 }, light)); const fl = flames(lit.slice(1), light), near = flames([[0, 0, 0]], light, 0.42), cup = new THREE.Mesh(dish([0, 0, 0]).scale(0.5, 0.5, 0.5), stuff); cup.visible = false; group.add(fl, near, cup);
-  const put = (a: number) => { const t = (a * Math.PI) / 180, p = light.uL.value[0]!; p.set(Math.sin(t) * 0.3, 0.945, 0.3 + Math.cos(t) * 0.17, 0.22); near.position.set(p.x, p.y, p.z); }; put(-62); return { group, light, lamp: put };
+  const put = (a: number) => { const t = (a * Math.PI) / 180, p = light.uL.value[0]!; p.set(Math.sin(t) * 0.3, 0.945, 0.3 + Math.cos(t) * 0.17, 0.22); near.position.set(p.x, p.y, p.z); }; put(-62); return { group, light, air, lamp: put };
 }
 /** Fired clay close to: fine grain, a soft shine, and its own small shadow. */
 function clay(l: Lights): THREE.ShaderMaterial {
@@ -169,7 +169,7 @@ function lower(_: Rng, low: boolean): Room {
   group.add(shell(air, [-3.4, -3.8, -5.9], [3.5, 2.4, 3.9], low ? 0.09 : 0.06, lamps, limestone(light, { colour: '#b8905a' })));
   // A little water lies on the deepest floor, and holds the lamps.
   const water = new THREE.Mesh(new THREE.PlaneGeometry(6, 5.4).rotateX(-Math.PI / 2).translate(0, DROP + 0.09, -3.2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uL: light.uL, uT: light.uT, uNoise: light.uNoise }, vertexShader: 'varying vec3 vP, vE; void main(){ vP = position; vE = (inverse(modelMatrix) * vec4(cameraPosition, 1.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 vP, vE; uniform vec4 uL[8]; uniform float uT; uniform sampler2D uNoise; void main(){ vec3 v = normalize(vP - vE); vec2 w = (texture2D(uNoise, vP.xz * .5 + uT * .006).rg - .5) * .07; vec3 q = reflect(v, normalize(vec3(w.x, 1., w.y))); vec3 s = vec3(0.); for (int i = 0; i < 5; i++) { vec3 d = uL[i].xyz - vP; float far = length(d), a = max(dot(q, d / far), 0.); s += vec3(1., .56, .25) * uL[i].w * (pow(a, 900.) * 3. + pow(a, 160.) * .05); } vec3 lo = vec3(-2.6, -9., -4.7), hi = vec3(2.6, .1, 4.), t = (mix(lo, hi, step(0., q)) - vP) / q; vec3 h = vP + q * min(t.x, min(t.y, t.z)), wall = vec3(0.); for (int i = 0; i < 5; i++) { vec3 d = uL[i].xyz - h; wall += vec3(.62, .36, .16) * uL[i].w * 1.3 / (.5 + dot(d, d)); } wall *= .75 + .5 * texture2D(uNoise, h.xy * .4 + h.zz * .3).r; float f = .06 + .94 * pow(1. - abs(v.y), 4.); gl_FragColor = vec4(vec3(.003, .005, .005) + s * (f + .1) * 3. + wall * vec3(1., .82, .6) * (f + .05), .94);\n${TAIL}` })); water.renderOrder = 2; group.add(water);
-  group.add(new THREE.Mesh(merge([...lit.map(dish), colour(pot(0.42, 0.24).translate(-1.7, DROP + 0.05, -1.5), '#6e4632'), colour(pot(0.34, 0.2).translate(-1.95, DROP + 0.05, -2.0), '#7d5238')]), stuff), folk('lamp', '#8a4630', { x: 0.45, y: DROP, z: -3.5, turn: 200 }, light), folk('stand', '#b49a70', { x: -0.5, y: tread(-0.75), z: -0.75, turn: 10, size: 0.94 }, light), flames(lit, light)); return { group, light };
+  group.add(new THREE.Mesh(merge([...lit.map(dish), colour(pot(0.42, 0.24).translate(-1.7, DROP + 0.05, -1.5), '#6e4632'), colour(pot(0.34, 0.2).translate(-1.95, DROP + 0.05, -2.0), '#7d5238')]), stuff), folk('lamp', '#8a4630', { x: 0.45, y: DROP, z: -3.5, turn: 200 }, light), folk('stand', '#b49a70', { x: -0.5, y: tread(-0.75), z: -0.75, turn: 10, size: 0.94 }, light), flames(lit, light)); return { group, light, air };
 }
 const MAKE = { found, hall, oracle, holy, lady: pit, lower }; export type RoomId = keyof typeof MAKE;
 /** Two stops share the Oracle Room. */

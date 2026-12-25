@@ -1,5 +1,6 @@
 /** The passage under the Feathered Serpent: a chamber 17 m down, its roof dusted with pyrite, and pools of mercury among small hills of earth. Lit by its own lamp, never by the Sun. */
 import * as THREE from 'three';
+import type { Hollow } from '../../core/walk';
 import { surfaceNet } from '../../core/nets';
 import { between, type Rng } from '../../core/rng';
 import { noise } from '../../engine/dress';
@@ -8,7 +9,7 @@ import { stoneFigure } from './shapes';
 
 /** Metres: the passage runs along -z towards the chamber, whose middle is the origin; the floor is y = 0. */
 export const ROOM = { roof: 3.1, half: 4.6, passage: 1.75, long: 26 };
-export interface Tunnel { group: THREE.Group; lamp: THREE.Vector3; tick: (t: number) => void }
+export interface Tunnel { group: THREE.Group; lamp: THREE.Vector3; /** Negative where there is air. */ air: Hollow; tick: (t: number) => void }
 const HEAD = /* glsl */ `uniform vec3 uLamp, uLamp2; uniform float uT; uniform sampler2D uNoise; uniform mat4 uInto; varying vec3 vP, vN; varying vec3 vC;
 float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 vec3 grain(vec3 p, vec3 n) { vec3 w = pow(abs(n), vec3(4.)) + 1e-5; w /= w.x + w.y + w.z; return texture2D(uNoise, p.zy).rgb * w.x + texture2D(uNoise, p.xz).rgb * w.y + texture2D(uNoise, p.xy).rgb * w.z; }
@@ -57,5 +58,5 @@ export function tunnel(r: Rng, low: boolean): Tunnel {
   group.add(new THREE.Mesh(merge(things), stoneM));
   // The second light: a small lamp on the floor, and its flame.
   const flame = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8).scale(1, 2, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.4, 0.7) })); flame.material.userData.plain = true; flame.position.copy(u.uLamp2.value).setY(0.42); u.uLamp2.value.y = 0.75; group.add(flame);
-  return { group, lamp, tick: (t) => { group.updateMatrixWorld(); u.uInto.value.copy(group.matrixWorld).invert(); u.uT.value = t; } };
+  return { group, lamp, air: (x, y, z) => Math.max(air(x, y, z), floorY(x, z) - y, z - long + 1), tick: (t) => { group.updateMatrixWorld(); u.uInto.value.copy(group.matrixWorld).invert(); u.uT.value = t; } };
 }

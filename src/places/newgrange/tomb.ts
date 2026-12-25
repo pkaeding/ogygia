@@ -1,5 +1,6 @@
 /** Passage and chamber, in tomb axes: x to the right as you walk in, y up from the lip of the slit, z = -(metres in from the slit). */
 import * as THREE from 'three';
+import type { Hollow } from '../../core/walk';
 import { TOMB, floorAt } from '../../core/newgrange';
 import { between, rng } from '../../core/rng';
 import { smooth } from '../../core/vec';
@@ -17,6 +18,12 @@ export const VAULT = { s: 18.1, spring: 1.75, top: 5.65 };
 /** Middle of the triple spiral. */
 export const SPIRALS: [t: number, y: number, s: number] = [0.77, 1.02, 20.72];
 export interface Tomb { group: THREE.Group; lean(straight: number): void; door: THREE.Object3D; shine: THREE.Group; crew: THREE.Object3D; /** Stands on the side that the slice leaves. */ guest: THREE.Object3D }
+/** The tomb as a hollow, negative where there is air: passage, chamber with its vault, and three recesses. */
+export const hollow: Hollow = (x, y, z) => {
+  const s = -z, f = floorAt(s), low = f + 1.98, k = Math.max(0, y - VAULT.spring) / (VAULT.top - 0.35 - VAULT.spring);
+  const passage = Math.max(Math.abs(x) - 0.5, y - ceil(s), s - 17.2, -2.3 - s), vault = Math.max(Math.hypot(x, s - VAULT.s) - (y < VAULT.spring ? 1.45 : 2.25 * (1 - 0.8 * Math.min(1, k) ** 1.7)), y - VAULT.top + 0.35);
+  const side = Math.max(Math.abs(x) - 3.15, Math.abs(s - 18.2) - 0.76, y - low), end = Math.max(Math.abs(x) - 0.76, 18 - s, s - 21.45, y - low); return Math.max(Math.min(passage, vault, side, end), f - y);
+};
 
 export function tomb(q: Quality): Tomb {
   const r = rng('newgrange tomb'), group = new THREE.Group(), parts: THREE.BufferGeometry[] = [], P = 4;
