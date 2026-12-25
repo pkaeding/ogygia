@@ -94,14 +94,14 @@ const place: Place = {
       text: [
         'Between two of the other churches, Gabriel-Rufael and Merkorios, there is a tunnel about 35 metres long. It has no light at all. By custom you do not bring one.',
         'People call it the way from hell to heaven. You put one hand on the wall and one on the roof, and you walk.',
-        'Here you see only what your hands have just touched. Go on. It bends.',
+        'Here you see only what your hands have just touched, and a little past your fingertips. Go on. It bends.',
       ],
       claims: ['tunnel', 'prison'],
     },
     {
       id: 'cuts', title: 'The stair to nowhere', eye: [4, 3, 24], look: [-1, -6.6, 0], stay: true, when: { hour: 10 },
       text: [
-        'How do you date a building that has no bricks, no mortar and no layers of soil? A French and Ethiopian team saw a way in 2010. Every cut removes something. So if one cut slices through another, you know which came second.',
+        'How do you date a building that has no bricks, no mortar and no layers of soil? In 2010 a team led by François-Xavier Fauvelle-Aymar showed a way. Every cut removes something. So if one cut slices through another, you know which came second.',
         'Here is a cliff like the one at Gabriel-Rufael, made simple. A round hole. A grand door, high up. A stair that stops in mid-air. A deep yard with a pool. Four cuts, by four sets of people.',
         'Put the rock back, starting with the newest cut. Watch that stair.',
       ],
@@ -143,7 +143,7 @@ const place: Place = {
     { id: 'removed', label: 'debated', text: 'About 3,400 cubic metres of rock were cut from round the church, and another 450 from inside it.', why: 'One published estimate. Our model of the pit, with its trench, comes out a little higher, at about 4,000. Call it 7,000 tonnes or more. That is a big job, but not a job for angels only.', sources: [volume] },
     { id: 'youngest', label: 'accepted', text: 'Bete Giyorgis is one of the last churches to have been cut, from about 1200, and it is the best preserved.', why: 'It is dated by its style and its finish. No charcoal or timber has fixed its year. On that point tradition and scholars agree for once.', sources: [bas, giyorgis] },
     { id: 'alvares', label: 'measured', text: 'Francisco Álvares, a Portuguese priest, saw the churches in the 1520s and stopped describing them, because he feared nobody would believe him.', why: 'His book was printed in Lisbon in 1540. In one English version he says: “Of these buildings I shall write no more lest I should not be believed.”', by: 'Francisco Álvares', sources: [monitor] },
-    { id: 'spoil', label: 'measured', text: 'The rock they took away did not vanish. It is still lying about in great heaps, and the heaps can be read.', why: 'French and Ethiopian archaeologists have dug into them. At the foot of one heap by the southern churches lay charcoal from about 900 to 1020, older than the king.', by: 'Claire Bosc-Tiessé, Marie-Laure Derat and others', sources: [landscape, cnrs] },
+    { id: 'spoil', label: 'measured', text: 'The rock they took away did not vanish. It is still lying about in great heaps, and the heaps can be read.', why: 'Archaeologists have dug into them. At the foot of one heap by the southern churches lay charcoal from about 900 to 1020, older than the king.', by: 'Claire Bosc-Tiessé, Marie-Laure Derat and others', sources: [landscape, cnrs] },
     { id: 'wooden', label: 'accepted', text: 'The bands, false beam ends and window frames copy the old Axumite way of building, in layers of stone and timber.', why: 'Bete Amanuel does it all over its walls. A built church that really is made of layers of wood and stone, Yemrehanna Kristos, still stands in a cave not far away.', sources: [amanuel, met] },
     { id: 'saint', label: 'speculative', text: 'St George himself rode in to complain that ten churches were done and none was his, so the king made him the finest.', why: 'This is the story told at the church. It fits a real clue, that this one seems to be the last. Nobody can check the rest.', by: 'Tradition', sources: [lonely, giyorgis] },
     { id: 'jerusalem', label: 'debated', text: 'The king was building a second Jerusalem, because Saladin had taken the first one in 1187.', why: 'The stream here is called the Jordan, and there is a tomb of Adam and a Golgotha. Yet nobody knows when those names were given. Marie-Laure Derat doubts that pilgrims cut off from Jerusalem explain it.', sources: [king, unesco, zagwe] },

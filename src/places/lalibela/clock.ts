@@ -18,6 +18,6 @@ export function rising(height: (x: number, z: number) => number): Rising {
     const g = [[0, 0], [-half[0], 0], [half[0], 0], [0, -half[1]], [0, half[1]]].map(([x, z]) => height(X + x! * 1.5, Z + z! * 1.5)), low = Math.min(...g); mesh.position.set(X, low, Z); group.add(mesh); return { c, mesh, m, low };
   });
   const fort = new THREE.Color('#6e8fa8'), church = new THREE.Color('#cf6f4d'), fresh = new THREE.Color('#ffb25e');
-  const set = (clock: Clock, year: number) => { let n = 0; for (const { c, mesh, m, low } of all) { const k = stands(c, clock, year), e = k * k * (3 - 2 * k); mesh.position.y = low - (1 - e) * (c.size[2] * 1.5 + 2.5) - 0.1; mesh.visible = k > 0; if (k > 0) n++; m.color.copy(clock === 'phillipson' && c.old && year < 1000 ? fort : church); if (k > 0 && k < 1) m.color.lerp(fresh, 0.55); } return n; };
+  const set = (clock: Clock, year: number) => { let n = 0; for (const { c, mesh, m, low } of all) { const k = stands(c, clock, year), e = k * k * (3 - 2 * k); mesh.position.y = low - (1 - e) * (c.size[2] * 1.5 + 2.5) - 0.1; mesh.visible = k > 0; if (k > 0) n++; m.color.copy(clock === 'phillipson' && c.old ? fort : church); if (k > 0 && k < 1) m.color.lerp(fresh, 0.55); } return n; };
   return { group, set };
 }
