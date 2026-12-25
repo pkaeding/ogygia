@@ -174,6 +174,6 @@ const place: Place = {
     'A diver or a camera in the water under the pyramid. Offerings there would mean that the builders knew.',
   ],
   rebuilt: 'The bearing, foot, height, terraces and steps of the Castillo are published figures. The width of its top, the lean of its walls and the height of the stair’s side are ours, from photographs; changing them still gives seven or eight triangles at the equinox. Buildings are placed from satellite pictures, good to about ten metres, and the Warriors, the Caracol, the ball court’s temples and the small platforms are simplified. The colours are partly guesses. The second pyramid is built to its published size with simplified carving. The third, and the flooded cave, are known only from instruments, and their shapes are invented. The land is levelled, since satellite heights here mostly measure treetops.',
-  threads: ['serpents', 'pyramids', 'sky-watchers', 'seven-sages'],
+  threads: ['serpents', 'pyramids', 'sky-watchers', 'seven-sages', 'underground'],
 };
 export default place;

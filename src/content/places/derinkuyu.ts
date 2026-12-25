@@ -182,5 +182,6 @@ const place: Place = {
     'Somebody walking, or sending a small robot, the whole way to Kaymaklı.',
   ],
   rebuilt: 'Heights are measured, and so are the two volcanoes beyond them. The village is invented, and stands where the modern town is. The fairy chimneys are borrowed from the valleys to the north. The cut-open city follows the usual figures of eighteen levels, 85 metres and some fifty shafts, but its rooms and passages are made up. The six rooms you stand in are typical ones, not copies, except that the church keeps its published size. The tunnel is drawn as a straight line because its true path is not known.',
+  threads: ['underground'],
 };
 export default place;

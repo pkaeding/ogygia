@@ -10,10 +10,9 @@ Working notes so a fresh context can pick up. Newest state first.
 ## Done
 - Engine: sky with precession, real ground, stone and earth shaders, masonry, camera, quality tiers.
 - Globe with deep-time slider. Panels, claims, logbook, pages, sound, tests.
-- Places: Giza, Machu Picchu, Göbekli Tepe, Stonehenge, Sacsayhuamán, Rapa Nui, Nazca, Puma Punku, Angkor, Baalbek, Teotihuacan, Newgrange, Gunung Padang, Chichén Itzá, Derinkuyu, Nan Madol, Serpent Mound, Yonaguni, Ħal Saflieni, Kuhikugu.
-- Eleven threads, 56 landfalls, and four workshops: great circles, number hunting, precession, moving great stones.
+- Places: Giza, Machu Picchu, Göbekli Tepe, Stonehenge, Sacsayhuamán, Rapa Nui, Nazca, Puma Punku, Angkor, Baalbek, Teotihuacan, Newgrange, Gunung Padang, Chichén Itzá, Derinkuyu, Nan Madol, Serpent Mound, Yonaguni, Ħal Saflieni, Kuhikugu, the Kailasa, Karahan Tepe.
+- Twelve threads, 51 landfalls, and five workshops: great circles, number hunting, precession, moving great stones, rooms and sound.
 
 ## Next
-- 107 photographs. None yet for Kuhikugu.
-- Places: Kailasa at Ellora, Karahan Tepe, Chankillo.
-- Workshops: sound.
+- 107 photographs. None yet for Kuhikugu, the Kailasa and Karahan Tepe.
+- Places: Chankillo.
