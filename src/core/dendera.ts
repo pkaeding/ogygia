@@ -34,8 +34,8 @@ export const deckAir = (x: number, y: number, z: number): number => inBox([DECK.
 // ---- the crypt. Its own metres: x along the picture wall, z away from it. The plan is ours. ----
 export const CRYPT = { long: 5.4, wide: 1.9, high: 2.25, neck: 0.72, picture: { x: 0, y: 0.72, w: 3.7, h: 1.16 } } as const;
 export const cryptAir = (x: number, y: number, z: number): number => Math.min(inBox([-CRYPT.long / 2, CRYPT.long / 2, 0, CRYPT.high, 0, CRYPT.wide], x, y, z), inBox([-CRYPT.long / 2 - 3.2, -CRYPT.long / 2 + 0.4, 0, 2.0, 0.6, 0.6 + CRYPT.neck], x, y, z));
-/** For tall screens the wall behind you is taken away, so that the whole picture fits. */
-export const cryptOpen = (x: number, y: number, z: number): number => inBox([-CRYPT.long / 2, CRYPT.long / 2, 0, CRYPT.high, 0, CRYPT.wide + 3.2], x, y, z);
+/** The wall behind you is taken away, so that the whole picture fits. */
+export const cryptOpen = (x: number, y: number, z: number): number => inBox([-CRYPT.long / 2, CRYPT.long / 2, 0, CRYPT.high, 0, CRYPT.wide + 4.6], x, y, z);
 
 // ---- the stair ----
 /** Rise, tread and number are ours, by eye from a photograph. It climbs towards -z. */
@@ -134,14 +134,14 @@ export const VIEWS: Record<string, View> = {
   glare: { eye: [10, 2.1, 37], look: [-1.5, 8.2, 0], tall: [[3, 2, 41], [0, 9.6, 0]] },
   sistrum: { eye: [0, 1.7, -4.4], look: [0.2, 8.4, -17], tall: [[0, 1.7, -4.4], [0.4, 9.4, -17]] },
   ceiling: { eye: [7.35, 14.55, -7.6], look: [7.45, 16.95, -11.2], tall: [[7.35, 14.4, -7.4], [7.45, 16.95, -11.3]] },
-  crypt: room(PLACED.crypt, [0.25, 1.4, 2.95], [0.02, 1.27, 0], [[0, 1.4, 4.6], [0, 1.28, 0]]),
+  crypt: room(PLACED.crypt, [0.25, 1.4, 3.55], [0.02, 1.27, 0], [[0, 1.4, 5.9], [0, 1.28, 0]]),
   stairs: room(PLACED.stair, [0.25, 1.75, 1.7], [-0.05, 1.3, -4.6]),
   newyear: { eye: [9.6, 14.45, -66.2], look: [10.9, 14.75, -75.4], tall: [[9.9, 14.5, -64.6], [10.9, 14.9, -75.4]] },
-  zodiac: room(PLACED.chapel, [0, 1.4, -0.1], [0, 3.7, 0], up),
-  paris: room(PLACED.chapel, [0, 1.4, -0.1], [0, 3.7, 0], up),
+  zodiac: room(PLACED.chapel, [0, 1.8, -0.08], [0, 3.7, 0], up),
+  paris: room(PLACED.chapel, [0, 1.8, -0.08], [0, 3.7, 0], up),
   saw: room(PLACED.chapel, [-1.7, 1.25, 2.25], [0.15, 3.35, -0.25], [[-1.4, 0.6, 2.4], [0.1, 3.4, -0.3]]),
   queen: { eye: [13.2, 1.9, -98.5], look: [11.6, 5.0, -83], tall: [[14.5, 1.9, -100], [12.9, 5.2, -83]] },
-  plan: { eye: [-92, 66, 62], look: [0, 0, -42], tall: [[-125, 104, 88], [0, 0, -38]] },
+  plan: { eye: [-72, 50, 54], look: [2, 0, -36], tall: [[-112, 92, 84], [2, 0, -36]] },
 };
 export const inWorld = (id: string, k: 'eye' | 'look'): P3 => toWorld(VIEWS[id]![k]).map((v) => Math.round(v * 100) / 100) as P3;
 

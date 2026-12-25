@@ -24,7 +24,7 @@ function relief(x: number, v: number, hacked: number, n: (a: number, b: number) 
 export const FACE = { w: 2.9, h: 3.1 } as const;
 export function mask(hacked: number, seed: string, nx: number, ny: number): THREE.BufferGeometry {
   const r = rng(seed), waves = Array.from({ length: 9 }, () => [6 + r() * 34, 6 + r() * 34, r() * 6.28] as const), n = (a: number, b: number) => clamp(0.5 + waves.reduce((t, [p, q, f]) => t + Math.sin(a * p + b * q + f), 0) * 0.16, 0, 1);
-  const g = new THREE.PlaneGeometry(FACE.w, FACE.h, nx, ny), p = g.getAttribute('position'), c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i) / FACE.w + 0.5, v = p.getY(i) / FACE.h + 0.5, edge = x < 0.001 || x > 0.999 || v < 0.001; const h = edge ? 0 : relief(x, v, hacked, n) * FACE.w; p.setZ(i, h + FACE.w / 2 - 0.13); const raw = hacked * smooth(1.05, 0.7, Math.hypot((x - 0.5) / 0.23, (v - 0.5) / 0.25)); c.set([1 - raw * 0.02, 1 - raw * 0.03, 1 - raw * 0.06], i * 3); }
+  const g = new THREE.PlaneGeometry(FACE.w, FACE.h, nx, ny), p = g.getAttribute('position'), c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i) / FACE.w + 0.5, v = p.getY(i) / FACE.h + 0.5, edge = x < 0.001 || x > 0.999 || v < 0.001; const h = edge ? 0 : relief(x, v, hacked, n) * FACE.w; p.setZ(i, h + FACE.w / 2 - 0.13); const raw = hacked * smooth(1.15, 0.85, Math.hypot((x - 0.5) / 0.235, (v - 0.49) / 0.28)); c.set([1 - raw * 0.02, 1 - raw * 0.03, 1 - raw * 0.06], i * 3); }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g;
 }
 export interface Capitals { cut: THREE.BufferGeometry; now: THREE.BufferGeometry; skin: THREE.MeshStandardMaterial; core: THREE.BufferGeometry }
