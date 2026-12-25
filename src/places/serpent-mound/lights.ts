@@ -14,6 +14,8 @@ export function strip(line: readonly P[], w: number, y: (x: number, z: number) =
 }
 export const PIVOT: P = [-22, -48];
 const faint = (m: THREE.MeshBasicMaterial): THREE.MeshBasicMaterial => { m.depthTest = false; return m; };
+/** The snake's crest as a line of light at one height. */
+export function snakeLine(level: number): THREE.Group { const g = new THREE.Group(), m = faint(glow('#9fc0ff', 0.7)); for (const l of [BODY, ...JAWS]) g.add(new THREE.Mesh(strip(l, 1.6, () => level), m)); g.add(new THREE.Mesh(strip(OVAL, 1.6, () => level, true), m)); for (const c of g.children) c.renderOrder = 5; return g; }
 /** The snake's outline in light, which turns, and a rim that marks where the Sun and Moon turn back. */
 export function spinner(level: number) {
   const group = new THREE.Group(), turning = new THREE.Group(), line = glow('#fff0c8', 0.95), about = (l: readonly P[]) => l.map(([x, z]): P => [x - PIVOT[0], z - PIVOT[1]]);
@@ -33,8 +35,8 @@ export function spinner(level: number) {
 /** One of the star patterns, laid as near to the snake as it will go. */
 export function starLay(p: (typeof PATTERNS)['Dra'], height: (x: number, z: number) => number): { group: THREE.Group; miss: number } {
   const f = bestLay(p), group = new THREE.Group(), l: P[] = f.at.flatMap((a, i) => { const b = f.at[i + 1]; return b ? Array.from({ length: 12 }, (_, k): P => [a[0] + (b[0] - a[0]) * k / 12, a[1] + (b[1] - a[1]) * k / 12]) : [a]; }), y = (x: number, z: number) => Math.max(height(x, z), -4) + 1.7;
-  const line = new THREE.Mesh(strip(l, 0.55, y), glow('#e9c26a', 0.75)), star = glow('#fff6dc'); line.renderOrder = 6; group.add(line);
-  for (const [x, z] of f.at) { const s = new THREE.Mesh(new THREE.SphereGeometry(1.15, 12, 8), star); s.position.set(x, y(x, z), z); group.add(s); }
+  const line = new THREE.Mesh(strip(l, 0.9, y), faint(glow('#e9c26a', 0.9))), star = glow('#fff6dc'); line.renderOrder = 6; group.add(line);
+  for (const [x, z] of f.at) { const s = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), star); s.position.set(x, y(x, z), z); s.renderOrder = 7; group.add(s); }
   return { group, miss: f.miss };
 }
 /** Newark's circle and octagon, 1 : 60, on a round of turf with a rim for a skyline. Walls three times too tall, or nobody would see them. */

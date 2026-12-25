@@ -66,7 +66,7 @@ const place: Place = {
       claims: ['sun-bends', 'moon-bends', 'luck'],
     },
     {
-      id: 'tail', title: 'Two clocks in one mound', eye: [-28, 12, 36], look: [-27, 0.4, 8], when: { hour: 8.3 },
+      id: 'tail', title: 'Two clocks in one mound', eye: [-29, 21, 34], look: [-26, 0, 5], when: { hour: 8.3 },
       text: [
         'How old is it? One team drilled down and dated the buried soil: about 320 BC. Another dated two bits of charcoal: about AD 1070.',
         'That is a gap of fourteen centuries, from the same snake. Both teams know their work. Neither has given way.',
@@ -93,7 +93,7 @@ const place: Place = {
       claims: ['cone', 'giants', 'myth'],
     },
     {
-      id: 'crater', title: 'Where the sky fell', eye: [-1700, 5400, 5400], look: [2000, 0, -1100], when: { hour: 17.4, day: 120 },
+      id: 'crater', title: 'Where the sky fell', eye: [-1700, 5400, 5400], look: [2000, 0, -1100], when: { hour: 17, day: 120 },
       text: [
         'Now go up. The hills inside this ring are broken. Blocks of rock are tipped, dropped and pushed up, in a country where every layer should lie flat.',
         'Something hit here, probably about 300 million years ago. All that is left is the damage underground, and hills of an odd shape.',

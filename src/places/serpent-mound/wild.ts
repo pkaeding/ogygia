@@ -13,7 +13,7 @@ export const WATER = 201.9;
 export const toCreek = (x: number, z: number): number => { let d = 1e9; for (let i = 1; i < CREEK.length; i++) { const [a, b] = CREEK[i - 1]!, [c, e] = CREEK[i]!, u = c - a, v = e - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v), 0, 1); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; };
 export function creek(y: number): THREE.Mesh {
   const c = new THREE.CatmullRomCurve3(CREEK.map(([x, z]) => new THREE.Vector3(x, 0, z))).getPoints(120), pos: number[] = [], nor: number[] = [], idx: number[] = [];
-  c.forEach((p, i) => { const a = c[Math.max(0, i - 1)]!, b = c[Math.min(c.length - 1, i + 1)]!, l = Math.hypot(b.x - a.x, b.z - a.z), nx = -(b.z - a.z) / l, nz = (b.x - a.x) / l; for (const s of [-26, 26]) { pos.push(p.x + nx * s, y, p.z + nz * s); nor.push(0, 1, 0); } if (i) idx.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1); });
+  c.forEach((p, i) => { const a = c[Math.max(0, i - 1)]!, b = c[Math.min(c.length - 1, i + 1)]!, l = Math.hypot(b.x - a.x, b.z - a.z), nx = -(b.z - a.z) / l, nz = (b.x - a.x) / l; for (const s of [-31, 31]) { pos.push(p.x + nx * s, y, p.z + nz * s); nor.push(0, 1, 0); } if (i) idx.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
   const w = water(0, { deep: '#23413a', clear: 1 }); w.geometry.dispose(); w.geometry = g; (w.material as THREE.Material).side = THREE.DoubleSide; return w;
 }

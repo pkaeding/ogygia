@@ -24,11 +24,18 @@ export function snake(s: Survey, ground: THREE.Group, low: boolean): { mesh: THR
     pos[o * 3] = x; pos[o * 3 + 2] = z; uv[o * 2] = x / 6000 + 0.5; uv[o * 2 + 1] = 0.5 - z / 6000; if (i < nx - 1 && j < nz - 1) { const a = o, b = o + 1, c = o + nx, d = c + 1; if ((i + j) % 2) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
-  const core = ground.children[0] as THREE.Mesh, mesh = new THREE.Mesh(g, core.material); mesh.castShadow = mesh.receiveShadow = true; mesh.name = 'snake';
+  const look = new Float32Array(n * 2); g.setAttribute('aLook', new THREE.BufferAttribute(look, 2));
+  // The land's own skin, with paler grass on the finished snake and raw clay on an unfinished one.
+  const core = ground.children[0] as THREE.Mesh, land = core.material as THREE.MeshStandardMaterial, skin = new THREE.MeshStandardMaterial({ map: land.map, roughness: 1 }), key = land.customProgramCacheKey();
+  skin.userData.dressed = true; skin.customProgramCacheKey = () => `${key}snake`;
+  skin.onBeforeCompile = (q, r) => { land.onBeforeCompile.call(land, q, r); q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aLook; varying vec2 vLook;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLook = aLook;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLook;').replace('float g = dot(diffuseColor.rgb, vec3(.33));', /* glsl */ `float lum = dot(diffuseColor.rgb, vec3(.33)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.36, 1.16, .5) * lum * 1.9 + vec3(.035, .026, 0.), vLook.x * .8);
+  float lump = texture2D(uNoise, vWorld.xz * .55).g * .6 + texture2D(uNoise, vWorld.xz * .11).r * .7; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.44, .25, .1) * (.45 + lump * .85), vLook.y * uBare); float g = dot(diffuseColor.rgb, vec3(.33));`).replace('uYear.x * .55)', 'uYear.x * .55 * (1.0 - vLook.y * uBare))').replace('uniform vec2 uYear;', 'uniform vec2 uYear; uniform float uBare;'); q.uniforms.uBare = bare; };
+  const bare = { value: 0 }, mesh = new THREE.Mesh(g, skin); mesh.castShadow = mesh.receiveShadow = true; mesh.name = 'snake';
   // The coarse sheet of the land dips out of the way beneath.
   const p = core.geometry.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = Math.min(x - X0, X0 + (NX - 1) * S - x, z - Z0, Z0 + (NZ - 1) * S - z); if (e > 0) p.setY(i, p.getY(i) - s.rise(x, z) - 1.6 * smooth(0, 5, e)); }
   const shape = (k: number, cut: boolean) => {
-    for (let o = 0; o < n; o++) pos[o * 3 + 1] = base[o]! + rise[o]! * raised(far[o]!, k);
+    for (let o = 0; o < n; o++) { const up = raised(far[o]!, k), tall = smooth(0.05, 0.3, rise[o]!); pos[o * 3 + 1] = base[o]! + rise[o]! * up; look[o * 2] = tall * up; look[o * 2 + 1] = tall * smooth(0.02, 0.25, up); }
+    bare.value = k < 0.995 ? 1 : 0; g.getAttribute('aLook').needsUpdate = true;
     if (cut) for (let o = 0; o < n; o++) if (Math.abs(pos[o * 3 + 2]! - CUT.z) < CUT.half + 0.02 && Math.abs(pos[o * 3]! - CUT.x) < CUT.wide) pos[o * 3 + 1] = base[o]! - 1.4;
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i, l = i ? o - 1 : o, q = i < nx - 1 ? o + 1 : o, t = j ? o - nx : o, d = j < nz - 1 ? o + nx : o, dx = (pos[q * 3 + 1]! - pos[l * 3 + 1]!) / ((q - l) * step), dz = (pos[d * 3 + 1]! - pos[t * 3 + 1]!) / (((d - t) / nx) * step), m = Math.hypot(dx, 1, dz); nor[o * 3] = -dx / m; nor[o * 3 + 1] = 1 / m; nor[o * 3 + 2] = -dz / m; }
     for (let o = 0; o < n; o++) pos[o * 3 + 1] = pos[o * 3 + 1]! - hem[o]!;
