@@ -14,5 +14,5 @@ Working notes so a fresh context can pick up. Newest state first.
 - Twelve threads, 49 landfalls, and five workshops: great circles, number hunting, precession, moving great stones, rooms and sound.
 
 ## Next
-- 124 photographs, at least one for every place but the newest.
+- 133 photographs, at least one for every place.
 - Places: the Olmec heads (La Venta), the Serapeum at Saqqara. Later: Longyou caves, Lalibela, Dholavira.

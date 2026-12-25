@@ -993,5 +993,77 @@
   "title": "File:Mnajdra Temples, Malta. 05.jpg",
   "caption": "Mnajdra, a temple of the same builders on the south coast, now under a tent.",
   "alt": "A front of huge rough stones with a square doorway, under a modern canopy"
+ },
+ {
+  "id": "row",
+  "place": "chankillo",
+  "stop": "dawn",
+  "title": "File:Cerámica Observatorio Solar Chankillo 06.jpg",
+  "caption": "The towers today, from below. After more than two thousand years they still cut the skyline.",
+  "alt": "A bare sandy ridge with a row of small square towers along its top, under a blue sky"
+ },
+ {
+  "id": "sunrise",
+  "place": "chankillo",
+  "stop": "luck",
+  "title": "File:Observatorio Solar - Chankillo 4.jpg",
+  "caption": "The whole row, on its low ridge at the lower right, with the green Casma valley behind.",
+  "alt": "Thirteen small dark blocks along a low ridge in a wide desert valley, under a cloudy sky with the Sun breaking through"
+ },
+ {
+  "id": "fort-wall",
+  "place": "chankillo",
+  "stop": "gate",
+  "title": "File:Nivín. Monumento arqueológico Chanquillo - Casma. ( 114 ).jpg",
+  "caption": "The wall of the fort. Flat faces outward, small stones wedged between.",
+  "alt": "A high wall of split pale stones, seen along its length, with desert hills beyond"
+ },
+ {
+  "id": "squier",
+  "place": "chankillo",
+  "stop": "gate",
+  "title": "File:241 of 'Peru- incidents of ravel and exploration in the Land of the Incas. ... With illustrations' (11265556566).jpg",
+  "caption": "E. G. Squier’s plan of the “stone fortress”, from his book on Peru of 1877: three walls, two round buildings and a square one.",
+  "alt": "An old engraved plan of three oval walls round two circular buildings and one square building"
+ },
+ {
+  "id": "fallen",
+  "place": "chankillo",
+  "stop": "pillars",
+  "title": "File:Nivín. Monumento arqueológico Chanquillo - Casma. ( 108 ).jpg",
+  "caption": "Broken walls at the fort, half under the sand.",
+  "alt": "A ragged end of a stone wall standing in a drift of sand, with fallen stones about it"
+ },
+ {
+  "id": "ground",
+  "place": "richat",
+  "stop": "ground",
+  "title": "File:Mauritania, panorámicas (1997) 03.jpg",
+  "caption": "The Eye from the ground, in 1997. Can you see a circle?",
+  "alt": "A flat stony desert with a pale sandy hollow, under a wide blue sky"
+ },
+ {
+  "id": "map",
+  "place": "richat",
+  "stop": "fit",
+  "title": "File:Guelb er Richat en.jpg",
+  "caption": "A map of the Eye, with its ridges, hollows and salt flat, and Ouadane at the lower left.",
+  "alt": "A coloured topographic map showing rings of ridges round a centre"
+ },
+ {
+  "id": "ouadane",
+  "place": "richat",
+  "stop": "ouadane",
+  "title": "File:L'ancienne ville de Ouadane.jpg",
+  "caption": "A street in the old town of Ouadane.",
+  "alt": "A narrow sandy lane between tall walls of red-brown stone, partly fallen"
+ },
+ {
+  "id": "palms",
+  "place": "richat",
+  "stop": "ouadane",
+  "title": "File:Mauritania, panorámicas (1997) 01.jpg",
+  "caption": "The palm gardens round Ouadane in 1997.",
+  "alt": "A sandy dry river bed with many palm trees and low bare hills behind"
  }
 ]
