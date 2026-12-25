@@ -42,7 +42,7 @@ export function ditch(floor: Floor, fresh: boolean, low: boolean): THREE.Mesh {
   for (let t = DITCH.from - 4; t <= DITCH.to + 4; t += step, rows++) for (let k = 0; k <= cross; k++) { const d = ((k / cross) * 2 - 1) * half, [x, z] = at(RING + d, t), y = relief(x, z, fresh), rim = k === 0 || k === cross; pos.push(x, floor(x, z) + y + (rim ? -0.5 : 0.07), z); const s = (fresh ? 1 : 0.6) * between(r, 0.88, 1.1) * (1 + Math.min(0, y) * 0.12); col.push(s, s, s); }
   for (let i = 0; i + 1 < rows; i++) for (let k = 0; k < cross; k++) { const a = i * n + k; idx.push(a, a + 1, a + n, a + 1, a + n + 1, a + n); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); if (g.getAttribute('normal').getY(3) < 0) { g.setIndex(idx.map((_, i) => idx[i - (i % 3) + [0, 2, 1][i % 3]!]!)); g.computeVertexNormals(); }
-  const m = cut(stone(fresh ? { colour: '#a5724a', contrast: 0.45, size: 2.2, bump: 0.05, growth: '#7d7a48', grown: 0.1 } : { colour: '#3a2b1a', contrast: 0.9, size: 0.7, bump: 0.05, growth: '#38401d', grown: 0.35 }), fresh ? 'then' : 'now'); m.side = THREE.DoubleSide;
+  const m = cut(stone(fresh ? { colour: '#a5724a', contrast: 0.45, size: 2.2, bump: 0.05, growth: '#7d7a48', grown: 0.1 } : { colour: '#3a2b1a', contrast: 0.95, size: 7, bump: 0.045, growth: '#38401d', grown: 0.3 }), fresh ? 'then' : 'now'); m.side = THREE.DoubleSide;
   const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; return mesh;
 }
 /** Low banks along both sides of each road, and round the plaza. */
@@ -52,7 +52,7 @@ export function kerbs(floor: Floor, fresh: boolean): THREE.Mesh {
     for (let i = 0; i < n; i++) for (let k = 0; k < C; k++) { const a = i * (C + 1) + k; idx.push(a, a + C + 1, a + 1, a + 1, a + C + 1, a + C + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); parts.push(tint(g.toNonIndexed(), fresh ? 1 : 0.6));
   };
-  for (const q of ROADS) for (const s of [-1, 1]) { const n = Math.round((q.to - PLAZA - 2) / 9); strip(n, (i, d) => at(PLAZA + 2 + ((q.to - PLAZA - 2) * i) / n, q.turn, s * (q.width / 2 + 2.2) + d), 3); }
+  for (const q of ROADS) for (const s of [-1, 1]) { const n = Math.round((q.to - PLAZA - 2) / 2.5); strip(n, (i, d) => at(PLAZA + 2 + ((q.to - PLAZA - 2) * i) / n, q.turn, s * (q.width / 2 + 2.2) + d), 3); }
   // The rim of the plaza, open where roads come in.
   const open = ROADS.map((q) => [q.turn, (Math.asin((q.width / 2 + 5) / PLAZA) * 180) / Math.PI] as const).sort((a, b) => a[0] - b[0]);
   open.forEach(([t, w], i) => { const [t2, w2] = open[(i + 1) % open.length]!, a = t + w, b = (t2 < t ? t2 + 360 : t2) - w2, n = Math.max(2, Math.round((b - a) / 4)); strip(n, (k, d) => at(PLAZA + 3 + d, a + ((b - a) * k) / n), 4); });

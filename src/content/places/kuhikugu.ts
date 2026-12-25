@@ -28,7 +28,7 @@ const place: Place = {
   when: { hour: 9, day: 91, year: 1350 },
   stops: [
     {
-      id: 'forest', title: 'Nothing was ever here', eye: [629.8, 2, 90.7], look: [588.7, 3.6, 108.2], when: { hour: 15.1, year: 1925 }, stay: true,
+      id: 'forest', title: 'Nothing was ever here', eye: [629.8, 2, 90.7], look: [595.6, 2.1, 118.4], when: { hour: 15.1, year: 1925 }, stay: true,
       text: [
         'Deep forest at the head of the Xingu. No stone, no wall, no road. For most of the last century the books agreed: this soil is too poor, nobody built anything large here.',
         'The man with the machete is looking for a city. He has just climbed down into a dip in the ground. He gives it no thought.',
@@ -46,7 +46,7 @@ const place: Place = {
       claims: ['town', 'roads', 'solstice', 'people'],
     },
     {
-      id: 'shore', title: 'Farming fish', eye: [-296, 9.5, 343], look: [-350, 0, 386], when: { hour: 16.4 },
+      id: 'shore', title: 'Farming fish', eye: [-296, 9.5, 343], look: [-350, 0, 386], when: { hour: 16.4 }, stay: true,
       text: [
         'Where the great road meets the water, the lake was farmed too. Fences of stakes lead the fish into round pens. Low banks hold ponds.',
         'Kuikuro families still build weirs like these. When the archaeologists wanted to know what a bank of earth was for, they could ask.',
@@ -58,13 +58,13 @@ const place: Place = {
       id: 'bread', title: 'How many can this land feed?', eye: [260, 4200, 4300], look: [260, 0, 480], when: { hour: 10 },
       text: [
         'In 1960 Robert Carneiro did a sum among the Kuikuro. Their land, farmed their way, could feed 2,041 people for ever in one place. The village had 145.',
-        'The gold ring is the land a town needs, by his figures. The white dashes are halfway to the neighbours.',
+        'The solid ring is the land a town needs, by his figures. The white dashes are halfway to the neighbours.',
         'A thousand people do not fit if every garden rests for 25 years. So either the towns were smaller, or their soil was better than it should have been.',
       ],
       claims: ['carneiro', 'people', 'eegepe', 'natural-soil'],
     },
     {
-      id: 'laser', title: 'Be the laser', eye: [385, 400, 590], look: [385, 0, 206], when: { hour: 13.5, year: 2024 },
+      id: 'laser', title: 'Be the laser', eye: [385, 470, 640], look: [385, 0, 204], when: { hour: 13.5, year: 2024 },
       text: [
         'You cannot see through a leaf. But fire enough pulses of light at a forest and a few will slip between the leaves, touch the ground, and come back.',
         'Fly over. Then slide the leaves off, from the top down, and look at what is left.',
@@ -74,7 +74,7 @@ const place: Place = {
       claims: ['gaps', 'hidden', 'luke', 'whose'],
     },
     {
-      id: 'cousins', title: 'Not one lost city. A whole lost country', eye: [-1330, 640, 390], look: [-1330, 0, -262], when: { hour: 9.5, year: 2024 },
+      id: 'cousins', title: 'Not one lost city. A whole lost country', eye: [-1330, 830, 470], look: [-1330, 0, -280], when: { hour: 9.5, year: 2024 },
       text: [
         'Here are four corners of the Amazon, side by side, as a laser would draw them. The farthest are nearly 3,000 kilometres apart, and they are not the same people or the same age.',
         'Upano was laid out 2,500 years ago, when Rome was a small town. In Bolivia they piled earth 22 metres high. In Acre they dug perfect circles and squares, and left them almost empty.',
@@ -83,7 +83,7 @@ const place: Place = {
       claims: ['upano', 'casarabe', 'acre', 'hidden', 'older-source'],
     },
     {
-      id: 'smoke', title: 'Five evenings of smoke', eye: [305, 1.9, -687], look: [420, 16, -686], when: { hour: 17.52, day: 72, year: 1925 },
+      id: 'smoke', title: 'Five evenings of smoke', eye: [305, 1.9, -687], look: [420, 16, -686], when: { hour: 17.52, day: 72, year: 1925 }, stay: true,
       text: [
         'On 29 May 1925 Percy Fawcett wrote to his wife: "You need have no fear of any failure." Then he walked east with his son Jack and Jack’s friend Raleigh Rimell, to find the city he called Z.',
         'The Kalapalo, who live near here, still tell it. The three men were warned about the people to the east, and went anyway. Each evening the Kalapalo saw their smoke above the trees. After five evenings it stopped.',

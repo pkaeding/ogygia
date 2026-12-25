@@ -11,7 +11,7 @@ import { Forest, lianas } from './forest';
 import { Laser } from './laser';
 import { Others, type Other } from './others';
 import { canoe, ditch, folk, HOMES, kerbs, palisade, traveller, village, weirs } from './town';
-import { cut, ground, NOW } from './wave';
+import { cut, folds, ground, NOW } from './wave';
 
 /** The lake's edge, traced on the satellite picture. */
 const SHORE: readonly [number, number][] = [[-2550, -1387], [-2250, -1725], [-1762, -1950], [-1237, -1912], [-750, -1912], [-562, -2062], [-187, -1762], [-90, -1387], [-112, -1050], [-375, -675], [-487, -337], [-862, -225], [-915, -60], [-600, 15], [-412, 187], [-225, 487], [-300, 787], [-525, 1087], [-660, 1560], [-1200, 1522], [-1537, 1440], [-1875, 1590], [-2100, 1425], [-2287, 900], [-2400, 225], [-2460, -450], [-2610, -1050]];
@@ -64,6 +64,17 @@ export const build: Build = (kit) => {
   deep.add(forest.palms(spots(low ? 240 : 420, box, r, under), 'now'), forest.brush(spots(low ? 620 : 1300, box, r, under), 'now'));
   deep.add(forest.orchard(spots(60, box, r, (x, z) => (under(x, z) !== null && !lane(x, z, 3.6) && !inLight(x, z) && far([x, z], ...MAN) > 5 && far([x, z], ...eye) > 6 ? old(x, z) - 0.4 : null)), 'now'));
   const vines = solid(lianas([...big].sort((a, b) => far([a.x, a.z], ...MAN) - far([b.x, b.z], ...MAN)).slice(0, 44), r), cut(stone({ colour: '#5f5238', contrast: 0.6, size: 0.4 }), 'now')); deep.add(vines);
+  { // fallen leaves, thick where you stand
+    const q = rng('fallen leaves'), n = low ? 5200 : 9000, leaf = new THREE.BufferGeometry(), flat = new THREE.Matrix4(), e = new THREE.Euler(), quat = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), tone = new THREE.Color();
+    leaf.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 0, 0.12, 0.42, 0, 0.12, -0.42, 1, 0.05, 0], 3)); leaf.setIndex([0, 1, 2, 2, 1, 3]); leaf.computeVertexNormals();
+    const m = new THREE.InstancedMesh(leaf, folds(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), 'now'), n); m.receiveShadow = false; m.frustumCulled = false;
+    for (let i = 0; i < n; i++) {
+      const a = q() * 6.283, d = 0.6 + q() * q() * 17, x = lerp(eye[0], MAN[0], 0.3) + Math.cos(a) * d, z = lerp(eye[1], MAN[1], 0.3) + Math.sin(a) * d;
+      e.set(between(q, -0.35, 0.35), q() * 6.283, between(q, -0.35, 0.35)); s.setScalar(between(q, 0.035, 0.11)); m.setMatrixAt(i, flat.compose(p.set(x, old(x, z) + 0.085 + q() * 0.03, z), quat.setFromEuler(e), s));
+      m.setColorAt(i, tone.set(['#4a2f18', '#5d3b1c', '#6f4a22', '#3a2817', '#7d5a2a', '#55602a'][Math.floor(q() * 6)]!).multiplyScalar(between(q, 0.6, 1.25)));
+    }
+    deep.add(m);
+  }
   const man = traveller(); man.position.set(MAN[0], old(...MAN), MAN[1]); man.rotation.y = Math.atan2(-0.62, 0.78) + 0.35; deep.add(man);
   now.add(deep, ditch(floor, false, low), kerbs(floor, false));
   // One shaft of light down to him, through the only gap in the leaves.
@@ -153,7 +164,7 @@ export const build: Build = (kit) => {
 
   const pct = (v: number) => `${Math.round(v * 100)}%`;
   return [
-    { kind: 'toggle', id: 'lift', label: 'Take the forest away', stops: ['forest'], value: false, set: (v) => { lifted = v; want = v ? FULL : -100; { const [ex, ez] = v ? at(446, 66, 34) : eye, [lx, lz] = v ? at(200, 66, -4) : at(350, 66, 22); kit.rig.fly(new THREE.Vector3(ex, floor(ex, ez) + (v ? 27 : 2), ez), new THREE.Vector3(lx, floor(lx, lz) + (v ? 0 : 3.6), lz), v ? 7 : 4); } if (quality.calm) { wave.z = want; settle(); } }, note: () => (lifted ? 'The dip he stood in was the town ditch. The gap between the trees was the great road.' : 'He is standing in something. He has not noticed.') },
+    { kind: 'toggle', id: 'lift', label: 'Take the forest away', stops: ['forest'], value: false, set: (v) => { lifted = v; want = v ? FULL : -100; { const [ex, ez] = v ? at(446, 66, 34) : eye, [lx, lz] = v ? at(200, 66, -4) : [595.6, 118.4]; kit.rig.fly(new THREE.Vector3(ex, floor(ex, ez) + (v ? 27 : 2), ez), new THREE.Vector3(lx, floor(lx, lz) + (v ? 0 : 2.1), lz), v ? 7 : 4); } if (quality.calm) { wave.z = want; settle(); } }, note: () => (lifted ? 'The dip he stood in was the town ditch. The gap between the trees was the great road.' : 'He is standing in something. He has not noticed.') },
     { kind: 'slider', id: 'evening', label: 'Evening', stops: ['smoke'], min: 1, max: 6, step: 1, value: 1, show: (v) => ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][v - 1]!, set: (v) => { evening = v; show(); }, note: () => (evening < 6 ? 'Each evening the smoke is farther east.' : 'On the sixth evening there is no smoke.') },
     { kind: 'button', id: 'fly', label: 'Fly over', stops: ['laser'], press: () => laser.fire(pulses, ACRE_LEAVES, quality.calm), note: () => { const s = laser.result; if (!s) return ''; const area = (STRIP[2] - STRIP[0]) * (STRIP[3] - STRIP[1]); return `${(s.sent / 1e6).toFixed(1)} million pulses sent. ${pct(1 - s.reached / s.sent)} stopped in leaves. ${(s.reached / area).toFixed(2)} for each square metre touched the ground.`; } },
     { kind: 'slider', id: 'leaves', label: 'Leaves off', stops: ['laser'], min: 0, max: 100, step: 1, value: 0, show: (v) => `${v}%`, set: (v) => { laser.leavesOff = v / 100; }, note: () => (laser.leavesOff < 0.8 ? 'Green points stopped in leaves. Gold ones got through.' : `Seen on this map: ${pct(laser.found.ditch)} of the ditch, ${pct(laser.found.road)} of the road banks, ${pct(laser.found.plaza)} of the plaza rim.`) },

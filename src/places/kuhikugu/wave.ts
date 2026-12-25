@@ -34,14 +34,16 @@ export function ground(g: THREE.Group, edge: number): void {
     const before = m.onBeforeCompile, key = m.customProgramCacheKey(); m.customProgramCacheKey = () => `${key}wave`;
     m.onBeforeCompile = (s, r) => {
       before.call(m, s, r); Object.assign(s.uniforms, NOW);
-      s.fragmentShader = `${DECL}${s.fragmentShader}`.replace('t.a); }', 't.a * step(distance(p, uWave.xy), uWave.z)); }').replace('#include <roughnessmap_fragment>', /* glsl */ `
+      s.fragmentShader = `${DECL}float gGloom = 0.0;
+${s.fragmentShader}`.replace('t.a); }', 't.a * step(distance(p, uWave.xy), uWave.z)); }').replace('#include <roughnessmap_fragment>', /* glsl */ `
 { vec2 q = vWorld.xz; float d = distance(q, uWave.xy) - uWave.z, R = distance(q, vec2(${TOWN.x.toFixed(1)}, ${TOWN.z.toFixed(1)}));
   float shade = step(0.0, d) * (1.0 - smoothstep(${(edge - 60).toFixed(1)}, ${(edge + 40).toFixed(1)}, R)) * smoothstep(-16.0, -11.0, vWorld.y) * smoothstep(118.0, 135.0, distance(q, vec2(395.0, -690.0)));
   float leaf = texture2D(uNoise, q * .9).g, big = texture2D(uNoise, q * .16).r; vec3 litter = mix(vec3(.052, .034, .018), vec3(.115, .07, .03), smoothstep(.35, .7, leaf)) * (.6 + .8 * big);
   float sun = 1.0 - smoothstep(uSpot.z * .4, uSpot.z, distance(q, uSpot.xy) * (.8 + .4 * leaf));
+  gGloom = shade * (1.0 - sun);
   diffuseColor.rgb = mix(diffuseColor.rgb, litter * (.5 + 2.6 * sun), shade * .94);
   diffuseColor.rgb += vec3(1.0, .52, .16) * exp(-abs(d) * .16) * uWave.w; }
-#include <roughnessmap_fragment>`);
+#include <roughnessmap_fragment>`).replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse *= 1.0 - gGloom; reflectedLight.directSpecular *= 1.0 - gGloom; reflectedLight.indirectDiffuse *= 1.0 + gGloom * .9;');
     };
   }
 }
