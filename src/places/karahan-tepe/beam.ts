@@ -6,8 +6,8 @@ const f = (n: number) => n.toFixed(4), h = PIT.hole, { head } = PIT;
 export const SHAFT = { /** Towards the Sun. */ uSun: { value: new THREE.Vector3(0, 0.1, -1) }, uPower: { value: 0 } };
 /** 1 where a straight line to the Sun goes out through the hole and meets no pillar on the way. */
 const SEEN = /* glsl */ `uniform vec3 uSun; uniform float uPower;
-float through(vec3 p) { if (p.z < ${f(h.from)} || uSun.z > -.05) return 0.; float t = (p.z - ${f(h.to)}) / -uSun.z; vec3 a = p + uSun * t, b = p + uSun * ((p.z - ${f(h.from)}) / -uSun.z); vec2 w = vec2(${f(h.wide / 2)}, ${f(h.high / 2)}), q = max(abs(a.xy - vec2(0., ${f(h.sill + h.high / 2)})), abs(b.xy - vec2(0., ${f(h.sill + h.high / 2)}))) - w; float k = (1. - smoothstep(-.03, .02, q.x)) * (1. - smoothstep(-.03, .02, q.y));
-  vec3 u = (p - vec3(${f(head.x)}, ${f(head.y)}, ${f(head.z)})) / vec3(.2, .3, .24), v = uSun / vec3(.2, .3, .24); float B = dot(u, v), C = dot(u, u) - 1., D = B * B - dot(v, v) * C; if (B < 0. && D > 0.) k = 0.; return k; }`;
+float through(vec3 p) { if (p.z < ${f(h.from)} || uSun.z > -.05) return 0.; float t = (p.z - ${f(h.to)}) / -uSun.z; vec3 a = p + uSun * t, b = p + uSun * ((p.z - ${f(h.from)}) / -uSun.z); vec2 w = vec2(${f(h.wide / 2)}, ${f(h.high / 2)}), q = max(abs(a.xy - vec2(0., ${f(h.sill + h.high / 2)})), abs(b.xy - vec2(0., ${f(h.sill + h.high / 2)}))) - w; float k = (1. - smoothstep(-.2, .03, q.x)) * (1. - smoothstep(-.12, .03, q.y));
+  vec3 u = (p - vec3(${f(head.x)}, ${f(head.y)}, ${f(head.z)})) / vec3(.175, .27, .2), v = uSun / vec3(.175, .27, .2); float B = dot(u, v), C = dot(u, u) - 1., D = B * B - dot(v, v) * C; if (B < 0. && D > 0.) k = 0.; return k; }`;
 const TAIL = '#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
 export function beam(steps = 22): THREE.Mesh {
   const lo = [-1.6, 0, h.from], hi = [1.6, 2.2, 3.1], g = new THREE.BoxGeometry(hi[0]! - lo[0]!, hi[1]! - lo[1]!, hi[2]! - lo[2]!).translate((hi[0]! + lo[0]!) / 2, (hi[1]! + lo[1]!) / 2, (hi[2]! + lo[2]!) / 2), v = (a: number[]) => `vec3(${a.map((q) => f(q)).join(',')})`;
@@ -15,10 +15,10 @@ export function beam(steps = 22): THREE.Mesh {
     fragmentShader: /* glsl */ `varying vec3 vP, vE; uniform float uTime; uniform sampler2D uNoise; ${SEEN}
 // Stops the look where it meets a pillar or the head, as the beam is drawn over everything.
 float stopAt(vec3 o, vec3 d, float far) { ${[...PILLARS, ELEVENTH].map((p) => `{ vec2 c = o.xz - vec2(${f(p.x)}, ${f(p.z)}); float A = dot(d.xz, d.xz), B = dot(c, d.xz), D = B * B - A * (dot(c, c) - ${f(p.r * p.r * 1.1)}); if (D > 0.) { float t = (-B - sqrt(D)) / A; if (t > 0. && o.y + d.y * t < ${f(p.h)} && t < far) far = t; } }`).join(' ')}
-  vec3 s = vec3(.2, .3, .24), u = (o - vec3(${f(head.x)}, ${f(head.y)}, ${f(head.z)})) / s, v = d / s; float a = dot(v, v), b = dot(u, v), D = b * b - a * (dot(u, u) - 1.); if (D > 0.) { float t = (-b - sqrt(D)) / a; if (t > 0.) far = min(far, t); } return far; }
+  vec3 s = vec3(.175, .27, .2), u = (o - vec3(${f(head.x)}, ${f(head.y)}, ${f(head.z)})) / s, v = d / s; float a = dot(v, v), b = dot(u, v), D = b * b - a * (dot(u, u) - 1.); if (D > 0.) { float t = (-b - sqrt(D)) / a; if (t > 0.) far = min(far, t); } return far; }
 void main(){ vec3 o = vE, d = vP - o; float far = length(d); d /= far; vec3 a = (${v(lo)} - o) / d, b = (${v(hi)} - o) / d, m0 = min(a, b); float near = max(max(m0.x, m0.y), max(m0.z, 0.)); far = stopAt(o, d, far); float len = far - near; if (len <= 0. || uPower <= 0.) discard;
-  float sum = 0., st = len / ${steps.toFixed(1)}, j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); for (int i = 0; i < ${steps}; i++) { vec3 p = o + d * (near + (float(i) + j) * st); float k = through(p); if (k > 0.) { float n = texture2D(uNoise, p.zy * vec2(.3, .8) + uTime * .005).r * .7 + texture2D(uNoise, p.zx * 1.1 - uTime * .006).g * .5; sum += k * n * n * st; } }
-  float ph = .5 + 1.6 * pow(max(dot(d, uSun), 0.), 14.); gl_FragColor = vec4(vec3(1., .56, .26) * uPower * min(sum * .62 * ph, 1.5), 1.);\n${TAIL}` });
+  float sum = 0., st = len / ${steps.toFixed(1)}, j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); for (int i = 0; i < ${steps}; i++) { vec3 p = o + d * (near + (float(i) + j) * st); float k = through(p) * smoothstep(.15, 2.2, near + (float(i) + j) * st); if (k > 0.) { float n = texture2D(uNoise, p.zy * vec2(.3, .8) + uTime * .005).r * .7 + texture2D(uNoise, p.zx * 1.1 - uTime * .006).g * .5; sum += k * n * n * st; } }
+  float ph = .5 + .55 * pow(max(dot(d, uSun), 0.), 14.); gl_FragColor = vec4(vec3(1., .56, .26) * uPower * min(sum * .62 * ph, 1.5), 1.);\n${TAIL}` });
   const o = new THREE.Mesh(g, m); o.renderOrder = 8; o.frustumCulled = false; return o;
 }
 export function dust(n: number, r: () => number): THREE.Points {

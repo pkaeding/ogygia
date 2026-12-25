@@ -1,6 +1,7 @@
 /** Our own carvings after published descriptions: the head in the wall, the seated man, the faced pillar, the three small animals. Metres, unless said. Negative in stone. */
 import { PIT, toPit, toWorld } from '../../core/karahan-tepe';
 import { ball, blend, box, carve, rod } from '../../core/nets';
+import { smooth } from '../../core/vec';
 import type { P3, Solid } from './rock';
 
 const DEG = Math.PI / 180, { head: H } = PIT;
@@ -8,20 +9,20 @@ const DEG = Math.PI / 180, { head: H } = PIT;
 const FACE = (() => { const [x, z] = toPit(Math.sin(PIT.faces * DEG), -Math.cos(PIT.faces * DEG)); return [x, z] as const; })();
 /** A face about 0.6 m tall, looking along +z, +x to the watcher's right when it looks at them. */
 export const face: Solid = (x, y, z) => {
-  const s = Math.abs(x); let d = blend(ball(x, y - 0.045, z + 0.03, 0.195, 0.262, 0.225), ball(x, y + 0.13, z - 0.03, 0.15, 0.15, 0.16), 0.1);
+  const s = Math.abs(x); let d = blend(ball(x, y - 0.035, z + 0.03, 0.198, 0.232, 0.225), ball(x, y + 0.13, z - 0.03, 0.15, 0.15, 0.16), 0.1);
   // Cheekbones, a heavy brow, and deep hollows for the eyes.
-  d = blend(d, ball(s - 0.105, y + 0.035, z - 0.115, 0.06, 0.05, 0.05), 0.05); d = blend(d, rod([s, y, z], [0, 0.082, 0.19], [0.135, 0.062, 0.135], 0.033, 0.028), 0.035);
-  d = carve(d, ball(s - 0.078, y - 0.018, z - 0.208, 0.052, 0.033, 0.062), 0.022); d = blend(d, ball(s - 0.078, y - 0.014, z - 0.138, 0.028, 0.02, 0.022), 0.008);
+  d = blend(d, ball(s - 0.105, y + 0.035, z - 0.115, 0.06, 0.05, 0.05), 0.05); d = blend(d, rod([s, y, z], [0, 0.088, 0.204], [0.142, 0.058, 0.142], 0.034, 0.028), 0.042);
+  d = carve(d, ball(s - 0.08, y - 0.012, z - 0.205, 0.056, 0.036, 0.078), 0.014); d = blend(d, ball(s - 0.08, y - 0.01, z - 0.136, 0.036, 0.022, 0.026), 0.005);
   d = blend(d, rod([x, y, z], [0, 0.085, 0.192], [0, -0.055, 0.243], 0.021, 0.036), 0.022); d = blend(d, ball(s - 0.03, y + 0.062, z - 0.212, 0.022, 0.02, 0.026), 0.016);
   // Thick lips, and a beard that comes forward to a wedge.
-  d = blend(d, rod([s, y, z], [0, -0.114, 0.198], [0.056, -0.122, 0.172], 0.017, 0.011), 0.012); d = blend(d, rod([s, y, z], [0, -0.151, 0.196], [0.05, -0.148, 0.17], 0.018, 0.011), 0.012); d = carve(d, Math.max(Math.abs(y + 0.133) - 0.005, s - 0.06, 0.15 - z), 0.01);
-  d = blend(d, rod([s, y, z], [0.03, -0.2, 0.13], [0.012, -0.302, 0.13], 0.085, 0.036), 0.04); return d + 0.0022 * Math.sin(x * 61 + y * 37) * Math.sin(y * 71 - z * 53);
+  d = blend(d, rod([s, y, z], [0, -0.108, 0.208], [0.066, -0.122, 0.17], 0.024, 0.013), 0.01); d = blend(d, rod([s, y, z], [0, -0.159, 0.206], [0.058, -0.15, 0.17], 0.026, 0.013), 0.01); d = carve(d, Math.max(Math.abs(y + 0.134) - 0.006, s - 0.078, 0.15 - z), 0.008);
+  d = blend(d, rod([s, y, z], [0.035, -0.215, 0.135], [0.012, -0.29, 0.155], 0.084, 0.05) + 0.0022 * Math.sin(x * 190) * smooth(-0.17, -0.22, y), 0.022); return d + 0.001 * Math.sin(x * 61 + y * 37) * Math.sin(y * 71 - z * 53);
 };
 /** Head and neck in pit axes. The neck comes out of the wall like a snake. */
 export const watcher: Solid = (x, y, z) => {
   const X = x - H.x, Y = y - H.y, Z = z - H.z, f = X * FACE[0] + Z * FACE[1], r = X * -FACE[1] + Z * FACE[0], tip = 0.1, c = Math.cos(tip), s = Math.sin(tip);
   const p: P3 = [x, y, z], neck: P3[] = [[H.x + 0.03, H.y - 0.13, H.z + 0.09], [0.13, 1.1, 2.42], [0.3, 0.98, 2.78], [0.36, 1.02, 3.35]]; let n = 9; const w = [0.125, 0.14, 0.17, 0.27]; for (let i = 1; i < neck.length; i++) n = blend(n, rod(p, neck[i - 1]!, neck[i]!, w[i - 1]!, w[i]!), 0.07);
-  n += 0.007 * Math.sin((z * 1 - y * 0.4) * 62); return blend(face(-r, Y * c + f * s, f * c - Y * s), n, 0.05);
+  n += 0.003 * Math.sin((z * 1 - y * 0.4) * 62); return blend(face(-r, Y * c + f * s, f * c - Y * s), n, 0.05);
 };
 /** The seated man, 2.3 m tall, looking along +z. The seat is y = 0 where his feet rest. */
 export const seated: Solid = (x, y, z) => {
@@ -43,7 +44,7 @@ export const facedPillar: Solid = (x, y, z) => {
   const w = 0.012 * Math.sin(y * 7 + z * 5); let d = blend(box(x, y - 0.5, z + 0.02, 0.155 + w, 0.62, 0.24, 0.05), box(x, y - 1.12, z, 0.18 + w, 0.23, 0.42, 0.07), 0.05);
   // The face: a brow, two hollows and a long nose, left standing as the stone round them was cut away.
   const X = Math.abs(x), Y = y - 1.12, Z = z - 0.42; d = carve(d, ball(x, Y + 0.02, Z - 0.02, 0.145, 0.185, 0.06), 0.02); d = blend(d, ball(x, Y + 0.015, Z + 0.06, 0.13, 0.175, 0.075), 0.02); d = blend(d, rod([X, Y, Z], [0, 0.098, 0.012], [0.118, 0.088, -0.02], 0.022, 0.018), 0.018);
-  d = carve(d, ball(X - 0.062, Y - 0.04, Z - 0.022, 0.038, 0.03, 0.042), 0.012); d = blend(d, rod([x, y - 1.12, Z], [0, 0.09, 0.012], [0, -0.075, 0.04], 0.018, 0.028), 0.014); return d + 0.003 * Math.sin(x * 41 + y * 33) * Math.sin(y * 37 - z * 29);
+  d = carve(d, ball(X - 0.062, Y - 0.04, Z - 0.022, 0.038, 0.03, 0.042), 0.012); d = blend(d, rod([x, y - 1.12, Z], [0, 0.09, 0.012], [0, -0.075, 0.04], 0.018, 0.028), 0.014); return d + 0.0012 * Math.sin(x * 41 + y * 33) * Math.sin(y * 37 - z * 29);
 };
 const collar = (x: number, y: number, z: number, h: number, r = 0.75, t = 0.27): number => { const q = Math.hypot(x, z) - r; return Math.hypot(q, (y - h) * 0.85) - t; };
 /** The three animals, in CENTIMETRES, looking along +z, each with its head through a ring of stone. */

@@ -1,6 +1,6 @@
 /** The living rock: pit, ring, hole and channel as one formula, negative in stone. Pit axes, as in src/core/karahan-tepe.ts. */
 import * as THREE from 'three';
-import { ELEVENTH, PILLARS, PIT, RING } from '../../core/karahan-tepe';
+import { ELEVENTH, PILLARS, PIT, RING, outside } from '../../core/karahan-tepe';
 import { ball, blend, box, carve, rod, surfaceNet } from '../../core/nets';
 import { smooth } from '../../core/vec';
 import { stone, type StoneLook } from '../../engine/dress';
@@ -9,7 +9,7 @@ import { extend } from '../derinkuyu/cave';
 export type Solid = (x: number, y: number, z: number) => number;
 export type P3 = [number, number, number];
 /** The surface of the hill round the dig, over the pit's floor. It falls away beyond the ring. */
-export const top = (x: number, z: number): number => PIT.deep + 0.05 * Math.sin(x * 1.1 + z * 0.4) + 0.04 * Math.sin(z * 1.7 - x * 0.6) - 1.72 * smooth(-5, -26, z) - 0.5 * smooth(4, 13, Math.abs(x)) * smooth(-4, -12, z);
+export const top = (x: number, z: number): number => PIT.deep + 0.05 * Math.sin(x * 1.1 + z * 0.4) + 0.04 * Math.sin(z * 1.7 - x * 0.6) - 1.72 * smooth(-5, -26, z) - 0.05 * smooth(4, 13, Math.abs(x)) * smooth(-4, -12, z) - 2.5 * smooth(1.1, 3.5, outside(x, z) + 0.45 * Math.sin(x * 0.9 + z * 0.35) + 0.25 * Math.sin(z * 1.9 - x * 0.7));
 /** The snake of a channel: over the rock from the north, and down into the pit beside the head. */
 const CHANNEL: [number, number][] = Array.from({ length: 34 }, (_, i) => { const t = i / 33, a = Math.sin(t * 15) * 0.34 * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.15))); return [-6.1 + t * 4.35 + a * 0.55, 5.5 - t * 3.45 + a * 0.83]; });
 const inChannel = (x: number, z: number): number => { let d = 9; for (let i = 1; i < CHANNEL.length; i++) { const [a, b] = CHANNEL[i - 1]!, [c, e] = CHANNEL[i]!, u = c - a, v = e - b, t = Math.min(1, Math.max(0, ((x - a) * u + (z - b) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; };
@@ -48,9 +48,9 @@ function sky(f: Solid, deep: (x: number, y: number, z: number) => number, x: num
 export const deepIn = (x: number, y: number, z: number): number => { const d = Math.max(0, top(x, z) - y); return z > -3.3 ? 0.13 + 0.87 * Math.exp(-d / 1.25) : z > -4 ? 0.6 : 0.55 + 0.45 * Math.exp(-d / 2.2); };
 export type Paint = (x: number, y: number, z: number, n: THREE.Vector3) => [number, number, number] | number;
 /** Meshes a solid, with smooth normals, a tint, and how much sky each spot sees. */
-export function sculpt(f: Solid, lo: P3, hi: P3, step: number, { paint, deep = () => 1, soft = step * 0.6, light = f }: { paint?: Paint; deep?: (x: number, y: number, z: number) => number; soft?: number; /** What stands round it, for the shade in corners. */ light?: Solid } = {}): THREE.BufferGeometry {
+export function sculpt(f: Solid, lo: P3, hi: P3, step: number, { paint, deep = () => 1, soft = step * 0.6, light = f, crease = 0 }: { /** Darkens hollows this wide, as dust and shade do. */ crease?: number; paint?: Paint; deep?: (x: number, y: number, z: number) => number; soft?: number; /** What stands round it, for the shade in corners. */ light?: Solid } = {}): THREE.BufferGeometry {
   const net = surfaceNet(f, lo, hi, step), c = net.pos.length / 3, nor = new Float32Array(c * 3), col = new Float32Array(c * 3), see = new Float32Array(c), n = new THREE.Vector3(), e = soft;
-  for (let i = 0; i < c; i++) { const x = net.pos[i * 3]!, y = net.pos[i * 3 + 1]!, z = net.pos[i * 3 + 2]!; n.set(f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)); if (n.lengthSq() < 1e-12) n.set(0, 1, 0); n.normalize(); nor.set([n.x, n.y, n.z], i * 3); const p = paint?.(x, y, z, n) ?? 1; col.set(typeof p === 'number' ? [p, p, p] : p, i * 3); see[i] = sky(light, deep, x, y, z, n); }
+  for (let i = 0; i < c; i++) { const x = net.pos[i * 3]!, y = net.pos[i * 3 + 1]!, z = net.pos[i * 3 + 2]!; n.set(f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)); if (n.lengthSq() < 1e-12) n.set(0, 1, 0); n.normalize(); nor.set([n.x, n.y, n.z], i * 3); const p = paint?.(x, y, z, n) ?? 1; let q = 1; if (crease) { const w = crease, m = (f(x + w, y, z) + f(x - w, y, z) + f(x, y + w, z) + f(x, y - w, z) + f(x, y, z + w) + f(x, y, z - w)) / 6 - f(x, y, z); q = Math.min(1.12, Math.max(0.3, 0.98 + (m / w) * 2.4)); } col.set((typeof p === 'number' ? [p, p, p] : p).map((v) => v * q), i * 3); see[i] = sky(light, deep, x, y, z, n); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(net.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSky', new THREE.BufferAttribute(see, 1)); g.setIndex(new THREE.BufferAttribute(net.index, 1)); return g;
 }
 /** Light thrown on from where the Sun strikes: place in the world, and strength. */

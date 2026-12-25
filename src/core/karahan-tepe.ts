@@ -75,8 +75,10 @@ export const PILLARS: Post[] = [
   { x: -2.45, z: 0.35, h: 1.2, r: 0.2 }, { x: 0.62, z: 0.05, h: 1.02, r: 0.21 }, { x: 1.5, z: 0.35, h: 1.32, r: 0.21 }, { x: 2.55, z: 0.5, h: 1.15, r: 0.2 }, { x: 1.2, z: 1.45, h: 1.08, r: 0.19 }, { x: 2.0, z: 1.6, h: 1.38, r: 0.2 },
 ];
 export const ELEVENTH: Post = { x: -1.75, z: 1.45, h: 1.45, r: 0.13 };
+/** Metres outside the cut rock, in pit axes: the pit with its steps, and the ring. */
+export const outside = (x: number, z: number): number => Math.min(Math.hypot(x - Math.min(0, Math.max(-2.8, x)), z) - 5.2, Math.hypot(x, z - RING.z) - 14.4);
 /** Where the smaller scenes stand, metres from the pit: x east, z south, and the height the house stands at. Both spots are ours; reports say only that the quarry is at the western foot of the hill. */
-export const HOUSE = { x: -34, z: -16, y: 5.6 };
+export const HOUSE = { x: -34, z: -16, y: 5.6, /** The ground is sunk this far under its floor. */ sunk: 1.5 };
 export const QUARRY = { x: -168, z: 14 };
 /** For the stops: a spot in pit axes, as metres east, metres over the sunken ground, metres south. */
 export const at = (x: number, y: number, z: number): [number, number, number] => { const [e, s] = toWorld(x, z); return [e, y - PIT.deep - SUNK, s]; };
