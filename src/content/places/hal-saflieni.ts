@@ -1,4 +1,4 @@
-import { inRoom, RUTS, TEMPLE } from '../../core/hypogeum';
+import { inRoom, OUT } from '../../core/hypogeum';
 import type { Place } from '../types';
 
 const till = { title: 'An archaeoacoustic study of the Ħal Saflieni Hypogeum on Malta', by: 'Rupert Till, Antiquity 91', url: 'https://eprints.hud.ac.uk/id/eprint/30678/', year: 2017 };
@@ -38,7 +38,7 @@ const event = { title: 'The 4.2 ka Event and the End of the Maltese “Temple Pe
 const nautilus = { title: 'Why a Thriving Civilization in Malta Collapsed 4,000 Years Ago', by: 'Nautilus', url: 'https://nautil.us/why-a-thriving-civilization-in-malta-collapsed-4000-years-ago-237483' };
 const genomes = { title: 'Ancient Maltese genomes and the genetic geography of Neolithic Europe', by: 'Bruno Ariano and others, Current Biology', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9245899', year: 2022 };
 
-const room = (id: string, hour = 0) => ({ eye: inRoom(id, 'eye'), look: inRoom(id, 'look'), stay: true, when: { hour } });
+const room = (id: string) => ({ eye: inRoom(id, 'eye'), look: inRoom(id, 'look'), stay: true, when: { hour: 12 } });
 
 const place: Place = {
   id: 'hal-saflieni', name: 'Ħal Saflieni Hypogeum', where: 'Paola, Malta', lat: 35.8697, lon: 14.5069, people: 'The temple people of Malta', from: -3999, to: -2499,
@@ -47,7 +47,7 @@ const place: Place = {
   when: { hour: 17.2, day: 20, year: -2799 },
   stops: [
     {
-      id: 'tarxien', title: 'A temple in the light', eye: [TEMPLE.x - 5.2, 1.75, TEMPLE.z + 20.5], look: [TEMPLE.x + 0.6, 2.35, TEMPLE.z], when: { hour: 16.4, day: 25 },
+      id: 'tarxien', title: 'A temple in the light', ...OUT.tarxien!, when: { hour: 15.3, day: 292 },
       text: [
         'About 2800 BC, on a low hill above the harbour. The people of these small islands build with stones as tall as a room, and have done so for centuries.',
         'Look at the front. Two posts and a lintel make a door, with a bigger set round it. The wall curves in like arms. Above, each course leans out over the last.',
@@ -56,7 +56,7 @@ const place: Place = {
       claims: ['age', 'tarxien-near', 'giants'],
     },
     {
-      id: 'found', title: '1902: a hole in the cistern', ...room('found', 11),
+      id: 'found', title: '1902: a hole in the cistern', ...room('found'),
       text: [
         'Paola is growing, and new houses need water tanks. Men cutting a cistern feel the floor give way. Below them is a cave. In the cave are the dead, packed in red earth.',
         'The builders are said to have kept quiet and carried on. Word got out. A Jesuit priest, Father Manuel Magri, was put in charge of clearing it. In 1907 he died suddenly in Tunisia, and his notes were never found.',
@@ -128,7 +128,7 @@ const place: Place = {
       claims: ['seven', 'five-a-year', 'skulls', 'children', 'end', 'cousins'],
     },
     {
-      id: 'ruts', title: 'Tracks to the sea', eye: [RUTS.x + 2.6, 1.6, RUTS.z + 9.6], look: [RUTS.x + 0.3, -0.15, RUTS.z + 1.2], when: { hour: 17.7, day: 25 },
+      id: 'ruts', title: 'Tracks to the sea', ...OUT.ruts!, when: { hour: 15.9, day: 292 },
       text: [
         'Pairs of grooves run over Malta’s bare rock, side by side like railway lines. Some stop at a cliff. Some go into the sea.',
         'Graham Hancock looked at Malta and saw the last hilltops of a larger country. When the ice was at its greatest you could have walked from here to Sicily. He asks whether the temple builders learned their craft on land that is now under water.',

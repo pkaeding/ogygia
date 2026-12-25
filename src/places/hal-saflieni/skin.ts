@@ -11,11 +11,11 @@ export const wave = (): Wave => ({ uN: { value: Array.from({ length: PARTS }, ()
 export const FIELD = /* glsl */ `uniform vec3 uN[${PARTS}]; uniform vec2 uA[${PARTS}]; uniform float uPhase, uShow;
 vec3 air(vec3 p) { vec3 q = 3.14159265 * vec3(p.x / ${ORACLE.across.toFixed(3)} + .5, p.y / ${ORACLE.up.toFixed(3)}, .5 - p.z / ${ORACLE.along.toFixed(3)}); vec2 s = vec2(0.);
   for (int i = 0; i < ${PARTS}; i++) s += uA[i] * cos(uN[i].x * q.x) * cos(uN[i].y * q.y) * cos(uN[i].z * q.z);
-  float now = s.x * cos(uPhase) + s.y * sin(uPhase), big = dot(s, s); return uShow * (mix(vec3(.1, .42, 1.), vec3(1., .56, .13), smoothstep(-.35, .35, now)) * (.35 * big + 1.1 * now * now)); }`;
+  float now = s.x * cos(uPhase) + s.y * sin(uPhase), big = dot(s, s); return uShow * (mix(vec3(.1, .42, 1.), vec3(1., .56, .13), smoothstep(-.35, .35, now)) * (.25 * big + 1.2 * now * now)); }`;
 
-export interface Limestone { colour?: string; /** Red wash, 0 none to 1 solid. */ red?: number; /** Height where the wash begins. */ from?: number; paint?: THREE.Texture; /** The painted patch of ceiling: x and z, low then high. */ patch?: [number, number, number, number]; wave?: Wave; /** Roof can be cut away above this. */ clip?: { value: number }; /** Red earth on the floor. */ earth?: number; day?: { value: THREE.Vector4 } }
+export interface Limestone { colour?: string; /** Red wash, 0 none to 1 solid. */ red?: number; /** Height where the wash begins. */ from?: number; paint?: THREE.Texture; /** The painted patch of ceiling: x and z, low then high. */ patch?: [number, number, number, number]; wave?: Wave; /** Roof can be cut away above this. */ clip?: { value: number }; /** Red earth on the floor. */ earth?: number; /** Darkens towards the bottom of a pit this deep. */ pit?: number; day?: { value: THREE.Vector4 } }
 /** Lamp slot 7 is kept for daylight: its reach is worked out, but its light is cold. */
-export function limestone(l: Lights, { colour = '#cfae7c', red = 0, from = 0.15, paint, patch = [0, 0, 1, 1], wave: w, clip, earth = 0, day }: Limestone = {}): THREE.ShaderMaterial {
+export function limestone(l: Lights, { colour = '#c29a62', red = 0, from = 0.15, paint, patch = [0, 0, 1, 1], wave: w, clip, earth = 0, pit, day }: Limestone = {}): THREE.ShaderMaterial {
   const f = (n: number) => n.toFixed(4);
   return new THREE.ShaderMaterial({
     side: THREE.DoubleSide, uniforms: { ...l, uCold: { value: new THREE.Vector4() }, uCol: { value: new THREE.Color(colour) }, ...(paint ? { uPaint: { value: paint } } : {}), ...(w ?? {}), ...(clip ? { uClip: clip } : {}), ...(day ? { uDay: day } : {}) },
@@ -26,12 +26,16 @@ void main(){ ${clip ? 'if (vP.y > uClip) discard; bool cut = uClip < 5.; if (cut
   vec3 b = normalize(n + picks(vP * 1.25, n, far * .55 * (1. - floor_)) + (k - .5) * .34 + (q - .5) * .3 * far);
   // Globigerina limestone: warm, soft, faintly bedded, darker where hands and damp have been.
   vec3 c = uCol * (.6 + .62 * g.r) * (.74 + .42 * k.g) * (.86 + .28 * q.r); c *= 1. - .16 * smoothstep(.45, .7, texture2D(uNoise, vec2(vP.x * .02 + vP.z * .017, vP.y * .55)).g); c = mix(c, c * vec3(.78, .74, .72), floor_);
-  ${red > 0 ? `{ float a = smoothstep(${f(0.78 - red * 0.62)}, ${f(1.02 - red * 0.5)}, g.g * .75 + k.b * .35) * (1. - floor_) * smoothstep(${f(from)}, ${f(from + 0.5)}, vP.y + (g.r - .5)); c = mix(c, vec3(.47, .085, .035) * (.55 + .75 * k.r), a * .86); }` : ''}
-  ${earth > 0 ? `c = mix(c, vec3(.30, .105, .05) * (.5 + .8 * k.g), floor_ * smoothstep(.2, .55, g.b + ${f(earth - 0.5)}));` : ''}
+  ${red > 0 ? `{ float a = smoothstep(${f(0.66 - red * 0.75)}, ${f(1.0 - red * 0.42)}, g.g * .6 + k.r * .3 + q.g * .12) * (1. - floor_) * smoothstep(${f(from)}, ${f(from + 0.5)}, vP.y + (g.r - .5)); c = mix(c, vec3(.40, .078, .038) * (.55 + .75 * k.r), a * .84); }` : ''}
+  ${earth > 0 ? `c = mix(c, vec3(.30, .105, .05) * (.5 + .8 * k.g), floor_ * smoothstep(.2, .55, g.g + ${f(earth - 0.5)}));` : ''}
   ${paint ? `{ vec2 uv = (vP.xz - vec2(${f(patch[0])}, ${f(patch[1])})) / vec2(${f(patch[2] - patch[0])}, ${f(patch[3] - patch[1])}); float a = texture2D(uPaint, vec2(uv.x, 1. - uv.y)).r * smoothstep(1.55, 1.8, vP.y) * smoothstep(-.02, -.3, n.y) * smoothstep(.12, .42, k.g * .6 + q.b * .5); c = mix(c, vec3(.52, .055, .022) * (.7 + .5 * q.g), a * .93); }` : ''}
-  vec3 s = lit(vP, b, c, .1);
-  ${day ? `{ vec3 d = uDay.xyz - vP; float d2 = dot(d, d); s += c * vec3(.86, .94, 1.) * uDay.w * (max(dot(b, d) / sqrt(d2), 0.) * vB.w * 1.0 + vO * .035) / (1. + d2 * .06); }` : ''}
-  ${w ? 's += (c * 1.7 + .02) * air(vP) * (.35 + .65 * vO);' : ''}
+  { vec3 h = grain(vP * 19., n); float close = smoothstep(1.6, .3, length(vE - vP)); c *= 1. + close * (h.r - .5) * .9; b = normalize(b + close * (h.rgr - .5) * .7); }
+  vec3 s = lit(vP, b, c, .06);
+  // Away from the flames the dark is real.
+  { vec3 e = s / max(c, vec3(.004)); float a = max(e.r, e.g); s *= mix(.22, 1.05, smoothstep(.0, .62, a)); }
+  ${pit ? `s *= mix(.05, 1., smoothstep(${f(-pit)}, .15, vP.y));` : ''}
+  ${day ? `{ vec3 d = uDay.xyz - vP; float d2 = dot(d, d); s += c * vec3(.86, .94, 1.) * uDay.w * (max(dot(b, d) / sqrt(d2), 0.) * vB.w * 1.0 + vO * .03) / (1. + d2 * .06); }` : ''}
+  ${w ? 's += (c * 3.4 + .05) * air(vP) * (.35 + .65 * vO);' : ''}
   gl_FragColor = vec4(s, 1.);\n${TAIL}`,
   });
 }
@@ -44,7 +48,7 @@ export function soundAir(w: Wave, noise: { value: THREE.Texture }, clip: { value
 void main(){ if (uShow < .002) discard; vec3 d = vP - vE; float far = length(d); d /= far; vec3 lo = vec3(${(-a).toFixed(3)}, 0., ${(-c).toFixed(3)}), hi = vec3(${a.toFixed(3)}, ${b.toFixed(3)}, ${c.toFixed(3)}); vec3 t0 = (lo - vE) / d, t1 = (hi - vE) / d, m = min(t0, t1); float near = max(max(m.x, m.y), max(m.z, 0.)), st = (far - near) / ${steps.toFixed(1)}; if (st <= 0.) discard;
   float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); vec3 sum = vec3(0.);
   for (int i = 0; i < ${steps}; i++) { vec3 p = vE + d * (near + (float(i) + j) * st); float n = texture2D(uNoise, p.zy * .55 + uPhase * .004).r * texture2D(uNoise, p.xz * .8 - uPhase * .003).g; sum += air(p) * (.25 + 2.2 * n) * st; }
-  gl_FragColor = vec4(sum * (uClip < 5. ? .30 : .13), 1.);\n${TAIL}`,
+  gl_FragColor = vec4(sum * (uClip < 5. ? .30 : .085), 1.);\n${TAIL}`,
   });
   const o = new THREE.Mesh(new THREE.BoxGeometry(a * 2, b, c * 2).translate(0, b / 2, 0), m); o.renderOrder = 6; o.frustumCulled = false; return o;
 }

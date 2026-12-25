@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { answer, DEAD, laid, loudness, modes, nearest, ORACLE, perYear, RUTS, TEMPLE, VIEWS, village, type Part, type P3 } from '../../core/hypogeum';
+import { answer, DEAD, laid, loudness, modes, nearest, ORACLE, OUT, perYear, RUTS, TEMPLE, VIEWS, village, type Part, type P3 } from '../../core/hypogeum';
 import { rng } from '../../core/rng';
 import type { Build, Toy } from '../../engine/kit';
+import { water } from '../../engine/ground';
 import { SOUND } from '../../engine/sound';
 import { garrigue, ruts, temple } from './above';
 import { make, roomFor, type Holy, type Lady, type Oracle, type Room, type RoomId } from './rooms';
@@ -11,9 +12,9 @@ import { cutGround, openGround, whole, type Whole } from './whole';
 const OPEN = { eye: [2.35, 5.3, 4.6], look: [-0.1, 0.75, -0.1] } as const;
 export const build: Build = (kit) => {
   const { quality, rig } = kit, low = quality.tier === 'low', calm = quality.calm;
-  kit.land({ core: 700, near: ['#9a8d5c', '#b3a274'], rock: '#c9b990', gain: 1.25, cover: 0.7, levels: [{ x: 0, z: 0, r: 60, y: 0, soft: 70 }, { x: TEMPLE.x, z: TEMPLE.z + 4, r: 26, y: 7.4, soft: 60 }, { x: RUTS.x, z: RUTS.z, r: 24, y: 9.5, soft: 50 }] });
-  openGround(kit.ground.group); kit.haze(30000, 1200, 0); kit.clouds(0.3); rig.reach = 3000;
-  const above = new THREE.Group(), tarxien = new THREE.Group(); tarxien.add(temple(kit, low), garrigue(kit, low)); const track = ruts(kit, low); above.add(tarxien, track.group); kit.add(above);
+  kit.land({ core: 700, near: ['#838253', '#a99c68'], rock: '#c9b990', gain: 1.25, cover: 0.7, levels: [{ x: 0, z: 0, r: 60, y: 0, soft: 70 }, { x: TEMPLE.x, z: TEMPLE.z + 4, r: 26, y: 7.4, soft: 60 }, { x: RUTS.x, z: RUTS.z, r: 30, y: -43.2, soft: 45 }] });
+  openGround(kit.ground.group); kit.haze(30000, 1200, 0); kit.clouds(0.3); rig.reach = 4600;
+  const above = new THREE.Group(), tarxien = new THREE.Group(); tarxien.add(temple(kit, low), garrigue(kit, low)); const track = ruts(kit, low); const sea = water(-52.75); above.add(tarxien, track.group, sea); kit.add(above);
   let cut: Whole | null = null; const rooms = new Map<RoomId, Room>(); let stop = '', open: Room | null = null;
   const roomOf = <T extends Room>(id: RoomId): T => { let q = rooms.get(id); if (!q) { q = make(id, low); q.group.position.y = -VIEWS[id]!.deep; rooms.set(id, q); kit.scene.add(q.group); } return q as T; };
 
@@ -40,10 +41,12 @@ export const build: Build = (kit) => {
     if (!s) return; stop = s; const id = roomFor(s); for (const [k, q] of rooms) q.group.visible = k === id; open = id ? roomOf(id) : null; if (open) open.group.visible = true; const dead = s === 'dead';
     if (dead && !cut) { cut = whole(rng('whole'), low); kit.add(cut.group); } if (cut) cut.group.visible = dead; cutGround(dead);
     kit.ground.group.visible = !id; above.visible = !id && !dead; tarxien.visible = s === 'tarxien'; track.group.visible = s === 'ruts';
-    rig.clearance = id ? 0.05 : dead ? 0 : 1.2; rig.minDist = s === 'lady' ? 0.2 : id ? 0.25 : 0.6; rig.floor = id ? () => -VIEWS[s]!.deep + (s === 'lower' ? -3.2 : 0.2) : dead ? (x, z) => (Math.abs(x) < 20 && z > 0.5 && z < 33 ? -12 : 0) : (x, z) => kit.height(x, z);
-    if (id) view(s); if (dead) { const tall = rig.camera.aspect < 1, e = new THREE.Vector3(0.5, tall ? -1.5 : -2.6, tall ? 33 : 20.5), l = new THREE.Vector3(tall ? 0 : 0.6, tall ? -7.2 : -5.6, 0); if (calm) rig.jump(e, l); else rig.fly(e, l); year.value = -DEAD.to; cut!.show(DEAD.all); }
+    rig.clearance = id ? 0.05 : dead ? 0 : 1.2; rig.minDist = s === 'lady' ? 0.2 : id ? 0.25 : 0.6; rig.floor = id ? () => -VIEWS[s]!.deep + (s === 'lower' ? -3.2 : 0.2) : dead ? (x, z) => (Math.abs(x) < 15 && z > 0.5 && z < 33 ? -12 : 0) : (x, z) => kit.height(x, z);
+    // The step from below may have left the eye on the wrong floor.
+    const out = OUT[s]; if (out && !rig.flying) { const f = (p: P3) => new THREE.Vector3(p[0], kit.height(p[0], p[2]) + p[1], p[2]), l = f(out.look), e = f(out.eye); if (rig.camera.aspect < 1) e.sub(l).multiplyScalar(1.25).add(l); rig.jump(e, l); }
+    if (id) view(s); if (dead) { const tall = rig.camera.aspect < 1, e = new THREE.Vector3(0.5, tall ? -1.5 : -2.6, tall ? 27 : 17.5), l = new THREE.Vector3(0, tall ? -7.2 : -5.1, 0); if (calm) rig.jump(e, l); else rig.fly(e, l); year.value = -DEAD.to; cut!.show(DEAD.all); }
     if (s === 'hum') { sing(); shown = 0; } else if (id === 'oracle') { roomOf<Oracle>('oracle').open(false); } if (s !== 'hum' && roof) { roof = false; roofToy.value = false; }
-    if (id === 'oracle') { const o = roomOf<Oracle>('oracle'); o.wave.uShow.value = 0; o.singer(hum.from); if (s === 'hum') o.open(roof); }
+    if (id === 'oracle') { const o = roomOf<Oracle>('oracle'); o.wave.uShow.value = 0; o.dim(s === 'hum'); o.singer(hum.from); if (s === 'hum') o.open(roof); }
     if (s === 'holy') { roomOf<Holy>('holy').sun(false); sunToy.value = false; } if (s === 'ruts') { track.vehicle('none'); wheels.value = 'none'; }
   });
   kit.tick((dt, t) => {

@@ -52,10 +52,12 @@ export const VIEWS: Record<string, { eye: P3; look: P3; /** Metres from the stre
   oracle: { eye: [0.55, 1.15, 2.75], look: [-0.25, 1.62, -0.6], deep: 7 },
   hum: { eye: [0.5, 1.25, 3.0], look: [-0.1, 1.3, -1], deep: 7 },
   holy: { eye: [0.35, 1.35, 2.7], look: [0, 1.35, -1.6], deep: 7.6 },
-  lady: { eye: [0.16, 1.03, 0.78], look: [0.0, 0.8, 0.2], deep: 7 },
-  lower: { eye: [0.75, 1.55, 2.5], look: [-0.1, -1.35, -1.9], deep: 7.2 },
+  lady: { eye: [0.05, 1.015, 0.545], look: [0.0, 0.83, 0.24], deep: 7 },
+  lower: { eye: [0.7, 1.45, 1.75], look: [-0.05, -1.35, -1.75], deep: 7.2 },
 };
 /** A room's spot on the place's scale, for a stop. */
 export const inRoom = (id: string, k: 'eye' | 'look'): P3 => { const v = VIEWS[id]!, p = v[k]; return [p[0], p[1] - v.deep, p[2]]; };
 /** Where the temple stands, about where Tarxien is, and the bare rock with the ruts. */
-export const TEMPLE = { x: 445, z: 55 }, RUTS = { x: 760, z: 420 };
+export const TEMPLE = { x: 445, z: 55 }, RUTS = { x: 2480, z: -2738 };
+/** The two views in the open, on the ground's own scale. */
+export const OUT: Record<string, { eye: P3; look: P3 }> = { tarxien: { eye: [TEMPLE.x - 6.2, 1.8, TEMPLE.z + 21], look: [TEMPLE.x + 0.4, 2.6, TEMPLE.z] }, ruts: { eye: [RUTS.x + 2.6, 2.4, RUTS.z + 9.6], look: [RUTS.x + 0.6, 0.6, RUTS.z + 1.2] } };
