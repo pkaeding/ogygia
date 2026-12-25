@@ -49,3 +49,14 @@ From Wikimedia Commons, made smaller. Written by `scripts/data/photos.mjs`. Each
 | [Sacred Cenote Chichen Itza.JPG](https://commons.wikimedia.org/wiki/File:Sacred_Cenote_Chichen_Itza.JPG) | Altairisfar | Public domain |
 | [Chichen-Itza-Chac-Mool-2010.jpg](https://commons.wikimedia.org/wiki/File:Chichen-Itza-Chac-Mool-2010.jpg) | Bjørn Christian Tørrissen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [El Caracol observatory Chichen Itza 03 2011 1491.jpg](https://commons.wikimedia.org/wiki/File:El_Caracol_observatory_Chichen_Itza_03_2011_1491.jpg) | Mariordo (Mario Roberto Durán Ortiz) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Derinkuyu Underground City 9815 Nevit.jpg](https://commons.wikimedia.org/wiki/File:Derinkuyu_Underground_City_9815_Nevit.jpg) | Nevit Dilmen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Derinkuyu Underground City Türkiye.jpg](https://commons.wikimedia.org/wiki/File:Derinkuyu_Underground_City_T%C3%BCrkiye.jpg) | Joe Wallace | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [Derinkuyu Underground City 9910 Nevit.jpg](https://commons.wikimedia.org/wiki/File:Derinkuyu_Underground_City_9910_Nevit.jpg) | Nevit Dilmen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Derinkuyu Underground City.JPG](https://commons.wikimedia.org/wiki/File:Derinkuyu_Underground_City.JPG) | Bjørn Christian Tørrissen | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Derinkuyu chamber.jpg](https://commons.wikimedia.org/wiki/File:Derinkuyu_chamber.jpg) | TobyJ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Nan Madol megalithic site, Pohnpei (Federated States of Micronesia) 2.jpg](https://commons.wikimedia.org/wiki/File:Nan_Madol_megalithic_site,_Pohnpei_(Federated_States_of_Micronesia)_2.jpg) | Patrick Nunn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Nan Madol ruins 7.jpg](https://commons.wikimedia.org/wiki/File:Nan_Madol_ruins_7.jpg) | Uhooep | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Pohnpei walls.jpg](https://commons.wikimedia.org/wiki/File:Pohnpei_walls.jpg) | Luigi Guarino | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Nan Madol and canal.jpg](https://commons.wikimedia.org/wiki/File:Nan_Madol_and_canal.jpg) | Uhooep | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Nan Madol ruins by the ocean 2.jpg](https://commons.wikimedia.org/wiki/File:Nan_Madol_ruins_by_the_ocean_2.jpg) | Uhooep | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [HH1883 pg076 Nanmatal, Ponape.jpg](https://commons.wikimedia.org/wiki/File:HH1883_pg076_Nanmatal,_Ponape.jpg) | Unknown engraver, 1883 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
