@@ -104,7 +104,7 @@ export const build: Build = (kit) => {
   let stop = '', play = 0, cached: { day: number; rise: Rise } | null = null, eyeglass = false; const now = { day: 0, minutes: 2, sunset: -6 };
   const riseOn = (day: number): Rise => { if (cached?.day !== day) cached = { day, rise: sunrise(day, line, YEAR) }; return cached.rise; };
   /** Turns the head to a bearing. On a wide screen the whole row fits, so look at the middle; on a tall one follow the Sun. */
-  const face_ = (az: number, alt = 7) => { const wide = rig.camera.aspect > 1.2 && !eyeglass, a = wide ? 90 : az, d = fromBearing(a, wide ? 7.5 : alt), e = rig.camera.position; if (rig.flying) return; rig.focus.set(e.x + d[0] * 6, e.y + d[1] * 6, e.z + d[2] * 6); rig.camera.lookAt(rig.focus); };
+  const face_ = (az: number, alt = 7) => { const wide = rig.camera.aspect > 1.2 && !eyeglass, a = wide ? 90 + (az - 90) * 0.3 : az, d = fromBearing(a, wide ? 7.5 : alt), e = rig.camera.position; if (rig.flying) return; rig.focus.set(e.x + d[0] * 6, e.y + d[1] * 6, e.z + d[2] * 6); rig.camera.lookAt(rig.focus); };
   const lens = () => { const c = rig.camera, base = c.aspect < 1 ? 64 : 50, want = eyeglass && AT_WEST.includes(stop) ? (c.aspect < 1 ? 26 : 15) : stop === 'plaza' ? (c.aspect < 1 ? 26 : 18) : base; if (Math.abs(c.fov - want) > 0.01) { c.fov = want; c.updateProjectionMatrix(); } };
   const morning = () => { const e = riseOn(now.day); kit.setMoment({ day: now.day, hour: e.hour + now.minutes / 60, year: YEAR }); face_(e.az, e.alt); };
   const evening = () => kit.setMoment({ day: JUNE, year: YEAR, hour: SUNSET + now.sunset / 60 });
@@ -120,7 +120,7 @@ export const build: Build = (kit) => {
     return `It was ${dayText(riddle.day)}. You were ${off === 0 ? 'right to the day' : `${off} day${off === 1 ? '' : 's'} out`}. ${off <= 3 ? 'Ghezzi and Ruggles claim two to three days for the people who built it. You belong here.' : twin <= 6 && off > 12 ? 'Right spot, wrong half of the year. The Sun passes every gap twice, so you must know which way it is going.' : slow ? 'A hard one. Near a solstice the Sun hardly moves from day to day.' : 'Ghezzi and Ruggles claim two to three days for the people who built it.'} ${riddle.tries > 1 ? `Your average over ${riddle.tries} mornings: ${(riddle.sum / riddle.tries).toFixed(1)} days.` : ''}`;
   };
   const daySlide: Slider = { kind: 'slider', id: 'day-of-year', label: 'Day', stops: ['dawn'], min: 0, max: 365, step: 1, value: 0, show: named, set: (v) => { play = 0; now.day = v; now.minutes = Math.max(2, now.minutes); morning(); }, note: () => { const e = riseOn(now.day), pace = Math.abs(dailyStep(now.day, line)); return `The Sun comes up ${toothText(toothAt(e.az))}. Tomorrow it will be ${pace < 0.06 ? 'in almost the same spot' : `${(pace / 0.53).toFixed(1)} Sun-widths further ${goingNorth(now.day) ? 'left' : 'right'}`}.`; } };
-  const minuteSlide: Slider = { kind: 'slider', id: 'minutes', label: 'Morning', stops: ['dawn'], min: -45, max: 25, step: 0.5, value: 2, show: (v) => (Math.abs(v) < 0.3 ? 'Sunrise over the ridge' : `${Math.abs(v)} min ${v < 0 ? 'before' : 'after'}`), set: (v) => { play = 0; now.minutes = v; morning(); } };
+  const minuteSlide: Slider = { kind: 'slider', id: 'minutes', label: 'Morning', stops: ['dawn'], min: -70, max: 25, step: 0.5, value: 2, show: (v) => (Math.abs(v) < 0.3 ? 'Sunrise over the ridge' : `${Math.abs(v)} min ${v < 0 ? 'before' : 'after'}`), set: (v) => { play = 0; now.minutes = v; morning(); } };
   const guessSlide: Slider = { kind: 'slider', id: 'guess', label: 'Your answer', stops: ['read'], min: 0, max: 364, step: 1, value: 0, show: dayText, set: (v) => { riddle.guess = v; } };
   const moonState = { years: 0, south: false };
   const showMoon = () => {
@@ -134,7 +134,7 @@ export const build: Build = (kit) => {
     stop = s; play = 0; eyeglass = false; glass.value = false; const west = AT_WEST.includes(s);
     rig.hollow = s === 'corridor' ? indoors(house, air) : null; rig.minDist = west ? 0.5 : 0.6; watchers.visible = s === 'dawn' || s === 'luck'; guard.visible = s === 'corridor'; feast.visible = onTop.visible = chief.visible = lift.visible = s === 'plaza'; stairs.visible = s === 'towers';
     fresh.visible = true; worn.visible = fallen.visible = false; standing.value = false; year.visible = s === 'moon'; scale.value = false; reach.visible = moon.visible = s === 'moon'; lines.visible = s === 'luck'; mend(); door.visible = false; barred.value = false; from.value = 'gate';
-    if (s === 'dawn') { now.day = 0; now.minutes = quality.calm ? 2 : -32; daySlide.value = 0; minuteSlide.value = now.minutes; morning(); if (!quality.calm) play = 1; }
+    if (s === 'dawn') { now.day = 0; now.minutes = quality.calm ? 2 : -62; daySlide.value = 0; minuteSlide.value = now.minutes; morning(); if (!quality.calm) play = 1; }
     if (s === 'read') { riddle.guess = 0; guessSlide.value = 0; pose(); }
     if (s === 'moon') { moonState.years = 0; moonState.south = false; moonSlide.value = 0; side.value = 'north'; showMoon(); }
     if (s === 'luck') { lay(null); last = 'real'; }
@@ -147,7 +147,7 @@ export const build: Build = (kit) => {
     // From the western point the ridge itself shades the valley, so the shadow map must reach it.
     if (AT_WEST.includes(stop)) { kit.sky.shadowsAt(new THREE.Vector3(330, 5, 245), 230); if (stop === 'read' && riddle.open && kit.sky.moment.day !== riddle.day) hide(); if (!rig.flying && turned !== stop) { turned = stop; if (stop === 'dawn') face_(riseOn(now.day).az, riseOn(now.day).alt); else if (stop === 'read') { const e = sunrise(riddle.day, line, YEAR); face_(e.az, e.alt); } else showMoon(); } } else turned = '';
     if (play && !rig.flying) {
-      if (play === 1) { now.minutes = Math.min(4, now.minutes + dt * (now.minutes < -2 ? 3.2 : 0.7)); minuteSlide.value = now.minutes; morning(); if (now.minutes >= 4) play = 0; }
+      if (play === 1) { now.minutes = Math.min(4, now.minutes + dt * (now.minutes < -4 ? 5 : 0.8)); minuteSlide.value = now.minutes; morning(); if (now.minutes >= 4) play = 0; }
       else { now.sunset = Math.min(1, now.sunset + dt * 1.6); dusk.value = now.sunset; evening(); if (now.sunset >= 1) play = 0; }
       const knob = document.querySelector<HTMLInputElement>(`[data-toy="${stop === 'dawn' ? 'minutes' : 'dusk'}"]`); if (knob) knob.value = String(stop === 'dawn' ? now.minutes : now.sunset);
     }
