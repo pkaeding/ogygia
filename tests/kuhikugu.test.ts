@@ -5,7 +5,7 @@ import { bearing, sunLocal } from '../src/core/sky';
 describe('the town', () => {
   it('has the published sizes', () => { expect(PLAZA * 2).toBe(150); expect(hectares(RING)).toBeCloseTo(45.4, 0); expect(ditchLength()).toBeGreaterThan(1600); expect(ditchLength()).toBeLessThan(2500); for (const q of ROADS) expect(q.width).toBeLessThanOrEqual(50); });
   it('turns its main road to the June sunrise', () => { let a = 0; for (let h = 5; h < 8; h += 0.01) { const b = bearing(sunLocal({ hour: h, day: 91, year: 1300 }, -12.5583)); if (b.alt > 0.3) { a = b.az; break; } } expect(Math.abs(a - ROADS[0]!.turn)).toBeLessThan(1.5); });
-  it('keeps houses off the roads and the plaza', () => { const h = houses(); expect(h.length).toBeGreaterThan(40); expect(h.length).toBeLessThan(90); for (const q of h) { expect(Math.hypot(q.x - 260, q.z - 230)).toBeGreaterThan(PLAZA + 8); expect(Math.abs(relief(q.x, q.z))).toBeLessThan(0.7); } });
+  it('keeps houses off the roads and the plaza', () => { const h = houses(); expect(h.length).toBeGreaterThan(40); expect(h.length).toBeLessThan(130); for (const q of h) { expect(Math.hypot(q.x - 260, q.z - 230)).toBeGreaterThan(PLAZA + 8); expect(Math.abs(relief(q.x, q.z))).toBeLessThan(0.7); } });
 });
 describe('the laser', () => {
   it('lets through what a survey in Acre measured', () => { expect(ACRE.sent * gapChance(ACRE_LEAVES)).toBeCloseTo(ACRE.ground, 5); expect(ACRE_LEAVES).toBeGreaterThan(6); expect(ACRE_LEAVES).toBeLessThan(9); });

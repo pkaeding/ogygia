@@ -28,7 +28,7 @@ const place: Place = {
   when: { hour: 9, day: 91, year: 1350 },
   stops: [
     {
-      id: 'forest', title: 'Nothing was ever here', eye: [625.6, 2.3, 84.5], look: [599, 2.1, 104], when: { hour: 15.1, year: 1925 }, stay: true,
+      id: 'forest', title: 'Nothing was ever here', eye: [629.8, 2, 90.7], look: [588.7, 3.6, 108.2], when: { hour: 15.1, year: 1925 }, stay: true,
       text: [
         'Deep forest at the head of the Xingu. No stone, no wall, no road. For most of the last century the books agreed: this soil is too poor, nobody built anything large here.',
         'The man with the machete is looking for a city. He has just climbed down into a dip in the ground. He gives it no thought.',
@@ -37,7 +37,7 @@ const place: Place = {
       claims: ['town', 'counterfeit', 'vanish'],
     },
     {
-      id: 'town', title: 'A town drawn with a compass', eye: [470, 74, 96], look: [272, 2, 226], when: { hour: 8.6 },
+      id: 'town', title: 'A town drawn with a compass', eye: [588, 52, 104], look: [306, 0, 212], when: { hour: 7.7 },
       text: [
         'A round plaza 150 metres across, swept bare. Roads leave it as straight as string, with banks along both sides, up to 50 metres wide. People here had no wheels and no carts. They built avenues.',
         'Great thatched houses stand in rings among fruit trees and gardens. Round it all, a ditch and a fence of tree trunks.',
@@ -46,7 +46,7 @@ const place: Place = {
       claims: ['town', 'roads', 'solstice', 'people'],
     },
     {
-      id: 'shore', title: 'Farming fish', eye: [-228, 11.5, 414], look: [-284, 0, 372], when: { hour: 16.4 },
+      id: 'shore', title: 'Farming fish', eye: [-296, 9.5, 343], look: [-350, 0, 386], when: { hour: 16.4 },
       text: [
         'Where the great road meets the water, the lake was farmed too. Fences of stakes lead the fish into round pens. Low banks hold ponds.',
         'Kuikuro families still build weirs like these. When the archaeologists wanted to know what a bank of earth was for, they could ask.',
@@ -55,7 +55,7 @@ const place: Place = {
       claims: ['fish', 'eegepe', 'garden'],
     },
     {
-      id: 'bread', title: 'How many can this land feed?', eye: [260, 3300, 3900], look: [260, 0, 560], when: { hour: 10 },
+      id: 'bread', title: 'How many can this land feed?', eye: [260, 4200, 4300], look: [260, 0, 480], when: { hour: 10 },
       text: [
         'In 1960 Robert Carneiro did a sum among the Kuikuro. Their land, farmed their way, could feed 2,041 people for ever in one place. The village had 145.',
         'The gold ring is the land a town needs, by his figures. The white dashes are halfway to the neighbours.',
@@ -64,17 +64,17 @@ const place: Place = {
       claims: ['carneiro', 'people', 'eegepe', 'natural-soil'],
     },
     {
-      id: 'laser', title: 'Be the laser', eye: [420, 236, 560], look: [420, 0, 178], when: { hour: 13.5, year: 2024 },
+      id: 'laser', title: 'Be the laser', eye: [385, 400, 590], look: [385, 0, 206], when: { hour: 13.5, year: 2024 },
       text: [
         'You cannot see through a leaf. But fire enough pulses of light at a forest and a few will slip between the leaves, touch the ground, and come back.',
         'Fly over. Then slide the leaves off, from the top down, and look at what is left.',
         'Now try it with too few pulses. "We looked and found nothing" is only as good as the looking.',
-        'The Kuikuro first asked the laser planes to stay away, because the maps would be made public. Now Kuikuro pilots fly the drones, and their own association holds the data. So the town you find here is one we made up.',
+        'The Kuikuro first asked the laser planes to stay away, because the maps would be made public. Now Kuikuro pilots fly the drones, and their own association holds the data. The town you find here is one we made up, not a map of theirs.',
       ],
       claims: ['gaps', 'hidden', 'luke', 'whose'],
     },
     {
-      id: 'cousins', title: 'Not one lost city. A whole lost country', eye: [-1330, 560, 420], look: [-1330, 0, -255], when: { hour: 9.5, year: 2024 },
+      id: 'cousins', title: 'Not one lost city. A whole lost country', eye: [-1330, 640, 390], look: [-1330, 0, -262], when: { hour: 9.5, year: 2024 },
       text: [
         'Here are four corners of the Amazon, side by side, as a laser would draw them. The farthest are nearly 3,000 kilometres apart, and they are not the same people or the same age.',
         'Upano was laid out 2,500 years ago, when Rome was a small town. In Bolivia they piled earth 22 metres high. In Acre they dug perfect circles and squares, and left them almost empty.',
@@ -83,7 +83,7 @@ const place: Place = {
       claims: ['upano', 'casarabe', 'acre', 'hidden', 'older-source'],
     },
     {
-      id: 'smoke', title: 'Five evenings of smoke', eye: [302, 1.9, -688], look: [420, 9, -686], when: { hour: 17.52, day: 72, year: 1925 },
+      id: 'smoke', title: 'Five evenings of smoke', eye: [305, 1.9, -687], look: [420, 16, -686], when: { hour: 17.52, day: 72, year: 1925 },
       text: [
         'On 29 May 1925 Percy Fawcett wrote to his wife: "You need have no fear of any failure." Then he walked east with his son Jack and Jack’s friend Raleigh Rimell, to find the city he called Z.',
         'The Kalapalo, who live near here, still tell it. The three men were warned about the people to the east, and went anyway. Each evening the Kalapalo saw their smoke above the trees. After five evenings it stopped.',
@@ -92,7 +92,7 @@ const place: Place = {
       claims: ['smoke', 'z', 'who', 'ms512'],
     },
     {
-      id: 'today', title: 'Still round', eye: [226, 105, -500], look: [395, 0, -694], when: { hour: 8.2, year: 2024 },
+      id: 'today', title: 'Still round', eye: [240, 100, -500], look: [395, 0, -694], when: { hour: 9.4, year: 2024 },
       text: [
         'This is the same place now, 900 metres north of where we put the old plaza. The satellite picture we built this land from shows a round village, houses in a ring, one straight road running out of it.',
         'The name Kuikuro comes from Kuhikugu. In 1954 measles killed about half of them. They are still here, and they helped write the science you have been reading. Afukaka Kuikuro, a chief, signed the papers of 2003 and 2008.',

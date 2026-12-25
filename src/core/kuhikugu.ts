@@ -29,7 +29,7 @@ export interface House { x: number; z: number; /** the way the long side faces *
 /** Great thatched houses: one ring round the plaza, then loose rings among the trees. */
 export function houses(): House[] {
   const r = rng('kuhikugu houses'), list: House[] = [];
-  for (const [R, gap, keep] of [[104, 37, 1], [166, 50, 0.86], [232, 56, 0.8], [300, 62, 0.74]] as const) {
+  for (const [R, gap, keep] of [[104, 36, 1], [158, 44, 0.9], [214, 47, 0.88], [272, 52, 0.84], [328, 58, 0.72]] as const) {
     const n = Math.round((2 * Math.PI * R) / gap);
     for (let i = 0; i < n; i++) {
       const t = ((i + 0.5) / n) * 360 + (R > 110 ? between(r, -5, 5) : 0), q = R + (R > 110 ? between(r, -14, 14) : 0), [x, z] = at(q, t), l = between(r, 20, R < 110 ? 31 : 26);
@@ -61,7 +61,7 @@ export const ACRE = { sent: 11.3, ground: 0.27 };
 export const ACRE_LEAVES = -2 * Math.log(ACRE.ground / ACRE.sent);
 export type Box = readonly [x0: number, z0: number, x1: number, z1: number];
 /** The strip that is flown: from the middle of the plaza out past the ditch, with the great road across it. */
-export const STRIP: Box = [TOWN.x - 110, TOWN.z - 250, TOWN.x + 410, TOWN.z + 130];
+export const STRIP: Box = [TOWN.x - 150, TOWN.z - 230, TOWN.x + 390, TOWN.z + 170];
 export interface Scan { /** x, y, z of pulses that touched the ground */ ground: Float32Array; /** a sample of those that stopped in leaves */ leaf: Float32Array; sent: number; reached: number }
 const poisson = (r: Rng, m: number) => (m > 60 ? Math.max(0, Math.round(m + Math.sqrt(-2 * Math.log(1 - r() || 1e-9)) * Math.cos(6.2832 * r()) * Math.sqrt(m))) : (() => { const e = Math.exp(-m); let k = 0, p = r(); while (p > e) { p *= r(); k++; } return k; })());
 /** Fires pulses at a strip. Each one is stopped by the leaves, by Beer's law, or reaches the ground and is timed there to within some 12 cm. */
