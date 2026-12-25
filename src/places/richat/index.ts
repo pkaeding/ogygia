@@ -84,7 +84,7 @@ export const build: Build = async (kit) => {
   const settle = () => {
     const s = stop; eye.group.visible = s === 'dome'; LAND.uSlice.value.x = s === 'dome' ? 1 : 0; plato.visible = s === 'city'; LAND.uMix.value.w = s === 'city' ? CITY.r - 3 : 0;
     misBars.visible = s === 'fit'; wet.sea.visible = s === 'sea' && sea > 0.5; WET.uSea.value = sea; const f0 = s === 'shore' ? 1 : s === 'lake' ? fill : 0; WET.uFill.value = f0; wet.lakes.visible = f0 > 0.005; LAND.uMix.value.z = s === 'shore' ? 1 : s === 'lake' ? Math.min(1, fill * 1.4) : 0;
-    green.visible = s === 'shore'; lost.visible = axe.visible = s === 'axe'; old.group.visible = s === 'ouadane'; pin.visible = s === 'sea'; ridge.visible = s === 'ground' || s === 'shore'; lone.visible = s === 'ground'; mark.visible = s === 'ground' && marked; if (s !== 'axe') { held = false; lift = 0; } lay();
+    green.visible = s === 'shore'; lost.visible = axe.visible = s === 'axe'; old.group.visible = s === 'ouadane'; pin.visible = s === 'sea'; ridge.visible = s === 'ground'; lone.visible = s === 'ground'; mark.visible = s === 'ground' && marked; if (s !== 'axe') { held = false; lift = 0; } lay();
   };
   let marked = false;
   kit.arrive((s) => { stop = s; if (s === 'city') { rise = quality.calm ? 1 : 0; } settle(); wear(); });
