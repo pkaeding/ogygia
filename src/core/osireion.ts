@@ -57,10 +57,11 @@ export const VIEWS: Record<string, View> = {
   kings: { eye: [40.0, F + 1.75, 34.2], look: [41.9, F + 2.1, 32], tall: [[41.2, F + 1.75, 34.4], [41.7, F + 2.15, 32]] },
   glare: { eye: [-33, 19.5, 17], look: [2, 2.5, -1.5], tall: [[-41, 23.5, 22], [2, 2.5, -1]] },
   water: { eye: [-13.4, 1.75, -1.4], look: [4, 1.4, 0.9], tall: [[-13.8, 1.9, -1.2], [3, 1.6, 0.6]] },
+  /** Where the steps go down, once the water is out of the way. */ steps: { eye: [-13.7, 2.5, 3.0], look: [-12.5, -2.6, -1.4], tall: [[-13.6, 2.7, 3.0], [-12.6, -2.4, -1.4]] },
   mound: { eye: [-13.2, 1.7, 1.0], look: [0, 0.85, -0.7] },
   name: { eye: [-1.25, 6.75, 6.7], look: [0.05, 5.25, 4.2], tall: [[-1.5, 7.2, 7.3], [0, 5.2, 4.2]] },
   flower: { eye: [-6.6, 1.7, 0.4], look: [-4.75, 1.75, 3.1], tall: [[-6.5, 1.7, -0.3], [-4.75, 1.75, 3.1]] },
-  levels: { eye: [-22, 27, 62], look: [16, -1, 2], tall: [[-62, 74, 146], [26, 0, 8]] },
+  levels: { eye: [-22, 27, 62], look: [16, -1, 2], tall: [[-46, 54, 112], [16, 1, 6]] },
 };
 export const inWorld = (id: string, k: 'eye' | 'look'): P3 => toWorld(VIEWS[id]![k]);
 
