@@ -24,12 +24,12 @@ const DOWN: readonly (readonly [number, P3, P3])[] = [[0, [3.1, 2.7, 7.6], [-0.2
 const WALL = { x: -19.7 + 0.3, y: -15.35, z: -4.4 } as const;
 /** In here heights are the world's own, so these views are set by hand. The second is for tall screens. */
 const VIEWS: Record<string, [View, View]> = {
-  hall: [{ eye: [7.6, -15.4, 1.8], look: [-3.4, -12.6, -11] }, { eye: [6.6, -15.4, 2.2], look: [-1.2, -11.6, -9.6] }],
-  strokes: [{ eye: [1.2, -12.1, -5.9], look: [9.6, -13.1, -7.9] }, { eye: [-2.2, -11.9, -4.6], look: [9.6, -12.9, -7.3] }],
-  purpose: [{ eye: [6.2, -13.7, 1.9], look: [-5, -14.9, -11] }, { eye: [4.4, -13.4, 1.6], look: [-2.6, -15.2, -9.6] }],
+  hall: [{ eye: [7.6, -15.4, 1.8], look: [-3.4, -12.6, -11] }, { eye: [6.6, -15.4, 2.2], look: [-1.2, -14.2, -9.6] }],
+  strokes: [{ eye: [1.2, -12.1, -5.9], look: [9.6, -13.1, -7.9] }, { eye: [-2.2, -11.9, -4.6], look: [9.6, -13.1, -7.3] }],
+  purpose: [{ eye: [6.2, -13.7, 1.9], look: [-5, -14.9, -11] }, { eye: [4.4, -13.4, 1.6], look: [-2.6, -16.4, -9.6] }],
   light: [{ eye: [-6.6, -17.0, -22.6], look: [0.6, -12.6, -4] }, { eye: [-7.6, -17.0, -23.4], look: [0, -11, -4] }],
   picture: [{ eye: [-14.3, -15.5, -3.2], look: [-19, -15.2, -4.6] }, { eye: [-7.8, -15.4, -2.6], look: [-19, -15.1, -4.5] }],
-  crack: [{ eye: [7.4, -13.9, 1.2], look: [-3.6, -11.5, -10] }, { eye: [6.0, -13.6, 2.2], look: [-3.2, -10.6, -9] }],
+  crack: [{ eye: [7.4, -13.9, 1.2], look: [-3.6, -11.5, -10] }, { eye: [6.0, -13.6, 2.2], look: [-3.2, -13, -9] }],
 };
 export const build: Build = (kit) => {
   const { quality, rig, sky } = kit, low = quality.tier === 'low', calm = quality.calm;
@@ -92,6 +92,7 @@ export const build: Build = (kit) => {
     if (s === 'stars' && !night) { night = ponds(rng('throw'), kit.height); kit.scene.add(night.group); } if (night) night.group.visible = s === 'stars'; kit.sky.showFigures(s === 'stars' && drawn ? ['UMa'] : []); if (night) night.lines(drawn);
     if (inside) { rig.clearance = 0.05; rig.minDist = 0.25; rig.floor = () => -22; rig.hollow = air; setLevel(-30, s === 'hall' || s === 'crack' ? 1 : 0.35); put(view(s)); }
     if (pump) { rig.clearance = 0; rig.floor = () => -40; days.value = 0; pumpTo(0); }
+    if (s === 'stars' && rig.camera.aspect < 1) rig.jump(new THREE.Vector3(-385, 174, 368), new THREE.Vector3(-70, 95, -30));
     if (s === 'crack') { flood = 0; fill.value = 0; water_(0); } if (s === 'strokes') sheet(cuts.value); if (s === 'rock') pile.set(volume * 1000);
     stage(); lampSet(); light(); CAVE.uEye.value = eyeFor();
   });
@@ -122,11 +123,11 @@ export const build: Build = (kit) => {
   const tip = () => { const w = wallLeft(START, slipBy, LONG); return w > 0.02 ? `${Math.round(w * 100)} centimetres of rock left at the far end. ${w < 0.6 ? 'About as thin as the thinnest place measured between caves 1 and 2.' : 'You are still blind: all you have is the sound.'}` : `Broken through, ${Math.round(START / Math.tan((slipBy * Math.PI) / 180))} metres in. Two degrees is the width of your thumb at arm’s length.`; };
   return [
     { kind: 'button', id: 'pump', label: 'Start the pump', stops: ['pond'], press: () => { if (calm) { knob('days', day >= 16.9 ? 0 : day < 4 ? 4 : day < 9 ? 9 : 17); return; } if (day >= 16.9) pumpTo(0); play = !play; }, note: () => (play ? 'Pumping. Press again to stop.' : '') }, days,
-    hour('hour', ['hall'], 12.3),
+    hour('hour', ['hall'], 11.9),
     { kind: 'button', id: 'cut', label: 'Set them to work', stops: ['strokes'], press: () => { if (calm) { knob('layers', layers >= 6.9 ? 0 : Math.min(BENCH.layers, Math.floor(layers) + 1.3)); return; } if (layers >= BENCH.layers - 0.02) sheet(0); carving = !carving; } }, cuts,
     { kind: 'choice', id: 'use', label: 'Furnish the hall', stops: ['purpose'], value: 'none', options: [{ id: 'none', label: 'As found' }, { id: 'quarry', label: 'A quarry' }, { id: 'army', label: 'A hidden army' }, { id: 'store', label: 'A storehouse' }, { id: 'tomb', label: 'A tomb' }, { id: 'sage', label: 'A home for immortals' }], set: (v) => { use = v as Use; stage(); lampSet(); light(); }, note: () => usesNote[use] },
     { kind: 'choice', id: 'how', label: 'See by', stops: ['light'], value: 'day', options: [{ id: 'day', label: 'Daylight' }, { id: 'mirror', label: 'A mirror' }, { id: 'lamps', label: 'Lamps, at night' }], set: (v) => { if ((v === 'lamps') !== (how === 'lamps')) { how = v as typeof how; knob('sun', v === 'lamps' ? 18 : 12.6); } how = v as typeof how; lampSet(); light(); }, note: lightNote },
-    hour('sun', ['light'], 12.2),
+    hour('sun', ['light'], 12.6),
     { kind: 'slider', id: 'aim', label: 'Turn the mirror', stops: ['light'], min: 0, max: 100, step: 1, value: aim, show: (v) => (v < 35 ? 'to the west' : v > 65 ? 'to the east' : 'to the deep end'), set: (v) => { aim = v; light(); } },
     { kind: 'slider', id: 'lamps', label: 'Lamps', stops: ['light'], min: 1, max: 40, step: 1, value: lampsLit, show: (v) => `${v}`, set: (v) => { lampsLit = v; lampSet(); light(); } },
     { kind: 'slider', id: 'volume', label: 'Rock taken out', stops: ['rock'], min: 8, max: 1000, step: 1, value: volume, show: (v) => (v < 12 ? 'one hall' : `${n0(v * 1000)} m³`), set: (v) => { volume = v; pile.set(v * 1000); }, note: () => (volume > 850 ? 'The figure on most web pages. We found no survey behind it.' : volume > 150 && volume < 260 ? 'Our own guess: twenty-four halls like cave 2.' : '') },
