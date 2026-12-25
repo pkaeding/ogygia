@@ -67,7 +67,7 @@ const place: Place = {
       claims: ['count', 'dates', 'replanted', 'shop'],
     },
     {
-      id: 'legion', title: 'The saint who ran out of land', eye: R(-34, 44, 3.6), look: R(38, -4, 0.6), when: { hour: 16.4 }, stay: true,
+      id: 'legion', title: 'The saint who ran out of land', eye: R(-13, 17, 2.1), look: R(14, -3, 1.3), when: { hour: 16.4 }, stay: true,
       text: [
         'Ask in the village. Pope Cornelius fled here from Rome with two oxen and a legion at his heels. When he reached the sea he could run no farther. So he turned round, and turned the soldiers to stone.',
         'That is why they stand in ranks. He is Saint Cornély now, he looks after the cattle, and his feast is still kept in September.',
@@ -76,7 +76,7 @@ const place: Place = {
       claims: ['cornely', 'ancestors'],
     },
     {
-      id: 'compass', title: 'Do they point at anything?', eye: [-150, 390, 430], look: [70, 0, -25], when: { hour: 18.1 },
+      id: 'compass', title: 'Do they point at anything?', eye: [-120, 190, 265], look: [30, 0, -8], when: { hour: 16.2 },
       text: [
         'From up here the field looks like the needle of a compass. So we have drawn the dial: fourteen posts where the Sun and Moon rise and set at the ends of their swings, as they did in 4600 BC. Gold for the Sun, silver for the Moon.',
         'Turn the whole field and see what it hits. Then change how close a hit has to be. With a loose rule nearly any road, hedge or runway is an observatory.',
@@ -85,7 +85,7 @@ const place: Place = {
       claims: ['solstice', 'triangles'],
     },
     {
-      id: 'tremor', title: 'A thousand needles', eye: R(150, 14, 1.35), look: R(186, 4, 0.7), when: { hour: 9.6 }, stay: true,
+      id: 'tremor', title: 'A thousand needles', eye: R(20, 0, 1.5), look: R(50, 1, 1), when: { hour: 9.6 }, stay: true,
       text: [
         'Pierre Méreaux came with instruments. This part of Brittany trembles more than most of France, he argued. And what is a tall stone on a narrow foot? It is a needle that shakes when the ground does.',
         'So here is his idea at full size: a field of a thousand needles, to feel an earthquake come and to see which way it runs.',
@@ -94,7 +94,7 @@ const place: Place = {
       claims: ['quake', 'resonance', 'energy'],
     },
     {
-      id: 'jade', title: 'Green stone from the Alps', eye: [-420.35, 1.05, 967.62], look: [-421, 1.0, 967], when: { hour: 17.1, day: 40 }, stay: true,
+      id: 'jade', title: 'Green stone from the Alps', eye: [-420.68, 1.08, 967.36], look: [-421, 1.0, 967], when: { hour: 17.1, day: 40 }, stay: true,
       text: [
         'You are on top of a mound 125 metres long, in view of the sea. Inside it lay a tomb with axes in it, some too thin and too fine ever to touch a tree.',
         'The rock is jade. It was quarried high on Mont Viso, in the Italian Alps, about 800 kilometres from here. With them lay beads of green variscite, which came up from Spain or Portugal.',
@@ -103,7 +103,7 @@ const place: Place = {
       claims: ['jade', 'michel', 'pairs'],
     },
     {
-      id: 'gulf', title: 'A valley, not a sea', eye: [9300, 1150, 6900], look: [10350, 0, 2700], when: { hour: 15.5, day: 80, year: 2026 },
+      id: 'gulf', title: 'A valley, not a sea', eye: [11300, 760, 5500], look: [10250, 0, 2500], when: { hour: 15.5, day: 80, year: 2026 },
       text: [
         'This is the Gulf of Morbihan: a sheet of water full of islands, where the tide runs through the narrows as fast as you can. The lights stand over the monuments.',
         'Now turn back the sea. Go slowly. The islands reach out to one another, join hands and turn into hills. A river runs where the ferries go.',
@@ -112,7 +112,7 @@ const place: Place = {
       claims: ['sea', 'drowned', 'ys'],
     },
     {
-      id: 'lannic', title: 'The ring that drowned', eye: L(52, 25, 88), look: L(2, 0, 22), when: { hour: 15.8, day: 80, year: 2026 },
+      id: 'lannic', title: 'The ring that drowned', eye: L(24, 42, 112), look: L(3, 0, 26), when: { hour: 15.8, day: 80, year: 2026 },
       text: [
         'Er Lannic is a scrap of an island with a ring of stones on it. There is a second ring too. It touches the first, and it goes down into the sea.',
         'Nobody builds a stone circle under water. Turn back the sea and watch the shore walk away from it.',
@@ -121,7 +121,7 @@ const place: Place = {
       claims: ['lannic', 'drowned'],
     },
     {
-      id: 'giant', title: 'The largest stone they ever stood up', eye: S(14.5, 2.1, 14), look: S(1.2, 1.2, -0.6), when: { hour: 15.2 },
+      id: 'giant', title: 'The largest stone they ever stood up', eye: S(3, 2.3, 16.5), look: S(4.6, 1.1, 1), when: { hour: 15.2 },
       text: [
         'Four pieces of one stone, lying where they fell at Locmariaquer. Together they are 20.6 metres long, and weigh something like 300 tonnes.',
         'The rock is not from here. It came from about ten kilometres away, across what is now water and was then a river valley. No wheel, no ox team that we know of, no metal.',
@@ -139,7 +139,7 @@ const place: Place = {
       claims: ['thom'],
     },
     {
-      id: 'island', title: 'The island in the current', eye: out(47, 9, 2.6), look: out(16, -1.5, 2.6), when: { hour: 10.4, day: 45, year: 2026 },
+      id: 'island', title: 'The island in the current', eye: out(36, 7, 1.9), look: out(16, -1.8, 2.4), when: { hour: 10.4, day: 45, year: 2026 },
       text: [
         'You land on Gavrinis from a small boat. The mound is fifty metres across, laid stone on stone without mortar, and there is one door in it, about as high as your chest.',
         'When it was built, around 4000 BC, there was no boat. You would have walked here over the fields. Try it: turn back the sea.',
@@ -166,7 +166,7 @@ const place: Place = {
       claims: ['whale', 'axes'],
     },
     {
-      id: 'puzzle', title: 'One stone, three roofs', eye: S(29, 5, 32.5), look: S(27.4, 4.3, 2), when: { hour: 13.6 },
+      id: 'puzzle', title: 'One stone, three roofs', eye: S(28.4, 3.2, 25.5), look: S(27.2, 4.6, 2), when: { hour: 13.6 },
       text: [
         'In 1983 archaeologists cleared the top of the great roof slab at Gavrinis, a side that no visitor had ever seen. It was carved. There were horns on it, and the horns had no head.',
         'The head is four kilometres away, on the roof of another tomb, the Table des Marchand. Put the two slabs together and the picture runs on across the break.',

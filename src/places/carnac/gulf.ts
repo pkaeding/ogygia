@@ -24,14 +24,15 @@ const PATCHES = [{ x: 11030, z: 2790, w: 640 }, { x: STONE.x, z: STONE.z, w: 420
 export interface Gulf { group: THREE.Group; sea: THREE.Mesh; /** Metres against today's sea. */ level(v: number): void }
 export function gulf(g: Sheet, pic: THREE.Texture, q: Quality): Gulf {
   const low = q.tier === 'low', group = new THREE.Group(), uSea = { value: SEA }, half = g.size / 2;
-  const m = dress(new THREE.MeshStandardMaterial({ map: pic, roughness: 1 }), { grain: { contrast: 0.5, size: 9, bump: 0.06, growth: '#5d6b34', grown: 0.25 } }), before = m.onBeforeCompile;
+  const m = dress(new THREE.MeshStandardMaterial({ map: pic, roughness: 1 }), { grain: { contrast: 0.12, size: 60, bump: 0, growth: '#4a5528', grown: 0 } }), before = m.onBeforeCompile;
   m.onBeforeCompile = (s, r) => {
     before.call(m, s, r); s.uniforms.uSea = uSea;
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSea;').replace('vec3 gA =', /* glsl */ `
-{ vec3 sat = pow(max(diffuseColor.rgb, 0.0), vec3(.8)) * 1.5; float n = texture2D(uNoise, vWorld.xz * .0023).r, n2 = texture2D(uNoise, vWorld.xz * .017).r, n3 = texture2D(uNoise, vWorld.xz * .21).g, y = vWorld.y - uSea, old = smoothstep(${(SEA + 1.4).toFixed(2)}, ${(SEA + 0.2).toFixed(2)}, vWorld.y), d = length(vWorld - cameraPosition);
-  vec3 turf = mix(vec3(.17, .21, .075), vec3(.30, .28, .12), smoothstep(.35, .7, n * .5 + n2 * .5)); turf = mix(turf, vec3(.10, .145, .05), smoothstep(.56, .7, n) * .8);
-  vec3 c = mix(mix(turf, sat, .55 * smoothstep(120.0, 900.0, d) + .15), turf * (.8 + .5 * n2), old);
+{ vec3 sat = pow(max(diffuseColor.rgb, 0.0), vec3(.8)) * 1.5; float far_ = 1.0 / (1.0 + length(vWorld - cameraPosition) * .004); float n = texture2D(uNoise, vWorld.xz * .0023).r, n2 = texture2D(uNoise, vWorld.xz * .017).r * .5 + texture2D(uNoise, mat2(.8, .6, -.6, .8) * vWorld.xz * .0071 + .4).r * .5, n3 = .5 + (texture2D(uNoise, vWorld.xz * .21).g - .5) * far_, y = vWorld.y - uSea, old = smoothstep(${(SEA + 1.4).toFixed(2)}, ${(SEA + 0.2).toFixed(2)}, vWorld.y), d = length(vWorld - cameraPosition);
+  vec3 turf = mix(vec3(.075, .105, .030), vec3(.150, .150, .055), smoothstep(.35, .7, n * .5 + n2 * .5)); turf = mix(turf, vec3(.050, .082, .026), smoothstep(.56, .7, n) * .8);
+  vec3 c = mix(mix(turf, sat, .55 * smoothstep(120.0, 900.0, d) + .15), mix(turf, vec3(.10, .135, .042), .6) * (1.0 + .5 * n2), old);
   float wet = y + (n2 - .5) * 1.3 + (n3 - .5) * .5; vec3 sand = mix(vec3(.46, .39, .27), vec3(.34, .29, .20), n2); vec3 weed = vec3(.13, .095, .025);
+  c *= 1.0 + far_ * ((texture2D(uNoise, vWorld.xz * .9).g - .5) * 1.1 + (n3 - .5) * .9 + (texture2D(uNoise, vWorld.xz * .047).r - .5) * .6);
   c = mix(sand, c, smoothstep(.9, 2.0, wet)); c = mix(mix(weed, vec3(.24, .22, .15), smoothstep(.4, .65, n3 * .5 + n2 * .5)), c, smoothstep(-.35, .55, wet)); c = mix(vec3(.20, .24, .17), c, smoothstep(-5.0, -.6, wet)); diffuseColor.rgb = c; }
 vec3 gA =`);
   };
@@ -46,7 +47,9 @@ vec3 gA =`);
     const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(pos, 3)); b.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); b.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); b.setIndex(idx); const mesh = new THREE.Mesh(b, m); mesh.receiveShadow = true; group.add(mesh);
   };
   sheet(g.x, g.z, g.size, low ? 200 : 320, PATCHES); for (const p of PATCHES) sheet(p.x, p.z, p.w, low ? 110 : 200, []);
-  const sea = water(SEA, { deep: '#0f4650', clear: 0.8 });
+  const sea = water(SEA, { deep: '#0f4c55', clear: 0.62 });
+  // From high up the small ripples would beat against the pixels, so let them fade with distance.
+  { const w = sea.material as THREE.Material, b = w.onBeforeCompile; w.onBeforeCompile = (s, r) => { b.call(w, s, r); s.fragmentShader = s.fragmentShader.replace('a = i == 0 ? 1.0 : i == 1 ? .8 :', 'a = i == 0 ? 1.0 / (1.0 + wd * .005) : i == 1 ? .8 / (1.0 + wd * .02) :'); }; w.customProgramCacheKey = () => 'gulf water'; }
   return { group, sea, level: (v) => { sea.position.y = SEA + v; uSea.value = SEA + v; } };
 }
 export const onLannic = (x: number, z: number): boolean => Math.hypot(x - LANNIC.x, z - LANNIC.z) < 150;
