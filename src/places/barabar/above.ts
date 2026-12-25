@@ -1,7 +1,7 @@
 /** The whale-back of bare granite, its two doorways, and the hut that the finer one copies. Local metres: x along the rock to the east, y up, z out of the south face. */
 import * as THREE from 'three';
 import { DOORS, ROCK, type P3 } from '../../core/barabar';
-import { between, rng, type Rng } from '../../core/rng';
+import { between, rng } from '../../core/rng';
 import { clamp, smooth } from '../../core/vec';
 import { dress, stone } from '../../engine/dress';
 import type { Kit } from '../../engine/kit';
@@ -17,7 +17,7 @@ export const back = (x: number, z: number): [number, number] => { const a = x - 
 const wob = (x: number, y: number) => 0.9 * Math.sin(x * 0.083 + 1) + 0.34 * Math.sin(x * 0.21 + y * 0.32 + 2) + 0.13 * Math.sin(x * 0.61 + 1.3 * Math.sin(x * 0.13) + 0.5 * Math.sin(y * 0.5)) + 0.05 * Math.sin(x * 1.5 + 2 * Math.sin(x * 0.31) + y * 0.9) + 0.09 * smooth(5.1, 5.3, y + 0.5 * Math.sin(x * 0.06) + 0.12 * Math.sin(x * 0.5));
 /** Height of the back along its length: blunt in the west, a long tail to the east. */
 const high = (x: number) => ROCK.high * Math.pow(Math.max(0, smooth(-ROCK.long / 2, -ROCK.long / 2 + 26, x)), 0.6) * Math.pow(Math.max(0, 1 - smooth(18, ROCK.long / 2 + 3, x) * 0.96), 0.9) * (1 + 0.06 * Math.sin(x * 0.09));
-const near = (x: number, y: number) => Math.max(...DOORS.map((d) => 1 - smooth(d.half + 0.15, d.half + 2.6, Math.abs(x - d.x)) * 1)) * (1 - smooth(3.7, 6.5, y));
+const near = (x: number, y: number) => Math.max(...DOORS.map((d) => 1 - smooth(d.half + 0.15, d.half + 2.6, Math.abs(x - d.x)))) * (1 - smooth(3.7, 6.5, y));
 /** A spot on the rock: t runs from the south foot (0) over the top to the north foot (1). */
 function skin(x: number, t: number, yFix?: number): P3 {
   const H = high(x) + 0.02, front = yFix !== undefined ? yFix / H : 0; let y: number, z: number;
@@ -28,13 +28,14 @@ function skin(x: number, t: number, yFix?: number): P3 {
   return [x, y - 0.1 * (y < 0.01 ? 1 : 0), (z + w * (t < 0.5 ? 1 : 0.4)) * (1 - flat)];
 }
 const pale = new THREE.Color('#c4bcb0'), dark = new THREE.Color('#77706a'), rust = new THREE.Color('#b39a7c');
+const colour = (c: THREE.Color, x: number, y: number) => c.copy(pale).lerp(rust, 0.5 * smooth(0.5, 1, Math.sin(x * 0.17 + y * 0.5 + 2))).lerp(dark, 0.35 * smooth(0.2, 1, Math.sin(x * 0.12 + 4)));
 function whale(low: boolean): THREE.BufferGeometry {
   const step = low ? 0.55 : 0.3, xs: number[] = []; for (let x = -ROCK.long / 2; x <= ROCK.long / 2; x += step) if (!DOORS.some((d) => Math.abs(x - d.x) < d.half + step * 0.6)) xs.push(x); for (const d of DOORS) xs.push(d.x - d.half, d.x - d.half / 3, d.x + d.half / 3, d.x + d.half); xs.sort((a, b) => a - b);
   // The lowest rows lie at fixed heights, so that the doorways can be let in.
-  const tops = [...new Set(DOORS.map((d) => d.high))], ys = [0, 0.35, 0.8, 1.3, 1.8, 2.3, 2.8, 3.2, 4.1].concat(tops).sort((a, b) => a - b), arc = low ? 26 : 44, rows = ys.length + arc, pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [], r = rng('rain'), seed = Array.from({ length: 5 }, () => between(r, 0, 60)), k = new THREE.Color();
+  const tops = [...new Set(DOORS.map((d) => d.high))], ys = [0, 0.35, 0.8, 1.3, 1.8, 2.3, 2.8, 3.2, 4.1].concat(tops).sort((a, b) => a - b), arc = low ? 26 : 44, rows = ys.length + arc, pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [], k = new THREE.Color();
   for (const x of xs) { const H = high(x) + 0.02, a0 = Math.asin(clamp(4.1 / H, 0, 1)) / (Math.PI / 2) / 2; for (let j = 0; j < rows; j++) {
     const p = j < ys.length ? skin(x, 0.25, Math.min(ys[j]!, H * 0.999)) : skin(x, a0 + (1 - a0) * ((j - ys.length + 1) / arc)); pos.push(...p);
-    k.copy(pale).lerp(rust, 0.5 * smooth(0.5, 1, Math.sin(x * 0.17 + p[1] * 0.5 + seed[4]!))); const t = 0.35 * smooth(0.2, 1, Math.sin(x * 0.12 + seed[0]!)); k.lerp(dark, t); col.push(k.r, k.g, k.b); uv.push(x, p[1] - p[2] * 0.6 * (p[1] > 3 ? 1 : 0)); } }
+    colour(k, x, p[1]); col.push(k.r, k.g, k.b); uv.push(x, p[1] - p[2] * 0.6 * (p[1] > 3 ? 1 : 0)); } }
   for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < rows - 1; j++) { const mid = (xs[i]! + xs[i + 1]!) / 2; if (j < ys.length - 1 && DOORS.some((d) => Math.abs(mid - d.x) < d.half && ys[j + 1]! <= d.high + 1e-6)) continue; const a = i * rows + j, b = a + rows; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
@@ -43,7 +44,7 @@ function stained(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
   return extend(m, 'rain', {}, (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vRun;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRun = uv;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vRun;').replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
 { vec2 q = vRun; q.x += (texture2D(uNoise, q * vec2(.05, .07)).r - .5) * .7; float a = texture2D(uNoise, vec2(q.x * .021, q.y * .004 + .2)).r, b = texture2D(uNoise, vec2(q.x * .083 + .3, q.y * .009)).r, c = texture2D(uNoise, vec2(q.x * .31 + .1, q.y * .021)).r, e = texture2D(uNoise, q * .16 + .5).r, f = texture2D(uNoise, q * .9).g;
-  float up = smoothstep(.2, 4.5, q.y), w = a * .42 + b * .36 + c * .30 + (e - .5) * .3 + (f - .5) * .22; float k = smoothstep(.56, .70, w + .05 * up) * (.5 + .5 * up); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.052, .046, .042), k * .84); float wash = smoothstep(.62, .5, w) * smoothstep(.5, .75, b); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .56, .49), wash * .4); diffuseColor.rgb *= .9 + .5 * (f - .45); }`); });
+  float up = smoothstep(.2, 4.5, q.y), w = a * .42 + b * .36 + c * .30 + (e - .5) * .3 + (f - .5) * .22; float k = smoothstep(.535, .66, w + .05 * up) * (.5 + .5 * up); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.052, .046, .042), k * .84); float wash = smoothstep(.62, .5, w) * smoothstep(.5, .75, b); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .56, .49), wash * .4); diffuseColor.rgb *= .9 + .5 * (f - .45); }`); });
 }
 const shape = (p: readonly (readonly [number, number])[]) => new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y)));
 const slab = (f: THREE.Shape, depth: number, shade: number | THREE.Color = 1, bevel = 0) => tint(new THREE.ExtrudeGeometry(f, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 1, curveSegments: 10 }), shade);
@@ -63,7 +64,7 @@ function front(low: boolean): THREE.BufferGeometry {
   // Lattice: crossed laths in the inner band.
   const n = low ? 30 : 38; for (let i = 0; i < n; i++) for (const t of [0.75, -0.75]) { const a = ((i + 0.5) / n) * Math.PI, [x, y] = bend(0.71, a); parts.push(tint(new THREE.BoxGeometry(0.2, 0.018, 0.035).rotateZ(a + Math.PI / 2 + Math.PI / 2 + t).translate(x, y, B + 0.06), 1.08)); }
   // Five elephants from each side, and a stupa for them to go to in the middle.
-  for (const k of [1, -1]) for (let i = 0; i < 5; i++) { const a = 0.13 + i * 0.285, e = ELEPHANT.map(([x, y]) => [-x * 0.215 * k, (y - 0.33) * 0.215] as const), b = Math.PI / 2 + k * (a - Math.PI / 2) * 1, [x, y] = bend(0.95, b); const f = k > 0 ? e : [...e].reverse(); parts.push(slab(shape(f), 0.05, 1.12, low ? 0 : 0.006).rotateZ(b - Math.PI / 2).translate(x, y, B + 0.04)); const h = a + 0.143; if (i < 4) { const [p, q] = bend(0.95, Math.PI / 2 + k * (h - Math.PI / 2)); parts.push(tint(new THREE.CylinderGeometry(0.012, 0.012, 0.13, 6).translate(p, q, B + 0.06), 1.05)); } }
+  for (const k of [1, -1]) for (let i = 0; i < 5; i++) { const a = 0.13 + i * 0.285, e = ELEPHANT.map(([x, y]) => [-x * 0.215 * k, (y - 0.33) * 0.215] as const), b = Math.PI / 2 + k * (a - Math.PI / 2), [x, y] = bend(0.95, b); const f = k > 0 ? e : [...e].reverse(); parts.push(slab(shape(f), 0.05, 1.12, low ? 0 : 0.006).rotateZ(b - Math.PI / 2).translate(x, y, B + 0.04)); const h = a + 0.143; if (i < 4) { const [p, q] = bend(0.95, Math.PI / 2 + k * (h - Math.PI / 2)); parts.push(tint(new THREE.CylinderGeometry(0.012, 0.012, 0.13, 6).translate(p, q, B + 0.06), 1.05)); } }
   { const [, y] = bend(0.95, Math.PI / 2); parts.push(slab(shape([[-0.075, -0.09], [0.075, -0.09], [0.075, -0.05], [0.06, -0.03], [0.045, 0.03], [0, 0.055], [-0.045, 0.03], [-0.06, -0.03], [-0.075, -0.05]]), 0.05, 1.15).translate(0, y, B + 0.04)); }
   // The ends of the long beams that would carry a roof.
   for (let i = 0; i < 9; i++) { const a = 0.16 + (i / 8) * (Math.PI - 0.32), [x, y] = bend(1.075, a); parts.push(tint(new THREE.BoxGeometry(0.1, 0.1, 0.3).rotateZ(a).translate(x, y, B + 0.17), 1.02)); }
@@ -78,10 +79,10 @@ export function above(kit: Kit, low: boolean): Above {
   // ---- doorways ----
   for (const d of DOORS) {
     const panel = shape([[-d.half, -0.1], [d.half, -0.1], [d.half, d.high], [-d.half, d.high]]), arch = d.id === 'lomas', hole: [number, number][] = arch ? (() => { const p: [number, number][] = [[-1.32, -0.05], [1.32, -0.05]]; for (let i = 0; i <= 40; i++) p.push(bend(1.33, -0.1 + ((Math.PI + 0.2) * i) / 40)); return p; })() : [[-0.6, -0.05], [0.6, -0.05], [0.55, 2.16], [-0.55, 2.16]], deep = arch ? 0.36 : 0.3; if (arch) { const [, y] = bend(1.33, Math.PI / 2); hole.splice(2 + 20, 1, [0.1, y - 0.03], [0.1, y + 0.32], [-0.1, y + 0.32], [-0.1, y - 0.03]); }
-    panel.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y)))); const face = tint(new THREE.ShapeGeometry(panel, 10), pale), run = face.getAttribute('uv') as THREE.BufferAttribute, side = tint(new THREE.ExtrudeGeometry(shape(hole), { depth: deep, bevelEnabled: false, curveSegments: 1 }).translate(0, 0, -deep), 0.72);
-    for (let i = 0; i < run.count; i++) run.setX(i, run.getX(i) + d.x);
+    panel.holes.push(new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y)))); const face = tint(new THREE.ShapeGeometry(panel, 10), pale), run = face.getAttribute('uv') as THREE.BufferAttribute;
+    { const hue = face.getAttribute('color') as THREE.BufferAttribute, k = new THREE.Color(); for (let i = 0; i < run.count; i++) { const x = run.getX(i) + d.x, y = run.getY(i); run.setX(i, x); colour(k, x, y); hue.setXYZ(i, k.r, k.g, k.b); } }
     // The niche: walls from the extrusion, back wall with the way in.
-    const back_ = shape(hole), way = d.way; back_.holes.push(new THREE.Path(doorway(way.foot, way.top, way.high).map(([x, y]) => new THREE.Vector2(x, y)))); const niche = tint(new THREE.ShapeGeometry(back_).translate(0, 0, -deep + 0.002), 0.95); void side;
+    const back_ = shape(hole), way = d.way; back_.holes.push(new THREE.Path(doorway(way.foot, way.top, way.high).map(([x, y]) => new THREE.Vector2(x, y)))); const niche = tint(new THREE.ShapeGeometry(back_).translate(0, 0, -deep + 0.002), 0.95);
     const wall: number[] = [], quad = (p: [number, number], q: [number, number], z0: number, z1: number) => wall.push(p[0], p[1], z0, q[0], q[1], z0, q[0], q[1], z1, p[0], p[1], z0, q[0], q[1], z1, p[0], p[1], z1); hole.forEach((p, i) => quad(p, hole[(i + 1) % hole.length]!, 0, -deep)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wall, 3)); g.computeVertexNormals(); tint(g, 0.82);
     const tube: number[] = [], tq = doorway(way.foot, way.top, way.high); wall.length = 0; tq.forEach((p, i) => quad(p, tq[(i + 1) % 4]!, -deep, -deep - 1.9)); tube.push(...wall); const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(tube, 3)); h.computeVertexNormals(); tint(h, 1);
     const holder = new THREE.Group(); holder.position.set(d.x, 0, 0); const cutM = cut.clone(); cutM.side = THREE.DoubleSide; dress(cutM); const insideM = inside; insideM.side = THREE.DoubleSide; const a = solid(face, bare), b = solid(merge([niche, g]), cut), t = solid(h, insideM), end = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.2).translate(0, 1.1, -deep - 1.88), black); cut.side = THREE.DoubleSide; t.castShadow = false; holder.add(a, b, t, end); rockG.add(holder);
@@ -110,4 +111,3 @@ export function above(kit: Kit, low: boolean): Above {
   const folk = ([[-1.9, 2.4, 160], [12, 11, 200], [13, 12.2, 40], [31.5, 4.4, 190]] as const).map(([x, z, turn]) => { const [u, v] = out(x, z); return { x: u, y: kit.height(u, v), z: v, turn }; }); group.add(people(folk.slice(0, 3), '#e6dcc4'), people(folk.slice(3), '#b4552c'));
   return { group, wood: setWood, hut };
 }
-export type { Rng };

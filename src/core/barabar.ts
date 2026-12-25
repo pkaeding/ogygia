@@ -101,12 +101,12 @@ export const DOORS: readonly { id: 'sudama' | 'lomas'; x: number; half: number; 
 // ---- where people stand, in a cave's own metres ----
 export const DEEP = 60;
 export const VIEWS: Record<string, { cave: 'sudama' | 'lomas'; eye: P3; look: P3; tall?: { eye: P3; look: P3 } }> = {
-  cool: { cave: 'sudama', eye: [0.35, 1.5, 2.12], look: [4.6, 1.2, 2.0] },
-  polish: { cave: 'sudama', eye: [0.75, 1.55, -1.25], look: [-0.35, 1.5, -2.97] },
-  match: { cave: 'sudama', eye: [-1.75, 1.5, -2.2], look: [-2.75, 1.42, -2.97] },
+  cool: { cave: 'sudama', eye: [3.7, 1.5, -1.75], look: [-3.4, 1.3, -2.55] },
+  polish: { cave: 'sudama', eye: [0.75, 1.55, -1.98], look: [0.5, 1.47, -2.97], tall: { eye: [0.75, 1.55, -1.85], look: [0.66, 1.45, -2.97] } },
+  match: { cave: 'sudama', eye: [-2.2, 1.5, -1.75], look: [-2.42, 1.44, -2.97], tall: { eye: [-2.2, 1.5, -1.6], look: [-2.42, 1.44, -2.97] } },
   echo: { cave: 'sudama', eye: [4.55, 1.55, 0.85], look: [-4.9, 1.2, -0.75] },
-  thread: { cave: 'sudama', eye: [-6.75, 1.55, 1.15], look: [-10.6, 0.85, -0.75] },
-  names: { cave: 'sudama', eye: [2.25, 1.5, 3.95], look: [3.9, 1.42, 3.92], tall: { eye: [1.55, 1.5, 3.95], look: [3.9, 1.42, 3.92] } },
-  unfinished: { cave: 'lomas', eye: [4.5, 1.5, -0.9], look: [-5, 1.75, 0.3] },
+  thread: { cave: 'sudama', eye: [-6.6, 1.75, 1.0], look: [-9.2, 0.25, 0] },
+  names: { cave: 'sudama', eye: [2.25, 1.5, 3.95], look: [3.9, 1.42, 3.92], tall: { eye: [0.7, 1.5, 3.93], look: [3.9, 1.42, 3.92] } },
+  unfinished: { cave: 'lomas', eye: [4.5, 1.5, -0.9], look: [-5, 1.75, 0.3], tall: { eye: [4.6, 1.5, -0.9], look: [-5, 1.6, 2.2] } },
 };
 export const inWorld = (id: string, k: 'eye' | 'look'): P3 => { const p = VIEWS[id]![k]; return [p[0], p[1] - DEEP, p[2]]; };

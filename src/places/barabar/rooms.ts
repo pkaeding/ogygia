@@ -36,8 +36,8 @@ export interface Thread { mesh: THREE.Mesh; show: (kind: number, run: number) =>
 /** Three lives, one length of thread, one end. Every path is made as long as the others by the width of its wanderings. */
 export const PATH = { long: 11, n: 420 } as const;
 function paths(): THREE.Vector3[][] {
-  const c = SUDAMA.dome, start = new THREE.Vector3(c.x - 0.75, 0.02, -0.2), end = new THREE.Vector3(c.x + 0.55, 0.02, 1.95), shape = (k: number, a: number, t: number) => { const e = Math.sin(Math.PI * t), base = start.clone().lerp(end, t); if (k === 0) return base.add(new THREE.Vector3(a * e * Math.sin(t * 9), 0, a * 0.35 * e * Math.cos(t * 9))); if (k === 1) return base.add(new THREE.Vector3(a * 0.5 * e * Math.sin(t * 34) * Math.sin(t * 5 + 1), 0, a * 0.42 * e * Math.sin(t * 27 + 2) - 0.7 * e)); return base.add(new THREE.Vector3(a * 0.6 * e * Math.cos(t * 19 + 1), 0, a * 0.6 * e * Math.sin(t * 19 + 1) - 0.4 * e)); };
-  const make = (k: number, a: number) => { const p = Array.from({ length: PATH.n + 1 }, (_, i) => shape(k, a, i / PATH.n)); for (const q of p) { const d = Math.hypot(q.x - c.x, q.z); if (d > 2.5) { const f = (2.5 + (d - 2.5) * 0.12) / d; q.x = c.x + (q.x - c.x) * f; q.z *= f; } } return p; }, length = (p: THREE.Vector3[]) => p.reduce((s, q, i) => (i ? s + q.distanceTo(p[i - 1]!) : 0), 0);
+  const c = SUDAMA.dome, start = new THREE.Vector3(c.x - 0.75, 0.02, -0.2), end = new THREE.Vector3(c.x + 0.55, 0.02, 1.95), shape = (k: number, a: number, t: number) => { const e = Math.sin(Math.PI * t), base = start.clone().lerp(end, t); if (k === 0) return base.add(new THREE.Vector3(a * e * Math.sin(t * 15), 0, a * 0.45 * e * Math.cos(t * 15))); if (k === 1) return base.add(new THREE.Vector3(a * 0.5 * e * Math.sin(t * 34) * Math.sin(t * 5 + 1), 0, a * 0.42 * e * Math.sin(t * 27 + 2) - 0.7 * e)); return base.add(new THREE.Vector3(a * 0.6 * e * Math.cos(t * 19 + 1), 0, a * 0.6 * e * Math.sin(t * 19 + 1) - 0.4 * e)); };
+  const make = (k: number, a: number) => { const p = Array.from({ length: PATH.n + 1 }, (_, i) => shape(k, a, i / PATH.n)); for (const q of p) { const d = Math.hypot(q.x - c.x, q.z); { const f = d < 1e-4 ? 1 : (2.62 * Math.tanh(d / 2.62)) / d; q.x = c.x + (q.x - c.x) * f; q.z *= f; } } return p; }, length = (p: THREE.Vector3[]) => p.reduce((s, q, i) => (i ? s + q.distanceTo(p[i - 1]!) : 0), 0);
   return [0, 1, 2].map((k) => { let lo = 0, hi = 4; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (length(make(k, m)) < PATH.long) lo = m; else hi = m; } return make(k, lo); });
 }
 function thread(s: Skin): Thread {
@@ -48,7 +48,6 @@ export function rooms(which: 'sudama' | 'lomas', low: boolean): Rooms {
   const cave: Cave = which === 'sudama' ? SUDAMA : LOMAS, skin = skinOf(cave), group = new THREE.Group(), stuff = thing(skin), step = low ? 0.026 : 0.018; group.position.y = -DEEP; group.updateMatrixWorld(true);
   if (which === 'sudama') { skin.uSigns.value = drawn(); skin.uSignsAt.value.set(LINE.at[0], LINE.at[1], LINE.half[0], LINE.half[1]); }
   const bodies = [person('lamp', '#c79a4e', step), person('stand', '#a4552f', step)].map((g) => { const m = new THREE.Mesh(g, stuff); m.visible = false; m.frustumCulled = false; return m; }), dishes = [0, 1, 2].map(() => { const m = new THREE.Mesh(lamp(), stuff); m.visible = false; return m; }), wise = new THREE.Mesh(seated(step), stuff), line = thread(skin); wise.visible = line.mesh.visible = false;
-  // person() faces -z in its own metres.
   group.add(rock(skin), ...bodies, ...dishes, wise, line.mesh);
   const dish = (i: number, at: P3 | null) => { dishes[i]!.visible = !!at; if (at) dishes[i]!.position.set(...at); };
   return { group, skin, sage: wise, dish, thread: line, stand: (i, at, turn, power = 0) => {
