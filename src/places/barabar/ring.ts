@@ -1,0 +1,12 @@
+/** A clap and a sung note, in a room that will not let them go. */
+export interface Ringing { clap: (seconds: number) => void; sing: (hz: number, seconds: number) => void }
+export function listen(): Ringing {
+  let c: AudioContext | null = null, now: AudioNode[] = [];
+  /** The room as noise that dies away by 60 decibels in the given time, the high part sooner. */
+  const room = (t: number): AudioBuffer => { const n = Math.ceil(c!.sampleRate * Math.min(16, t)), b = c!.createBuffer(2, n, c!.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let low = 0; for (let i = 0; i < n; i++) { const s = i / c!.sampleRate, k = 0.06 + 0.5 * Math.exp((-s * 5) / t); low += ((Math.random() * 2 - 1) - low) * k; d[i] = low * Math.exp((-6.91 * s) / t) * Math.min(1, s / 0.012); } } return b; };
+  const start = (t: number): GainNode | null => { try { c ??= new AudioContext(); void c.resume(); for (const x of now) x.disconnect(); const into = new GainNode(c, { gain: 1 }), wet = new ConvolverNode(c, { buffer: room(t) }), out = new GainNode(c, { gain: 0.8 }), safe = new DynamicsCompressorNode(c, { threshold: -14, ratio: 10 }); into.connect(new GainNode(c, { gain: 0.25 })).connect(out); into.connect(wet).connect(out); out.connect(safe).connect(c.destination); now = [into, wet, out, safe]; return into; } catch { return null; /* No sound to be had: the lights still count. */ } };
+  return {
+    clap: (t) => { const g = start(t); if (!g || !c) return; const n = Math.ceil(c.sampleRate * 0.03), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp((-i / n) * 6); const s = new AudioBufferSourceNode(c, { buffer: b }); s.connect(g); s.start(); },
+    sing: (hz, t) => { const g = start(t); if (!g || !c) return; const at = c.currentTime + 0.02, v = new GainNode(c, { gain: 0 }), f = new BiquadFilterNode(c, { type: 'lowpass', frequency: Math.max(700, hz * 2.4) }), o = new OscillatorNode(c, { type: 'sawtooth', frequency: hz }), w = new OscillatorNode(c, { frequency: 5 }), k = new GainNode(c, { gain: hz * 0.006 }); w.connect(k).connect(o.frequency); o.connect(f).connect(v).connect(g); v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(0.1, at + 0.15); v.gain.setValueAtTime(0.1, at + 1); v.gain.linearRampToValueAtTime(0, at + 1.2); for (const x of [o, w]) { x.start(at); x.stop(at + 1.3); } },
+  };
+}

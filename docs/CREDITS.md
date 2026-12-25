@@ -17,6 +17,7 @@
 | Which places are in the great-circle test, and most of their positions | chosen from UNESCO's [World Heritage List](https://whc.unesco.org/en/list/86); positions compared with the list by way of an [npm snapshot](https://www.npmjs.com/package/@worldwideview/wwv-plugin-unesco-sites), and moved to the monument itself where the listing covers a wide area. No text or files copied | facts |
 | Outlines of the signs on the "helicopter" beam at Abydos | traced by hand from [Hieroglif z Abydos.jpg](https://commons.wikimedia.org/wiki/File:Hieroglif_z_Abydos.jpg) by Olek95 (public domain), and [Abydos-Hieroglyphen Tempel Sethos I. 03 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Abydos-Hieroglyphen_Tempel_Sethos_I._03_(cropped).jpg) by Olaf Tausch, simplified and split into two layers here | public domain; [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Lettering | [IM Fell](https://fonts.google.com/specimen/IM+Fell+English) by Igino Marini, from type cut in the 1600s; [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Juan Pablo del Peral | [OFL 1.1](https://openfontlicense.org/) |
+| Old signs at Barabar | Outlines of Brahmi letters from [Noto Sans Brahmi](https://fontsource.org/fonts/noto-sans-brahmi/about) by the Noto Project Authors | [OFL 1.1](https://openfontlicense.org/) |
 
 Sources for what we say about each place and thread are listed with the claims themselves.
 
