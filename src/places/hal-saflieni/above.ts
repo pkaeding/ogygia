@@ -4,9 +4,13 @@ import { between, rng, type Rng } from '../../core/rng';
 import { smooth } from '../../core/vec';
 import { stone } from '../../engine/dress';
 import type { Kit } from '../../engine/kit';
-import { grass, many, people, spots, trees, type Spot } from '../../engine/scatter';
+import { grass, many, spots, trees, type Spot } from '../../engine/scatter';
 import { block, boulder, merge, put, solid, tint } from '../../engine/stones';
 import { RUTS, TEMPLE } from '../../core/hypogeum';
+import { person } from './rooms';
+
+/** The same bodies as below ground, out in the sun. 0 faces away from a visitor to the south. */
+const folk = (pose: Parameters<typeof person>[0], cloth: string, at: Spot[], low: boolean): THREE.InstancedMesh => many(person(pose, cloth, low ? 0.03 : 0.018), stone({ colour: '#ffffff', contrast: 0.15, size: 0.4, bump: 0 }), at.map((q) => ({ ...q, turn: (q.turn ?? 0) + 180 })), { shade: 0.12 });
 
 /** A concave front with a doorway of trilithons, a bench at its foot, and the walls behind it. Faces south. */
 export function temple(kit: Kit, low: boolean): THREE.Group {
@@ -26,7 +30,7 @@ export function temple(kit: Kit, low: boolean): THREE.Group {
   for (let i = 0; i < 9; i++) back.push(put(boulder(0.26, r, { detail: 2, flat: 1 }), 7.5 + between(r, -1.4, 1.4), 0.2, 8.5 + between(r, -1, 1))); const post = put(block(0.9, 3.1, 0.55, r, { round: 0.25, rough: 0.05, taper: 0.8 }), 8.6, -0.1, 10.6, 20); const glow = new THREE.PointLight('#ff9a4a', 14, 9, 2); glow.position.set(0, 1.1, -2.9);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(17, 48).rotateX(-Math.PI / 2).scale(1, 1, 0.78).translate(0, 0.03, 7.5), stone({ colour: '#cdb68c', contrast: 0.35, size: 2.4, bump: 0.02 })); tint(floor.geometry); floor.receiveShadow = true;
   g.add(solid(merge(parts), pale), solid(merge([...back, post]), grey), solid(roof, stone({ colour: '#a4875b', contrast: 0.4, size: 2 })), new THREE.Mesh(dark, pale), floor, glow); g.position.set(TEMPLE.x, y0, TEMPLE.z);
-  const P = (x: number, z: number, turn: number, size = 1): Spot => ({ x, y: 0.03, z, turn, size }); g.add(people([P(0.35, 3.0, 180), P(-3.2, 5.2, 150), P(-4.0, 5.7, 135, 0.94), P(4.6, 6.4, 210), P(5.4, 6.0, 230, 0.93), P(6.2, 6.9, 240)], '#a0583a'), people([P(-0.8, 4.4, 175, 0.95), P(-9.4, 8.2, 60), P(9.6, 9.5, 290)], '#c6ad80')); return g;
+  const P = (x: number, z: number, turn: number, size = 1): Spot => ({ x, y: 0.03, z, turn, size }); g.add(folk('stand', '#9a4e35', [P(0.35, 3.0, 0), P(-3.2, 5.2, 120), P(4.6, 6.4, 60), P(6.2, 6.9, 285), P(-9.4, 8.2, 60)], low), folk('lamp', '#c2a678', [P(-2.2, 5.7, 285, 0.94), P(5.5, 5.9, 330, 0.93), P(-0.8, 4.4, 5, 0.95), P(9.6, 9.5, 290)], low)); return g;
 }
 /** Depth of the ruts at a spot, metres. Two pairs of tracks, 1.40 m from wheel to wheel, that cross. */
 const GAUGE = 1.4, TRACKS: ((z: number) => number)[] = [(z) => 0.9 * Math.sin(z * 0.09) + z * 0.06, (z) => 3.4 + z * -0.2 + 0.8 * Math.sin(z * 0.13 + 1), (z) => -5.4 + 0.5 * Math.sin(z * 0.16) - z * 0.03];
@@ -44,7 +48,7 @@ export function ruts(kit: Kit, low: boolean): Ruts {
   const wheels = [-1, 1].map((s) => { const w = solid(tint(new THREE.CylinderGeometry(0.62, 0.62, 0.1, 28).rotateZ(Math.PI / 2)), wood); w.position.set((s * GAUGE) / 2, 0.62, 0); cart.add(w); return w; });
   cart.add(solid(merge([T(new THREE.BoxGeometry(1.5, 0.09, 0.09), 0, 0.62, 0), T(new THREE.BoxGeometry(1.1, 0.08, 1.9), 0, 0.76, 0), T(new THREE.BoxGeometry(0.08, 0.08, 3.6), 0.42, 0.72, -1.7), T(new THREE.BoxGeometry(0.08, 0.08, 3.6), -0.42, 0.72, -1.7), T(new THREE.BoxGeometry(1.1, 0.08, 0.08), 0, 0.74, -3.3)]), wood), solid(put(block(0.85, 0.6, 1.3, r, { round: 0.12, rough: 0.03 }), 0, 0.8, 0), stone({ colour: '#cbb384', contrast: 0.4, size: 0.8 })));
   sled.add(solid(merge([-1, 1].map((s) => T(new THREE.BoxGeometry(0.12, 0.3, 3.0), (s * GAUGE) / 2, 0.15, 0)).concat([-1, 0, 1].map((k) => T(new THREE.BoxGeometry(1.6, 0.1, 0.16), 0, 0.35, k)))), wood), solid(put(block(0.9, 0.62, 1.4, r, { round: 0.12, rough: 0.03 }), 0, 0.4, 0), stone({ colour: '#cbb384', contrast: 0.4, size: 0.8 })));
-  const crew = people([{ x: -0.42, y: 0.1, z: -3.6, turn: 0 }, { x: 0.42, y: 0.1, z: -3.6, turn: 0 }], '#9a5b3c'), rig = new THREE.Group(); rig.add(cart, sled, crew); group.add(rig, people([{ x: X0 - 3.2, y: base + 0.12, z: Z0 - 6, turn: 110 }], '#c2a878')); let kind = 'none';
+  const crew = folk('lamp', '#9a5b3c', [{ x: -0.42, y: 0.12, z: -3.6, turn: 0 }, { x: 0.42, y: 0.12, z: -3.6, turn: 0 }], low), rig = new THREE.Group(); rig.add(cart, sled, crew); group.add(rig, folk('stand', '#c2a878', [{ x: X0 - 1.9, y: base + 0.08, z: Z0 - 1.5, turn: 20 }], low)); let kind = 'none';
   const place = (z: number) => { const x = track(0, z), t = Math.atan2(track(0, z - 0.6) - track(0, z + 0.6), 1.2); rig.position.set(X0 + x, base - 0.16, Z0 + z); rig.rotation.y = -t; for (const w of wheels) w.rotation.x = z / 0.62; };
   place(2); const vehicle = (v: string) => { kind = v; cart.visible = v === 'cart'; sled.visible = v === 'sledge'; crew.visible = v !== 'none'; }; vehicle('none');
   return { group, vehicle, tick: (t, calm) => { if (kind !== 'none') place(calm ? 1.5 : 7 - ((t * 0.55) % 24)); } };

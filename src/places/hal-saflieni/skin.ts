@@ -11,7 +11,7 @@ export const wave = (): Wave => ({ uN: { value: Array.from({ length: PARTS }, ()
 export const FIELD = /* glsl */ `uniform vec3 uN[${PARTS}]; uniform vec2 uA[${PARTS}]; uniform float uPhase, uShow;
 vec3 air(vec3 p) { vec3 q = 3.14159265 * vec3(p.x / ${ORACLE.across.toFixed(3)} + .5, p.y / ${ORACLE.up.toFixed(3)}, .5 - p.z / ${ORACLE.along.toFixed(3)}); vec2 s = vec2(0.);
   for (int i = 0; i < ${PARTS}; i++) s += uA[i] * cos(uN[i].x * q.x) * cos(uN[i].y * q.y) * cos(uN[i].z * q.z);
-  float now = s.x * cos(uPhase) + s.y * sin(uPhase), big = dot(s, s); return uShow * (mix(vec3(.1, .42, 1.), vec3(1., .56, .13), smoothstep(-.35, .35, now)) * (.25 * big + 1.2 * now * now)); }`;
+  float now = s.x * cos(uPhase) + s.y * sin(uPhase), big = dot(s, s); float a = uShow * (.25 * big + 1.2 * now * now); return mix(vec3(.1, .42, 1.), vec3(1., .56, .13), smoothstep(-.35, .35, now)) * a / (1. + a * .9); }`;
 
 export interface Limestone { colour?: string; /** Red wash, 0 none to 1 solid. */ red?: number; /** Height where the wash begins. */ from?: number; paint?: THREE.Texture; /** The painted patch of ceiling: x and z, low then high. */ patch?: [number, number, number, number]; wave?: Wave; /** Roof can be cut away above this. */ clip?: { value: number }; /** Red earth on the floor. */ earth?: number; /** Darkens towards the bottom of a pit this deep. */ pit?: number; day?: { value: THREE.Vector4 } }
 /** Lamp slot 7 is kept for daylight: its reach is worked out, but its light is cold. */
@@ -23,7 +23,7 @@ export function limestone(l: Lights, { colour = '#c29a62', red = 0, from = 0.15,
     fragmentShader: /* glsl */ `uniform vec3 uCol; ${paint ? 'uniform sampler2D uPaint;' : ''} ${clip ? 'uniform float uClip;' : ''} ${day ? 'uniform vec4 uDay;' : ''} ${HEAD} ${w ? FIELD : ''}
 void main(){ ${clip ? 'if (vP.y > uClip) discard; bool cut = uClip < 5.; if (cut && !gl_FrontFacing && dot(normalize(vN), normalize(vE - vP)) < 0.) { gl_FragColor = vec4(uCol * .035, 1.);\n#include <colorspace_fragment>\nreturn; }' : ''}
   vec3 n = normalize(vN); float far = 1. / (1. + 55. * length(fwidth(vP))); vec3 g = grain(vP * .31, n), k = grain(vP * 1.55 + .3, n), q = grain(vP * 4.7 + .6, n); float floor_ = smoothstep(.75, .95, n.y), roof = smoothstep(.3, .8, -n.y);
-  vec3 b = normalize(n + picks(vP * 1.25, n, far * .55 * (1. - floor_)) + (k - .5) * .34 + (q - .5) * .3 * far);
+  vec3 b = normalize(n + picks(vP * 1.25, n, far * .55 * (1. - floor_)) + (k.rgr - .5) * .34 + (q.rgr - .5) * .3 * far);
   // Globigerina limestone: warm, soft, faintly bedded, darker where hands and damp have been.
   vec3 c = uCol * (.6 + .62 * g.r) * (.74 + .42 * k.g) * (.86 + .28 * q.r); c *= 1. - .16 * smoothstep(.45, .7, texture2D(uNoise, vec2(vP.x * .02 + vP.z * .017, vP.y * .55)).g); c = mix(c, c * vec3(.78, .74, .72), floor_);
   ${red > 0 ? `{ float a = smoothstep(${f(0.66 - red * 0.75)}, ${f(1.0 - red * 0.42)}, g.g * .6 + k.r * .3 + q.g * .12) * (1. - floor_) * smoothstep(${f(from)}, ${f(from + 0.5)}, vP.y + (g.r - .5)); c = mix(c, vec3(.40, .078, .038) * (.55 + .75 * k.r), a * .84); }` : ''}
@@ -33,7 +33,7 @@ void main(){ ${clip ? 'if (vP.y > uClip) discard; bool cut = uClip < 5.; if (cut
   vec3 s = lit(vP, b, c, .06);
   // Away from the flames the dark is real.
   { vec3 e = s / max(c, vec3(.004)); float a = max(e.r, e.g); s *= mix(.22, 1.05, smoothstep(.0, .62, a)); }
-  ${pit ? `s *= mix(.05, 1., smoothstep(${f(-pit)}, .15, vP.y));` : ''}
+  ${pit ? `s *= mix(.015, 1., smoothstep(${f(-pit)}, .15, vP.y));` : ''}
   ${day ? `{ vec3 d = uDay.xyz - vP; float d2 = dot(d, d); s += c * vec3(.86, .94, 1.) * uDay.w * (max(dot(b, d) / sqrt(d2), 0.) * vB.w * 1.0 + vO * .03) / (1. + d2 * .06); }` : ''}
   ${w ? 's += (c * 3.4 + .05) * air(vP) * (.35 + .65 * vO);' : ''}
   gl_FragColor = vec4(s, 1.);\n${TAIL}`,

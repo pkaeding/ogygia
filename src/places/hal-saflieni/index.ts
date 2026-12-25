@@ -35,7 +35,7 @@ export const build: Build = (kit) => {
 
   // ---- coming and going ----
   let roof = false; const stand = (e: readonly number[], l: readonly number[], deep: number, back = 1.02) => { const a = new THREE.Vector3(...(e as P3)), b = new THREE.Vector3(...(l as P3)); if (rig.camera.aspect < 1) a.sub(b).multiplyScalar(back).add(b); a.y -= deep; b.y -= deep; rig.jump(a, b); };
-  const view = (id: string) => { const v = VIEWS[id]!; stand(v.eye, v.look, v.deep, id === 'found' ? 1.08 : 1.02); };
+  const view = (id: string) => { const v = VIEWS[id]!; stand(v.eye, v.look, v.deep, ({ found: 1.2, holy: 1.32, lower: 1.08 } as Record<string, number>)[id] ?? 1.02); };
   const lift = (on: boolean) => { roof = on; if (rooms.has('oracle')) roomOf<Oracle>('oracle').open(on); if (stop !== 'hum') return; if (on) stand(OPEN.eye, OPEN.look, VIEWS.hum!.deep, 1.3); else view('hum'); };
   kit.arrive((s) => {
     if (!s) return; stop = s; const id = roomFor(s); for (const [k, q] of rooms) q.group.visible = k === id; open = id ? roomOf(id) : null; if (open) open.group.visible = true; const dead = s === 'dead';
@@ -44,7 +44,7 @@ export const build: Build = (kit) => {
     rig.clearance = id ? 0.05 : dead ? 0 : 1.2; rig.minDist = s === 'lady' ? 0.2 : id ? 0.25 : 0.6; rig.floor = id ? () => -VIEWS[s]!.deep + (s === 'lower' ? -3.2 : 0.2) : dead ? (x, z) => (Math.abs(x) < 15 && z > 0.5 && z < 33 ? -12 : 0) : (x, z) => kit.height(x, z);
     // The step from below may have left the eye on the wrong floor.
     const out = OUT[s]; if (out && !rig.flying) { const f = (p: P3) => new THREE.Vector3(p[0], kit.height(p[0], p[2]) + p[1], p[2]), l = f(out.look), e = f(out.eye); if (rig.camera.aspect < 1) e.sub(l).multiplyScalar(1.25).add(l); rig.jump(e, l); }
-    if (id) view(s); if (dead) { const tall = rig.camera.aspect < 1, e = new THREE.Vector3(0.5, tall ? -1.5 : -2.6, tall ? 27 : 17.5), l = new THREE.Vector3(0, tall ? -7.2 : -5.1, 0); if (calm) rig.jump(e, l); else rig.fly(e, l); year.value = -DEAD.to; cut!.show(DEAD.all); }
+    if (id) view(s); if (dead) { const tall = rig.camera.aspect < 1, e = new THREE.Vector3(0.5, tall ? -1.5 : -2.6, tall ? 35 : 17.5), l = new THREE.Vector3(0, tall ? -7.2 : -5.1, 0); if (calm) rig.jump(e, l); else rig.fly(e, l); year.value = -DEAD.to; cut!.show(DEAD.all); }
     if (s === 'hum') { sing(); shown = 0; } else if (id === 'oracle') { roomOf<Oracle>('oracle').open(false); } if (s !== 'hum' && roof) { roof = false; roofToy.value = false; }
     if (id === 'oracle') { const o = roomOf<Oracle>('oracle'); o.wave.uShow.value = 0; o.dim(s === 'hum'); o.singer(hum.from); if (s === 'hum') o.open(roof); }
     if (s === 'holy') { roomOf<Holy>('holy').sun(false); sunToy.value = false; } if (s === 'ruts') { track.vehicle('none'); wheels.value = 'none'; }

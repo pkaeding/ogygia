@@ -32,6 +32,7 @@ const carts = { title: 'The cart ruts of Malta: an applied geomorphology approac
 const ruts = { title: 'Misraħ Għar il-Kbir', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Misra%C4%A7_G%C4%A7ar_il-Kbir' };
 const rutsAge = { title: 'Malta Cart Ruts: What the Evidence Really Shows', by: 'Spoken Past', url: 'https://spokenpast.com/articles/malta-cart-ruts/' };
 const giants = { title: 'The Legend of The Giantess of Ggantija', by: 'Oh My Malta', url: 'https://ohmymalta.com.mt/2023/08/31/the-legend-of-the-giantess-of-ggantija', year: 2023 };
+const race = { title: 'The Hypogeum of Hal Saflieni and an unknown race with elongated skulls', by: 'Ancient Origins, quoting National Geographic from the 1920s', url: 'https://www.ancient-origins.net/ancient-places-europe/hypogeum-hal-saflieni-and-unknown-race-elongated-skulls-001190?page=1' };
 const ggantija = { title: 'Ġgantija', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/%C4%A0gantija' };
 const mnajdra = { title: 'Astronomy and Intentionality in the Temples of Mnajdra', by: 'Tore Lomsdalen', url: 'https://www.academia.edu/6398562/Astronomy_and_Intentionality_in_the_Temples_of_Mnajdra_Essay_by_Tore_Lomsdalen' };
 const event = { title: 'The 4.2 ka Event and the End of the Maltese “Temple Period”', by: 'Huw Groucutt and others, Frontiers in Earth Science', url: 'https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.771683/full', year: 2022 };
@@ -60,7 +61,7 @@ const place: Place = {
       text: [
         'Paola is growing, and new houses need water tanks. Men cutting a cistern feel the floor give way. Below them is a cave. In the cave are the dead, packed in red earth.',
         'The builders are said to have kept quiet and carried on. Word got out. A Jesuit priest, Father Manuel Magri, was put in charge of clearing it. In 1907 he died suddenly in Tunisia, and his notes were never found.',
-        'So we have lost the story of what lay where. Temi Zammit, a doctor who became Malta’s great archaeologist, took over and wrote down all he could.',
+        'So we have lost the story of what lay where. Temi Zammit, Malta’s great archaeologist, took over and wrote down all he could.',
       ],
       claims: ['found', 'magri', 'cave'],
     },
@@ -69,7 +70,7 @@ const place: Place = {
       text: [
         'You have come down to the middle storey. Posts, lintels, windows, a roof closing in rings. Every one is carved from the living rock, and not one of them holds anything up.',
         'Some doorways lead on into the dark. Others are blind, a door drawn in stone. Red ochre covers the walls.',
-        'They had flint, obsidian from other islands, and antler. No metal. Somebody lay on one elbow by a small flame and cut away everything that was not temple.',
+        'They had flint, volcanic glass and antler. No metal. Somebody lay on one elbow by a small flame and cut away everything that was not temple.',
       ],
       claims: ['carved', 'tools', 'ochre'],
     },
@@ -132,7 +133,7 @@ const place: Place = {
       text: [
         'Pairs of grooves run over Malta’s bare rock, side by side like railway lines. Some stop at a cliff. Some go into the sea.',
         'Graham Hancock looked at Malta and saw the last hilltops of a larger country. When the ice was at its greatest you could have walked from here to Sicily. He asks whether the temple builders learned their craft on land that is now under water.',
-        'These ruts are the sort seen in the west of the island. We have borrowed them. Send something along them.',
+        'These ruts are the sort seen near the Dingli Cliffs. We have borrowed them and set them on a headland closer by. Send something along them.',
       ],
       claims: ['ruts-made', 'ruts-age', 'bridge', 'hancock', 'latnija'],
     },
@@ -140,13 +141,13 @@ const place: Place = {
   claims: [
     { id: 'age', label: 'accepted', text: 'The Hypogeum was in use from about 4000 to 2500 BC, through the whole age of Malta’s temples.', why: 'Pottery of every phase was found in it, and those phases are dated by radiocarbon at other sites. Very few dates come from the Hypogeum itself, since so much was thrown away.', sources: [unesco, wiki, mifsud] },
     { id: 'tarxien-near', label: 'measured', text: 'The temples of Tarxien stand only a few hundred metres from the Hypogeum. Farmers struck them, and Temi Zammit dug them from about 1915.', why: 'Both sites are there to visit. The distance is usually given as 300 metres; our map makes it nearer 450.', sources: [tarxien, fat] },
-    { id: 'giants', label: 'against', text: 'Giants built the temples. On Gozo a giantess named Sansuna carried the stones of Ġgantija, living on broad beans and honey.', why: 'The name Ġgantija itself remembers her, and walls six metres tall explain why. But every skeleton measured from the time is of ordinary human size, and so are the doors.', by: 'Gozitan legend', sources: [giants, ggantija] },
+    { id: 'giants', label: 'against', text: 'Giants built the temples. On Gozo a giantess named Sansuna carried the stones of Ġgantija, living on broad beans and honey.', why: 'The name Ġgantija itself remembers her, and walls six metres tall explain why. We know of no giant’s bone from any dig here. An early report on the Hypogeum’s dead called them a little under middle height.', by: 'Gozitan legend', sources: [giants, ggantija, race] },
     { id: 'found', label: 'accepted', text: 'Builders cutting a cistern broke into the Hypogeum in 1902. They did not report it at once.', why: 'All accounts agree on the year and on the cistern or foundations. That they hid the find is repeated everywhere, though we did not see a report from the time.', sources: [wiki, zammit] },
     { id: 'magri', label: 'accepted', text: 'Father Manuel Magri, who first cleared the site, died in 1907, and his notes on it have never been found.', why: 'His successor Zammit had to begin without them. Accounts differ on which years Magri dug, between 1903 and 1906.', sources: [zammit, magri] },
     { id: 'cave', label: 'accepted', text: 'The upper storey is the oldest, and began as a natural cave that people widened.', why: 'Its oldest pottery and its rough shape both suggest it. The deeper rooms are more finely cut and seem to follow later.', sources: [google, wiki] },
     { id: 'carved', label: 'accepted', text: 'The carved doorways copy the temples above ground, stone for stone.', why: 'Posts, lintels, porthole slabs and stepped roofs match what still stands outside. It could in principle be the other way round, with the temples copying caves.', sources: [google, smithsonian] },
     { id: 'tools', label: 'accepted', text: 'It was all cut with flint, chert, obsidian and antler. No metal tool has been found.', why: 'Tool marks and finds fit, and the limestone is soft when fresh. We found no published trial that timed the work.', sources: [mifsud, wiki] },
-    { id: 'ochre', label: 'measured', text: 'Red ochre was washed over many of the walls of the middle storey, and painted on some ceilings.', why: 'It can still be seen, though it is fading. That is why only a few visitors are let in each day.', sources: [google, mifsud] },
+    { id: 'ochre', label: 'measured', text: 'Red ochre was washed over many of the walls of the middle storey, and painted on some ceilings.', why: 'It can still be seen, though it is fading. That is why only 80 visitors are let in each day.', sources: [google, mifsud, smithsonian] },
     { id: 'ceiling', label: 'measured', text: 'The spirals on the Oracle Room’s ceiling are 25 to 41 centimetres across, and grow larger towards the niche.', why: 'They were described and measured by several researchers. Our drawing of them follows those sizes, and the pattern in between is ours.', sources: [devereux, debertolis] },
     { id: 'niche', label: 'debated', text: 'The niche was made for a voice, so that an oracle could speak to people in other rooms.', why: 'Sound made in the room does carry through the middle storey, but Till found that speech becomes a blur. No writing or find says who spoke, or whether anybody did.', by: 'Paul Devereux and others', sources: [devereux, till] },
     { id: 'low-voice', label: 'measured', text: 'The room answers a deep man’s voice. In tests a woman’s voice, a horn and a conch shell stirred little or nothing.', why: 'Tested on site in 2014 with singers, drums and horns. It follows from the size of the room. It does not tell us that women had no part here: drums stirred it too.', sources: [debertolis, till] },
@@ -158,9 +159,9 @@ const place: Place = {
     { id: 'holy-front', label: 'accepted', text: 'The Holy of Holies shows how the temples above were roofed: with rings of stone, each overhanging the last, and a flat top.', why: 'The carved courses are clear, and a few temple walls lean in the same way. Whether the middle was closed with stone, wood or clay is still argued.', sources: [google, smithsonian] },
     { id: 'no-bones', label: 'accepted', text: 'No human bones were recovered from the Holy of Holies.', why: 'So it is reported. The early digging was badly recorded, so we cannot be sure that none had been cleared out.', sources: [google] },
     { id: 'solstice', label: 'speculative', text: 'At midwinter, light once fell through the first opening above and lit the front of the Holy of Holies.', why: 'It is said that the room seems to face the right way. The opening above has been destroyed, and we found no survey that traces the ray.', sources: [wiki] },
-    { id: 'mnajdra', label: 'debated', text: 'At Mnajdra, on the south coast, a temple was built to catch the equinox sunrise down its middle and the solstice sunrises on the edges of two slabs.', why: 'The light does this today and has been measured and photographed. Whether it was meant, or only the equinox line was, is argued, because one temple in some thirty is a small sample.', sources: [mnajdra] },
+    { id: 'mnajdra', label: 'debated', text: 'At Mnajdra, on the south coast, a temple was built to catch the equinox sunrise down its middle and the solstice sunrises on the edges of two slabs.', why: 'The light does this today and has been measured and photographed. Whether it was meant, or only the equinox line was, is argued, because most of Malta’s temples do not do it.', sources: [mnajdra] },
     { id: 'lady', label: 'measured', text: 'The Sleeping Lady is a clay figure 12.2 centimetres long and 7 high, now in the museum in Valletta.', why: 'She can be seen and measured. Where she was found is less sure. A deep pit by the Main Chamber is the usual answer, and some say the Oracle Room.', sources: [wikidata, beauty] },
-    { id: 'dream', label: 'speculative', text: 'She shows somebody sleeping in the Hypogeum to receive a dream, as pilgrims later did in Greek temples.', why: 'People have offered it since the early diggers. She could as easily stand for death, or for a person at rest. She lay among the dead, and has no label.', sources: [beauty] },
+    { id: 'dream', label: 'speculative', text: 'She shows somebody sleeping in the Hypogeum to receive a dream, as pilgrims later did in Greek temples.', why: 'It is an old and popular reading, and nothing found with her tests it. She could as easily stand for death, or for a person at rest. She lay among the dead, and has no label.', sources: [beauty] },
     { id: 'pit', label: 'speculative', text: 'The two-metre pit was used for keeping snakes, or for gifts.', why: 'It is called the Snake Pit in every guidebook. We found no report of a snake bone in it.', sources: [modern, blue] },
     { id: 'steps', label: 'speculative', text: 'The seven steps that end in the air were a trap for intruders.', why: 'The two-metre drop is real. The purpose is a guess, and a missing ladder or a fill that has since gone would explain it as well.', sources: [modern] },
     { id: 'grain', label: 'debated', text: 'The lowest storey was a store, perhaps for grain, and not a tomb.', why: 'One account says it held no bones or gifts, only water. Others say the dead were laid there too. The digging that could have told us was poorly recorded.', sources: [unesco, modern] },
@@ -172,9 +173,9 @@ const place: Place = {
     { id: 'end', label: 'debated', text: 'The temple people vanished in a sudden disaster about 2350 BC.', why: 'Tree rings do show a climate shock about then. But newer dating suggests a slow decline over the centuries before, and plague, poor soil and newcomers are all possible.', sources: [nautilus, event] },
     { id: 'cousins', label: 'measured', text: 'Three people buried on Gozo near the end came from a population of only some hundreds, with many marriages between relatives.', why: 'It is read from long repeated stretches in their DNA. Three people from one tomb are few, so it may not hold for all Malta.', sources: [genomes] },
     { id: 'ruts-made', label: 'accepted', text: 'Wooden carts with wheels 1.40 metres apart could have worn the ruts into wet limestone.', why: 'Rock tests show that this stone loses most of its strength when wet. Skids and slides have also been proposed.', sources: [carts, ruts] },
-    { id: 'ruts-age', label: 'debated', text: 'The ruts belong to the age of the temples.', why: 'Zammit thought them prehistoric. No pair has been dated for certain, and much of the evidence points to Punic and Roman times. They need not all be of one age.', by: 'Temi Zammit', sources: [rutsAge, ruts] },
+    { id: 'ruts-age', label: 'debated', text: 'The ruts belong to the age of the temples.', why: 'Zammit thought them prehistoric. No pair has been dated for certain, and much of the evidence points to classical and Roman times. They need not all be of one age.', by: 'Temi Zammit', sources: [rutsAge, ruts] },
     { id: 'bridge', label: 'measured', text: 'In the last ice age, with the sea about 120 to 130 metres lower, dry land joined Malta to Sicily.', why: 'Its western shore has been traced under the sea floor by seismic survey. The sea was back long before any temple we know of.', sources: [bridge] },
-    { id: 'hancock', label: 'speculative', text: 'The temple builders, or their teachers, lived on Malta’s lost plains in the ice age, and the oldest temples are under the sea.', why: 'Good drowned land is there and has hardly been searched. No worked block or dated layer has come up from it so far, and the farmers who came later brought Sicilian pots.', by: 'Graham Hancock, in Underworld', sources: [hancock, maat] },
+    { id: 'hancock', label: 'speculative', text: 'The temple builders, or their teachers, lived on Malta’s lost plains in the ice age, and the oldest temples are under the sea.', why: 'Good drowned land is there and has hardly been searched. No worked block or dated layer has come up from it so far, and the first farmers came long after the sea.', by: 'Graham Hancock, in Underworld', sources: [hancock, maat] },
     { id: 'latnija', label: 'measured', text: 'Hunters crossed about 100 kilometres of open sea to Malta 8,500 years ago, a thousand years before the first farmers.', why: 'Hearths, tools and cooked food were dug from a cave at Latnija and dated. The find was published in 2025, and overturned what everybody had taught.', sources: [latnija] },
   ],
   idea: {
@@ -191,10 +192,10 @@ const place: Place = {
   settle: [
     'Measure rock-cut rooms of the same size that nobody calls sacred, cellars and cisterns, and see how often they make a scale by chance.',
     'Repeat the 110 hertz brain study with several hundred people, and with the plan published beforehand.',
-    'Father Magri’s notebook. It may still lie in a box in Tunisia, Malta or Rome.',
+    'Father Magri’s notebook. It has never been found, and somebody should keep looking.',
     'Radiocarbon and DNA from the skulls that are left: when they lived, who their parents were, and why the last ones stopped coming.',
     'A careful search of the drowned valleys between Malta and Sicily, for one worked stone.',
   ],
-  rebuilt: 'Heights are measured, and the modern towns are painted out. The temple is a typical one with a front like those at Tarxien and Ġgantija, not a copy. The rooms follow descriptions, because we could not reach a surveyed plan. Published sizes used: the Oracle Room a little over five metres long, its niche and its spirals, a pit two metres deep, seven steps and a two-metre drop, a depth of 10.6 metres, and the Sleeping Lady. All other sizes, the ceiling’s pattern, the furniture and the lamps are ours. The cut-open hill puts the rooms on one line and is a diagram. The stone shrine over its door is a guess. The bands of light in the Oracle Room come from our own sum. The ruts are borrowed from the west of the island.',
+  rebuilt: 'Heights are measured, and the modern towns are painted out. The temple is a typical one with a front like those at Tarxien and Ġgantija, not a copy. The rooms follow descriptions, because we could not reach a surveyed plan. Published sizes used: the Oracle Room a little over five metres long, its niche and its spirals, a pit two metres deep, seven steps and a two-metre drop, a depth of 10.6 metres, and the Sleeping Lady. All other sizes, the ceiling’s pattern, the furniture and the lamps are ours. The cut-open hill puts the rooms on one line and is a diagram. The stone shrine over its door is a guess. The bands of light in the Oracle Room come from our own sum. The ruts are modelled on those near the Dingli Cliffs, and set on a headland where we know of none.',
 };
 export default place;

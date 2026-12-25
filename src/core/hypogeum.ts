@@ -52,7 +52,7 @@ export const VIEWS: Record<string, { eye: P3; look: P3; /** Metres from the stre
   oracle: { eye: [0.55, 1.15, 2.75], look: [-0.25, 1.62, -0.6], deep: 7 },
   hum: { eye: [0.5, 1.25, 3.0], look: [-0.1, 1.3, -1], deep: 7 },
   holy: { eye: [0.35, 1.35, 2.7], look: [0, 1.35, -1.6], deep: 7.6 },
-  lady: { eye: [0.05, 1.015, 0.545], look: [0.0, 0.83, 0.24], deep: 7 },
+  lady: { eye: [0.05, 1.015, 0.545], look: [-0.025, 0.7375, 0.0875], deep: 7 },
   lower: { eye: [0.7, 1.45, 1.75], look: [-0.05, -1.35, -1.75], deep: 7.2 },
 };
 /** A room's spot on the place's scale, for a stop. */
