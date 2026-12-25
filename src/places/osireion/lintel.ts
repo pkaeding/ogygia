@@ -46,7 +46,7 @@ function field(W: number, H: number, draw: (k: Ink) => void, soft: number): Floa
 }
 export interface Lintel { group: THREE.Group; /** 0 bare stone, 1 Seti done, 2 plastered, 3 Ramesses done, 4 today. */ set: (t: number) => void; tell: (on: boolean) => void; phase: (t: number) => string }
 export function lintel(wide: number, high: number, low: boolean): Lintel {
-  const W = low ? 1024 : 1536, H = Math.round((W * YH) / X), s = field(W, H, seti, 3), m = field(W, H, ramesses, 3), b = field(W, H, both, 3), r = rng('plaster'), data = new Uint8Array(W * H * 4);
+  const W = low ? 1024 : 1536, H = Math.round((W * YH) / X), s = field(W, H, seti, 4), m = field(W, H, ramesses, 4), b = field(W, H, both, 4), r = rng('plaster'), data = new Uint8Array(W * H * 4);
   // Plaster falls in flakes: each flake has its own hour.
   const N = 260, seeds = Array.from({ length: N }, () => [r() * W, r() * H, 0.08 + 0.84 * r()] as const), cell = 64, grid = new Map<number, (readonly [number, number, number])[]>(); for (const q of seeds) { const k = Math.floor(q[0] / cell) + 100 * Math.floor(q[1] / cell); grid.set(k, [...(grid.get(k) ?? []), q]); }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; let best = 1e9, hour = 0.5; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) for (const q of grid.get(Math.floor(x / cell) + u + 100 * (Math.floor(y / cell) + v)) ?? []) { const d = Math.hypot(q[0] - x + 5 * Math.sin(y * 0.13), q[1] - y + 5 * Math.sin(x * 0.11)); if (d < best) { best = d; hour = q[2]; } } data.set([s[i]! * 255, m[i]! * 255, b[i]! * 255, hour * 255], ((H - 1 - y) * W + x) * 4); }
@@ -60,9 +60,9 @@ float patchy(vec2 q) { return smoothstep(.275, .29, q.x) * (1. - smoothstep(.83,
 // x height, y plaster, z Seti, w Ramesses.
 vec4 surf(vec2 q) { vec4 t = texture2D(uMap, q); float S = smoothstep(.25, .75, t.r) * swept(q.x, 0.), R = smoothstep(.25, .75, t.g) * swept(q.x, 2.), B = smoothstep(.25, .75, t.b) * swept(q.x, 0.); float fall = clamp(uT - 3., 0., 1.), there = swept(q.x, 1.) * patchy(q) * (1. - step(t.a * .97, fall)), rough = texture2D(uNoise, q * vec2(3., 1.) * 5.).g;
   float pl = there * smoothstep(.02, .3, S + .2 * step(rough, .6)); float h = -max(max(B, S * (1. - pl)), R) + pl * .05 + (rough - .5) * mix(.09, .03, pl); return vec4(h, pl, S * (1. - pl), R); }
-void main(){ vec2 e = uE * 1.4; vec4 c = surf(vQ); vec2 g = vec2(surf(vQ + vec2(e.x, 0.)).x - surf(vQ - vec2(e.x, 0.)).x, surf(vQ + vec2(0., e.y)).x - surf(vQ - vec2(0., e.y)).x); vec3 n = normalize(vec3(-g * 1.5, 1.)); vec3 l = normalize(vec3(-.55, .78, .5)), f = normalize(vec3(.8, .1, .6));
-  float broad = texture2D(uNoise, vQ * vec2(3., 1.) * .5).r, fine = texture2D(uNoise, vQ * vec2(3., 1.) * 2.7).g; vec3 stone = vec3(.50, .355, .2) * (.7 + .55 * broad) * (.82 + .36 * fine), plaster = vec3(.86, .8, .68) * (.88 + .2 * fine); vec3 base = mix(stone, plaster, c.y * .92);
-  float shade = max(dot(n, l), 0.) * 1.25 + max(dot(n, f), 0.) * .16 + .12; shade *= 1. - .3 * clamp(-c.x, 0., 1.);
+void main(){ vec2 e = uE * 2.2; vec4 c = surf(vQ); vec2 g = vec2(surf(vQ + vec2(e.x, 0.)).x - surf(vQ - vec2(e.x, 0.)).x, surf(vQ + vec2(0., e.y)).x - surf(vQ - vec2(0., e.y)).x); vec3 n = normalize(vec3(-g * 2.6, 1.)); vec3 l = normalize(vec3(-.55, .78, .5)), f = normalize(vec3(.8, .1, .6));
+  float broad = texture2D(uNoise, vQ * vec2(3., 1.) * .5).r, fine = texture2D(uNoise, vQ * vec2(3., 1.) * 2.7).g; vec3 stone = vec3(.36, .235, .125) * (.7 + .55 * broad) * (.82 + .36 * fine), plaster = vec3(.86, .8, .68) * (.88 + .2 * fine); vec3 base = mix(stone, plaster, c.y * .92);
+  float shade = max(dot(n, l), 0.) * 1.25 + max(dot(n, f), 0.) * .16 + .12; shade *= 1. - .42 * clamp(-c.x, 0., 1.);
   vec3 tell = mix(vec3(1.), vec3(.25, .62, 1.15), c.z * uTell); tell = mix(tell, vec3(1.5, .82, .16), c.w * (1. - c.z * .5) * uTell); vec3 col = base * tell * (1. + .5 * uTell * max(c.z, c.w)) * shade * vec3(1., .86, .66) * 1.15; col *= .55 + .6 * smoothstep(0., .5, vQ.x) * (1.15 - .5 * vQ.x);
   gl_FragColor = vec4(col, 1.);
   #include <tonemapping_fragment>

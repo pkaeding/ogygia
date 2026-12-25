@@ -23,7 +23,7 @@ export function temple(low: boolean): Temple {
   front.push(b(116, 0, 38, 1.4, 60, -1.3, 0.95), b(150, 0, 42, 1, 60, -2.6, 0.92)); for (let k = 0; k < 8; k++) front.push(b(136 + k * 0.42, 0, 0.42, 1.2 - k * 0.15, 9, -1.4, 1.1), b(98.3 + k * 0.4, 0, 0.4, 0.9 - k * 0.1, 9, 0, 1.1));
   for (const s of [-1, 1]) { front.push(b(115, s * 29.4, 40, between(r, 3.2, 4.2), 1.6, 0), b(152, s * 29.4, 38, 2.6, 1.8, -1.8), b(134.5, s * 17, 2.4, 3.2, 24, -1.2), b(171, s * 17, 6, 3.4, 26, -2.2, 0.9), b(171, s * 13, 5.6, 1.4, 14, 1.2, 0.95)); } main.add(solid(merge(front), m)); group.position.y = T; void low; return { group, main, annex };
 }
-export interface Earth { group: THREE.Group; silt: THREE.Mesh; ghost: THREE.Group; clash: THREE.Mesh }
+export interface Earth { group: THREE.Group; silt: THREE.Mesh; pool: THREE.Mesh; ghost: THREE.Group; clash: THREE.Mesh }
 /** The ground with its front half taken away, so that the hall stands free in the corner of the cut. */
 export function earth(): Earth {
   const group = new THREE.Group(), r = rng('earth'), face = stone({ colour: '#b8986a', contrast: 0.45, size: 6, bump: 0.05, beds: 0.9 }), sand = stone({ colour: '#d8bd8c', contrast: 0.35, size: 5, bump: 0.05 }), deep = stone({ colour: '#6f6552', contrast: 0.5, size: 5, bump: 0.05, beds: 0.8 }), sheet = new THREE.MeshStandardMaterial({ color: '#3e8fae', transparent: true, opacity: 0.55, roughness: 0.25, emissive: '#0d3a4c' });
@@ -33,9 +33,10 @@ export function earth(): Earth {
   box(26.5, E, -15, T - 2.6, v0, 30.4, face); box(26.5, 100, T - 2.6, T, v0, 30.4, sand); box(26.5, 70, -15, T, 30.4, 73, face); box(100, E, T - 2.6, T - 2.55, v0, 30.4, sand);
   // The water in the ground slopes gently down towards the river: about a metre from the hall to the first court.
   const pts: THREE.BufferGeometry[] = []; for (const [a, b, v] of [[B, -20.6, 10.06], [B, 26.5, -15.1], [26.5, 70, 73.08], [70, E, 30.5]] as const) { const h = (u: number) => 0.15 - (Math.max(0, u) / 150) * 1; const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([a, -15, v, b, -15, v, b, h(b), v, a, h(a), v], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); pts.push(g); } const table = new THREE.Mesh(merge(pts), sheet); table.renderOrder = 2; group.add(table);
+  const pool = new THREE.Mesh(new THREE.BoxGeometry(28.5, 4.3, 1.9).translate(0, -2.18, 8), sheet); pool.renderOrder = 2; group.add(pool);
   // Silt or sand over the older hall, before anybody dug.
   const silt = new THREE.Mesh(new THREE.BoxGeometry(46.4, 1, 25.4).translate(3.0, 0.5, -2.4), new THREE.MeshStandardMaterial({ color: '#c49a62', transparent: true, opacity: 0.62, roughness: 1, depthWrite: false })); silt.position.y = -11; silt.renderOrder = 3; group.add(silt);
   // The plan without a bend: the side rooms carried straight on, over the hall.
   const ghost = new THREE.Group(), gm = new THREE.MeshBasicMaterial({ color: '#ffb46a', transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }), clash = new THREE.Mesh(new THREE.BoxGeometry(39, 6.4, 41), gm); clash.position.set(8.2, T + 3.2, 0); const edge = new THREE.LineSegments(new THREE.EdgesGeometry(clash.geometry), new THREE.LineBasicMaterial({ color: '#ffcf8f' })); edge.position.copy(clash.position); ghost.add(clash, edge); clash.renderOrder = 6; gm.userData.plain = true; group.add(ghost); ghost.visible = false; group.visible = false;
-  return { group, silt, ghost, clash };
+  return { group, silt, pool, ghost, clash };
 }

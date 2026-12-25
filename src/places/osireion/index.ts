@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { BOATS, cellOf, DESERT_Y, FRAME, fromWorld, hallAir, islandAir, LIST, listAir, MISSING, porchAir, PORCH, depthWords, TEMPLE_Y, toWorld, TURN, VIEWS, HALL, type P3 } from '../../core/osireion';
 import type { Build, Toy } from '../../engine/kit';
 import { indoors } from '../../engine/rig';
+import { merge, tint } from '../../engine/stones';
+import { stone } from '../../engine/dress';
 import { people, trees, type Spot } from '../../engine/scatter';
 import { flames } from '../derinkuyu/cave';
 import { fresh } from './art';
@@ -21,11 +23,12 @@ export const build: Build = (kit) => {
   const site = new THREE.Group(); site.position.set(FRAME.x, FRAME.y, FRAME.z); site.rotation.y = TURN; site.updateMatrixWorld(true);
   const H = osireion(low, (y) => y + FRAME.y), T = temple(low), boats = fleet(low, 9); site.add(H.group, T.group); H.mirror.skip.push(kit.ground.group, T.annex);
   const folk = people([[-3.2, 0, -1.3, 100], [7.5, 0, 1.9, 220], [-22.6, 0, 9.5, 60], [-23.6, 0, 10.8, 40], [100, 8, 6, 200], [104, 8, 5, 90], [120, 8, -8, 10]].map(([u, y, v, turn]) => ({ x: u!, y: y || (u! < -20 ? pitY(u!, v!) : 0), z: v!, turn })), '#8c4b34'); H.mirror.skip.push(boats.group);
+  const stands = new THREE.Mesh(merge([[-9.6, -1.9], [8, 1.6]].flatMap(([u, v]) => [tint(new THREE.CylinderGeometry(0.05, 0.16, 0.85, 12).translate(u!, 0.43, v!).toNonIndexed(), 0.7), tint(new THREE.CylinderGeometry(0.2, 0.08, 0.14, 14).translate(u!, 0.92, v!).toNonIndexed(), 1)])), stone({ colour: '#8a6338', contrast: 0.4, size: 0.5 })); site.add(stands);
   site.add(folk); kit.add(site, boats.group);
   const palms: Spot[] = []; for (let i = 0; i < 46; i++) { const u = 185 + kit.r() * 190, v = (kit.r() - 0.5) * 420, [x, , z] = toWorld([u, 0, v]); palms.push({ x, y: kit.height(x, z) - 0.2, z, size: 0.8 + kit.r() * 0.5, turn: kit.r() * 360 }); } const grove = trees(palms, 'palm'); kit.add(grove); H.mirror.skip.push(grove);
 
   // ---- things made when first needed ----
-  let I: Inside | null = null, L: Lintel | null = null, E: Earth | null = null; const night = new THREE.Mesh(new THREE.SphereGeometry(900, 16, 12), new THREE.MeshBasicMaterial({ color: '#0f151c', side: THREE.BackSide })); night.material.userData.plain = true; night.visible = false; kit.add(night);
+  let I: Inside | null = null, L: Lintel | null = null, E: Earth | null = null; const night = new THREE.Mesh(new THREE.SphereGeometry(900, 16, 12), new THREE.MeshBasicMaterial({ color: '#1c2732', side: THREE.BackSide })); night.material.userData.plain = true; night.visible = false; kit.add(night);
   const lamps = [0, 1].map(() => { const l = new THREE.PointLight('#ffb168', 0, 40, 1.7); kit.scene.add(l); return l; }), uT = { value: 0 }, fire = flames([[0, 0, 0], [0, 0, 0]], { uT }, 1), fm = new THREE.Matrix4(); kit.scene.add(fire);
   const burn = (i: number, p: P3 | null, power: number, flame = 1) => { const l = lamps[i]!; l.intensity = p ? power : 0; if (p) l.position.set(...toWorld(p)); fire.setMatrixAt(i, p ? fm.makeScale(flame, flame, flame).setPosition(l.position) : fm.makeScale(0.0001, 0.0001, 0.0001)); fire.instanceMatrix.needsUpdate = true; };
   const make = () => { I = inside(low); const P = PORCH.beam; L = lintel(P.wide, P.high, low); L.group.rotation.y = Math.PI / 2; L.group.position.set(P.u + 0.02, P.foot + P.high / 2, 0); I.porch.add(L.group); L.tell(said); L.set(age / 100); site.add(I.group); kit.add(site); smoke(); lost(); };
@@ -37,35 +40,35 @@ export const build: Build = (kit) => {
   // ---- state ----
   let stop = '', age = 400, said = false, who = 'none', deep = 12, name = 'none', walked = 1, from = new THREE.Vector3(), to = new THREE.Vector3(), lifted = 0, story = 'same', at = 100, unbent = false, dusty = 0; const dir = new THREE.Vector3(), unturn = new THREE.Matrix4().makeRotationY(-TURN);
   const hop = (e: P3, l: P3) => { const a = new THREE.Vector3(...toWorld(e)), b = new THREE.Vector3(...toWorld(l)); if (near && !calm) rig.fly(a, b); else rig.jump(a, b); }; let near = false;
-  const seek = () => { const g = GODS.find((x) => x.id === name); if (!I) return; if (!g) { I.walker.visible = false; burn(0, [58.9, TEMPLE_Y + 1.0, 12.6], 0.35, 0.5); return; } I.walker.visible = true; from.set(I.walker.position.x || 59, 0, walked >= 1 && I.walker.position.z ? I.walker.position.z : 12.2); to.set(57.7, 0, g.v + (g.v > 7 ? -1.4 : 1.15)); walked = calm ? 1 : 0; pace(0); };
-  const pace = (dt: number) => { if (!I || name === 'none') return; walked = Math.min(1, walked + dt / Math.max(1.5, from.distanceTo(to) / 2.6)); const w = I.walker; w.position.lerpVectors(from, to, walked); w.rotation.y = walked < 1 ? (to.z > from.z ? 0 : Math.PI) : -2.0; const lit = walked >= 1; burn(0, [w.position.x - (lit ? 0.42 : 0), TEMPLE_Y + 1.32, w.position.z + (lit ? 0 : to.z > from.z ? 0.35 : -0.35)], lit ? 5.5 : 0.25, lit ? 1 : 0.4); };
+  const seek = () => { const g = GODS.find((x) => x.id === name); if (!I) return; if (!g) { I.walker.visible = false; burn(0, [58.9, TEMPLE_Y + 1.0, 9.2], 3, 0.6); return; } I.walker.visible = true; from.set(I.walker.position.x || 59, 0, walked >= 1 && I.walker.position.z ? I.walker.position.z : 12.2); to.set(57.7, 0, g.v + (g.v > 7 ? -1.4 : 1.15)); walked = calm ? 1 : 0; pace(0); };
+  const pace = (dt: number) => { if (!I || name === 'none') return; walked = Math.min(1, walked + dt / Math.max(1.5, from.distanceTo(to) / 2.6)); const w = I.walker; w.position.lerpVectors(from, to, walked); w.rotation.y = walked < 1 ? (to.z > from.z ? 0 : Math.PI) : -2.0; const lit = walked >= 1; burn(0, [w.position.x - (lit ? 0.42 : 0), TEMPLE_Y + 1.32, w.position.z + (lit ? 0 : to.z > from.z ? 0.35 : -0.35)], lit ? 16 : 1.6, lit ? 1 : 0.5); };
   const flood = () => { H.level(deep / 100); };
   /** The three stories, from 0 to 100. Parts are shown, buried or raised. */
   const run = () => {
     if (!E) return; const t = at / 100, older = story !== 'same', step = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
     const built = older ? 1 : step(0.04, 0.4); H.floor.visible = built > 0.02; H.pillars.visible = built > 0.3; H.walls.visible = built > 0.12; H.whole.visible = built > 0.5; H.roof.visible = built > 0.8 && t < 0.97; H.group.getObjectByName('pair')!.visible = built > 0.5;
     const drift = older ? step(0.05, 0.38) - (story === 'mended' ? step(0.42, 0.56) * 0.999 : 0) : 0; E.silt.visible = drift > 0.02; E.silt.scale.y = Math.max(0.01, drift * (DESERT_Y + 10.6)); const front = older ? step(0.45, 0.72) : step(0.25, 0.7), side = older ? step(0.76, 0.95) : step(0.6, 0.85); T.main.visible = front > 0.01; T.main.scale.y = Math.max(0.02, front); T.annex.visible = side > 0.01; T.annex.scale.y = Math.max(0.02, side);
-    const shock = older && t > 0.66 && t < 0.78; E.ghost.visible = unbent || shock; H.mirror.mesh.visible = built > 0.02 && drift < 0.02;
+    const shock = older && t > 0.66 && t < 0.78; E.ghost.visible = unbent || shock; H.mirror.mesh.visible = built > 0.02 && drift < 0.02; E.pool.visible = H.mirror.mesh.visible;
   };
   const whole = () => { T.main.visible = T.annex.visible = true; T.main.scale.y = T.annex.scale.y = 1; H.floor.visible = H.pillars.visible = H.walls.visible = true; H.group.getObjectByName('pair')!.visible = true; };
   kit.arrive((s) => {
     if (!s) return; const kind = (x: string) => (OUT.includes(x) ? 'out' : x === 'colour' || x === 'dark' ? 'hall' : x); near = kind(s) === kind(stop); stop = s; const indoor = IN.includes(s), old = s === 'mound', cut = s === 'levels'; if (indoor && !I) make(); if (cut && !E) { E = earth(); site.add(E.group); kit.add(site); }
     whole(); if (I) { I.group.visible = indoor; I.hall.visible = s === 'colour' || s === 'dark'; I.list.visible = s === 'kings'; I.porch.visible = s === 'lintel'; I.smoke.visible = s === 'colour'; const p = I.hall.getObjectByName('priests'); if (p) p.visible = s === 'colour'; I.walker.visible = false; }
-    T.group.visible = !indoor && !old; H.group.visible = !indoor; if (E) E.group.visible = cut; night.visible = indoor || old || cut; kit.ground.group.visible = !indoor && !old && !cut; grove.visible = s === 'glare'; boats.group.visible = s === 'boats'; folk.visible = OUT.includes(s) || cut; H.pit.visible = OUT.includes(s); H.ruin.visible = !old && !cut; H.whole.visible = H.roof.visible = old || cut; if (cut) folk.visible = false;
+    T.group.visible = !indoor && !old; H.group.visible = !indoor; if (E) E.group.visible = cut; night.visible = indoor || old || cut; stands.visible = old; kit.ground.group.visible = !indoor && !old && !cut; grove.visible = s === 'glare'; boats.group.visible = s === 'boats'; folk.visible = OUT.includes(s) || cut; H.pit.visible = OUT.includes(s); H.front.visible = !cut; H.ruin.visible = !old && !cut; H.whole.visible = H.roof.visible = old || cut; if (cut) folk.visible = false;
     H.key.visible = !old; H.mirror.on = s !== 'levels' && s !== 'glare' && s !== 'boats' && !indoor; burn(0, null, 0); burn(1, null, 0); H.kind(kinds.value === 'kind' && s === 'name'); fresh.value = s === 'colour' ? paint.value / 100 : s === 'kings' ? 0.5 : 0.3;
     const f = indoor ? { colour: hallAir, dark: hallAir, lintel: porchAir, kings: listAir }[s]! : old ? islandAir : null; rig.hollow = f ? indoors(site, f) : null; rig.clearance = indoor || old ? 0.05 : 0.6; rig.minDist = 0.5;
     rig.floor = indoor || old ? () => -99 : cut ? () => -20 : (x, z) => { const [u, , v] = fromWorld([x, 0, z]); if (u > -HALL.long / 2 && u < HALL.long / 2 && Math.abs(v) < HALL.wide / 2) return FRAME.y + Math.max(0, deep / 100); return u > -50 && u < 27 && Math.abs(v) < 44 ? FRAME.y + pitY(u, v) : kit.height(x, z); };
     const v = VIEWS[s], tall = rig.camera.aspect < 1; if (v) hop(...(tall && v.tall ? v.tall : [v.eye, v.look] as [P3, P3]));
     if (s === 'dark') { name = 'none'; ask.value = 'none'; walked = 1; seek(); } if (s === 'lintel') { L!.set(age / 100); burn(0, [81.4, TEMPLE_Y + 2.6, -2.6], 6, 0.0001); } if (s === 'kings') burn(0, [39.6, TEMPLE_Y + 0.35, 34.2], 6, 0.0001); if (s === 'colour') { burn(0, [58.6, TEMPLE_Y + 1.2, 0], 5, 0.5); burn(1, [47.5, TEMPLE_Y + 1.2, 0], 9, 1.3); }
-    if (old) { H.level(-0.55); burn(0, [2.2, 0.55, 0], 26, 1.6); burn(1, [-13.9, 1.3, 2.2], 12, 1); } else flood(); if (cut) { H.level(0.05); run(); } H.key.position.y = 5.2 + lifted; if (s === 'boats') { boats.sand(1 - dusty / 100); }
+    if (old) { H.level(-0.55); burn(0, [-9.6, 1.05, -1.9], 20, 1.5); burn(1, [8, 1.05, 1.6], 45, 2.2); } else flood(); if (cut) { H.level(0.05); run(); } H.key.position.y = 5.2 + lifted; if (s === 'boats') { boats.sand(1 - dusty / 100); }
   });
   kit.tick((dt, t) => {
     uT.value = calm ? 0 : t; const s = stop; if (!s) return;
     if (IN.includes(s) && I) {
-      dir.set(...sky.sunDir).transformDirection(unturn); const day = s === 'dark' ? 0 : Math.max(0, Math.min(1, sky.sunAlt / 12)); I.shafts.forEach((b) => { b.uT.value = uT.value; b.mesh.visible = day > 0; if (day) b.aim(dir, 0.55 * day * (s === 'lintel' ? 0.6 : 1)); });
-      sky.sun.intensity = s === 'dark' ? 0 : 5; sky.fill.intensity = s === 'dark' ? 0.012 : s === 'colour' ? 0.09 * day + 0.01 : 0.11; sky.exposure = s === 'dark' ? 1.5 : 1.25;
-      if (s === 'dark') { if (walked < 1) pace(dt); const k = calm ? 1 : 1 + 0.05 * Math.sin(t * 9) + 0.04 * Math.sin(t * 14.3); lamps[0]!.intensity = (name === 'none' ? 0.35 : walked >= 1 ? 5.5 : 0.25) * k; }
-    } else if (s === 'mound') { sky.sun.intensity = 0; sky.fill.intensity = 0.02; sky.exposure = 1.35; if (!calm) lamps[0]!.intensity = 26 * (1 + 0.05 * Math.sin(t * 8.1)); }
+      dir.set(...sky.sunDir).transformDirection(unturn); const day = s === 'dark' ? 0 : Math.max(0, Math.min(1, sky.sunAlt / 12)); I.shafts.forEach((b) => { b.uT.value = uT.value; b.mesh.visible = day > 0; if (day) b.aim(dir, 0.75 * day * (s === 'lintel' ? 0.6 : 1)); });
+      sky.sun.intensity = s === 'dark' ? 0 : 5; sky.fill.intensity = s === 'dark' ? 0.03 : s === 'colour' ? 0.3 * day + 0.02 : 0.13; sky.exposure = s === 'dark' ? 1.5 : 1.25;
+      if (s === 'dark') { if (walked < 1) pace(dt); const k = calm ? 1 : 1 + 0.05 * Math.sin(t * 9) + 0.04 * Math.sin(t * 14.3); lamps[0]!.intensity = (name === 'none' ? 3 : walked >= 1 ? 16 : 1.6) * k; }
+    } else if (s === 'mound') { sky.sun.intensity = 0; sky.fill.intensity = 0.02; sky.exposure = 1.35; if (!calm) lamps[0]!.intensity = 20 * (1 + 0.05 * Math.sin(t * 8.1)); }
     else { sky.sun.intensity = 1; sky.fill.intensity = s === 'levels' ? 0.9 : 1; sky.exposure = sky.sunAlt > 12 ? Math.min(sky.exposure, 1) : sky.exposure; }
     if (s === 'boats') boats.tick(dt, t, calm); if (s === 'name') { const want = lifted; H.key.position.y += (5.2 + want - H.key.position.y) * (calm ? 1 : Math.min(1, dt * 5)); H.key.rotation.z = Math.min(0.5, (H.key.position.y - 5.2) * 0.7); }
   });
