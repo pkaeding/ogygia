@@ -1257,5 +1257,127 @@
   "title": "File:By ovedc - Serapeum of Saqqara - 19.jpg",
   "caption": "The wall of prayers without its prayers: a slot for every stone that has gone to a museum.",
   "alt": "A rock wall covered with dozens of small empty recesses with rounded tops"
+ },
+ {
+  "id": "md-lane",
+  "place": "mohenjo-daro",
+  "stop": "street",
+  "title": "File:Narrow lanes in the city - Mohenjo-daro.jpg",
+  "caption": "A side lane today. The walls are the city’s own, with much later repair.",
+  "alt": "A long narrow lane between two high walls of thin pale bricks under a blue sky"
+ },
+ {
+  "id": "md-well",
+  "place": "mohenjo-daro",
+  "stop": "house",
+  "title": "File:Moenjodaro by smn121 -12.JPG",
+  "caption": "The mouth of a real well, seen past a broken wall.",
+  "alt": "A low ring of worn wedge-shaped bricks round a well filled with earth, among brick walls"
+ },
+ {
+  "id": "md-drain",
+  "place": "mohenjo-daro",
+  "stop": "water",
+  "title": "File:Water canal for the great bath - Mohenjo-daro.jpg",
+  "caption": "A deep brick channel near the Great Bath. The photographer says that water came this way.",
+  "alt": "Looking down into a deep, narrow channel between brick walls, half in shadow"
+ },
+ {
+  "id": "md-bath",
+  "place": "mohenjo-daro",
+  "stop": "bath",
+  "title": "File:Great Bath of Mohenjo-daro.jpg",
+  "caption": "The Great Bath today, dry, with its steps at the far end.",
+  "alt": "A sunken rectangular pool of pale brick, empty, with a flight of steps at the far end and ruins behind"
+ },
+ {
+  "id": "md-three",
+  "place": "mohenjo-daro",
+  "stop": "signs",
+  "title": "File:Mohenjo-daro three-faced seal.jpg",
+  "caption": "Real signs. Three faces of one sealing, in photographs and drawings from Ernest Mackay’s report.",
+  "alt": "Black and white plate: three long sealings with animals, figures and signs, each beside a drawing of it",
+  "by": "Ernest Mackay"
+ },
+ {
+  "id": "md-prism",
+  "place": "mohenjo-daro",
+  "stop": "signs",
+  "title": "File:Yogi seal Mohenjodaro EAMd13.jpg",
+  "caption": "A three-sided clay sealing. The seated figure in the middle has been called a yogi.",
+  "alt": "A worn reddish clay bar with a faint seated figure, an animal and a few signs in relief"
+ },
+ {
+  "id": "md-stupa",
+  "place": "mohenjo-daro",
+  "stop": "rise",
+  "title": "File:Mohenjodaro - a view from stupa.JPG",
+  "caption": "The ruins from the high mound: walls of one age standing on walls of another.",
+  "alt": "A wide field of low brick walls and rooms stretching to a line of trees"
+ },
+ {
+  "id": "md-walls",
+  "place": "mohenjo-daro",
+  "stop": "fire",
+  "title": "File:PkMoenjoDaro03.jpg",
+  "caption": "Still standing: walls and piers on the high mound, with the green plain of the Indus beyond.",
+  "alt": "Brick walls and square piers in sunlight, with bushes and a green river plain behind"
+ },
+ {
+  "id": "la-wide",
+  "place": "lalibela",
+  "stop": "highland",
+  "title": "File:Eglise Saint George de Lalibella vue large.jpg",
+  "caption": "The real hillside. The church is the cross in the hole.",
+  "alt": "A sloping hill of bare red rock with a square pit in it, a cross-shaped roof level with the ground, and one small person"
+ },
+ {
+  "id": "la-edge",
+  "place": "lalibela",
+  "stop": "edge",
+  "title": "File:Bet Giyorgis from the Northeast (3278917075).jpg",
+  "caption": "Bete Giyorgis from the north-east, with the valley behind.",
+  "alt": "A tall cross-shaped church of dark red rock standing in a deep pit, with hills beyond"
+ },
+ {
+  "id": "la-plan",
+  "place": "lalibela",
+  "stop": "down",
+  "title": "File:SIMON(1885) p403 Plate 1 - Plan général de l'église Gorghuis (Saint-Georges)..jpg",
+  "caption": "The plan printed in 1885 that our trench follows.",
+  "alt": "An old printed plan of a cross-shaped church in a square pit with a crooked trench leading to it, and a drawing of a window",
+  "by": "Gabriel Simon"
+ },
+ {
+  "id": "la-foot",
+  "place": "lalibela",
+  "stop": "foot",
+  "title": "File:Facade of Bet Giyorgis Rock-Hewn Church - Lalibela - Ethiopia (8730986171).jpg",
+  "caption": "Looking up from the floor of the pit. All of it is one stone.",
+  "alt": "Two arms of a dark red rock church rising against a blue sky, with carved bands and pointed windows"
+ },
+ {
+  "id": "la-gabriel",
+  "place": "lalibela",
+  "stop": "cuts",
+  "title": "File:Lalibela, bete gabriel-rufael, esterno 05.jpg",
+  "caption": "The real Gabriel-Rufael, high above its yard.",
+  "alt": "A tall red rock face with arched niches and a door reached by a bridge, above a deep drop"
+ },
+ {
+  "id": "la-stela",
+  "place": "lalibela",
+  "stop": "stela",
+  "title": "File:EthiopieAxoumMonolith.JPG",
+  "caption": "The great stela at Axum, where it fell. Look for the carved windows.",
+  "alt": "A huge grey carved stone lying broken in several long pieces across a grassy field"
+ },
+ {
+  "id": "la-drums",
+  "place": "lalibela",
+  "stop": "night",
+  "title": "File:A Collection of Ethiopian Liturgical Drums (3424574812).jpg",
+  "caption": "Church drums at rest in Ethiopia.",
+  "alt": "Four large drums laced with hide, lying on red patterned carpets"
  }
 ]
