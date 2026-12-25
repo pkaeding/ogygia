@@ -94,7 +94,7 @@ const place: Place = {
       claims: ['quake', 'resonance', 'energy'],
     },
     {
-      id: 'jade', title: 'Green stone from the Alps', eye: [-420.68, 1.08, 967.36], look: [-421, 1.0, 967], when: { hour: 17.1, day: 40 }, stay: true,
+      id: 'jade', title: 'Green stone from the Alps', eye: [-420.65, 1.09, 967.4], look: [-421, 1.0, 967], when: { hour: 17.1, day: 40 }, stay: true,
       text: [
         'You are on top of a mound 125 metres long, in view of the sea. Inside it lay a tomb with axes in it, some too thin and too fine ever to touch a tree.',
         'The rock is jade. It was quarried high on Mont Viso, in the Italian Alps, about 800 kilometres from here. With them lay beads of green variscite, which came up from Spain or Portugal.',
@@ -112,7 +112,7 @@ const place: Place = {
       claims: ['sea', 'drowned', 'ys'],
     },
     {
-      id: 'lannic', title: 'The ring that drowned', eye: L(24, 42, 112), look: L(3, 0, 26), when: { hour: 15.8, day: 80, year: 2026 },
+      id: 'lannic', title: 'The ring that drowned', eye: L(20, 52, 120), look: L(4, 0, 40), when: { hour: 15.8, day: 80, year: 2026 },
       text: [
         'Er Lannic is a scrap of an island with a ring of stones on it. There is a second ring too. It touches the first, and it goes down into the sea.',
         'Nobody builds a stone circle under water. Turn back the sea and watch the shore walk away from it.',
@@ -121,7 +121,7 @@ const place: Place = {
       claims: ['lannic', 'drowned'],
     },
     {
-      id: 'giant', title: 'The largest stone they ever stood up', eye: S(3, 2.3, 16.5), look: S(4.6, 1.1, 1), when: { hour: 15.2 },
+      id: 'giant', title: 'The largest stone they ever stood up', eye: S(4.6, 2.3, 17.5), look: S(5.6, 1.1, 1), when: { hour: 15.2 },
       text: [
         'Four pieces of one stone, lying where they fell at Locmariaquer. Together they are 20.6 metres long, and weigh something like 300 tonnes.',
         'The rock is not from here. It came from about ten kilometres away, across what is now water and was then a river valley. No wheel, no ox team that we know of, no metal.',
@@ -160,7 +160,7 @@ const place: Place = {
       id: 'carve', title: 'What were they drawing?', eye: deep(IN - 0.1, 0.72, 1.12), look: deep(IN + 0.03, -1.2, 0.98), when: { hour: 10 }, stay: true,
       text: [
         'Take the lines away and put them back in, from the heart of each arch outwards. The stone was picked away dot by dot, with another stone.',
-        'So what is it? Waves on the shore, say some. Ploughed land. A cloak. A goddess. The ripples that a boat leaves. The axes are plain enough, and so are the snakes along the foot of some slabs. On the back of the roof slab there are horned beasts.',
+        'So what is it? Waves on the shore, say some. Others see boats, or hair, or ploughed land. The axes are plain enough, and so are the snakes along the foot of some slabs. On the back of the roof slab there are horned beasts.',
         'And one big sign at the Gulf, long taken for an axe, has a square head, a small eye and a spout. Look again: is it a sperm whale?',
       ],
       claims: ['whale', 'axes'],
