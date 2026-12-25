@@ -59,3 +59,7 @@ Look at every stop with your own eyes, more than once. Shoot at least one stop w
 
 ## Committing
 `scripts/commit.sh <slug> "<subject>" < decisions.md` writes the prompt log entry and commits. The text is the "Key decisions": what you chose, and why, not a list of files.
+
+## Rooms with solid walls
+
+Out of doors the visitor floats. In a closed room, give the camera the air: `kit.rig.hollow = indoors(room.group, air)`, where `air(x, y, z)` is in the room's own metres and negative where there is air. Set it to `null` on leaving. The visitor then walks, follows steps, ducks and slides along walls. The panel explains the controls by itself. Add the room to `ROOMS` in `e2e/walk.spec.ts`, which pushes against the walls in eight directions.
