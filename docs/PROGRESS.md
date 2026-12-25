@@ -14,5 +14,5 @@ Working notes so a fresh context can pick up. Newest state first.
 - Twelve threads, 45 landfalls, and five workshops: great circles, number hunting, precession, moving great stones, rooms and sound.
 
 ## Next
-- 216 photographs, at least one for every place.
-- Places: Dholavira, Ollantaytambo, Malta’s temples above ground.
+- 228 photographs, at least one for every place.
+- Places not begun: Dholavira, Ollantaytambo, Malta’s temples above ground.
