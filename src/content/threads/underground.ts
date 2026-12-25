@@ -36,7 +36,7 @@ const thread: Thread = {
   cases: {
     contact: [
       { id: 'taught-to-cut', label: 'debated', text: 'India learned to cut rooms in rock from Persia, whose kings lay in cliff tombs.', why: 'The polish at Barabar looks Persian, and the date falls just after Alexander broke the Persian empire and set its craftsmen loose. But the doorway copies an Indian house of wood. A home-grown craft is possible too.', sources: [barabar] },
-      { id: 'mexico-caves', label: 'accepted', text: 'Within Mexico and its neighbours, people shared one idea of the cave: a mouth of the earth, where rain and ancestors come from.', why: 'Tales of seven caves of origin are told by the Aztecs and by the Maya. Karl Taube follows the idea back to Teotihuacan, and north to the Pueblo peoples. How it travelled that far is less clear.', by: 'Karl Taube', sources: [taube, balankanche] },
+      { id: 'mexico-caves', label: 'accepted', text: 'Within Mexico and its neighbours, people shared one idea of the cave: a mouth of the earth, where rain and ancestors come from.', why: 'Tales of seven caves of origin are told by the Aztecs and by the Maya. Karl Taube follows the idea back to Teotihuacan, and north to the Pueblo peoples. How it travelled that far is less clear.', by: 'Karl Taube', sources: [taube, balankanche, balamku] },
       { id: 'one-school', label: 'speculative', text: 'One lost school of rock-cutters taught Malta, Türkiye, India and Mexico.', why: 'It would explain why the works look alike in photographs. But they are thousands of years apart, in rocks from soft tuff to hard basalt, and the tools and plans differ. Close up, each has local pictures on its walls.', sources: [barabar] },
     ],
     inheritance: [
