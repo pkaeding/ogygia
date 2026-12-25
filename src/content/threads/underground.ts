@@ -33,6 +33,7 @@ const thread: Thread = {
     { name: 'Lalibela, Ethiopia', lat: 12.0317, lon: 39.0411, when: 'About AD 1200, some perhaps older', place: 'lalibela', what: 'Eleven churches stand below the ground, each cut in one piece from red rock. You walk down a trench to reach the door. People still pray in them.' },
     { name: 'Derinkuyu, Türkiye', lat: 38.3735, lon: 34.7345, when: 'Perhaps 800 BC. In use until 1923', place: 'derinkuyu', what: 'A town turned upside down, with stables, kitchens, a church, and stone doors that roll shut from the inside.' },
     { name: 'Mesa Verde, Colorado', lat: 37.1838, lon: -108.4887, when: 'About AD 1200', what: 'In the floor of the round rooms is a small hole, a sipapu. It recalls the place where the first people climbed up into this world. For the Hopi and other Pueblo peoples, this is living religion.' },
+    { name: 'Dendera, Egypt', lat: 26.1418, lon: 32.6702, when: 'About 50 BC', place: 'dendera', what: 'Narrow crypts inside the walls and under the floor, entered through a slab. The holy images slept there, and on New Year’s day one of them was carried up into the Sun.' },
     { name: 'The Osireion, Egypt', lat: 26.1842, lon: 31.9187, when: 'About 1280 BC, or older', place: 'osireion', what: 'An island of stone in a ring of dark water, thirteen metres below the desert. It seems to be the first morning of the world, built where the Sun could not reach it.' },
   ],
   cases: {
