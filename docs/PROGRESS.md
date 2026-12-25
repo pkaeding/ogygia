@@ -14,6 +14,6 @@ Working notes so a fresh context can pick up. Newest state first.
 - Eleven threads, 56 landfalls, and four workshops: great circles, number hunting, precession, moving great stones.
 
 ## Next
-- Under way: photographs of every place (85 picked, more to look through).
+- 107 photographs. None yet for Kuhikugu.
 - Places: Kailasa at Ellora, Karahan Tepe, Chankillo.
 - Workshops: sound.

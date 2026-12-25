@@ -457,5 +457,405 @@
   "caption": "Nan Madol in an engraving printed in 1883.",
   "alt": "An old engraving of thatched houses, boulders and palms, with a sailing canoe on the water",
   "by": "Unknown engraver, 1883"
+ },
+ {
+  "id": "intihuatana",
+  "place": "machu-picchu",
+  "stop": "hitching-post",
+  "title": "File:Intihuatana in Machu Picchu.jpg",
+  "caption": "The Intihuatana, with the mountains it seems to copy.",
+  "alt": "A carved granite outcrop with a short square pillar standing up from it, against steep green mountains"
+ },
+ {
+  "id": "terraces",
+  "place": "machu-picchu",
+  "stop": "below",
+  "title": "File:Machu Picchu, les terrasses agricoles.jpg",
+  "caption": "The terraces that hold the city up, with Huayna Picchu behind.",
+  "alt": "Curved green farming terraces on a steep slope, with stone ruins and a tall peak in cloud beyond"
+ },
+ {
+  "id": "city",
+  "place": "machu-picchu",
+  "stop": "ridge",
+  "title": "File:Over Machu Picchu.jpg",
+  "caption": "The city on its saddle, seen from the path to the Sun Gate.",
+  "alt": "Stone ruins on a green ridge below a steep pointed peak, with clouds behind"
+ },
+ {
+  "id": "cusco",
+  "place": "sacsayhuaman",
+  "stop": "city",
+  "title": "File:Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 21.JPG",
+  "caption": "Looking over the walls to the red roofs of Cusco.",
+  "alt": "Long rows of low stone walls in dry grass, with the roofs of a city on the hills behind"
+ },
+ {
+  "id": "length",
+  "place": "sacsayhuaman",
+  "stop": "throne",
+  "title": "File:Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 28-30 PAN.JPG",
+  "caption": "The whole length of the walls, from across the plaza.",
+  "alt": "A wide view of three tiers of great stone walls along a low hill, under a deep blue sky"
+ },
+ {
+  "id": "people",
+  "place": "sacsayhuaman",
+  "stop": "great-stone",
+  "title": "File:009 1568 Sacsayhuamán - Peru.jpg",
+  "caption": "People beside the big stones of the lowest wall.",
+  "alt": "Visitors standing at the foot of a wall of huge fitted stones, some more than twice their height"
+ },
+ {
+  "id": "condor",
+  "place": "nazca",
+  "stop": "make",
+  "title": "File:Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 55.JPG",
+  "caption": "The real condor, from the air, with long lines running across it.",
+  "alt": "A bird with long straight feathers drawn in pale lines on a dark desert, crossed by many straight lines"
+ },
+ {
+  "id": "spiral",
+  "place": "nazca",
+  "stop": "water",
+  "title": "File:Acueductos subterráneos de Cantalloc, Nazca, Perú, 2015-07-29, DD 09.JPG",
+  "caption": "One of the spiral wells at Cantalloc, near the town of Nazca.",
+  "alt": "A spiral path between walls of rounded stones, winding down to a small opening in the ground"
+ },
+ {
+  "id": "sand",
+  "place": "giza",
+  "stop": "rain",
+  "title": "File:Sphinx partially excavated2.jpg",
+  "caption": "The Sphinx in the 1800s, when sand still covered much of its body.",
+  "alt": "An old sepia photograph of the Sphinx standing out of the sand, with a pyramid on each side"
+ },
+ {
+  "id": "face",
+  "place": "giza",
+  "stop": "lion",
+  "title": "File:Gran Esfinge de Giza, Giza, Egipto, 2011-09-25, DD 02.JPG",
+  "caption": "The Sphinx, looking east.",
+  "alt": "The head and chest of the Sphinx from the front, with the side of a pyramid behind"
+ },
+ {
+  "id": "two",
+  "place": "giza",
+  "stop": "numbers",
+  "title": "File:Pyramid of Cheops behind Chephren (14772280566).jpg",
+  "caption": "Khafre’s pyramid in front, Khufu’s behind. Khufu’s is the bigger one. It only looks smaller from here.",
+  "alt": "Two pyramids in flat yellow desert, the nearer one with smooth stone left at its tip"
+ },
+ {
+  "id": "roof",
+  "place": "newgrange",
+  "stop": "vault",
+  "title": "File:Corbelled ceiling of Newgrange passage tomb.jpg",
+  "caption": "The roof of the chamber, ring on ring of slabs.",
+  "alt": "Overlapping slabs of rough stone closing in to a single flat stone overhead"
+ },
+ {
+  "id": "passage",
+  "place": "newgrange",
+  "stop": "sun",
+  "title": "File:Passage leading from chamber of Newgrange passage tomb in Ireland.jpg",
+  "caption": "The passage, looking out from the chamber.",
+  "alt": "A narrow dark passage between tall rough standing stones"
+ },
+ {
+  "id": "court",
+  "place": "chichen-itza",
+  "stop": "court",
+  "title": "File:El gran Juego de Pelota de Chichen-Itzá.JPG",
+  "caption": "The Great Ball Court, from one end.",
+  "alt": "A long bare field between two high stone walls, with a small temple on top of the left wall"
+ },
+ {
+  "id": "third",
+  "place": "baalbek",
+  "stop": "giant",
+  "title": "File:Megaliths in Baalbek quarry 10216.jpg",
+  "caption": "The stone found in 2014 lies in front, still partly buried. The tilted one behind it has been famous for centuries.",
+  "alt": "Two enormous cut blocks side by side in a quarry, one lying lower than the other, with trees above"
+ },
+ {
+  "id": "chimneys",
+  "place": "derinkuyu",
+  "stop": "chimneys",
+  "title": "File:Cappadocia Chimneys Wikimedia Commons.jpg",
+  "caption": "Fairy chimneys near Göreme, about 30 kilometres north of Derinkuyu.",
+  "alt": "A valley of tall pale cones of soft rock, with small fields between them"
+ },
+ {
+  "id": "floor",
+  "place": "puma-punku",
+  "stop": "harbour",
+  "title": "File:Puma Punku foundation plates.JPG",
+  "caption": "The great red slabs of the platform, with a visitor for scale.",
+  "alt": "A person taking a photograph on a floor of huge red sandstone slabs, with grey carved blocks beyond"
+ },
+ {
+  "id": "sockets",
+  "place": "puma-punku",
+  "stop": "slabs",
+  "title": "File:Puma Punku foundation plate joint.JPG",
+  "caption": "The sockets where the metal went.",
+  "alt": "A red sandstone slab with T-shaped slots cut into its edges, where it meets the next slabs"
+ },
+ {
+  "id": "pieces",
+  "place": "puma-punku",
+  "stop": "kit",
+  "title": "File:Pumapunku 06.jpg",
+  "caption": "Carved blocks set out on the site today.",
+  "alt": "Grey stone blocks with square steps and openings cut into them, standing in rows on dry grass"
+ },
+ {
+  "id": "bare",
+  "place": "rapa-nui",
+  "stop": "forest",
+  "title": "File:Rano-Raraku-Panorama-2013.jpg",
+  "caption": "Rano Raraku as it is now: grass, and hardly a tree.",
+  "alt": "A wide grassy hill with a rocky top, dotted with standing statues, under a blue sky"
+ },
+ {
+  "id": "moat",
+  "place": "angkor",
+  "stop": "mountain",
+  "title": "File:Angkor Wat with its reflection (cropped).jpg",
+  "caption": "The towers of Angkor Wat, doubled in the water.",
+  "alt": "A long temple with pointed towers and palm trees, reflected in still blue water"
+ },
+ {
+  "id": "sunrise",
+  "place": "angkor",
+  "stop": "equinox",
+  "title": "File:Sunrise at Angkor Wat Cambodia.jpg",
+  "caption": "Before sunrise at Angkor Wat, from the west.",
+  "alt": "Black outlines of temple towers and palms against a pink sky, reflected in water"
+ },
+ {
+  "id": "ring-c",
+  "place": "gobekli-tepe",
+  "stop": "triangle",
+  "title": "File:Göbeklitepe Building C 5299.jpg",
+  "caption": "Ring C from above, one corner of the triangle.",
+  "alt": "A dug-out ring of stone pillars inside rough walls, seen from above"
+ },
+ {
+  "id": "ring-b",
+  "place": "gobekli-tepe",
+  "stop": "burial",
+  "title": "File:Urfa Göbeklitepe Building B 5331.jpg",
+  "caption": "Ring B, with the filling dug out again.",
+  "alt": "A small ring of tall T-shaped pillars standing in an excavated pit of rubble"
+ },
+ {
+  "id": "lintel",
+  "place": "stonehenge",
+  "stop": "raise",
+  "title": "File:Stonehenge winter solstice 2012 30.jpg",
+  "caption": "Two uprights and their lintel, at dawn on the shortest day in 2012.",
+  "alt": "Tall rough stones carrying a third stone across their tops, lit orange by a low sun"
+ },
+ {
+  "id": "moon",
+  "place": "teotihuacan",
+  "stop": "planets",
+  "title": "File:Teotihuacan, Pyramid of the Moon, Cerro Gordo, and the Avenue of the Dead (20660408766).jpg",
+  "caption": "The street running north to the Pyramid of the Moon.",
+  "alt": "A wide paved avenue leading to a stepped pyramid, with a broad dark mountain behind it"
+ },
+ {
+  "id": "kings-chamber",
+  "place": "giza",
+  "stop": "beams",
+  "title": "File:Khufu Pyramid - King's Chamber.jpg",
+  "caption": "The granite box in the King’s Chamber. Walls, floor and box are all of the same stone, and the great beams of this stop lie over the ceiling.",
+  "alt": "An open stone box with a broken corner in a bare granite room, in black and white"
+ },
+ {
+  "id": "round-tower",
+  "place": "sacsayhuaman",
+  "stop": "towers",
+  "title": "File:Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 22.JPG",
+  "caption": "What is left of the round tower: rings of low wall, with the houses of Cusco behind.",
+  "alt": "Low curved rings of stone wall, one inside another, with a hillside of red-roofed houses behind"
+ },
+ {
+  "id": "suchuna",
+  "place": "sacsayhuaman",
+  "stop": "slides",
+  "title": "File:Suchuna, febrero 2026 03.jpg",
+  "caption": "Suchuna, across the plaza from the walls. The rock is worn into long smooth grooves. Someone has cut a seat into it.",
+  "alt": "A long hump of pale grooved rock on a grassy hillside, with a square niche cut in the stone in front"
+ },
+ {
+  "id": "bakheng-towers",
+  "place": "angkor",
+  "stop": "bakheng",
+  "title": "File:Angkor-Phnom Bakheng-42-Tuerme-2007-gje.jpg",
+  "caption": "Small towers on the steps of Phnom Bakheng.",
+  "alt": "A row of small ruined stone towers on the terraces of a temple"
+ },
+ {
+  "id": "srah-srang",
+  "place": "angkor",
+  "stop": "water",
+  "title": "File:Srah Srang, Angkor 1.jpg",
+  "caption": "Srah Srang, a royal bathing pool. It still holds water, and the sky.",
+  "alt": "Clouds mirrored in a wide still pool, with a line of trees along the far bank"
+ },
+ {
+  "id": "tongariki-dawn",
+  "place": "rapa-nui",
+  "stop": "dawn",
+  "title": "File:Ahu Tongariki al amanecer.jpg",
+  "caption": "Sunrise behind the fifteen at Tongariki.",
+  "alt": "The dark shapes of a row of moai against a bright dawn sky"
+ },
+ {
+  "id": "knowth",
+  "place": "newgrange",
+  "stop": "valley",
+  "title": "File:2019-06-07 06-22 Irland 126 Brú na Bóinne, Knowth, Megalithic Tombs.jpg",
+  "caption": "Knowth, the great mound up the river from Newgrange, with smaller mounds beside it.",
+  "alt": "A wide round grass mound edged with large stones, under a blue sky with white clouds"
+ },
+ {
+  "id": "arch-real",
+  "place": "yonaguni",
+  "stop": "arch",
+  "title": "File:Yonaguni Monument Arch.jpg",
+  "caption": "The arch where most dives begin, seen by a diver.",
+  "alt": "A narrow gap between great dark blocks under water, with blue light beyond"
+ },
+ {
+  "id": "twins-divers",
+  "place": "yonaguni",
+  "stop": "twins",
+  "title": "File:Yonaguni Monument Twin Megaliths with Divers.jpg",
+  "caption": "The Twin Megaliths, with divers at their feet to give the size.",
+  "alt": "Two tall straight-edged slabs standing side by side in deep blue water, with divers below"
+ },
+ {
+  "id": "terrace-diver",
+  "place": "yonaguni",
+  "stop": "terrace",
+  "title": "File:Yonaguni Monument Main Terrace.jpg",
+  "caption": "A diver over the Main Terrace.",
+  "alt": "A diver swimming above a broad flat shelf of rock with a sharp straight edge"
+ },
+ {
+  "id": "stair",
+  "place": "yonaguni",
+  "stop": "mason",
+  "title": "File:Yonaguni Monument Main Terrace Stair.jpg",
+  "caption": "Is it a stair? Each step on the Main Terrace is a layer of the rock.",
+  "alt": "Large level steps of rock rising under blue water"
+ },
+ {
+  "id": "road-real",
+  "place": "yonaguni",
+  "stop": "road",
+  "title": "File:Yonaguni Monument Loop Road and Retaining Wall.jpg",
+  "caption": "The “loop road”, with the monument on the right and the line of boulders on the left.",
+  "alt": "A dim blue channel under water between a rock wall and a row of boulders"
+ },
+ {
+  "id": "pool-real",
+  "place": "yonaguni",
+  "stop": "pool",
+  "title": "File:Yonaguni Triangle Pool from Glass Boat.jpg",
+  "caption": "The Triangle Pool, from a boat with a glass floor.",
+  "alt": "A pale three-sided hollow in rock, seen from above through turquoise water"
+ },
+ {
+  "id": "above",
+  "place": "yonaguni",
+  "stop": "cliffs",
+  "title": "File:Yonaguni Monument (above the Water).jpg",
+  "caption": "From the surface there is almost nothing to see. The monument is under the water, to the right of the low rocks.",
+  "alt": "Dark sea beside a layered cliff, with a few low rocks breaking the surface"
+ },
+ {
+  "id": "whole",
+  "place": "serpent-mound",
+  "stop": "bluff",
+  "title": "File:Serpent Mound 2.jpg",
+  "caption": "The Serpent in summer. One end curls round in front, and the body runs off behind the trees.",
+  "alt": "A low bank of mown grass curling round in a loop, with a large tree and woods behind"
+ },
+ {
+  "id": "winter",
+  "place": "serpent-mound",
+  "stop": "head",
+  "title": "File:Serpent Mound in winter.jpg",
+  "caption": "Looking east from the cliff, across the mouth of the Serpent.",
+  "alt": "A low grassy bank curving away under a bright winter Sun"
+ },
+ {
+  "id": "plan-1848",
+  "place": "serpent-mound",
+  "stop": "dragon",
+  "title": "File:SD35 Serpent Mound Squier and Davis Plate XXXV gray crop.jpg",
+  "caption": "The first printed plan of the Serpent, by Squier and Davis, published in 1848.",
+  "alt": "An old engraved plan of a winding serpent on a bluff above a stream"
+ },
+ {
+  "id": "bends-old",
+  "place": "serpent-mound",
+  "stop": "bends",
+  "title": "File:Photograph of Part of the Serpent Mound in Serpent Mound State Park - NARA - 2128917.jpg",
+  "caption": "The bends in an old photograph from the US National Archives.",
+  "alt": "A black and white view of low grassy banks winding across a hillside"
+ },
+ {
+  "id": "adena",
+  "place": "serpent-mound",
+  "stop": "elders",
+  "title": "File:Adena Burial Mound at Serpent Mound.jpg",
+  "caption": "The burial mound close to the Serpent, made by the Adena people.",
+  "alt": "A smooth round hill of dry grass with bare trees behind"
+ },
+ {
+  "id": "rim",
+  "place": "serpent-mound",
+  "stop": "crater",
+  "title": "File:View of Serpent Mound Impact Structure (southern Ohio, USA) 1.jpg",
+  "caption": "The hills on the skyline, just right of the tree, belong to the old crater: its middle, and its rim beyond.",
+  "alt": "A country graveyard with low wooded hills on the horizon"
+ },
+ {
+  "id": "gate-beast",
+  "place": "gobekli-tepe",
+  "stop": "triangle",
+  "title": "File:Göbekli Tepe Animal Entrance.JPG",
+  "caption": "A carved animal, thought to have sat over a way into one of the rings.",
+  "alt": "A weathered animal carved from a block, lying among rubble"
+ },
+ {
+  "id": "gede-real",
+  "place": "gunung-padang",
+  "stop": "gede",
+  "title": "File:Gede seen from Cilaku.jpg",
+  "caption": "Mount Gede over the rice fields at Cilaku, near Cianjur.",
+  "alt": "A tall blue volcano rising over flooded rice fields"
+ },
+ {
+  "id": "kalasasaya",
+  "place": "puma-punku",
+  "stop": "sun-gate",
+  "title": "File:Sc3205.jpg",
+  "caption": "The Kalasasaya at Tiwanaku, a short walk from Puma Punku. The Gate of the Sun stands inside its walls.",
+  "alt": "A stone stair and doorway in a long red wall under a blue sky"
+ },
+ {
+  "id": "tarxien-door",
+  "place": "hal-saflieni",
+  "stop": "tarxien",
+  "title": "File:Entrance to the Southwestern Temple at the Tarxien Temples.jpg",
+  "caption": "The way into the south-western temple at Tarxien today, under a tent that keeps off the rain.",
+  "alt": "Two upright stones with a lintel across them, a walkway leading through, and a white tent roof above"
  }
 ]
