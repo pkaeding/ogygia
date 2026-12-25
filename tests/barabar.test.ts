@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { air, GOPIKA, LOMAS, mirror, ring, roughAt, SEVEN, sizeOf, smoothBelow, spread, SUDAMA, vault, VIEWS } from '../src/core/barabar';
+import { air, GOPIKA, LOMAS, mirror, ring, roughAt, SEVEN, sizeOf, smoothBelow, spread, SUDAMA, vault, VIEWS, WIDE } from '../src/core/barabar';
 
 describe('the Barabar rooms', () => {
   it('match the sizes published in metres', () => { const s = SEVEN.find((x) => x.id === 'sudama')!, k = SEVEN.find((x) => x.id === 'karan')!; expect(s.long).toBeCloseTo(9.98, 1); expect(s.wide).toBeCloseTo(5.94, 1); expect(k.long).toBeCloseTo(10.2, 1); expect(k.wide).toBeCloseTo(4.27, 2); });
   it('has a roof that meets its walls', () => { const v = vault(SUDAMA.hall); expect(Math.hypot(SUDAMA.hall.half, SUDAMA.hall.spring - v.y)).toBeCloseTo(v.r, 6); });
-  it('has air where people stand, and rock round it', () => { for (const [id, v] of Object.entries(VIEWS)) { const c = v.cave === 'sudama' ? SUDAMA : LOMAS, a = air(c, id === 'names' ? { wide: 2.9 } : {}); for (const e of [v.eye, v.tall?.eye]) if (e) expect(a(...e), id).toBeLessThan(-0.24); } const a = air(SUDAMA); expect(a(0, 1.5, -3.2)).toBeGreaterThan(0); expect(a(-5.4, 1.5, 1.2)).toBeGreaterThan(0); expect(a(-5.4, 1, 0)).toBeLessThan(0); expect(a(0, 3.6, 2)).toBeGreaterThan(0); });
+  it('has air where people stand, and rock round it', () => { for (const [id, v] of Object.entries(VIEWS)) { const c = v.cave === 'sudama' ? SUDAMA : LOMAS, a = air(c, id === 'names' ? { wide: WIDE } : {}); for (const e of [v.eye, v.tall?.eye]) if (e) expect(a(...e), id).toBeLessThan(-0.24); } const a = air(SUDAMA); expect(a(0, 1.5, -3.2)).toBeGreaterThan(0); expect(a(-5.4, 1.5, 1.2)).toBeGreaterThan(0); expect(a(-5.4, 1, 0)).toBeLessThan(0); expect(a(0, 3.6, 2)).toBeGreaterThan(0); });
 });
 describe('how long a sound lasts', () => {
   it('follows Sabine for a simple room', () => { const { volume, skin } = sizeOf(SUDAMA); expect(volume).toBeGreaterThan(260); expect(volume).toBeLessThan(330); expect(ring(SUDAMA, 500, { door: false, people: 0 })).toBeCloseTo((0.1611 * volume) / (skin * 0.01 + 4 * 0.0006 * volume), 5); });

@@ -3,7 +3,7 @@ import { above } from './above';
 import { listen } from './ring';
 import { LINE, rooms, type Rooms } from './rooms';
 import { seven, type Seven } from './seven';
-import { air, DEEP, GOPIKA, LOMAS, mirror, ring, ROCK, roughAt, SEVEN, spread, SUDAMA, VIEWS, type P3 } from '../../core/barabar';
+import { air, DEEP, GOPIKA, LOMAS, mirror, ring, ROCK, roughAt, SEVEN, spread, SUDAMA, VIEWS, WIDE, type P3 } from '../../core/barabar';
 import { clamp, smooth } from '../../core/vec';
 import type { Build, Toy } from '../../engine/kit';
 import { indoors } from '../../engine/rig';
@@ -24,7 +24,7 @@ export const build: Build = (kit) => {
 
   // ---- state ----
   let gap = 0.34, struck = true, burn = 0, life = 0, run = 0.0, flying = false, since = -1, last = 0, hz = 220, crowd = 2, shut = false, time = 58, part = 0, rake = 0.16, mend = false, big = 1, one = 'sudama';
-  const wide = { wide: 4.2 }, lasts = () => ring(SUDAMA, hz, { door: !shut, people: crowd });
+  const wide = { wide: WIDE }, lasts = () => ring(SUDAMA, hz, { door: !shut, people: crowd });
   const hop = (e: readonly number[], l: readonly number[]) => { const a = new THREE.Vector3(...(e as P3)), b = new THREE.Vector3(...(l as P3)); a.y -= DEEP; b.y -= DEEP; rig.jump(a, b); };
   const strike = () => { const s = room('sudama').skin; s.uL.value[2]!.set(-2.62, 1.44, -SUDAMA.hall.half + gap, struck ? 0.26 : 0); open?.dish(2, null); };
   const count = () => { const n = Math.max(1, Math.round(lasts())), left = since < 0 ? n : Math.max(0, lasts() - since); room('sudama').skin.uCount.value.set(calm && since < 0 ? n : left, n); };

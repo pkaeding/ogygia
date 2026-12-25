@@ -109,4 +109,6 @@ export const VIEWS: Record<string, { cave: 'sudama' | 'lomas'; eye: P3; look: P3
   names: { cave: 'sudama', eye: [2.25, 1.5, 3.95], look: [3.9, 1.42, 3.92], tall: { eye: [0.7, 1.5, 3.93], look: [3.9, 1.42, 3.92] } },
   unfinished: { cave: 'lomas', eye: [4.5, 1.5, -0.9], look: [-5, 1.75, 0.3], tall: { eye: [4.6, 1.5, -0.9], look: [-5, 1.6, 2.2] } },
 };
+/** How much of the doorway is taken away to stand back from the inscription, metres. */
+export const WIDE = 4.2;
 export const inWorld = (id: string, k: 'eye' | 'look'): P3 => { const p = VIEWS[id]![k]; return [p[0], p[1] - DEEP, p[2]]; };
