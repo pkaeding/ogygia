@@ -28,12 +28,12 @@ const air: Hollow = (x, y, z) => {
   return d + 0.008 * Math.sin(x * 7 + y * 3) * Math.sin(z * 6 - y * 5);
 };
 export function hall(low: boolean): Inside {
-  const lamps: Lamp[] = [{ at: [A + 7.3, 1.05, 0.95], power: 2.6, flame: true }, { at: [A - 0.75, 0.75, 1.55], power: 1.5, flame: true }, { at: [A - 0.75, 0.75, -1.55], power: 1.5, flame: true }, { at: [-A + 0.4, 2.0, 0], power: 7 }, { at: [0, 1.9, B - 0.4], power: 6 }, { at: [0, 1.9, 0.4 - B], power: 3.5 }], light = lights(lamps, '#100d0c'); light.uTint.value.setRGB(1, 0.72, 0.46);
+  const lamps: Lamp[] = [{ at: [A + 7.3, 1.05, 0.95], power: 2.6, flame: true }, { at: [A - 0.75, 0.75, 1.55], power: 1.5, flame: true }, { at: [A - 0.75, 0.75, -1.55], power: 1.5, flame: true }, { at: [-A + 0.4, 2.0, 0], power: 15 }, { at: [0, 1.9, B - 0.4], power: 14 }, { at: [0, 1.9, 0.4 - B], power: 8 }], light = lights(lamps, '#1c1714'); light.uTint.value.setRGB(1, 0.74, 0.5); light.uCold.value.set(-A - 0.6, 2.2, 0, 1.1);
   const group = new THREE.Group(), skin = rock(light, { colour: '#86725d', soot: [3.6, 6.4] });
   group.add(shell(air, [-A - 3.2, -0.3, -B - 2.8], [A + 10.2, H + 0.5, B + 2.8], low ? 0.16 : 0.115, lamps, skin), flames(lamps.filter((l) => l.flame).map((l) => l.at), light, 0.9));
   const day = (w: number, h: number, x: number, z: number, turn: number, c: number) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5 * c, 1.32 * c, 1.08 * c), side: THREE.DoubleSide }); m.userData.plain = true; const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.position.set(x, h / 2, z); p.rotation.y = turn; group.add(p); };
   day(2.4, 3.4, -A - 2.85, 0, Math.PI / 2, 1.1); day(2.2, 3.1, 0, B + 2.45, 0, 1); day(2.2, 3.1, 0, -B - 2.45, 0, 0.6);
-  const who = people([{ x: 5.6, y: 0, z: 0.9, turn: 90 }, { x: 5.2, y: 0, z: -0.2, turn: 80 }], '#a0492c'); who.material = thing(light); who.castShadow = false; who.frustumCulled = false; group.add(who);
+  const who = people([{ x: 5.6, y: 0, z: 1.3, turn: 90 }, { x: 5.2, y: 0, z: -0.2, turn: 80 }], '#a0492c'); who.material = thing(light); who.castShadow = false; who.frustumCulled = false; group.add(who);
   return { group, air, light };
 }
 export type { P3 };

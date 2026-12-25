@@ -2,16 +2,18 @@
 import { clamp, lerp, smooth } from './vec';
 
 /** 276 by 154 feet at the floor, with a cliff of 107 feet at the back: Encyclopaedia Britannica 1911 and Fergusson. */
-export const PIT = { long: 84.1, wide: 46.9, back: 32.6, /** Our guess at the rock over the gate. */ front: 10, /** How far the walls lean out by the top. */ lean: 1.6 };
+export const PIT = { long: 84.1, wide: 46.9, back: 32.6, /** Our guess at the rock over the gate. */ front: 12, /** How far the walls lean out by the top. */ lean: 1.6 };
 export const X0 = -PIT.long / 2, X1 = PIT.long / 2, ZW = PIT.wide / 2;
 /** The scarp where the hill met the plain. */ export const FACE = X0 - 4;
 /** The court floor on the scale of the place. */ export const FLOOR = -20;
 const wob = (x: number, z: number) => 0.35 * Math.sin(x * 0.13 + z * 0.07) + 0.25 * Math.sin(z * 0.21 - x * 0.05 + 2);
+/** Where the old cliff stands, from north to south. */
+export const brink = (z: number): number => FACE + 0.25 * Math.sin(z * 0.8) + 1.5 * Math.sin(z * 0.09 + 1) * smooth(27, 40, Math.abs(z)) - 1.2;
 /** The top of the untouched hill. We drew it: only the height at the back is known. */
 export function hill(x: number, z: number): number {
   const t = (X1 - x) / PIT.long, top = t > 0 ? PIT.back - (PIT.back - PIT.front) * Math.min(1.12, t) ** 1.35 : PIT.back + (x - X1) * 0.16;
-  const edge = FACE + 1.6 * Math.sin(z * 0.09 + 1) * smooth(26, 40, Math.abs(z));
-  return (top + wob(x, z) * (Math.abs(z) > ZW ? 1 : 0.6) * (x > X1 - 8 && x < X1 + 2 ? 0.2 : 1)) * smooth(edge - 2.6, edge + 0.6, x);
+  const edge = brink(z);
+  return (top + wob(x, z) * (Math.abs(z) > ZW ? 1 : 0.6) * (x > X1 - 8 && x < X1 + 2 ? 0.2 : 1)) * smooth(edge - 1.7, edge + 0.5, x);
 }
 
 /** What is left standing, as blocks with a flat top: [x from, x to, half width, height, middle z]. */
@@ -81,4 +83,4 @@ export function heap(cubic: number): { r: number; h: number } { const k = Math.t
 
 type P3 = [number, number, number];
 /** The pillared hall inside: 57 by 55 feet, sixteen pillars in fours. Metres from the middle of its floor. */
-export const HALL = { x: 1.5, y: PLINTH, w: 17.4, d: 16.8, h: 4.9, eye: [-6.9, 1.6, 2.35] as P3, look: [4, 1.75, -0.35] as P3 };
+export const HALL = { x: 1.5, y: PLINTH, w: 17.4, d: 16.8, h: 4.9, eye: [-7.9, 1.6, 0.75] as P3, look: [4, 1.9, -0.6] as P3 };

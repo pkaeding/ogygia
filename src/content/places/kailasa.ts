@@ -37,16 +37,16 @@ const place: Place = {
   when: { hour: 10.5, day: 45, year: 2026 },
   stops: [
     {
-      id: 'hill', title: 'A hill with a cord round it', eye: [-83, 21, 58], look: [2, 14, -3], when: { hour: 16.3, day: 300, year: 756 },
+      id: 'hill', title: 'A hill with a cord round it', eye: [-88, 15, 52], look: [-6, 11, 4], when: { hour: 16.3, day: 300, year: 756 },
       text: [
         'About the year 756. A long cliff of black lava runs north and south, and faces the evening. People have been cutting caves in it for some two hundred years: Buddhist halls, then Hindu ones.',
-        'Today a few men are walking about on top with pegs and cord. They are marking out a pit as long as a jumbo jet is wide, and more.',
+        'Today a few men are walking about on top with pegs and cord. They are marking out a pit 84 metres long and 47 wide.',
         'Look hard at that slope. Everything you are about to see is already in there: a tower, a gate, two tall pillars, a herd of elephants. All it needs is for the rest of the hill to go away.',
       ],
       claims: ['neighbours', 'king', 'older'],
     },
     {
-      id: 'carve', title: 'Take away the mountain', eye: [66, 14, 58], look: [-12, 6, -3], when: { hour: 14.6, day: 330, year: 770 },
+      id: 'carve', title: 'Take away the mountain', eye: [49, 19, 40], look: [2, 3, -2], when: { hour: 14.6, day: 330, year: 770 },
       text: [
         'Pull the slider. Three great trenches go down first and leave an island of rock. Then the island is carved from its top: the tower, the roof of the hall, the court, and last the elephants.',
         'You have probably met the shocking sum: 400,000 tonnes in 18 years, so five tonnes an hour, day and night. Test it. Change the years and the pace, and watch the crowd grow or shrink.',
@@ -55,7 +55,7 @@ const place: Place = {
       claims: ['tonnes', 'four-hundred', 'eighteen', 'dhavalikar', 'iron-rate', 'stone-hammers', 'spoil'],
     },
     {
-      id: 'rim', title: 'On the edge', eye: [36, 2.4, 29.5], look: [-3, 9, -5], when: { hour: 11.4, day: 55 },
+      id: 'rim', title: 'On the edge', eye: [42, 5.5, 27.5], look: [8, 6, -3], when: { hour: 13.1, day: 342 },
       text: [
         'Now stand where they began. The ground stops at your feet. The top of the tower is level with your eyes, and people down there are the size of a grain of rice.',
         'Why downwards? You never need a scaffold, because the hill is your scaffold. You stand on the next piece of work. And broken rock falls away from you.',
@@ -64,7 +64,7 @@ const place: Place = {
       claims: ['size', 'trenches', 'no-mistakes', 'kokasa'],
     },
     {
-      id: 'court', title: 'Down in the court', eye: [-35.5, 1.8, 18.2], look: [-14, 7.6, 2], when: { hour: 12, day: 62 },
+      id: 'court', title: 'Down in the court', eye: [-35.5, 1.8, 18.2], look: [-14, 7.6, 2], when: { hour: 14.9, day: 40 },
       text: [
         'Walk in under the gate and the hill closes round you. The cliffs lean over, 30 metres of them at the far end. You are standing on the floor of a hole, and it feels like the foot of a mountain.',
         'An elephant as big as life waits here, with its trunk broken off. Behind it is a pillar more than 15 metres tall. Nobody ever lifted it. They walked down around it.',
@@ -73,7 +73,7 @@ const place: Place = {
       claims: ['copper-plate', 'pillars', 'krishna', 'pattadakal'],
     },
     {
-      id: 'bearers', title: 'The herd that holds it up', eye: [27.5, 1.9, 21.4], look: [9.5, 3.6, 10], when: { hour: 12.2, day: 75 },
+      id: 'bearers', title: 'The herd that holds it up', eye: [27.5, 1.9, 21.4], look: [9.5, 3.6, 10], stay: true, when: { hour: 11.6, day: 2 },
       text: [
         'The temple proper starts above your head. Under it stands a row of elephants and lions, shoulder to shoulder, bearing the whole weight on their backs.',
         'They bear nothing, of course. It is all one stone. But the carver wants you to feel the load, and you do.',
@@ -82,7 +82,7 @@ const place: Place = {
       claims: ['elephants', 'one-king', 'aurangzeb'],
     },
     {
-      id: 'ravana', title: 'The king who shook the mountain', eye: [2.6, 2.7, 19.9], look: [1.5, 2.75, 13], stay: true, when: { hour: 12.05, day: 78 },
+      id: 'ravana', title: 'The king who shook the mountain', eye: [2.6, 2.7, 19.9], look: [1.5, 2.75, 13], stay: true, when: { hour: 12.1, day: 359 },
       text: [
         'Ravana has ten heads and twenty arms, and a very high opinion of himself. He has crawled under Mount Kailash, the home of Shiva, and means to carry it off. The mountain shakes. Parvati leans to her husband in alarm.',
         'Shiva does not get up. He presses down with one toe. The mountain settles, and Ravana is caught.',
@@ -100,7 +100,7 @@ const place: Place = {
       claims: ['sixteen', 'axis', 'tunnels'],
     },
     {
-      id: 'snow', title: 'Mount Kailash', eye: [-79, 28, 27], look: [8, 13.5, -1], when: { hour: 17.1, day: 325 },
+      id: 'snow', title: 'Mount Kailash', eye: [-72, 22, 22], look: [6, 11, -1], when: { hour: 17.1, day: 325 },
       text: [
         'Far to the north, past the plains, there is a real Mount Kailash: a white pyramid of snow, where Shiva sits in thought. Pilgrims walk round it, and nobody is known to have climbed it.',
         'This black rock was once plastered white. Press the button. For a moment, in the evening light, a mountain of snow stands in the middle of the Deccan, where it never snows.',

@@ -10,14 +10,14 @@ export const WHITE = { value: 0 };
 export interface BasaltLook extends StoneLook { /** Depth of the chisel strokes, 0..1. */ chisel?: number; /** How much old plaster still clings, 0..1. Below 0: never plastered. */ plaster?: number }
 /** Dark basalt with the strokes of a pointed chisel, and scraps of old white plaster. */
 export function basalt({ chisel = 0.6, plaster = 0.16, ...look }: BasaltLook = {}): THREE.MeshStandardMaterial {
-  return extend(stone({ colour: '#8d7a66', contrast: 0.5, size: 2.6, bump: 0.02, growth: '#4e4a42', grown: 0.24, streaks: 0.5, ...look }), 'basalt', { uWhite: WHITE, uCutter: { value: new THREE.Vector2(chisel, plaster) } }, (s) => {
+  return extend(stone({ colour: '#96816b', contrast: 0.5, size: 2.6, bump: 0.02, growth: '#4a4238', grown: 0.27, streaks: 0.42, ...look }), 'basalt', { uWhite: WHITE, uCutter: { value: new THREE.Vector2(chisel, plaster) } }, (s) => {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uWhite; uniform vec2 uCutter; vec2 cutW = vec2(0.);')
       .replace('#include <roughnessmap_fragment>', /* glsl */ `{ float d = length(vWorld - cameraPosition), up = abs(vWorldN.y), side = abs(vWorldN.x) > abs(vWorldN.z) ? vWorld.z : vWorld.x, near = 1. / (1. + d * d * .0035), mid = 1. / (1. + d * .016);
   vec2 q = vec2(side, vWorld.y) + (texture2D(uNoise, vec2(side, vWorld.y) * .05).rg - .5) * .8; float row = floor(q.y / .55), lean = mix(.75, 1.25, fract(sin(row * 12.7) * 437.5)); float u = q.x + q.y * lean, w = fract(u / .085 + sin(row * 3.) * 9.);
   float brk = smoothstep(.35, .6, texture2D(uNoise, vec2(floor(u / .085) * .137, q.y * .9)).g); cutW = vec2((w - .5) * brk * near, brk) * (1. - smoothstep(.55, .85, up));
   diffuseColor.rgb *= 1. + uCutter.x * cutW.x * .75; diffuseColor.rgb *= 1. - uCutter.x * .22 * mid * (1. - up) * smoothstep(.82, 1., abs(fract(q.y / .55) - .5) * 2.);
-  float cling = texture2D(uNoise, vec2(side, vWorld.y) * .043 + .31).r * .62 + texture2D(uNoise, vec2(side * 1.3, vWorld.y) * .31).g * .38, bare = 1. - max(uCutter.y, 0.) * .62; float old = uCutter.y > 0. ? smoothstep(bare, bare + .06, cling + .1 * (1. - up)) * .7 : 0., fresh = uCutter.y > -.5 ? uWhite * smoothstep(.1, .22, cling + (uWhite - 1.) * .6 + .1) : 0.;
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .56, .46) * (.75 + .5 * vColor.r) , old); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .845, .8) * (.45 + .55 * min(vColor.r, 1.1)), fresh); cutW.x *= 1. - max(old, fresh); }
+  float cling = texture2D(uNoise, vec2(side, vWorld.y) * .043 + .31).r * .62 + texture2D(uNoise, vec2(side * 1.3, vWorld.y) * .31).g * .38, bare = 1. - max(uCutter.y, 0.) * .62; float old = uCutter.y > 0. ? smoothstep(bare, bare + .16, cling + .1 * (1. - up)) * .5 : 0., fresh = uCutter.y > -.5 ? uWhite * smoothstep(.1, .22, cling + (uWhite - 1.) * .6 + .1) : 0.;
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.6, .52, .41) * (.75 + .5 * vColor.r) , old); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.74, .725, .69) * (.3 + .7 * min(vColor.r, 1.1)) * (.8 + .4 * cling), fresh); cutW.x *= 1. - max(old, fresh); }
 #include <roughnessmap_fragment>`)
       .replace('#include <lights_physical_fragment>', /* glsl */ `{ vec3 t = abs(vWorldN.x) > abs(vWorldN.z) ? vec3(0., 0., 1.) : vec3(1., 0., 0.); normal = normalize(normal + (viewMatrix * vec4(t, 0.)).xyz * cutW.x * uCutter.x * .55); }\n#include <lights_physical_fragment>`);
   });
@@ -132,7 +132,7 @@ export function temple(): Bits {
   for (const [x0, x1] of [[-17.6, -12.2], [X0 + 4.6, -25.2]] as const) S.push(slab(x1 - x0, 0.9, 3.4, (x0 + x1) / 2, PLINTH - 0.9, 0, 0.9), slab(x1 - x0, 0.8, 0.35, (x0 + x1) / 2, PLINTH, 1.6), slab(x1 - x0, 0.8, 0.35, (x0 + x1) / 2, PLINTH, -1.6));
   for (const z of [-12, 12]) S.push(...lift(banner(), -21.5, 0, z));
   // The gate: a passage below, a room above, and a screen of rock to either side.
-  { const x = (FACE + X0 + 5) / 2, l = (X0 + 5 - FACE) / 2; for (const s of [-1, 1]) join(b, storey(stepped(l, 2.35), 5.2, { foot: 0.9, out: 0.5 }), x, 0, s * 4.05); join(b, storey(stepped(l - 0.3, 5.6, [[0.4, 0.3]]), 4.0, { foot: 0.6, out: 0.6, doors: [['w', 1.6, 2.1], ['e', 1.6, 2.1]] }), x, 5.2, 0); S.push(slab(l * 2, 0.7, 4, x, 4.5, 0, 0.6), ...lift(garland(l - 0.5, 5.4, 1.1, 2), x, 9.2, 0));
+  { const x = (FACE + X0 + 5) / 2, l = (X0 + 5 - FACE) / 2; for (const s of [-1, 1]) join(b, storey(stepped(l, 2.35), 5.2, { foot: 0.9, out: 0.5 }), x, 0, s * 4.05); join(b, storey(stepped(l - 0.3, 5.6, [[0.4, 0.3]]), 4.0, { foot: 0.6, out: 0.6, doors: [['w', 1.6, 2.1], ['e', 1.6, 2.1]] }), x, 5.2, 0); S.push(slab(l * 2, 0.7, 4, x, 4.5, 0, 0.6), ...lift(garland(l - 0.5, 5.4, 0.9, 2), x, 9.2, 0));
     for (const s of [-1, 1]) { const w = ZW + 2 - 6; const g = storey(stepped(1.1, w / 2), 6.6, { foot: 0.9, out: 0.5 }); join(b, g, FACE + 1.3, 0, s * (6.2 + w / 2)); for (let i = 0; i < 13; i++) S.push(...lift(kuta(0.9), FACE + 1.3, 6.6, s * (7 + i * 1.45))); } }
   return b;
 }
