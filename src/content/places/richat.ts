@@ -104,9 +104,9 @@ const place: Place = {
       claims: ['brimful', 'green', 'chemchane', 'river'],
     },
     {
-      id: 'shore', title: 'The same ridge, 8,000 years ago', eye: [4520, 3.6, -4530], look: [4592, 5, -4461], when: { hour: 15.9, year: -6000 }, stay: true,
+      id: 'shore', title: 'The same ridge, when it was green', eye: [4520, 3.6, -4530], look: [4592, 5, -4461], when: { hour: 15.9, year: -6000 }, stay: true,
       text: [
-        'This is the slope below the ridge where you stood before. We have made it as wet as it could be, with a full lake.',
+        'About 8,000 years ago. This is the slope below the ridge where you stood before. We have made it as wet as it could be, with a full lake.',
         'People in the Sahara painted what they saw. At Agrour Amogjar, on this same plateau, there are giraffes, crocodiles, herds of cattle and a line of dancers. Far away in Egypt, in the driest desert on Earth, small painted people seem to be swimming.',
         'If you want a lost world here, this is one, and it was real. It had no walls of brass.',
       ],
@@ -180,6 +180,6 @@ const place: Place = {
     'Date the hand axes, from the sand grains or the buried stones around them. We do not know when the longest chapter of this place began or ended.',
     'Find any mention of Atlantis older than Plato. One line in Egypt would change everything.',
   ],
-  rebuilt: 'The land is real: heights and colours come from satellites, out to the Atlantic coast, with the round Earth beneath. Slits between satellite strips are painted in on the widest maps, and the colours are a little stronger than in life. The dome is a simple model: its height of 3.2 km, the colours and number of its beds, the glow and the pace of wear are ours, fitted so that hard beds come out at the measured ridges; the lean of the beds, up to 13 degrees, is within the measured range. Dykes are drawn wider than they are. Plato’s city uses his numbers and a stade of 185 metres. Its houses, streets, towers, hill, ships and heights are invented, and it stands on a level floor that is not there. The lake is today’s land filled to the lip, not an old shoreline. The grass, trees, animals and people of 8,000 years ago are ours, as is their number. The hand axe is not a real find; it is an ordinary one, 18 cm long. Ouadane stands on its real slope, but the plan, the houses and the minaret are invented, and so is the lamplit town of 1450.',
+  rebuilt: 'The land is real: heights and colours come from satellites, out to the Atlantic coast, with the round Earth beneath. Slits between satellite strips are painted in on the widest maps, and the colours are a little stronger than in life. The dome is a simple model: its height of 3.2 km, the colours and number of its beds, the glow and the pace of wear are ours, fitted so that hard beds come out at the measured ridges; the lean of the beds, up to 13 degrees, is within the measured range. Dykes are drawn wider than they are. Plato’s city uses his numbers and a stade of 185 metres. Its houses, streets, towers, hill, ships and heights are invented, and it stands on a level floor that is not there. The lake is today’s land filled to the lip, not an old shoreline. The grass, trees, animals and people of 8,000 years ago are ours, as is their number. The hand axe is not a real find; it is an ordinary one, 18 cm long, and the stones lying about it and along the ridge are ours too. So is the place we chose for Plato’s plain. Ouadane stands on its real slope, but the plan, the houses and the minaret are invented, and so are the camels, the palms and the lamplit town of 1450.',
 };
 export default place;
