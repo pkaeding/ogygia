@@ -2,10 +2,11 @@
 import * as THREE from 'three';
 import { ball, blend, box, carve, rod } from '../../core/nets';
 import { smooth } from '../../core/vec';
+import { lumps } from '../rapa-nui/shapes';
 import { sculpt, type P3, type Paint, type Solid } from '../karahan-tepe/rock';
 
 /** Pits and scars of old basalt. */
-const worn = (x: number, y: number, z: number): number => 0.006 * Math.sin(x * 17 + y * 11) * Math.sin(y * 19 - z * 13) + 0.004 * Math.sin(x * 41 + z * 23) * Math.sin(y * 37 + x * 9);
+const worn = (x: number, y: number, z: number): number => { const a = lumps(x * 3.1, y * 3.1, z * 3.1), b = lumps(x * 13 + 5, y * 13, z * 13), c = lumps(x * 27, y * 27 + 9, z * 27); return 0.011 * a + 0.004 * b + 0.011 * smooth(0.4, 0.85, b) + 0.008 * smooth(0.45, 0.9, c); };
 /** A head one unit high and wide, looking along +z, on y = 0 to 1. `smile` shows teeth. */
 export function headSolid({ smile = 0, stripe = 0 }: { smile?: number; stripe?: number } = {}): Solid {
   return (x, y, z) => {
@@ -13,12 +14,13 @@ export function headSolid({ smile = 0, stripe = 0 }: { smile?: number; stripe?: 
     // Skull and jaw: a boulder with a flat back.
     let d = blend(ball(x, y - 0.6, z + 0.02, 0.45, 0.42, 0.47), box(x, y - 0.36, z + 0.02, 0.405, 0.35, 0.37, 0.19), 0.2);
     // Heavy cheeks and chin.
-    d = blend(d, ball(s - 0.225, y - 0.3, z - 0.27, 0.17, 0.19, 0.17), 0.1); d = blend(d, ball(x, y - 0.1, z - 0.31, 0.2, 0.085, 0.13), 0.09);
+    d = blend(d, ball(s - 0.24, y - 0.29, z - 0.27, 0.185, 0.19, 0.18), 0.1); d = blend(d, ball(x, y - 0.1, z - 0.31, 0.2, 0.085, 0.13), 0.09);
     // Eyes: a sunken field, then a lidded almond.
-    d = carve(d, ball(s - 0.185, y - 0.505, z - 0.505, 0.15, 0.062, 0.12), 0.05); d = blend(d, ball(s - 0.185, y - 0.497, z - 0.372, 0.105, 0.045, 0.07), 0.012);
-    const lid = Math.hypot((s - 0.185) / 0.105, (y - 0.497) / 0.044); if (z > 0.2) d += 0.011 * Math.exp(-(((lid - 1) / 0.16) ** 2)); if (z > 0.2) d += 0.006 * Math.exp(-(((Math.hypot(s - 0.18, y - 0.497) - 0.034) / 0.009) ** 2));
+    d = carve(d, ball(s - 0.185, y - 0.495, z - 0.505, 0.155, 0.066, 0.125), 0.045); d = blend(d, ball(s - 0.185, y - 0.487, z - 0.372, 0.115, 0.052, 0.07), 0.01);
+    // The open eye is set back inside its lids, with a ring and a dot for the iris.
+    if (z > 0.2) { const lid = Math.hypot((s - 0.185) / 0.108, (y - 0.487) / (y > 0.487 ? 0.04 : 0.034)), iris = Math.hypot(s - 0.183, y - 0.489); d += 0.013 * smooth(1.06, 0.94, lid) - 0.006 * Math.exp(-(((lid - 1.2) / 0.13) ** 2)) + (0.012 * Math.exp(-(((iris - 0.033) / 0.0085) ** 2)) + 0.01 * smooth(0.016, 0.009, iris)) * smooth(1.05, 0.95, lid); }
     // Brow, drawn together over the nose.
-    d = blend(d, rod([s, y, z], [0.03, 0.563, 0.45], [0.3, 0.592, 0.34], 0.03, 0.026), 0.05);
+    d = blend(d, rod([s, y, z], [0.03, 0.553, 0.45], [0.3, 0.562, 0.34], 0.028, 0.024), 0.05);
     // Broad nose with full wings.
     d = blend(d, rod([x, y, z], [0, 0.55, 0.42], [0, 0.385, 0.49], 0.04, 0.066), 0.045); d = blend(d, ball(s - 0.078, y - 0.365, z - 0.465, 0.062, 0.05, 0.062), 0.028); d = carve(d, ball(s - 0.052, y - 0.325, z - 0.505, 0.026, 0.017, 0.035), 0.012);
     // Full lips, turned down a little at the corners.
@@ -26,8 +28,8 @@ export function headSolid({ smile = 0, stripe = 0 }: { smile?: number; stripe?: 
     d = carve(d, Math.max(Math.abs(y + bow * 0.8 - 0.226) - (0.007 + 0.016 * smile), s - 0.165, 0.34 - z), 0.012); if (smile) d = blend(d, Math.max(Math.abs(y + bow * 0.8 - 0.226) - 0.02, s - 0.12, z - 0.44, 0.2 - z) + 0.006 * Math.cos(x * 90), 0.006);
     d += z > 0.2 ? 0.009 * Math.exp(-(((s - 0.165 - (0.36 - y) * 0.22) / 0.016) ** 2)) * smooth(0.12, 0.2, y) * smooth(0.4, 0.34, y) : 0;
     // The tight helmet: a band across the brow, a cap, and flaps before the ears.
-    const cap = ball(x, y - 0.6, z + 0.02, 0.476, 0.436, 0.496); d = blend(d, Math.max(cap, 0.632 - y - 0.03 * smooth(0.2, 0.42, s)), 0.014);
-    d = blend(d, Math.max(ball(x, y - 0.6, z + 0.02, 0.502, 0.46, 0.522), Math.abs(y - 0.672) - 0.036), 0.012);
+    const cap = ball(x, y - 0.6, z + 0.02, 0.476, 0.436, 0.496); d = blend(d, Math.max(cap, 0.585 - y - 0.02 * smooth(0.2, 0.42, s)), 0.014);
+    d = blend(d, Math.max(ball(x, y - 0.6, z + 0.02, 0.502, 0.46, 0.522), Math.abs(y - 0.617) - 0.032), 0.012);
     d = blend(d, box(s - 0.415, y - 0.5, z - 0.16, 0.055, 0.19, 0.062, 0.03), 0.02);
     // Ears, and great spools in the lobes.
     d = blend(d, box(s - 0.44, y - 0.47, z - 0.0, 0.042, 0.13, 0.075, 0.035), 0.03); d = blend(d, Math.max(Math.hypot(y - 0.33, z - 0.03) - 0.062, s - 0.475, 0.3 - s), 0.012); d = carve(d, Math.max(Math.hypot(y - 0.33, z - 0.03) - 0.026, 0.45 - s), 0.01);
@@ -41,7 +43,7 @@ export function head(high: number, wide: number, deep: number, fine: number, loo
   const f = headSolid(look), W = wide / 0.99, D = deep / 0.94, k = Math.min(high, W, D), g: Solid = (x, y, z) => f(x / W, y / high, z / D) * k + worn(x * 1.3, y * 1.3, z * 1.3) * 1.1;
   // How much of each spot was painted, if it was: kept in the uv, for the material to read.
   const geo = sculpt(g, [-wide * 0.56, -0.06, -deep * 0.52], [wide * 0.56, high * 1.08, deep * 0.62], fine, { crease: 0.05, deep: () => 1 }), p = geo.getAttribute('position'), uv = new Float32Array(p.count * 2);
-  for (let i = 0; i < p.count; i++) { const x = Math.abs(p.getX(i)) / W, y = p.getY(i) / high, z = p.getZ(i) / D; uv[i * 2] = y > 0.63 || (x > 0.36 && y > 0.3) ? (Math.abs(y - 0.672) < 0.04 && x < 0.52 ? 1 : 0.5) : Math.abs(y - 0.225) < 0.075 && x < 0.17 && z > 0.36 ? 0.75 : x < 0.29 && x > 0.08 && Math.abs(y - 0.497) < 0.045 && z > 0.25 ? 0.25 : 0; }
+  for (let i = 0; i < p.count; i++) { const x = Math.abs(p.getX(i)) / W, y = p.getY(i) / high, z = p.getZ(i) / D; uv[i * 2] = y > 0.575 || (x > 0.36 && y > 0.3) ? (Math.abs(y - 0.617) < 0.036 && x < 0.52 ? 1 : 0.5) : Math.abs(y - 0.225 + 0.12 * x * x) < 0.072 && x < 0.17 && z > 0.36 ? 0.75 : x < 0.29 && x > 0.08 && Math.abs(y - 0.487) < 0.043 && z > 0.25 ? 0.25 : 0; }
   geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geo;
 }
 /** A person sitting with crossed legs, 0.95 m from seat to crown, looking along +z. */
@@ -65,7 +67,7 @@ export const throne: Solid = (x, y, z) => {
   // The rope, along the foot and round the side.
   const twist = 0.012 * Math.sin(s * 38 + y * 26); d = blend(d, Math.hypot(y - 0.09, z - (F - 0.05)) - 0.062 + twist + Math.max(0, s - 1.36), 0.015); d = blend(d, Math.hypot(y - 0.09, s - 1.4) - 0.062 + 0.012 * Math.sin(z * 38 + y * 26) + Math.max(0, Math.abs(z + 0.05) - F + 0.1), 0.015);
   // The lord, with a crest like the ledge above him; and on the west side a prisoner in low relief.
-  d = Math.min(d, sitter(x / 1.28, (y - 0.03) / 1.28, (z - 0.56) / 1.28, 0.07) * 1.28); d = Math.min(d, blend(box(x, y - 1.13, z - 0.62, 0.155, 0.07, 0.15, 0.04), box(x, y - 1.2, z - 0.66, 0.1, 0.06, 0.12, 0.03), 0.03));
+  d = Math.min(d, sitter(x / 1.02, (y - 0.06) / 1.02, (z - 0.68) / 1.02, 0.07) * 1.02); d = Math.min(d, blend(box(x, y - 0.965, z - 0.72, 0.13, 0.045, 0.13, 0.03), box(x, y - 1.02, z - 0.76, 0.085, 0.05, 0.1, 0.03), 0.03));
   if (x < -1) d = blend(d, sitter(z / 1.15, (y - 0.12) / 1.15, (-x - 1.4) / 0.5, -0.12) * 0.55, 0.02);
   return Math.max(d + worn(x, y, z), -y - 0.05);
 };
@@ -85,11 +87,11 @@ export const serpent: Solid = (x, y, z) => {
 /** One of the sixteen of Offering 4, one unit high: knees a little bent, a long bald head, a drooping mouth. */
 export const smallMan: Solid = (x, y, z) => {
   const s = Math.abs(x), p: P3 = [s, y, z]; let d = blend(ball(x, y - 0.55, z, 0.115, 0.15, 0.075), ball(x, y - 0.42, z + 0.005, 0.11, 0.075, 0.08), 0.05);
-  d = blend(d, rod(p, [0.05, 0.655, 0], [0.13, 0.64, 0], 0.042, 0.04), 0.03); d = blend(d, rod(p, [0.145, 0.64, 0], [0.175, 0.5, 0.01], 0.036, 0.032), 0.02); d = blend(d, rod(p, [0.175, 0.5, 0.01], [0.155, 0.37, 0.05], 0.03, 0.026), 0.015);
+  d = blend(d, rod(p, [0.05, 0.655, 0], [0.125, 0.64, 0], 0.038, 0.034), 0.03); d = blend(d, rod(p, [0.14, 0.64, 0], [0.18, 0.5, 0.01], 0.03, 0.026), 0.02); d = blend(d, rod(p, [0.175, 0.5, 0.01], [0.16, 0.36, 0.05], 0.025, 0.021), 0.015);
   d = blend(d, rod(p, [0.06, 0.38, 0], [0.072, 0.21, 0.035], 0.056, 0.045), 0.025); d = blend(d, rod(p, [0.072, 0.21, 0.035], [0.07, 0.04, -0.005], 0.044, 0.036), 0.02); d = blend(d, ball(s - 0.072, y - 0.022, z - 0.03, 0.038, 0.026, 0.062), 0.015); d = blend(d, box(x, y - 0.385, z, 0.1, 0.03, 0.075, 0.02), 0.015);
   d = blend(d, rod([x, y, z], [0, 0.66, 0], [0, 0.74, 0.01], 0.042, 0.04), 0.02);
   // The head, bound long in childhood.
-  d = blend(d, blend(ball(x, y - 0.8, z - 0.012, 0.075, 0.075, 0.078), ball(x, y - 0.91, z + 0.022, 0.066, 0.1, 0.078), 0.05), 0.015); d = blend(d, ball(s - 0.078, y - 0.81, z, 0.016, 0.036, 0.022), 0.01);
+  d = blend(d, blend(ball(x, y - 0.8, z - 0.012, 0.075, 0.075, 0.078), ball(x, y - 0.895, z + 0.03, 0.068, 0.1, 0.075), 0.05), 0.015); d = blend(d, ball(s - 0.078, y - 0.81, z, 0.016, 0.036, 0.022), 0.01);
   d = carve(d, ball(s - 0.034, y - 0.832, z - 0.075, 0.021, 0.0095, 0.018), 0.006); d = blend(d, rod([x, y, z], [0, 0.835, 0.066], [0, 0.803, 0.08], 0.008, 0.016), 0.01); d = blend(d, rod(p, [0, 0.776, 0.071], [0.03, 0.762, 0.058], 0.0115, 0.006), 0.006); d = carve(d, rod(p, [0, 0.768, 0.084], [0.028, 0.754, 0.066], 0.004, 0.003), 0.004);
   return Math.max(d, -y);
 };

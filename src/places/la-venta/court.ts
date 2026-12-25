@@ -4,6 +4,7 @@ import { between, rng, type Rng } from '../../core/rng';
 import { PIT } from '../../core/la-venta';
 import { dress, stone } from '../../engine/dress';
 import { block, boulder, merge, put, solid, tint } from '../../engine/stones';
+import { lumps } from '../rapa-nui/shapes';
 
 /** A natural column of basalt: five or six uneven sides, one unit thick, foot at y = 0. */
 export function column(long: number, wide: number, r: Rng, shade = 1): THREE.BufferGeometry {
@@ -22,7 +23,7 @@ export function fence(): THREE.Object3D[] {
   shapes.forEach((s, k) => { const mine = at.filter((_, i) => i % 4 === k), x = new THREE.InstancedMesh(s, m, mine.length); mine.forEach(([u, w], i) => { o.position.set(u + between(r, -0.06, 0.06), 0.55, w + between(r, -0.06, 0.06)); o.rotation.set(between(r, -0.04, 0.04), r() * 6, between(r, -0.04, 0.04)); o.scale.set(1.05, between(r, 1.35, 2.1), 1.05); o.updateMatrix(); x.setMatrixAt(i, o.matrix); x.setColorAt(i, c.setScalar(between(r, 0.75, 1.2))); }); x.castShadow = x.receiveShadow = true; x.computeBoundingSphere(); g.add(x); });
   // The wall of mud bricks they stand in.
   const w: THREE.BufferGeometry[] = [], wall = (u0: number, w0: number, u1: number, w1: number) => { const l = Math.hypot(u1 - u0, w1 - w0); w.push(put(block(l + 1.4, 0.75, 1.4, r, { round: 0.1, rough: 0.03, parts: 6, taper: 0.97 }), (u0 + u1) / 2, -0.05, (w0 + w1) / 2, (Math.atan2(w1 - w0, u1 - u0) * 180) / Math.PI)); };
-  wall(-COURT.a, -121, -COURT.a, COURT.n); wall(-COURT.a, COURT.n, -3, COURT.n); wall(3, COURT.n, COURT.a, COURT.n); wall(COURT.a, COURT.n, COURT.a, -121); g.add(solid(merge(w), stone({ colour: '#a35a3b', contrast: 0.4, size: 1, bump: 0.02 })));
+  wall(-COURT.a, -121, -COURT.a, COURT.n); wall(-COURT.a, COURT.n, -3, COURT.n); wall(3, COURT.n, COURT.a, COURT.n); wall(COURT.a, COURT.n, COURT.a, -121); g.add(solid(merge(w), stone({ colour: '#8f563c', contrast: 0.4, size: 1, bump: 0.02 })));
   return [g];
 }
 /** Coloured clay floor of the court, with a hole where the great pit is. */
@@ -30,7 +31,7 @@ export function floor(): THREE.Mesh {
   const s = new THREE.Shape(), A = COURT.a + 5, S = COURT.s + 14, N = COURT.n - 6; s.moveTo(-A, S); s.lineTo(A, S); s.lineTo(A, N); s.lineTo(-A, N); s.closePath();
   const h = new THREE.Path(), a = PIT.a, b = PIT.b; h.moveTo(PIT.u - a, PIT.w - b); h.lineTo(PIT.u + a, PIT.w - b); h.lineTo(PIT.u + a, PIT.w + b); h.lineTo(PIT.u - a, PIT.w + b); h.closePath(); s.holes.push(h);
   const g = new THREE.ShapeGeometry(s).rotateX(Math.PI / 2), p = g.getAttribute('position'), n = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) n[i * 3 + 1] = 1; g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); const idx = g.getIndex()!; for (let i = 0; i < idx.count; i += 3) { const x = idx.getX(i); idx.setX(i, idx.getX(i + 1)); idx.setX(i + 1, x); }
-  const m = new THREE.Mesh(tint(g), stone({ colour: '#b5734e', contrast: 0.55, size: 5, bump: 0.02, growth: '#a98d4f', grown: 0.35 })); m.receiveShadow = true; return m;
+  const m = new THREE.Mesh(tint(g), stone({ colour: '#9c6a4c', contrast: 0.6, size: 5, bump: 0.02, growth: '#8f8350', grown: 0.35 })); m.receiveShadow = true; return m;
 }
 export const TOMB = { w: -178, long: 3, wide: 2, high: 1.8, base: 1.1 };
 /** The tomb of 44 basalt columns, its door to the north. `door` can be hidden; `mound` is the earth that lay over it. */
@@ -47,10 +48,12 @@ export function tomb(): { group: THREE.Group; door: THREE.Object3D; mound: THREE
   const lamp = new THREE.PointLight('#ffb070', 5, 7, 1.6); lamp.position.set(0.1, 1.35, -0.9); lamp.castShadow = false; group.add(lamp);
   // The mound: it wraps the tomb on three sides, open to the north where the door was found.
   const g = new THREE.PlaneGeometry(44, 30, 88, 60).rotateX(-Math.PI / 2), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = Math.max(Math.abs(x) / 22, Math.abs(z - 1) / 14.5), cut = Math.abs(x) < 1.9 && z < 1.9; let y = Math.min(1, (1 - e) * 3.2) * 3.5 + 0.12 * Math.sin(x * 0.7) * Math.sin(z * 0.9) - 0.2; if (e >= 0.99) y = -0.4; if (cut) y = Math.min(y, z < -8 ? 0.4 + (z + 13) * 0.14 : 1.0); p.setY(i, y - T.base); } g.computeVertexNormals();
-  const mound = solid(tint(g.toNonIndexed()), stone({ colour: '#a9714e', contrast: 0.5, size: 2.4, bump: 0.03, growth: '#717a3c', grown: 0.5, streaks: 0.3 })); (mound.material as THREE.Material).side = THREE.DoubleSide; group.add(mound); return { group, door, mound };
+  const mound = solid(turfed(g.toNonIndexed()), stone({ colour: '#ffffff', contrast: 0.5, size: 2.4, bump: 0.03, streaks: 0.2 })); (mound.material as THREE.Material).side = THREE.DoubleSide; mound.castShadow = false; group.add(mound); return { group, door, mound };
 }
+/** Clay with grass on it: greener on top, bare where it is steep. */
+function turfed(g: THREE.BufferGeometry): THREE.BufferGeometry { tint(g); g.computeVertexNormals(); const p = g.getAttribute('position'), n = g.getAttribute('normal'), k = g.getAttribute('color'), a = new THREE.Color('#7a5a40'), b = new THREE.Color('#5a6a34'), c = new THREE.Color(); for (let i = 0; i < p.count; i++) { const q = 0.5 * lumps(p.getX(i) * 0.4, 3, p.getZ(i) * 0.4) + 0.35 * lumps(p.getX(i) * 1.3, 7, p.getZ(i) * 1.3); c.copy(a).lerp(b, Math.min(1, Math.max(0, (n.getY(i) - 0.62) * 2.6 + q))); k.setXYZ(i, c.r, c.g, c.b); } return g; }
 /** Long low mounds of clay, soft with age and rain. */
 export function mounds(list: readonly [number, number, number, number, number][]): THREE.Mesh {
-  const parts = list.map(([u, w, a, b, h]) => { const g = new THREE.PlaneGeometry(a * 2, b * 2, Math.min(40, Math.ceil(a)), Math.min(60, Math.ceil(b))).rotateX(-Math.PI / 2), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = Math.max(Math.abs(x) / a, Math.abs(z) / b, Math.hypot(x / a, z / b) * 0.8); p.setY(i, e > 0.985 ? -0.5 : Math.min(1, (1 - e) * 2.6) ** 0.8 * h + 0.1 * Math.sin(x * 0.6 + z * 0.8)); } g.computeVertexNormals(); return tint(g.translate(u, 0, w).toNonIndexed()); });
-  return solid(merge(parts), stone({ colour: '#b0835a', contrast: 0.45, size: 3, bump: 0.03, growth: '#6f7d3a', grown: 0.62, streaks: 0.2 }));
+  const parts = list.map(([u, w, a, b, h]) => { const g = new THREE.PlaneGeometry(a * 2, b * 2, Math.min(40, Math.ceil(a)), Math.min(60, Math.ceil(b))).rotateX(-Math.PI / 2), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = Math.max(Math.abs(x) / a, Math.abs(z) / b, Math.hypot(x / a, z / b) * 0.8); p.setY(i, e > 0.985 ? -0.5 : Math.min(1, (1 - e) * 2.6) ** 0.8 * h + 0.1 * Math.sin(x * 0.6 + z * 0.8)); } g.computeVertexNormals(); return turfed(g.translate(u, 0, w).toNonIndexed()); });
+  return solid(merge(parts), stone({ colour: '#ffffff', contrast: 0.45, size: 3, bump: 0.03, streaks: 0.2 }));
 }

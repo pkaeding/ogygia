@@ -22,7 +22,7 @@ const place: Place = {
   when: { hour: 8.2, day: 320, year: -699 },
   stops: [
     {
-      id: 'island', title: 'A city in the wet', eye: [446, 4.8, 252], look: [40, 14, 140], when: { hour: 7.5, day: 300 },
+      id: 'island', title: 'A city in the wet', eye: [352, 4.6, 240], look: [40, 16, 146], when: { hour: 7.2, day: 300 },
       text: [
         'Water on every side. Mist, reeds, the cough of a heron. Then a mountain, where there are no mountains.',
         'It is made of clay, carried by hand: about 100,000 cubic metres of it, 30 metres high. There is no stone here at all. Every rock you will see came from far across the swamp.',
@@ -31,7 +31,7 @@ const place: Place = {
       claims: ['when', 'clay', 'first', 'mother'],
     },
     {
-      id: 'face', title: 'The face', eye: [10.6, 1.62, 214.4], look: [6.6, 1.55, 200], when: { hour: 9.6, day: 285 },
+      id: 'face', title: 'The face', eye: [8.0, 1.45, 210.3], look: [7.6, 1.32, 206], when: { hour: 9.6, day: 285 },
       text: [
         'Twenty-four tonnes of basalt, 2.41 metres high, and it looks straight through you.',
         'Seventeen such heads are known, four of them from here. No two have the same face or the same tight helmet. Most scholars think they are portraits of rulers.',
@@ -40,7 +40,7 @@ const place: Place = {
       claims: ['sizes', 'portraits', 'faces-here', 'van-sertima', 'painted', 'broken'],
     },
     {
-      id: 'raft', title: 'Bring him home', eye: [131, 7.5, 239], look: [226, 6, 214], when: { hour: 8.6, day: 300 },
+      id: 'raft', title: 'Bring him home', eye: [160, 6.4, 232], look: [184, 2.2, 211], when: { hour: 8.6, day: 300 },
       text: [
         'The stone comes from the Tuxtla volcanoes, far beyond the edge of the swamp. No wheels for carts. No oxen, no horses. Rivers, ropes, and people who agreed to do it.',
         'Build a raft. Too few logs and a king goes to the bottom. Then land him, and see how many hands it takes.',
@@ -49,7 +49,7 @@ const place: Place = {
       claims: ['tuxtlas', 'raft', 'causeway'],
     },
     {
-      id: 'throne', title: 'The man in the cave', eye: [-28.2, 1.65, 235.8], look: [-33.6, 1.0, 228.4], when: { hour: 10, day: 285 },
+      id: 'throne', title: 'The man in the cave', eye: [-31.6, 1.45, 232.2], look: [-33.3, 0.92, 228.6], when: { hour: 10, day: 285 },
       text: [
         'A block of basalt as wide as a car is long. Out of a hole in it leans a man, with a rope in his fist. Follow the rope round the corner, and there is somebody on the other end.',
         'The cave is the way into the earth, where rain and maize and ancestors come from. Whoever sat on top sat over that door.',
@@ -67,7 +67,7 @@ const place: Place = {
       claims: ['serpent', 'bag', 'hancock', 'meggers'],
     },
     {
-      id: 'summit', title: 'Eight degrees off', eye: [-13, 40, 128], look: [-42, 2, -76], when: { hour: 8.4, day: 300 },
+      id: 'summit', title: 'Eight degrees off', eye: [-17, 40.6, 92.5], look: [-43, 9, -70], when: { hour: 8.4, day: 300 },
       text: [
         'From the top, the whole city lies along one line: courts, mounds, tombs, buried treasure, left and right alike.',
         'The line does not point north. It points about 8 degrees west of north. Draw it and see. Builders this careful did not miss by accident.',
@@ -86,7 +86,7 @@ const place: Place = {
       claims: ['massive', 'layers', 'watery', 'mosaic-face'],
     },
     {
-      id: 'offering-4', title: 'The meeting', eye: [-50.7, 1.78, -148.9], look: [-52.7, 1.5, -154.6], stay: true, when: { hour: 11.4, day: 285 },
+      id: 'offering-4', title: 'The meeting', eye: [-55.9, 2.65, -150.2], look: [-51.9, 2.2, -152.5], stay: true, when: { hour: 13.6, day: 285 },
       text: [
         'You are now 18 centimetres tall. So is everybody here.',
         'Sixteen little men of green stone, jade and one of rough red granite. He stands with his back to six polished axes, and the rest have turned to him. Four seem to be filing past. Nobody knows what is being decided.',
@@ -95,7 +95,7 @@ const place: Place = {
       claims: ['sixteen', 'checked', 'xu', 'cascajal'],
     },
     {
-      id: 'tomb', title: 'A log cabin of stone', eye: [-40.7, 2.95, -81.2], look: [-40.9, 1.85, -69.6], stay: true, when: { hour: 9.4, day: 80 },
+      id: 'tomb', title: 'A log cabin of stone', eye: [-41.6, 2.75, -77.6], look: [-40.9, 1.95, -69.6], stay: true, when: { hour: 9.4, day: 80 },
       text: [
         'Forty-four natural columns of basalt, stood up and laid across like logs. Five of them lean against the front as a door.',
         'On the slabs inside lay two bundles, thick with red cinnabar, and small things of jade. The diggers of 1942 saw a royal grave. The wet acid soil had left almost no bone, and a new study asks if anybody was ever in it.',

@@ -58,8 +58,8 @@ const alongCreek = (x: number, z: number): number => { const { x0, z0, x1, z1 } 
 export const town = (x: number, z: number): number => { const [u, w] = back(x, z), e = Math.hypot(u / 92, (w + 10) / 262); return 1 - smooth(1, 1.38, e); };
 /** The land with its trees taken down: `y` is the measured height, on the place's scale. */
 export function lie(x: number, z: number, y: number): number {
-  const e = y + 27.5; let g = e - 8 * smooth(5, 16, e); g = g * (1 - town(x, z)) + (LEVEL + 27.5) * town(x, z);
+  const e = y + 27.5; let g = e - 13.5 * smooth(3, 21, e); g = g * (1 - town(x, z)) + (LEVEL + 27.5) * town(x, z);
   // Low ground goes under water, all but some hummocks.
   const wet = 1 - smooth(3.5, 7.5, g), hum = Math.sin(x * 0.021 + 1.3) * Math.sin(z * 0.017) + Math.sin(x * 0.047 + z * 0.031) * 0.6 + Math.sin(z * 0.06 - x * 0.02) * 0.4; g -= wet * (3.4 - 2.6 * Math.max(0, hum));
-  const c = alongCreek(x, z), k = smooth(CREEK.half + 62, CREEK.half - 4, c); g = Math.min(g, g * (1 - k) + 0.2 * k); return g - 27.5;
+  const c = alongCreek(x, z), k = smooth(CREEK.half + 90, CREEK.half - 4, c); g = Math.min(g, g * (1 - k) + 0.2 * k); return g - 27.5;
 }
