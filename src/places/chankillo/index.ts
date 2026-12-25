@@ -25,7 +25,7 @@ export const build: Build = (kit) => {
     ],
   });
   kit.haze(30000, 900, -60); kit.clouds(0.12); const h = kit.height;
-  const rock = stone({ colour: '#b9a588', contrast: 0.35, size: 1.4, bump: 0.02 }), white = stone({ colour: '#f3ead6', contrast: 0.16, size: 1.6, bump: 0.0035, streaks: 0.14 }), log = stone({ colour: '#7a5b3c', contrast: 0.5, size: 0.5, bump: 0.02 });
+  const rock = stone({ colour: '#bfb09a', contrast: 0.35, size: 1.4, bump: 0.02 }), white = stone({ colour: '#f3ead6', contrast: 0.16, size: 1.6, bump: 0.0035, streaks: 0.14 }), log = stone({ colour: '#7a5b3c', contrast: 0.5, size: 0.5, bump: 0.02 });
   // White walls light one another.
   white.emissive.set('#f3e0c0'); white.emissiveIntensity = 0.09;
 
