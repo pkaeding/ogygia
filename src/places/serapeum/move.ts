@@ -4,14 +4,16 @@ import { rng } from '../../core/rng';
 import { BERTHS, BOX, BOX_Z, GALLERY, hands, pose, PULL, ROOM, roomAhead, type Haul } from '../../core/serapeum';
 import { people } from '../../engine/scatter';
 import { boulder, merge, tint } from '../../engine/stones';
-import { glow, hard, rock, thing, type Glow } from './skin';
+import { glow, hard, head, rock, TAIL, thing, VAULTS, VERT, type Glow } from './skin';
 import { coffer, plain, shell, slab } from './vaults';
 
 export type Means = Haul | 'winch';
 export interface Move { group: THREE.Group; light: Glow; set: (s: number, way: Means) => void }
 export function move(low: boolean): Move {
-  const l = glow(), group = new THREE.Group(), r = rng('move'); l.uClip.value = 1.55; l.uAmb.value = 0.085; l.uSand.value.set(0, 1);
+  const l = glow(), group = new THREE.Group(), r = rng('move'); l.uClip.value = 1.55; l.uAmb.value = 0.3; l.uSand.value.set(0, 1);
   const g = shell([-5.15, -2.6, -9.9], [5.15, 2.6, 9.9], low ? 0.24 : 0.16), xs = [-30, -20, -10, 0, 10, 20, 30, 40], q = new THREE.InstancedMesh(g, rock(l, undefined, { colour: '#c4a87a' }), xs.length), m = new THREE.Matrix4(); xs.forEach((x, i) => q.setMatrixAt(i, m.makeTranslation(x, 0, 0))); q.computeBoundingSphere(); group.add(q);
+  // The rock between the rooms, cut level like a slice of cake.
+  group.add(new THREE.Mesh(plain(new THREE.PlaneGeometry(110, 34).rotateX(-Math.PI / 2).translate(5, l.uClip.value - 0.01, 0)), new THREE.ShaderMaterial({ transparent: true, uniforms: { ...l, uLoose: { value: new THREE.Vector4(0, -99, 0, 0) } }, vertexShader: VERT, fragmentShader: `${head(VAULTS)}\nvoid main(){ float d = -hol(vec3(vP.x, 1.5, vP.z)); if (d < .1) discard; vec3 g = grain(vP * .3, vec3(0., 1., 0.)), k = grain(vP * 1.7, vec3(0., 1., 0.)); gl_FragColor = vec4(vec3(.30, .20, .11) * (.55 + .5 * g.r) * (.8 + .35 * k.g) * mix(1.25, .8, smoothstep(.1, .5, d)), smoothstep(5., 2.7, d));\n${TAIL}` })));
   const stoneM = hard(l), body = coffer(), rest: THREE.BufferGeometry[] = [], c = (kind: number, shine: number, seed: number) => new THREE.Color().setRGB(kind / 2, shine, seed);
   for (const [i, b] of BERTHS.entries()) if (b.box && b.x !== 0 && Math.abs(b.x - 2) < 34) { const at = (a: THREE.BufferGeometry, y: number, z: number) => tint((b.side < 0 ? a.rotateY(Math.PI) : a).translate(b.x, y - ROOM.down, b.side * (BOX_Z + z)), c(b.kind, b.shine, (i % 9) / 9)); rest.push(at(body.clone(), 0, 0), at(slab(BOX.wide, BOX.lid, BOX.long, 0.014, 0.16), BOX.high, b.slid * 0.5)); }
   group.add(new THREE.Mesh(merge(rest), stoneM)); const mine = new THREE.Mesh(tint(body.rotateY(Math.PI / 2), c(0, 0.92, 0.4)), stoneM); group.add(mine);
@@ -43,5 +45,5 @@ export function move(low: boolean): Move {
     levers.visible = way === 'levers' && !down; if (levers.visible) { const a = mine.rotation.y; for (let i = 0; i < 12; i++) { const e = i < 6 ? -1 : 1, u = e * 2.1, v = ((i % 6) - 2.5) * 0.42; o.position.set(p.x + Math.cos(a) * u + Math.sin(a) * v, 0.1, p.z - Math.sin(a) * u + Math.cos(a) * v); o.rotation.set(0, a + (e < 0 ? 0 : Math.PI), 0); o.scale.setScalar(1); o.updateMatrix(); levers.setMatrixAt(i, o.matrix); } levers.instanceMatrix.needsUpdate = true; }
     for (const w of winches) { w.visible = way === 'winch'; (w.userData.drum as THREE.Object3D).rotation.z = -s * 60; }
   };
-  const lamps: [number, number, number, number][] = [[-9, 3.4, 2.5, 5], [0.5, 4.2, -4.5, 6], [6.5, 3.6, 2.5, 5], [-1, 3.6, 5.5, 4], [17, 3.4, 0.6, 4], [-17, 3.2, 0.6, 3]]; lamps.forEach((v, i) => l.uL.value[i]!.set(...v)); set(0, 'timber'); return { group, light: l, set };
+  const lamps: [number, number, number, number][] = [[-9, 3.4, 2.5, 5], [0.5, 2.9, -4.5, 5], [6.5, 3.6, 2.5, 5], [-5, 2.9, 4.5, 4], [17, 3.4, 0.6, 4], [-17, 3.2, 0.6, 3]]; lamps.forEach((v, i) => l.uL.value[i]!.set(...v)); set(0, 'timber'); return { group, light: l, set };
 }

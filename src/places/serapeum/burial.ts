@@ -8,7 +8,7 @@ import { plain, shell, slab } from './vaults';
 
 export const TOMB = { a: 2.9, b: 2.5, high: 3.1, door: 0.62 } as const;
 const COFFINS = [{ x: -1.55, z: -0.75 }, { x: 1.15, z: -0.75 }], C = { w: 1.15, h: 1.35, l: 2.5 };
-export const TOMB_VIEW = { eye: [0.25, 1.62, 3.0], look: [-0.25, 0.42, -0.2] } as const;
+export const TOMB_VIEW = { eye: [0.25, 1.62, 3.0], look: [-0.2, 0.3, 0.1] } as const;
 const cut = (x: number, y: number, z: number) => Math.min(Math.max(box(x, y - TOMB.high / 2, z, TOMB.a, TOMB.high / 2, TOMB.b, 0.25), -y), Math.max(box(x, y - 0.95, z - 3.4, TOMB.door, 0.98, 1.3, 0.04), -y));
 export const tombAir = (x: number, y: number, z: number): number => { let d = cut(x, y, z); for (const c of COFFINS) d = Math.max(d, -box(x - c.x, y - C.h / 2, z - c.z, C.w / 2, C.h / 2, C.l / 2)); return d; };
 const f = (n: number) => n.toFixed(3), HOL = /* glsl */ `float bx(vec3 p, vec3 b) { vec3 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.); }
@@ -24,13 +24,13 @@ function prints(): THREE.DataTexture {
 }
 export interface Tomb { group: THREE.Group; light: Glow; /** Height of the visitor's lamp: 1 held high, 0 set on the floor. */ lamp: (v: number) => void }
 export function tomb(low: boolean): Tomb {
-  const l = glow(), group = new THREE.Group(), r = rng('tomb'), wood = thing(l, HOL, 0.5), dull = thing(l, HOL);
-  group.add(new THREE.Mesh(shell([-3.2, -0.3, -2.8], [3.2, 3.4, 4.4], low ? 0.12 : 0.08, (x, y, z) => cut(x, y, z) - (y > 0.06 ? 0.05 + 0.025 * Math.sin(x * 3 + y * 2) * Math.sin(z * 2.7 - y) + 0.012 * Math.sin(x * 9 + z * 8 + y * 6) : -0.02)), rock(l, HOL, { colour: '#bd9c6a' })));
+  const l = glow(), group = new THREE.Group(), r = rng('tomb'), wood = thing(l, HOL, 1.6), dull = thing(l, HOL);
+  group.add(new THREE.Mesh(shell([-3.2, -0.3, -2.8], [3.2, 3.4, 4.4], low ? 0.12 : 0.08, (x, y, z) => cut(x, y, z) - (y > 0.06 ? 0.05 + 0.025 * Math.sin(x * 3 + y * 2) * Math.sin(z * 2.7 - y) + 0.012 * Math.sin(x * 9 + z * 8 + y * 6) : 0.04)), rock(l, HOL, { colour: '#bd9c6a' })));
   // Sand: the lamp is followed over it in small steps, so that a low light throws a shadow from the lip of every print.
   const sand = new THREE.ShaderMaterial({ uniforms: { ...l, uPrint: { value: prints() } }, vertexShader: VERT, fragmentShader: /* glsl */ `uniform sampler2D uPrint; ${head(HOL)}
-float hi(vec2 p) { return (texture2D(uPrint, p / 6. + .5).r * 255. - 170.) * 1e-4 + (texture2D(uNoise, p * .45).r - .5) * .012 + (texture2D(uNoise, p * 2.6).g - .5) * .0016; }
+float hi(vec2 p) { return (texture2D(uPrint, p / 6. + .5).r * 255. - 170.) * 6e-5 + sin(p.x * 2.1 + sin(p.y * 1.7)) * .004 + sin(p.y * 3.1 + p.x * 1.3) * .002 + (texture2D(uNoise, p * .6).r - .5) * .0016 + (texture2D(uNoise, p * 2.6).g - .5) * .0004; }
 void main(){ vec2 p = vP.xz; float e = .006, h = hi(p); vec3 n = normalize(vec3(hi(p - vec2(e, 0.)) - hi(p + vec2(e, 0.)), 2. * e, hi(p - vec2(0., e)) - hi(p + vec2(0., e)))); vec3 g = grain(vec3(p.x, 0., p.y) * 6., vec3(0., 1., 0.)), k = grain(vec3(p.x, 0., p.y) * .6, vec3(0., 1., 0.)), sum = vec3(uAmb) * vec3(1., .8, .62);
-  for (int i = 0; i < ${2}; i++) { float w = uL[i].w; if (w <= 0.) continue; vec3 v = uL[i].xyz - vec3(vP.x, h, vP.z); float d2 = dot(v, v), s = see(vP + vec3(0., .05, 0.), uL[i].xyz, .5), rise = v.y / length(v.xz); vec2 to = normalize(v.xz); for (int j = 1; j < 14; j++) { float t = float(j) * .008; s *= smoothstep(-.0016, .0004, h + rise * t - hi(p + to * t) + .0004); } sum += FLAME * w * flick(i) * (max(dot(n, v) / sqrt(d2), 0.) * s * 2.6 / (.1 + d2) + .04 / (1. + d2 * .45)); }
+  for (int i = 0; i < ${2}; i++) { float w = uL[i].w; if (w <= 0.) continue; vec3 v = uL[i].xyz - vec3(vP.x, h, vP.z); float d2 = dot(v, v), s = see(vP + vec3(0., .05, 0.), vec3(0., 1., 0.), uL[i].xyz, .5), rise = v.y / length(v.xz); vec2 to = normalize(v.xz); for (int j = 1; j < 14; j++) { float t = float(j) * .008; s *= smoothstep(-.0016, .0004, h + rise * t - hi(p + to * t) + .0004); } sum += FLAME * w * flick(i) * (max(dot(n, v) / sqrt(d2), 0.) * s * 2.6 / (.1 + d2) + .04 / (1. + d2 * .45)); }
   gl_FragColor = vec4(vec3(.50, .37, .22) * (.75 + .5 * k.g) * (.8 + .4 * g.g) * sum, 1.);\n${TAIL}` });
   group.add(new THREE.Mesh(plain(new THREE.PlaneGeometry(5.95, 7).rotateX(-Math.PI / 2).translate(0, 0.012, 1.0)), sand));
   // ---- two black coffins with gilded lids and bands ----
@@ -44,5 +44,5 @@ void main(){ vec2 p = vP.xz; float e = .006, h = hi(p); vec3 n = normalize(vec3(
   group.add(new THREE.Mesh(merge(gold), wood), new THREE.Mesh(merge(black), thing(l, HOL, 0.25)), new THREE.Mesh(merge([...jars, ...paint]), dull));
   // The wall that closed the door, taken down to let us in.
   group.add(new THREE.Mesh(merge(Array.from({ length: 7 }, (_, i) => plain(slab(0.42, 0.24, 0.3, 0.02).rotateY(between(r, -0.5, 0.5)).translate(i % 2 ? -0.42 : 0.44, 0.24 * Math.floor(i / 2), 3.62 + between(r, -0.04, 0.1)), '#b79a6a'))), dull));
-  l.uAmb.value = 0.02; const lamp = (v: number) => l.uL.value[0]!.set(1.0 - 0.1 * v, 0.07 + 1.75 * v, 1.95 + 0.35 * v, 0.85 + 0.45 * v); lamp(1); l.uL.value[1]!.set(-2.3, 0.75, -1.9, 0.32); return { group, light: l, lamp };
+  l.uAmb.value = 0.02; const lamp = (v: number) => l.uL.value[0]!.set(1.0 - 0.1 * v, 0.17 + 1.65 * v, 1.95 + 0.35 * v, 0.85 + 0.45 * v); lamp(1); l.uL.value[1]!.set(-2.3, 0.75, -1.9, 0.32); return { group, light: l, lamp };
 }

@@ -54,8 +54,8 @@ const at = (e: P3, l: P3) => ({ eye: e, look: l });
 /** Where the visitor stands below ground, in the gallery's own metres. */
 export const VIEWS: Record<string, { eye: P3; look: P3 }> = {
   tunnel: at([-71.2, 1.62, 0.55], [-40, 1.55, -0.35]),
-  box: at([1.95, -0.62, -2.5], [-0.35, -0.75, -5.2]),
-  edge: at([4.72, -0.42, 5.1], [5.73, -0.1, 5.75]),
+  box: at([0.5, -0.56, -1.72], [0.16, -0.72, -4.2]),
+  edge: at([4.86, -0.2, 5.26], [5.73, -0.24, 5.68]),
   names: at([-102.6, 1.6, 0.75], [-107.6, 1.75, -4.2]),
   blank: at([-83.0, 1.62, 0.95], [-86.6, 1.35, -2.4]),
 };
