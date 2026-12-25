@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indoors } from '../../engine/rig';
 import { AIR, airAfter, CITY, hoursLeft, splash, VIEWS, type Stay } from '../../core/derinkuyu';
 import { between, rng } from '../../core/rng';
 import { smooth } from '../../core/vec';
@@ -8,6 +9,7 @@ import { grass, many, people, spots, trees, type Spot } from '../../engine/scatt
 import { boulder } from '../../engine/stones';
 import { ahead, breath, cone, CONES, fireballs, houses, mountain, mouth, SNOW, snowOn, type ConeLook } from './land';
 import { DUCTS, FACING, NEST, nest, openGround, PIT } from './nest';
+import type { P3 } from './cave';
 import { isRoom, make, STONE, type Door, type Room, type RoomId, type Shaft } from './rooms';
 
 const CUT = ['nest', 'breathe'], A = (FACING * Math.PI) / 180, IN = [Math.sin(A), -Math.cos(A)] as const;
@@ -72,11 +74,15 @@ export const build: Build = async (kit) => {
     if (!s) return; stop = s; const under = isRoom(s), cut = CUT.includes(s), winter = s === 'winter'; for (const [k, q] of rooms) q.group.visible = k === s; open = under ? roomOf(s) : null; if (open) open.group.visible = true;
     kit.ground.group.visible = !under; above.visible = !under; N.group.visible = cut; NEST.uCut.value = cut ? 1 : 0; cones.visible = s === 'chimneys'; town.visible = s !== 'chimneys'; steam.visible = wells.visible = watch.visible = winter; SNOW.uSnow.value = winter ? 1 : 0; meteors.mesh.visible = winter && sky === 'fire'; line.visible = winter && path;
     if (cut) { const tall = rig.camera.aspect < 1, d = tall ? (s === 'nest' ? 190 : 172) : s === 'nest' ? 104 : 96, y = tall ? 14 : 10; rig.clearance = 0; const go = new THREE.Vector3(-IN[0] * d, y, -IN[1] * d), to = new THREE.Vector3(0, tall ? -34 : -30, 0); if (quality.calm) rig.jump(go, to); else rig.fly(go, to); }
+    rig.hollow = open ? indoors(open.group, (x, y, z) => open!.air(x, y, z)) : null;
     rig.clearance = under ? 0.1 : 1.5; rig.minDist = under ? 0.25 : 0.6;
     rig.floor = under ? () => -VIEWS[s]!.deep + 0.2 : cut ? (x, z) => { const w = x * IN[0] + z * IN[1], u = -x * IN[1] + z * IN[0]; return w < -0.5 && w > -PIT.out && Math.abs(u) < PIT.half ? PIT.deep : 0; } : (x, z) => h(x, z);
     if (under) { stand(s); if (s === 'door') { shut = want = 0; peep = false; roomOf<Door>('door').roll(0); doorToy.value = false; peepToy.value = false; } }
     N.board(s === 'breathe'); if (s === 'breathe') { play = quality.calm ? 0 : 1; hours = play ? 0 : 24; time.value = hours; count(); } else if (cut) calm();
   });
+  // Where a passage runs on into the dark, so does the visit. In the room's own metres: spot, how near, and the stop beyond.
+  const ONWARD: Record<string, [P3, number, string]> = { wall: [[3, -0.3, -8.6], 1.1, 'stable'], stable: [[-6.9, 1.5, -0.5], 0.9, 'kitchen'], kitchen: [[-0.4, 1.5, -5.3], 0.9, 'door'], door: [[-0.3, 3.2, -8.3], 0.95, 'kitchen'] };
+  kit.tick(() => { const o = ONWARD[stop]; if (!o || !rig.walking) return; const c = rig.camera.position, [[x, y, z], near, to] = o; if (Math.hypot(c.x - x, c.y + VIEWS[stop]!.deep - y, c.z - z) < near) location.hash = `#/place/derinkuyu/${to}`; });
   kit.tick((dt, t) => {
     if (open) { open.light.uT.value = quality.calm ? 0 : t; open.tick?.(dt, t); }
     if (stop === 'door' && shut !== want) { const d = roomOf<Door>('door'); shut = quality.calm ? want : want > shut ? Math.min(want, shut + dt / 2.4) : Math.max(want, shut - dt / 2.4); d.roll(shut * shut * (3 - 2 * shut)); }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indoors } from '../../engine/rig';
 import { CASTILLO, clapSound, COURT, ECHO, evening, EVENINGS, flutterRate, flutterSound, FULL, glide, LAT, returns, SEASONS, serpentAt, soundPicture, STAIR, type Evening } from '../../core/chichen';
 import { between, rng } from '../../core/rng';
 import { bearing, fromBearing, sunLocal } from '../../core/sky';
@@ -156,7 +157,7 @@ export const build: Build = (kit) => {
     if (!stop) return; here = stop; const inRoom = stop === 'throne'; room.group.visible = inRoom; city.visible = !inRoom; kit.ground.group.visible = !inRoom; kit.clouds(stop === 'serpent' || stop === 'caracol' ? 0.08 : 0.28); court.visible = !inRoom;
     insides.visible = stop === 'inside'; turf.visible = !insides.visible; PIT.on.value = stop === 'inside' ? 1 : 0; facing = CASTILLO.turn; face(); PAINT.value = paintToy.value === 'then' && paintToy.stops!.includes(stop) ? 1 : 0; slice(); clapper.visible = stop === 'clap'; if (stop === 'clap') { moveClapper(); drawEcho(); board.visible = true; pulse.uOn.value = 0; } else board.visible = flash.visible = false; beat = bounce = -1; sheet.visible = false;
     kit.rig.floor = inRoom ? () => DEEP - 1.3 : stop === 'cenote' ? (x, z) => (Math.hypot(x - SPOT.cenote.x, z - SPOT.cenote.z) < 29 ? SPOT.cenote.water : h(x, z)) : h; if (inRoom) { const tall = kit.rig.camera.aspect < 1; kit.rig.jump(new THREE.Vector3(tall ? 0.75 : 0.72, DEEP + (tall ? 1.3 : 1.05), tall ? 1.7 : 1.35), new THREE.Vector3(tall ? 0 : -0.24, DEEP + (tall ? 0.42 : 0.36), -0.4)); }
-    evenings.visible = stop === 'caracol'; if (stop === 'caracol') showVenus();
+    kit.rig.hollow = inRoom ? indoors(room.group, room.air) : null; evenings.visible = stop === 'caracol'; if (stop === 'caracol') showVenus();
   });
   kit.tick((dt, t) => {
     if (insides.visible) deep.tick(calm ? 0 : t); if (here === 'throne' && !calm) room.lamp.intensity = 6 * (1 + 0.07 * Math.sin(t * 11) + 0.05 * Math.sin(t * 17.3));

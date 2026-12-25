@@ -6,13 +6,14 @@ import { DEG, smooth } from '../../core/vec';
 import { dress } from '../../engine/dress';
 import { water } from '../../engine/ground';
 import type { Build, Toy } from '../../engine/kit';
+import { indoors } from '../../engine/rig';
 import { grass, people, spots, trees } from '../../engine/scatter';
 import { solid, tint } from '../../engine/stones';
 import { entrance } from './art';
 import { INNER } from './light';
 import place from '../../content/places/newgrange';
 import { mound, spot } from './mound';
-import { SPIRALS, tomb } from './tomb';
+import { SPIRALS, hollow, tomb } from './tomb';
 
 const toRiver = (x: number, z: number): number => { let d = 1e9; for (let i = 1; i < RIVER.length; i++) { const [a, b] = RIVER[i - 1]!, [c, e] = RIVER[i]!, u = c - a, v = e - b, t = Math.min(1, Math.max(0, ((x - a) * u + (z - b) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; };
 const NEAR_BY = [{ x: -1068, z: -734, r: 44, h: 10 }, { x: 1661, z: -1012, r: 43, h: 13 }];
@@ -72,6 +73,7 @@ export const build: Build = (kit) => {
   };
   kit.arrive((s) => {
     stop = s; const deep = INSIDE.includes(s), cut = s === 'slice'; T.door.visible = deep && !cut; T.shine.visible = s === 'dawn' || s === 'sun'; T.crew.visible = s === 'dawn'; T.guest.visible = cut;
+    kit.rig.hollow = deep && !cut ? indoors(T.group, hollow) : null;
     INNER.uCut.value = cut ? 1 : 0; M.face.visible = cut; play = 0; hum.on = false;
     const a = s === 'vault' ? 0.11 : cut ? 0.3 : deep ? 0.026 : 0.05; INNER.uAmb.value.setRGB(a * (cut || s === 'vault' ? 1.25 : 0.85), a, a * (cut || s === 'vault' ? 0.72 : 1.25));
     if (s === 'triple') rake(); else if (s === 'vault') INNER.uLamp.value.set(0.5, 1.1, -18.5, 7); else INNER.uLamp.value.w = 0;

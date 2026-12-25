@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indoors } from '../../engine/rig';
 import { bestScale, CITADEL, dateAfter, HUNAB, longitudeAfter, MOON_PYRAMID, PLANETS, planetHits, randomStreets, SERPENT, shareReaching, squareEvenings, street, STREET, SUN, sunsetBearing, world } from '../../core/teotihuacan';
 import { between, pick, rng } from '../../core/rng';
 import { sunLocal, bearing } from '../../core/sky';
@@ -176,6 +177,7 @@ export const build: Build = (kit) => {
   kit.arrive((stop) => {
     if (!stop) return; const was = here; here = stop; age = stop === 'fire' ? 'fire' : stop === 'planets' || stop === 'serpent' ? 'now' : 'city'; orrery.visible = stop === 'planets'; const under = stop === 'underworld'; cave.group.visible = under; city.visible = !under; kit.ground.group.visible = !under;
     kit.rig.floor = under ? () => cave.group.position.y - 1.2 : (x, z) => h(x, z);
+    kit.rig.hollow = under ? indoors(cave.group, cave.air) : null;
     if (under) { cave.group.updateMatrixWorld(); const e = LOOK.eye.clone(), a = LOOK.at.clone(); if (kit.rig.camera.aspect < 1) e.z += 0.5; kit.rig.jump(cave.group.localToWorld(e), cave.group.localToWorld(a)); } else if (was === 'underworld' && !quality.calm) kit.rig.camera.position.y += 20;
     if (stop === 'sunset') setSun(); show();
   });

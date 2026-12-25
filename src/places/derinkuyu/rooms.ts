@@ -8,7 +8,7 @@ import { people } from '../../engine/scatter';
 import { block, boulder, merge, put, tint } from '../../engine/stones';
 import { flames, lights, rock, shell, thing, HEAD, type Hollow, type Lamp, type Lights, type P3 } from './cave';
 
-export interface Room { group: THREE.Group; light: Lights; tick?: (dt: number, t: number) => void }
+export interface Room { group: THREE.Group; light: Lights; /** Negative where there is air: what a visitor can move through. */ air: Hollow; tick?: (dt: number, t: number) => void }
 const lump = (x: number, y: number, z: number) => 0.022 * Math.sin(x * 3.1 + z * 1.3) * Math.sin(y * 2.7 + x * 0.7) + 0.018 * Math.sin(z * 4.3 - y * 2.1) + 0.01 * Math.sin(x * 9 + y * 7 + z * 8);
 /** A cut room: square at the floor, rounded overhead. */
 const room = (x: number, y: number, z: number, a: number, h: number, c: number, arch = 0.45) => Math.min(box(x, y - h * 0.32, z, a, h * 0.32, c, 0.1), box(x, y - h / 2, z, a, h / 2, c, Math.min(a, c, h / 2) * arch));
@@ -44,7 +44,7 @@ function cellar(r: Rng, low: boolean): Room {
   const wood = (g: THREE.BufferGeometry) => colour(g, '#6b4a2c'), things = [wood(put(block(0.55, 0.95, 0.5, r, { round: 0.05, rough: 0.004 }), 1.75, 0, 0.6, 12)), wood(new THREE.CylinderGeometry(0.02, 0.024, 1.05, 8).rotateZ(0.32).translate(-1.55, 0.5, -1.35)), colour(new THREE.CapsuleGeometry(0.025, 0.5, 3, 6).rotateX(1.35).translate(-1.7, 1.02, -1.35), '#4a4744')];
   const hen = body((x, y, z) => { const s = Math.abs(x), p: P3 = [s, y, z]; let d = blend(ball(x, y - 0.21, z, 0.095, 0.1, 0.15), rod(p, [0, 0.26, -0.1], [0, 0.4, -0.15], 0.06, 0.036), 0.06); d = blend(d, rod(p, [0, 0.25, 0.1], [0, 0.38, 0.22], 0.05, 0.02), 0.05); return Math.min(d, rod(p, [0, 0.4, -0.18], [0, 0.385, -0.215], 0.014, 0.004), rod(p, [0.04, 0.14, 0], [0.04, 0.0, 0.01], 0.012), rod(p, [0, 0.43, -0.13], [0, 0.44, -0.17], 0.013)); }, [-0.16, -0.03, -0.26], [0.16, 0.5, 0.3], 0.018);
   tint(hen); const hc = hen.getAttribute('color'), hp = hen.getAttribute('position'); for (let i = 0; i < hc.count; i++) { const y = hp.getY(i), z = hp.getZ(i); if (y > 0.415 && z < -0.1) hc.setXYZ(i, 0.55, 0.05, 0.03); else if (y < 0.1 || z < -0.19) hc.setXYZ(i, 0.6, 0.38, 0.1); else hc.setXYZ(i, 0.62, 0.36 + 0.2 * Math.max(0, y - 0.25), 0.2); }
-  things.push(put(colourOnly(hen), -0.42, 0, -0.95, 24)); group.add(new THREE.Mesh(merge([...bits, ...things, dish(lamps[0]!.at)]), stuff)); group.add(crowd([{ x: -1.5, z: -0.35, turn: 40 }], light, '#5d6b74'), flames(lit, light, 1.25)); return { group, light };
+  things.push(put(colourOnly(hen), -0.42, 0, -0.95, 24)); group.add(new THREE.Mesh(merge([...bits, ...things, dish(lamps[0]!.at)]), stuff)); group.add(crowd([{ x: -1.5, z: -0.35, turn: 40 }], light, '#5d6b74'), flames(lit, light, 1.25)); const holes = (x: number, y: number) => Math.min(box(x, y - 0.5, 0, 0.475, 0.56, 9), box(x + 0.08, y - 1.12, 0, 0.34, 0.26, 9), box(x - 0.35, y - 0.65, 0, 0.27, 0.26, 9)); return { group, light, air: (x, y, z) => Math.max(air(x, y, z), Math.min(0.21 - Math.abs(z + 1.55), holes(x, y))) };
 }
 /** The first floor down: mangers, a wine press, and the animals. */
 function stable(r: Rng, low: boolean): Room {
@@ -62,7 +62,7 @@ function stable(r: Rng, low: boolean): Room {
   const straw: THREE.BufferGeometry[] = []; for (let i = 0; i < (low ? 160 : 420); i++) straw.push(colour(new THREE.BoxGeometry(between(r, 0.1, 0.3), 0.006, 0.008).rotateY(r() * 3.1).rotateZ(between(r, -0.2, 0.2)).translate(between(r, -4, 4), 0.03 + r() * 0.03, between(r, -2.6, 0.3)), i % 3 ? '#b99a52' : '#8d713a'));
   for (const m of [-3.1, -1.55, 0, 1.55, 3.1]) straw.push(colour(boulder(0.62, r, { flat: 0.24, detail: 2 }).translate(m, 0.78, -3.02), '#a88c49'));
   const pots = [[3.9, 1.9, 0.75, 0.27], [4.15, 1.25, 0.62, 0.24], [3.35, 2.3, 0.55, 0.22]].map(([x, z, h, w]) => colour(jar(h!, w!).translate(x!, 0, z!), '#8a5a3c')); group.add(new THREE.Mesh(merge([...straw, ...pots, ...lit.map(dish)]), stuff));
-  group.add(crowd([{ x: -2.95, z: 0.75, turn: 130 }, { x: -6.5, y: 0.0, z: -0.3, turn: 80 }], light, '#8a6a45'), flames(lit, light)); return { group, light };
+  group.add(crowd([{ x: -2.95, z: 0.75, turn: 130 }, { x: -6.5, y: 0.0, z: -0.3, turn: 80 }], light, '#8a6a45'), flames(lit, light)); return { group, light, air };
 }
 /** Smoke-black kitchen, with its oven let into the floor. */
 function kitchen(r: Rng, low: boolean): Room {
@@ -76,7 +76,7 @@ function kitchen(r: Rng, low: boolean): Room {
   const ember = new THREE.Mesh(new THREE.CircleGeometry(0.42, 28).rotateX(-Math.PI / 2).translate(-0.7, -0.3, -0.75), new THREE.ShaderMaterial({ uniforms: { uT: light.uT, uNoise: light.uNoise }, vertexShader: 'varying vec2 v; void main(){ v = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform float uT; uniform sampler2D uNoise; void main(){ float a = texture2D(uNoise, v * 1.9).b, b = texture2D(uNoise, v * .7 + uT * .02).r; gl_FragColor = vec4(mix(vec3(.12, .02, .01), vec3(2.6, .6, .08), smoothstep(.75, .1, a) * smoothstep(.2, .7, b)), 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' })); group.add(ember);
   // Smoke, on its way to the hole in the roof.
   const smoke = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 3.4, 1, 8).translate(0, 2.05, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: light.uT, uNoise: light.uNoise }, vertexShader: 'varying vec2 v; void main(){ v = uv; vec4 c = modelViewMatrix * vec4(0., position.y, 0., 1.); c.x += position.x * (.5 + .7 * uv.y); gl_Position = projectionMatrix * c; }', fragmentShader: 'varying vec2 v; uniform float uT; uniform sampler2D uNoise; void main(){ float n = texture2D(uNoise, vec2(v.x * .35, v.y * .5 - uT * .05)).r, e = smoothstep(0., .5, v.x) * smoothstep(1., .5, v.x); gl_FragColor = vec4(mix(vec3(.5, .2, .07), vec3(.05, .045, .045), smoothstep(0., .5, v.y)), e * smoothstep(.35, .8, n) * .55 * smoothstep(0., .12, v.y));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' })); smoke.position.set(-0.65, 0, -0.74); smoke.renderOrder = 3; group.add(smoke);
-  group.add(crowd([{ x: -1.65, z: -1.35, turn: 125 }, { x: 0.1, z: -1.95, turn: 200, size: 0.92 }], light, '#74594a'), flames(lit, light)); void r; return { group, light };
+  group.add(crowd([{ x: -1.65, z: -1.35, turn: 125 }, { x: 0.1, z: -1.95, turn: 200, size: 0.92 }], light, '#74594a'), flames(lit, light)); void r; return { group, light, air };
 }
 export interface Door extends Room { /** 0 open, 1 shut. */ roll: (k: number) => void }
 export const STONE = { r: 0.82, thick: 0.44, hole: 0.11, away: -1.62 };
@@ -97,7 +97,7 @@ function door(r: Rng, low: boolean): Door {
   const discGeo = colour(g, '#7d776f'), disc = new THREE.Mesh(discGeo, stoneSkin(light, far)); group.add(disc);
   const roll = (k: number) => { const x = STONE.away * (1 - k); disc.position.set(x, STONE.r + 0.02, 0); disc.rotation.z = -(x - STONE.away) / STONE.r; light.uL.value[2]!.w = 2.1 * (1 - k) + 0.02 * k; };
   const scene = crowd([{ x: 0.02, z: -3.95, turn: 180 }], far, '#6d2f26'); group.add(scene, crowd([{ x: -2.15, z: 1.25, turn: 70 }], light, '#4f6470'), new THREE.Mesh(merge([...lit.map(dish), colour(new THREE.CylinderGeometry(0.03, 0.035, 1.5, 8).rotateZ(-0.16).translate(-1.72, 0.75, 0.95), '#5d4126')]), stuff), new THREE.Mesh(merge([dish(there[0]!.at), dish(there[1]!.at)]), farStuff), flames(lit, light), flames(there.map((l) => l.at), far, 1.1));
-  roll(0); void r; return { group, light, roll, tick: (_d, t) => { far.uT.value = t; } };
+  roll(0); void r; return { group, light, roll, air: (x, y, z) => Math.max(air(x, y, z), -Math.max(Math.hypot(x - disc.position.x, y - disc.position.y) - STONE.r, Math.abs(z) - STONE.thick / 2)), tick: (_d, t) => { far.uT.value = t; } };
 }
 /** The stone sees the lamps on its own side only: which side a point is on decides. */
 function stoneSkin(a: Lights, b: Lights): THREE.ShaderMaterial {
@@ -123,7 +123,7 @@ function shaft(r: Rng, low: boolean): Shaft {
   const day = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7).rotateX(Math.PI / 2).translate(0, H + 0.2, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 2.3, 3.2) })); day.material.userData.plain = true; group.add(day);
   const pebble = new THREE.Mesh(colour(boulder(0.07, r, { detail: 1 }), '#b9a78c'), stuff.clone()); pebble.visible = false; group.add(pebble); let at = -1, done = false; const from = 39;
   const rope = colour(new THREE.CylinderGeometry(0.022, 0.022, H - 14, 5).translate(0.22, 7 + (H - 6) / 2, -0.2), '#c9ac78'), pail = colour(new THREE.CylinderGeometry(0.2, 0.15, 0.36, 12).translate(0.22, 13.8, -0.2), '#8a6238'); group.add(new THREE.Mesh(merge([...lit.map(dish), rope, pail]), stuff), flames(lit, light, 1.5));
-  return { group, light, dropped: () => done, drop: (instant) => { done = true; at = instant ? 99 : 0; u.uDrop.value = instant ? 0.9 : -9; pebble.visible = !instant; }, tick: (dt) => { if (at < 0 || at > 50) return; at += dt; const y = from - 4.905 * at * at; pebble.position.set(0.05, Math.max(y, 0.3), 0); if (y < 0.35) { pebble.visible = false; u.uDrop.value = at - Math.sqrt(from / 4.905); } if (at > 12) at = -1; } };
+  return { group, light, air: (x, y, z) => Math.max(air(x, y, z), 0.6 - y), dropped: () => done, drop: (instant) => { done = true; at = instant ? 99 : 0; u.uDrop.value = instant ? 0.9 : -9; pebble.visible = !instant; }, tick: (dt) => { if (at < 0 || at > 50) return; at += dt; const y = from - 4.905 * at * at; pebble.position.set(0.05, Math.max(y, 0.3), 0); if (y < 0.35) { pebble.visible = false; u.uDrop.value = at - Math.sqrt(from / 4.905); } if (at > 12) at = -1; } };
 }
 const MAXL = 8;
 /** A church in the shape of a cross, 20 metres by 9. */
@@ -137,7 +137,7 @@ function church(r: Rng, low: boolean): Room {
     // The cross, cut into the vault and into the apse.
     const top = 2.96 - 0.32 * Math.abs(x); void top; d = Math.min(d, box(x, y - 1.75, z + 10.8, 0.13, 0.62, 0.3, 0.01), box(x, y - 1.92, z + 10.8, 0.46, 0.13, 0.3, 0.01)); return d + lump(x, y, z) * 0.7; };
   group.add(shell(air, [-5, -0.3, -11.3], [5, 3.4, 10.3], low ? 0.145 : 0.1, lamps, skin));
-  group.add(new THREE.Mesh(merge(lit.map(dish)), stuff), crowd([{ x: 0.75, z: -5.2, turn: 200 }, { x: -0.65, z: -5.6, turn: 170, size: 0.95 }, { x: -0.95, z: -2.4, turn: 185 }, { x: 0.95, z: -3.1, turn: 176, size: 0.94 }, { x: 1.0, z: 0.8, turn: 185 }, { x: -2.6, z: -3.6, turn: 150 }], light, '#6b5546'), flames(lit, light)); void r; return { group, light };
+  group.add(new THREE.Mesh(merge(lit.map(dish)), stuff), crowd([{ x: 0.75, z: -5.2, turn: 200 }, { x: -0.65, z: -5.6, turn: 170, size: 0.95 }, { x: -0.95, z: -2.4, turn: 185 }, { x: 0.95, z: -3.1, turn: 176, size: 0.94 }, { x: 1.0, z: 0.8, turn: 185 }, { x: -2.6, z: -3.6, turn: 150 }], light, '#6b5546'), flames(lit, light)); void r; return { group, light, air };
 }
 const MAKE = { wall: cellar, stable, kitchen, door, shaft, church }; export type RoomId = keyof typeof MAKE;
 export const isRoom = (s: string): s is RoomId => s in MAKE;
