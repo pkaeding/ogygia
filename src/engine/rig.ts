@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { clamp, smooth } from '../core/vec';
 import { sight, Walker, type Hollow } from '../core/walk';
 /** A hollow given in a group's own metres, for a rig that works in the world's. */
-export function indoors(group: THREE.Object3D, air: Hollow): Hollow { const m = group.matrixWorld, v = new THREE.Vector3(), back = new THREE.Matrix4(); group.updateMatrixWorld(true); back.copy(m).invert(); return (x, y, z) => { v.set(x, y, z).applyMatrix4(back); return air(v.x, v.y, v.z); }; }
+export function indoors(group: THREE.Object3D, air: Hollow): Hollow { const m = group.matrixWorld, v = new THREE.Vector3(), back = new THREE.Matrix4(); group.updateWorldMatrix(true, true); back.copy(m).invert(); return (x, y, z) => { v.set(x, y, z).applyMatrix4(back); return air(v.x, v.y, v.z); }; }
 export class Rig {
   readonly camera = new THREE.PerspectiveCamera(50, 1, 0.15, 60000);
   /** Point we look at. */ focus = new THREE.Vector3();

@@ -99,6 +99,8 @@ export class Ground {
 }
 /** Open water at a height on the place's scale. */
 export function water(y: number, { size = 48000, deep = '#0d3b46', clear = 0.88 }: { size?: number; deep?: THREE.ColorRepresentation; clear?: number } = {}): THREE.Mesh {
+  // Two huge triangles lose so much depth precision that things near the water vanish into it. Cells keep it.
+  const cells = size > 2000 ? 60 : 1;
   const m = new THREE.MeshStandardMaterial({ color: deep, roughness: 0.16, metalness: 0, transparent: clear < 1, opacity: clear });
   dress(m);
   const before = m.onBeforeCompile;
@@ -113,6 +115,6 @@ vec3 wn = normalize(vec3(-wg.x * 2.6, 1.0, -wg.y * 2.6)); normal = normalize((vi
 #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'water';
-  const w = new THREE.Mesh(new THREE.PlaneGeometry(size, size, 1, 1).rotateX(-Math.PI / 2), m); w.position.y = y; w.receiveShadow = true; w.name = 'water';
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(size, size, cells, cells).rotateX(-Math.PI / 2), m); w.position.y = y; w.receiveShadow = true; w.name = 'water';
   return w;
 }

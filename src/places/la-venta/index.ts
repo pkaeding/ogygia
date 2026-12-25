@@ -32,8 +32,6 @@ export const build: Build = (kit) => {
   kit.clouds(0.62); const h = kit.height;
   const site = new THREE.Group(); site.position.set(HUB.x, LEVEL, HUB.z); site.rotation.y = (TILT * Math.PI) / 180; kit.add(site); const put3 = (o: THREE.Object3D, u: number, w: number, turn = 0) => { o.position.set(u, o.position.y, w); o.rotation.y = (-turn * Math.PI) / 180; site.add(o); return o; };
   const sea = water(WATER, { deep: '#26382a', clear: 0.93, size: 9000 }); kit.add(sea);
-  // Small cells near the eye: two huge triangles lose depth and swallow the raft.
-  sea.geometry.dispose(); sea.geometry = new THREE.PlaneGeometry(9000, 9000, 60, 60).rotateX(-Math.PI / 2);
 
   // ---- Complex C and Complex A ----
   const pyr = pyramid(); site.add(pyr.group);
