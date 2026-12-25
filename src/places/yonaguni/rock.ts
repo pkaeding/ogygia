@@ -14,6 +14,7 @@ export function noise3(x: number, y: number, z: number): number {
 export interface CragLook {
   /** Joint lines, in order. */ xs: number[]; zs: number[];
   /** Height of each column before the dip; null leaves the column out. */ top: (i: number, j: number) => number | null;
+  /** Height taken for a column left out: how far down its neighbours need walls. */ gap?: number;
   /** How far down the outside walls go. */ foot: number | ((x: number, z: number) => number);
   /** Metres from bed to bed. */ bed: number;
   /** Rise of the beds per metre east and per metre south. */ dip?: [number, number];
@@ -24,7 +25,7 @@ export interface CragLook {
 }
 export function crag(o: CragLook): THREE.BufferGeometry {
   const { xs, zs, bed, step = 0.8, rough = 0.16, bevel = 0.14, open = '' } = o, [da, db] = o.dip ?? [0, 0], [sx, sz] = o.skew ?? [0, 0], nx = xs.length - 1, nz = zs.length - 1;
-  const h = new Float32Array(nx * nz); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) h[j * nx + i] = o.top(i, j) ?? NaN;
+  const gap = o.gap ?? -9999, h = new Float32Array(nx * nz); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) h[j * nx + i] = o.top(i, j) ?? gap;
   const foot = (x: number, z: number) => (typeof o.foot === 'number' ? o.foot : o.foot(x, z));
   /** Height next door; NaN next to a hole, -Infinity outside. */
   const at = (i: number, j: number) => (i < 0 ? (open.includes('w') ? NaN : -Infinity) : i >= nx ? (open.includes('e') ? NaN : -Infinity) : j < 0 ? (open.includes('n') ? NaN : -Infinity) : j >= nz ? (open.includes('s') ? NaN : -Infinity) : h[j * nx + i]!);
@@ -37,10 +38,11 @@ export function crag(o: CragLook): THREE.BufferGeometry {
   const split = (a: number, b: number) => { const l = b - a, n = Math.max(1, Math.round((l - 2 * bevel * 1.4) / step)), out = [a]; if (l > bevel * 4) { for (let k = 0; k <= n; k++) out.push(a + bevel * 1.4 + ((l - bevel * 2.8) * k) / n); } out.push(b); return out; };
   const tone = (k: number) => 1 + 0.2 * hash(k, 3, 7);
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
-    const y = h[j * nx + i]!; if (Number.isNaN(y)) continue;
+    const y = h[j * nx + i]!; if (y === Math.fround(gap)) continue;
     const x0 = xs[i]!, x1 = xs[i + 1]!, z0 = zs[j]!, z1 = zs[j + 1]!, us = split(x0, x1), vs = split(z0, z1), n = us.length, m = vs.length;
     const seam = (k: number, w: number) => hash(k, w, 13) > 0.25, near = [at(i - 1, j), at(i + 1, j), at(i, j - 1), at(i, j + 1)] as const, drop = near.map((q, k) => (Number.isNaN(q) || q > y + 0.01 ? 0 : q > y - 0.01 ? (seam(k < 2 ? i + k : j + k - 2, k < 2 ? 1 : 2) ? bevel * 0.2 : 0) : bevel));
-    const sink = (u: number, v: number) => Math.max(u === 0 ? drop[0]! : 0, u === n - 1 ? drop[1]! : 0, v === 0 ? drop[2]! : 0, v === m - 1 ? drop[3]! : 0);
+    /** A corner sinks for every column that meets there, if any of them stands lower. */ const low4 = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => at(i + a!, j + b!) < y - 0.01);
+    const sink = (u: number, v: number) => Math.max((u === 0 || u === n - 1) && (v === 0 || v === m - 1) && low4[+(u > 0) + 2 * +(v > 0)] ? bevel : 0, u === 0 ? drop[0]! : 0, u === n - 1 ? drop[1]! : 0, v === 0 ? drop[2]! : 0, v === m - 1 ? drop[3]! : 0);
     const dark = (x: number, z: number) => { let s = 1; const e = [x - x0, x1 - x, z - z0, z1 - z]; near.forEach((q, k) => { if (q > y + 0.2) s *= 1 - 0.5 * smooth(1.6, 0, e[k]!); }); return s; };
     // The upper face.
     const base = pos.length / 3, lum = 1 + 0.12 * hash(i, j, 5);
@@ -52,9 +54,9 @@ export function crag(o: CragLook): THREE.BufferGeometry {
       if (low >= y - 0.05) continue; const ends = s < 2 ? [seam(j, 2), seam(j + 1, 2)] : [seam(i, 1), seam(i + 1, 1)], [ox, oz] = [[-1, 0], [1, 0], [0, -1], [0, 1]][s] as [number, number], rows: [number, number, number][] = [];
       // Each bed bulges or draws back a little, with a dark parting between.
       const line = (k: number) => (k + 0.42 * hash(k, 17, 4)) * bed, bulge = (k: number) => rough * (0.3 + 1.1 * hash(k, 11, 2)); let first = Math.floor(low / bed) - 1; while (line(first) < low + 0.05) first++; let last = first - 1; while (line(last + 1) < y - bevel - 0.12) last++; rows.push([low, bulge(first - 1), 0.5]);
-      for (let k = first; k <= last; k++) { const g = Math.min(0.06, bed * 0.1), cutIn = Math.max(0, hash(k, 1, 1) + 0.35), b = line(k), up1 = line(k + 1); rows.push([b - g, bulge(k - 1), tone(k - 1)], [b, Math.min(bulge(k - 1), bulge(k)) - 0.13 * cutIn, 0.88 - 0.42 * Math.min(1, cutIn)], [b + g, bulge(k), tone(k)]); if (up1 - b > 0.9) rows.push([(b + up1) / 2, bulge(k), tone(k)]); }
+      for (let k = first; k <= last; k++) { const g = Math.min(0.09, bed * 0.12), cutIn = Math.max(0, hash(k, 1, 1) + 0.35), b = line(k), up1 = line(k + 1); rows.push([b - g, bulge(k - 1), tone(k - 1)], [b, Math.min(bulge(k - 1), bulge(k)) - 0.13 * cutIn, 0.88 - 0.42 * Math.min(1, cutIn)], [b + g, bulge(k), tone(k)]); if (up1 - b > 0.9) rows.push([(b + up1) / 2, bulge(k), tone(k)]); }
       const ys = rows.filter((r, k) => r[0] < y - bevel - 0.03 && r[0] >= low && (!k || r[0] > low + 0.04)); const at0 = pos.length / 3;
-      for (const [yy, out, t] of ys) for (let a = 0; a < w; a++) { const edge = 1, k = out * edge, deep = q > -1e6 ? 1 - 0.5 * smooth(1.8, 0, yy - q) : 1; put((s < 2 ? mid[0]! : along[a]!) + ox * k, yy, (s < 2 ? along[a]! : mid[1]!) + oz * k, sd, t * deep * ((a === 0 && ends[0]) || (a === w - 1 && ends[1]) ? 0.8 : 1)); }
+      for (const [yy, out, t] of ys) for (let a = 0; a < w; a++) { const k = out, end = a === 0 ? 0 : a === w - 1 ? 1 : -1, beside = end < 0 ? NaN : near[s < 2 ? 2 + end : end]!, dir = end ? 1 : -1, over = end < 0 ? 0 : s < 2 ? at(i + ox, j + dir) : at(i + dir, j + oz), slip = end < 0 ? 0 : beside < yy ? dir * k : over > yy ? dir * 0.25 : 0, deep = q > -9000 ? 1 - 0.5 * smooth(1.8, 0, yy - q) : 1; put((s < 2 ? mid[0]! : along[a]! + slip) + ox * k, yy, (s < 2 ? along[a]! + slip : mid[1]!) + oz * k, sd, t * deep * ((a === 0 && ends[0]) || (a === w - 1 && ends[1]) ? 0.8 : 1)); }
       for (let a = 0; a < w; a++) { const e = s < 2 ? sink(s ? n - 1 : 0, a) : sink(a, s === 3 ? m - 1 : 0); put(s < 2 ? mid[0]! : along[a]!, y - e, s < 2 ? along[a]! : mid[1]!, sd, 1.15); }
       const flip = s === 0 || s === 3; for (let r = 0; r < ys.length; r++) for (let a = 0; a < w - 1; a++) { const p = at0 + r * w + a, b = p + 1, c = p + w, d = c + 1; if (flip) idx.push(p, b, c, b, d, c); else idx.push(p, c, b, b, c, d); }
     }

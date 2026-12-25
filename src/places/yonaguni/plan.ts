@@ -34,7 +34,7 @@ const CUTS: [number, number, number, number, number][] = [
   [-34, -26, 6, 20, -7.5], [-75, -50, 11, 20, -13.5], [-62, -50, 15.5, 20, -17], [-75, -63, -2, 20, -15.5], [-75, -68, 6, 20, -20], [-9, -4.5, 17.6, 20, -17.5], [12, 15, 18.4, 20, -15],
 ];
 export const TOP_Y = -6, XS = joints([-75, 75, ...CUTS.flatMap((c) => [c[0], c[1]]), 36.5, 54.5], 3.1, 'east joints'), ZS = joints([-46, -28, 20, ...CUTS.flatMap((c) => [c[2], c[3]]), -24.5, -10.5], 2.9, 'south joints');
-export const POOL = { x0: 36.5, x1: 54.5, z0: -24.5, z1: -10.5 }, TURTLE: [number, number] = [28, -17];
+export const POOL = { x0: 36.5, x1: 54.5, z0: -24.5, z1: -10.5 }, TURTLE: [number, number] = [31, -17];
 /** Height of the monument before the dip, at the middle of a column. */
 export function tread(x: number, z: number): number { let y = z < -28 ? -6.6 : TOP_Y; for (const [a, b, c, d, h] of CUTS) if (x > a && x < b && z > c && z < d) y = h; return y; }
 export const dipped = (x: number, z: number, y: number): number => y + DIP[0] * x + DIP[1] * z;

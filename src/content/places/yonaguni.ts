@@ -21,13 +21,13 @@ const canoe = { title: 'Scientists Built a Canoe Using Only Prehistoric Tools. T
 const finder = { title: '日本最西端、神秘の孤島・与那国で海底遺跡を発見した男の波瀾万丈の半生 (the eventful life of the man who found the Yonaguni ruins)', by: 'Shukan Josei Prime', url: 'https://www.jprime.jp/articles/-/10164' };
 
 const place: Place = {
-  id: 'yonaguni', name: 'The Yonaguni Monument', where: 'Yonaguni, Japan', lat: 24.4353, lon: 123.0111, people: 'The sea, or somebody', from: -8000, to: -5000,
+  id: 'yonaguni', name: 'The Yonaguni Monument', where: 'Yonaguni, Japan', lat: 24.4353, lon: 123.0111, people: 'The sea, or somebody', from: -7999, to: 1,
   hook: 'Great steps with sharp corners go down into the blue off the last island of Japan. A shark-watcher swam into them by accident.',
   question: 'Can the sea cut a staircase?',
   when: { hour: 13.2, day: 330, year: 2020 },
   stops: [
     {
-      id: 'cliffs', title: 'The last cape of Japan', eye: [-78, 21, -66], look: [-18, 5, -138], when: { hour: 15.4 },
+      id: 'cliffs', title: 'The last cape of Japan', eye: [-72, 20, -78], look: [-20, 5, -136], when: { hour: 15.4 },
       text: [
         'You are off Arakawabana, the south cape of Yonaguni. On a clear day you can see Taiwan from this island. Tokyo is 2,000 kilometres the other way.',
         'Look at the rock before you go under. It was laid down flat, bed on bed of sandstone and mud, then cracked by straight joints. Where the waves pull it apart, it leaves ledges.',
@@ -54,16 +54,16 @@ const place: Place = {
       claims: ['twins', 'one-block', 'odds'],
     },
     {
-      id: 'terrace', title: 'The great steps', eye: [15, 20.4, 27.5], look: [-7, 15.4, 3], stay: true,
+      id: 'terrace', title: 'The great steps', eye: [14, 17.6, 15.5], look: [-8, 15.6, -1], stay: true,
       text: [
         'This is the picture that went round the world. A floor as big as a school hall, two steps each as high as a door, corners you could cut yourself on. The divers show you the size.',
-        'Kimura sees a stepped monument cut from living rock, with roads, drains and a temple. The whole mass is given as about 150 metres long and 40 wide, and Kimura’s own paper counts more.',
+        'Kimura sees a stepped monument cut from living rock, with roads, drains and a temple. The whole mass is often given as 150 metres long and 40 wide.',
         'Now look along the edges. Every tread follows a bed of the sandstone. Every riser follows a crack. The question is not whether the lines are natural. It is who chose which blocks to take.',
       ],
       claims: ['carved', 'natural', 'size', 'tools'],
     },
     {
-      id: 'road', title: 'Who swept the road?', eye: [-30, 2.2, 22.5], look: [-4, 9.4, 23.4], stay: true,
+      id: 'road', title: 'Who swept the road?', eye: [-30, 2.2, 22.5], look: [-5, 9.4, 24.2], stay: true,
       text: [
         'You are 25 metres down, at the foot of the wall. A flat path about three metres wide runs along it, with a low bank on the far side. Kimura calls it a road.',
         'He asks a very good question. If the sea broke all that rock off the terrace above, where is it? It ought to be lying here. Put it back with the control below and see.',
@@ -73,7 +73,7 @@ const place: Place = {
       claims: ['rubble', 'swept', 'road', 'sharks'],
     },
     {
-      id: 'pool', title: 'A turtle and a pool', eye: [34, 25, 0.5], look: [36, 19.6, -16], stay: true, when: { hour: 12.4 },
+      id: 'pool', title: 'A turtle and a pool', eye: [39.5, 25.2, -4.5], look: [39.3, 19, -16.5], stay: true, when: { hour: 12.4 },
       text: [
         'Up on the roof, five metres under the waves, two shapes stop everyone. One is a low platform with points like a star, about ten metres across. Kimura calls it a turtle, and turtles matter in these islands.',
         'The other is a three-cornered basin with two round holes beside it. Kimura’s view is that it held water. Holes like that also drill themselves: a pebble caught in a hollow, turning in the surf for years.',
@@ -81,16 +81,16 @@ const place: Place = {
       claims: ['turtle', 'potholes', 'pool'],
     },
     {
-      id: 'mason', title: 'Nature or mason?', eye: [35, 25, 257], look: [-1, 8.5, 214], stay: true,
+      id: 'mason', title: 'Nature or mason?', eye: [35, 25, 257], look: [-1, 8.5, 214],
       text: [
         'Here is a plain slab of the same rock, 48 metres long. No plan and no builder. You choose how far apart the cracks are, how thick the beds, how steep the tilt and where the sea stands. Then let the storms have it.',
-        'Each wave pushes on each block with the force that engineers work out for boulders on real coasts. If it is loose enough and light enough, it goes.',
+        'Each wave pushes on each block with the force that geologists work out for boulders on real coasts. If it is loose enough and light enough, it goes.',
         'Watch what you get: terraces, tall steps, square corners. Watch what you never get: a pair of twins, a star, a round hole. That is partly our model being simple. The sea has more tricks than we gave it.',
       ],
       claims: ['model', 'model-limits', 'surf'],
     },
     {
-      id: 'ice', title: 'Pull out the plug', eye: [50, 34, 58], look: [2, 12, 2], stay: true, when: { hour: 15.2 },
+      id: 'ice', title: 'Pull out the plug', eye: [50, 34, 58], look: [2, 12, 2], when: { hour: 15.2 },
       text: [
         'This is about 7150 BC, with the ice sheets melting and the sea at the foot of the rock. Slide forward and it drowns. Slide back and it stands on a hill above the shore.',
         'So people could have stood here, and there were people. Folk were buried in a cave on Ishigaki, two islands east, about 27,000 years ago. Others made fish hooks from shell on Okinawa 23,000 years ago. To reach any of these islands you had to be good at boats.',
@@ -123,7 +123,7 @@ const place: Place = {
     { id: 'model-limits', label: 'accepted', text: 'Our model cannot settle the question. It shows that waves can make steps like these, and not that they made these ones.', why: 'We gave it straight joints, so straight edges come free. It has no potholes, no slabs that tip upright, no pebbles. A real test would measure every joint at the site and ask whether any edge ignores them. An edge that ignores the joints would be a mason’s.', sources: [boulders, schoch] },
     { id: 'surf', label: 'debated', text: 'Most of the breaking was done when the rock stood in the surf, as the sea came up.', why: 'In our model, waves that pull a slab apart at the surface hardly stir it with 20 metres of water on top. Yet divers report blocks coming loose at depth today, so the sums may be missing something. The sea has also been here in earlier warm ages.', by: 'this site', sources: [boulders, seabed] },
     { id: 'drowned', label: 'accepted', text: 'The foot of the monument last stood dry about 7150 BC, and its top went under about 4900 BC.', why: 'Read from the world’s sea level curve at 25 and 5 metres down. It is good to about five metres, so to several centuries, and this coast may have moved up or down as well.', sources: [lambeck] },
-    { id: 'dates', label: 'debated', text: 'The monument was made about 10,000 years ago, or 5,000, or 2,000 to 3,000.', why: 'All three are Kimura’s, from different years. The oldest rests on when the rock was last dry. The youngest needs the land to have sunk in an earthquake. A scientist changing his mind is a good sign. It does mean that no date is settled.', by: 'Masaaki Kimura', sources: [kimuraNews, natgeo, wiki, kimuraReport] },
+    { id: 'dates', label: 'debated', text: 'The monument was made about 10,000 years ago, or 5,000, or 2,000 to 3,000.', why: 'All three are Kimura’s, from different years. The oldest rests on when the rock was last dry. The youngest needs the land to have sunk in an earthquake. A scientist changing his mind is a good sign. It does mean that no date is settled, and the years at the head of this page are only the span of his.', by: 'Masaaki Kimura', sources: [kimuraNews, natgeo, wiki, kimuraReport] },
     { id: 'crust', label: 'measured', text: 'The oldest dated sea life growing on the rock is about 6,200 years old.', why: 'About thirty pieces of coral-like algae and other shells were dated by radiocarbon. They say when sea creatures moved in, not when the steps were made. It fits the sea level curve: the water had covered the top some centuries before.', sources: [fossils] },
     { id: 'islanders', label: 'measured', text: 'People were on the southern islands in the ice age. A burial cave on Ishigaki goes back about 27,000 years, and shell fish hooks from Okinawa about 23,000.', why: 'Both are dated by radiocarbon. The bones on Ishigaki are of at least 19 people. So the question here is not whether anyone was about.', sources: [{ title: 'Shiraho Saonetabaru Cave Ruins confirmed as first graveyard during Old Stone Age in the country', by: 'Ryukyu Shimpo', url: 'https://english.ryukyushimpo.jp/2017/05/25/27049/', year: 2017 }, { title: 'World’s Oldest Fish Hooks Discovered in Okinawa', by: 'Smithsonian Magazine', url: 'https://www.smithsonianmag.com/smart-news/worlds-oldest-fish-hooks-discovered-okinawa-180960529/', year: 2016 }] },
     { id: 'voyage', label: 'debated', text: 'The first people came from Taiwan by dugout canoe, across one of the strongest currents in the world.', why: 'In 2019 five paddlers landed on Yonaguni after 45 hours and 225 kilometres in a cedar log cut with stone tools, with no compass. That shows it can be done. No boat of that age has been found.', by: 'Yousuke Kaifu and others', sources: [canoe] },
