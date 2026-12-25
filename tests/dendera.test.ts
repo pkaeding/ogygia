@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { agree, cryptAir, cryptOpen, cut, dateOf, deckAir, flat, fromWorld, hallAir, julianDay, lay, onRing, ORDER, perFoot, planetAt, RING, stageAt, STAIR, stairAir, SUMMER, toWorld, VIEWS, worn, chapelAir, chapelDeep, PLACED, type P3, type Sign } from '../src/core/dendera';
+import { agree, cryptOpen, cut, dateOf, deckAir, flat, fromWorld, hallAir, julianDay, lay, onRing, ORDER, perFoot, planetAt, RING, stageAt, STAIR, stairAir, SUMMER, toWorld, VIEWS, worn, chapelAir, chapelDeep, PLACED, type P3, type Sign } from '../src/core/dendera';
 import { decodeStars, starDir, type Figures } from '../src/core/stars';
 import { equinoxLongitude } from '../src/core/sky';
 import { norm, turnDiff, type Vec3 } from '../src/core/vec';
@@ -26,7 +26,7 @@ describe('dendera', () => {
   it('wears the middle and leaves the edges', () => { const z = -STAIR.tread * 5.03; expect(cut(z)).toBeCloseTo(STAIR.rise * 6, 6); expect(worn(0, z, 0)).toBeCloseTo(cut(z), 2); expect(cut(z) - worn(0, z, 1)).toBeGreaterThan(0.09); expect(cut(z) - worn(0.78, z + -0.15, 1)).toBeLessThan(0.05); expect(perFoot(0.1, 100, 2000) * 1e9).toBeCloseTo(1.37, 1); });
   it('puts every indoor eye in the air', () => {
     const rel = (o: P3, p: P3): P3 => [p[0] - o[0], p[1] - o[1], p[2] - o[2]], V = VIEWS, ok = (f: (x: number, y: number, z: number) => number, p: P3) => expect(f(...p)).toBeLessThan(-0.1);
-    for (const p of [V.sistrum!.eye, V.sistrum!.tall![0]]) ok(hallAir, p); ok(deckAir, V.ceiling!.eye); ok(cryptAir, rel(PLACED.crypt, V.crypt!.eye)); ok(cryptOpen, rel(PLACED.crypt, V.crypt!.tall![0])); ok(stairAir, rel(PLACED.stair, V.stairs!.eye)); for (const s of ['zodiac', 'paris', 'saw']) { ok(chapelAir, rel(PLACED.chapel, V[s]!.eye)); ok(chapelDeep, rel(PLACED.chapel, V[s]!.tall![0])); }
+    for (const p of [V.sistrum!.eye, V.sistrum!.tall![0]]) ok(hallAir, p); ok(deckAir, V.ceiling!.eye); ok(cryptOpen, rel(PLACED.crypt, V.crypt!.eye)); ok(cryptOpen, rel(PLACED.crypt, V.crypt!.tall![0])); ok(stairAir, rel(PLACED.stair, V.stairs!.eye)); for (const s of ['zodiac', 'paris', 'saw']) { ok(chapelAir, rel(PLACED.chapel, V[s]!.eye)); ok(chapelDeep, rel(PLACED.chapel, V[s]!.tall![0])); }
   });
   it('takes the house apart in order', () => { expect(stageAt(100).id).toBe('gate'); expect(stageAt(50).id).toBe('hall'); expect(stageAt(-49).id).toBe('house'); expect(stageAt(-1450).id).toBe('thutmose'); expect(stageAt(-5000).id).toBe('before'); });
 });

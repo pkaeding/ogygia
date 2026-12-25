@@ -2,18 +2,20 @@
 import * as THREE from 'three';
 import { CARVED, ORDER, OTHERS, PLANETS, RING, type Sign } from '../../core/dendera';
 import { rng, type Rng } from '../../core/rng';
-import { cartouche, INK, Pen, sheet, sign } from '../osireion/art';
+import { cartouche, Pen, sheet, sign } from '../osireion/art';
 
 type Pt = [number, number];
 export const SKY = '#2f7fb4', CREAM = '#e9dcc0', DEEP = '#23628f';
 const TAU = Math.PI * 2;
+/** Rounds the corners of an outline, so that a few points make a body. Boxes stay boxes. */
+const soft = (l: Pt[], close: boolean, times = 2): Pt[] => { if (l.length < (close ? 5 : 3)) return l; let q = l; for (let k = 0; k < times; k++) { const o: Pt[] = []; for (let i = 0; i < q.length - (close ? 0 : 1); i++) { const a = q[i]!, b = q[(i + 1) % q.length]!; o.push([a[0] * 0.8 + b[0] * 0.2, a[1] * 0.8 + b[1] * 0.2], [a[0] * 0.2 + b[0] * 0.8, a[1] * 0.2 + b[1] * 0.8]); } if (!close) { o[0] = q[0]!; o[o.length - 1] = q[q.length - 1]!; } q = o; } return q; };
 /** Draws in its own small world: origin, turn and size, and which way it faces. One colour can stand for all, for bare stone. */
 export class Hand {
   constructor(readonly p: Pen, readonly x: number, readonly y: number, readonly s: number, readonly turn = 0, readonly dir: 1 | -1 = 1, readonly one?: string, readonly lift = 1) {}
   at(a: number, b: number): Pt { const u = a * this.s * this.dir, v = -b * this.s, c = Math.cos(this.turn), d = Math.sin(this.turn); return [this.x + u * c - v * d, this.y + u * d + v * c]; }
   pts(l: readonly number[]): Pt[] { const o: Pt[] = []; for (let i = 0; i < l.length; i += 2) o.push(this.at(l[i]!, l[i + 1]!)); return o; }
-  f(c: string, ...l: number[]): this { this.p.fill(this.one ?? c, this.pts(l), this.lift); return this; }
-  l(c: string, w: number, ...l: number[]): this { this.p.line(this.one ?? c, this.pts(l), w * this.s, this.lift); return this; }
+  f(c: string, ...l: number[]): this { const q = this.s > 24 ? soft(this.pts(l), true) : this.pts(l); this.p.fill(this.one ?? c, q, this.lift); if (this.one && this.lift > 0.3 && this.s > 50) this.p.line('rgba(38,26,16,.42)', q, Math.max(1, this.s * 0.0065), 0.25, true); return this; }
+  l(c: string, w: number, ...l: number[]): this { const q = this.s > 24 ? soft(this.pts(l), false) : this.pts(l); if (this.one && this.lift > 0.3 && this.s > 50 && w > 0.02) this.p.line('rgba(38,26,16,.42)', q, (w + 0.012) * this.s, 0.25); this.p.line(this.one ?? c, q, w * this.s, this.lift); return this; }
   o(c: string, a: number, b: number, r: number, r2 = r, t = 0): this { const [x, y] = this.at(a, b); this.p.blob(this.one ?? c, x, y, r * this.s, r2 * this.s, this.turn + t * this.dir, this.lift); return this; }
   /** A groove cut into what is there. */
   cut(w: number, ...l: number[]): this { this.p.line('rgba(20,14,10,.55)', this.pts(l), w * this.s, 0.1); return this; }
@@ -40,13 +42,13 @@ export function person(h: Hand, head: Head = 'man', { skin = '#a4502e', cloth = 
 const boat = (h: Hand): void => { h.f('#c79a45', -0.5, 0.16, -0.46, 0.17, -0.38, 0.03, -0.2, -0.015, 0.2, -0.015, 0.38, 0.03, 0.46, 0.17, 0.5, 0.16, 0.42, -0.02, 0.24, -0.08, -0.24, -0.08, -0.42, -0.02).l('#4d8059', 0.02, -0.48, 0.17, -0.52, 0.24).l('#4d8059', 0.02, 0.48, 0.17, 0.52, 0.24); };
 const band = (p: Pen, r: Rng, x: number, y: number, w: number, h: number, ground: string = CREAM): void => { p.fill(ground, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], 0.45); p.line('#8d6f4a', [[x, y], [x + w, y]], h * 0.05, 0.6); p.line('#8d6f4a', [[x, y + h], [x + w, y + h]], h * 0.05, 0.6); for (let a = x + h * 0.15; a < x + w - h; a += h * (0.72 + r() * 0.2)) sign(p, Math.floor(r() * 20), a, y + h * 0.13, h * 0.74); };
 
-/** One of the blue strips: 16 metres by 3.9. Two rows of gods in the sky, a row of boats between them, and Nut along one side with the Sun at her mouth. */
-export function skyStrip(px: number): Pen {
-  const L = 17, W = 3.9, w = Math.round(L * px), h = Math.round(W * px), p = sheet(w, h, SKY), r = rng('blue'), m = px, q = m * 0.24;
+/** One of the blue strips, 3.9 metres wide. Two rows of gods in the sky, a row of boats between them, and Nut along one side with the Sun at her mouth. */
+export function skyStrip(px: number, L: number): Pen {
+  const W = 3.9, w = Math.round(L * px), h = Math.round(W * px), p = sheet(w, h, SKY), r = rng('blue'), m = px, q = m * 0.24;
   p.fill(CREAM, [[0, 0], [w, 0], [w, 0.1 * m], [0, 0.1 * m]], 0.4); p.fill(CREAM, [[0, h - 0.1 * m], [w, h - 0.1 * m], [w, h], [0, h]], 0.4);
   const rows: [number, number][] = [[0.14 * m, 0.98 * m], [1.4 * m, 0.98 * m]]; band(p, r, 0, rows[0]![1] + rows[0]![0] + 0.02 * m, w, q); band(p, r, 0, rows[1]![1] + rows[1]![0] + 0.02 * m, w, q);
   // Stars first, behind everybody.
-  for (let i = 0; i < 520; i++) { const x = r() * w, y = 0.2 * m + r() * (h - 0.4 * m); if (Math.abs(y - 1.27 * m) > 0.2 * m && Math.abs(y - 2.53 * m) > 0.2 * m) new Hand(p, x, y, m).star(0, 0, 0.038 + r() * 0.02, '#f3e8cf'); }
+  for (let i = 0; i < 700; i++) { const x = r() * w, y = 0.2 * m + r() * (h - 0.4 * m); if (Math.abs(y - 1.27 * m) > 0.2 * m && Math.abs(y - 2.53 * m) > 0.2 * m) new Hand(p, x, y, m).star(0, 0, 0.038 + r() * 0.02, '#f3e8cf'); }
   const heads: Head[] = ['man', 'falcon', 'jackal', 'woman', 'ram', 'snake', 'lion', 'ibis', 'man', 'woman', 'bull'], skins = ['#a4502e', '#8c3f26', '#c98a55', '#3f7a5c'], crowns = ['none', 'disc', 'white', 'star', 'horns', 'plumes', 'none'] as const;
   // Upper row: the hours and the star gods, walking.
   { const foot = rows[0]![0] + rows[0]![1] - 0.02 * m, tall = 0.76 * m; let x = 0.45 * m, i = 0; while (x < w - 3.4 * m) { if (i % 9 === 5) { const H = new Hand(p, x + 0.32 * m, foot - 0.46 * m, m); H.o('#f0e6cf', 0, 0, 0.43).l('#b9482b', 0.012, ...Array.from({ length: 33 }, (_, k) => [0.43 * Math.cos((k / 32) * TAU), 0.43 * Math.sin((k / 32) * TAU)]).flat()); person(new Hand(p, x + 0.2 * m, foot - 0.12 * m, 0.6 * m), 'man', { hold: 'give' }); beast(new Hand(p, x + 0.52 * m, foot - 0.42 * m, 0.34 * m), 'pig'); x += 1.05 * m; } else if (i % 9 === 7) { const H = new Hand(p, x + 0.15 * m, foot, m); fishes(H); x += 0.85 * m; } else { const hd = heads[Math.floor(r() * heads.length)]!; person(new Hand(p, x, foot, tall), hd, { skin: skins[Math.floor(r() * 4)]!, cloth: r() < 0.5 ? '#efe4cb' : r() < 0.5 ? '#c9703a' : '#4d8a66', on: crowns[Math.floor(r() * 7)]!, hold: r() < 0.6 ? 'staff' : 'rods' }); x += (0.44 + r() * 0.08) * m; } i++; } }
@@ -201,3 +203,7 @@ export function maskPaint(size: number): THREE.CanvasTexture {
     g.fillStyle = '#f3e9d4'; g.beginPath(); g.ellipse((0.5 + s * 0.105) * S, 0.44 * S, 0.062 * S, 0.024 * S, s * 0.08, 0, TAU); g.fill(); g.fillStyle = '#231c18'; g.beginPath(); g.arc((0.5 + s * 0.105) * S, 0.44 * S, 0.022 * S, 0, TAU); g.fill(); g.strokeStyle = '#2a3f52'; g.lineWidth = S * 0.012; g.beginPath(); g.ellipse((0.5 + s * 0.105) * S, 0.44 * S, 0.066 * S, 0.028 * S, 0, 0, TAU); g.moveTo((0.5 + s * 0.17) * S, 0.44 * S); g.lineTo((0.5 + s * 0.225) * S, 0.445 * S); g.moveTo((0.5 + s * 0.04) * S, 0.385 * S); g.quadraticCurveTo((0.5 + s * 0.11) * S, 0.345 * S, (0.5 + s * 0.2) * S, 0.385 * S); g.stroke(); g.fillStyle = '#ddc196'; }
   g.fillStyle = '#a9583c'; g.beginPath(); g.ellipse(S * 0.5, S * 0.665, S * 0.07, S * 0.02, 0, 0, TAU); g.fill(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
+/** The sides of the beams: big signs in a row, a line of small gods over them. */
+export function frieze(px: number): Pen { const W = 23, H = 1.5, p = sheet(Math.round(W * px), Math.round(H * px), '#d9c7a0'), r = rng('beam'), m = px; band(p, r, 0, 0.06 * m, W * m, 0.2 * m); for (let x = 0.3; x < W; x += 0.36) person(new Hand(p, x * m, 0.82 * m, 0.5 * m), (['man', 'woman', 'falcon', 'lion', 'jackal'] as const)[Math.floor(r() * 5)]!, { on: r() < 0.5 ? 'disc' : 'none', cloth: r() < 0.5 ? '#4d8a66' : '#c9703a' }); band(p, r, 0, 0.88 * m, W * m, 0.52 * m, '#e6d6b2'); return p; }
+/** The winged Sun over the door. */
+export function wingedSun(px: number): Pen { const W = 8, H = 1.7, p = sheet(Math.round(W * px), Math.round(H * px), '#cdb68c'), m = px, cx = (W / 2) * m, cy = 0.6 * m; for (const s of [-1, 1]) for (let row = 0; row < 3; row++) for (let i = 0; i < 16; i++) { const x0 = 0.4 + i * 0.2, x1 = x0 + 0.24; if (x0 * (1 + row * 0.06) > 3.7 - row * 0.5) continue; p.line(['#4d8a66', '#e9dcc0', i % 2 ? '#2f7fb4' : '#b9482b'][row]!, [[cx + s * x0 * m, cy - 0.28 * m + row * 0.24 * m], [cx + s * (x1 + row * 0.05) * m, cy + row * 0.27 * m]], 0.11 * m, 0.8); } p.blob('#c2452a', cx, cy, 0.42 * m, 0.42 * m, 0, 1); for (const s of [-1, 1]) p.line('#d9a53a', [[cx + s * 0.36 * m, cy + 0.2 * m], [cx + s * 0.5 * m, cy + 0.6 * m], [cx + s * 0.4 * m, cy + 0.85 * m], [cx + s * 0.58 * m, cy + 0.95 * m]], 0.09 * m, 1); return p; }

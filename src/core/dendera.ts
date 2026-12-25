@@ -12,7 +12,7 @@ export const toWorld = ([x, y, z]: P3): P3 => [FRAME.x + x * C + z * S, FRAME.y 
 export const fromWorld = ([X, Y, Z]: P3): P3 => { const a = X - FRAME.x, b = Z - FRAME.z; return [a * C - b * S, Y - FRAME.y, a * S + b * C]; };
 
 /** The front hall. 49 by 26 metres, 24 columns and 17 metres are published; how the rest is shared out is ours. */
-export const HALL = { half: 24.5, deep: 26, high: 17, top: 19.2, in: 21.4, back: -23.6, front: -2.6, xs: [-16.9, -10.6, -4.3, 4.3, 10.6, 16.9], zs: [-1.5, -8, -14.2, -20.4], r: 1.32, neck: 10.4, face: 13.5, box: 15.5, screen: 5.6 } as const;
+export const HALL = { half: 24.5, deep: 26, high: 17, top: 19.2, in: 21.4, back: -23.6, front: -2.6, xs: [-16.9, -10.6, -4.3, 4.3, 10.6, 16.9], zs: [-1.5, -8, -14.2, -20.4], r: 1.32, neck: 10.4, face: 13.5, box: 15.5, screen: 6.2 } as const;
 /** The older house behind it. Its size is read off a plan and the satellite picture. */
 export const HOUSE = { half: 17.5, z0: -26, z1: -83, high: 12.6, rim: 1.7 } as const;
 export const columns: readonly [number, number][] = HALL.zs.flatMap((z) => HALL.xs.map((x) => [x, z] as [number, number]));
@@ -35,7 +35,7 @@ export const deckAir = (x: number, y: number, z: number): number => inBox([DECK.
 export const CRYPT = { long: 5.4, wide: 1.9, high: 2.25, neck: 0.72, picture: { x: 0, y: 0.72, w: 3.7, h: 1.16 } } as const;
 export const cryptAir = (x: number, y: number, z: number): number => Math.min(inBox([-CRYPT.long / 2, CRYPT.long / 2, 0, CRYPT.high, 0, CRYPT.wide], x, y, z), inBox([-CRYPT.long / 2 - 3.2, -CRYPT.long / 2 + 0.4, 0, 2.0, 0.6, 0.6 + CRYPT.neck], x, y, z));
 /** For tall screens the wall behind you is taken away, so that the whole picture fits. */
-export const cryptOpen = (x: number, y: number, z: number): number => inBox([-CRYPT.long / 2, CRYPT.long / 2, 0, CRYPT.high, 0, CRYPT.wide + 3], x, y, z);
+export const cryptOpen = (x: number, y: number, z: number): number => inBox([-CRYPT.long / 2, CRYPT.long / 2, 0, CRYPT.high, 0, CRYPT.wide + 3.2], x, y, z);
 
 // ---- the stair ----
 /** Rise, tread and number are ours, by eye from a photograph. It climbs towards -z. */
@@ -133,14 +133,14 @@ const up: [P3, P3] = [[0, -1.1, -0.16], [0, 3.7, 0]];
 export const VIEWS: Record<string, View> = {
   glare: { eye: [10, 2.1, 37], look: [-1.5, 8.2, 0], tall: [[3, 2, 41], [0, 9.6, 0]] },
   sistrum: { eye: [0, 1.7, -4.4], look: [0.2, 8.4, -17], tall: [[0, 1.7, -4.4], [0.4, 9.4, -17]] },
-  ceiling: { eye: [7.3, 15.0, -5.6], look: [7.5, 16.75, -11.2], tall: [[7.3, 14.9, -5.6], [7.5, 16.9, -11]] },
-  crypt: room(PLACED.crypt, [0.35, 1.42, 1.72], [0.02, 1.27, 0], [[0, 1.4, 4.5], [0, 1.28, 0]]),
+  ceiling: { eye: [7.35, 14.55, -7.6], look: [7.45, 16.95, -11.2], tall: [[7.35, 14.4, -7.4], [7.45, 16.95, -11.3]] },
+  crypt: room(PLACED.crypt, [0.25, 1.4, 2.95], [0.02, 1.27, 0], [[0, 1.4, 4.6], [0, 1.28, 0]]),
   stairs: room(PLACED.stair, [0.25, 1.75, 1.7], [-0.05, 1.3, -4.6]),
-  newyear: { eye: [2.6, 14.6, -66.5], look: [11, 14.9, -75.4], tall: [[1.6, 14.7, -65.5], [10.9, 15, -75.4]] },
-  zodiac: room(PLACED.chapel, [0, 0.45, -0.12], [0, 3.7, 0], up),
-  paris: room(PLACED.chapel, [0, 0.45, -0.12], [0, 3.7, 0], up),
+  newyear: { eye: [9.6, 14.45, -66.2], look: [10.9, 14.75, -75.4], tall: [[9.9, 14.5, -64.6], [10.9, 14.9, -75.4]] },
+  zodiac: room(PLACED.chapel, [0, 1.4, -0.1], [0, 3.7, 0], up),
+  paris: room(PLACED.chapel, [0, 1.4, -0.1], [0, 3.7, 0], up),
   saw: room(PLACED.chapel, [-1.7, 1.25, 2.25], [0.15, 3.35, -0.25], [[-1.4, 0.6, 2.4], [0.1, 3.4, -0.3]]),
-  queen: { eye: [9.5, 1.9, -101], look: [8.6, 5.4, -83], tall: [[9, 1.9, -106], [8.8, 5.6, -83]] },
+  queen: { eye: [13.2, 1.9, -98.5], look: [11.6, 5.0, -83], tall: [[14.5, 1.9, -100], [12.9, 5.2, -83]] },
   plan: { eye: [-92, 66, 62], look: [0, 0, -42], tall: [[-125, 104, 88], [0, 0, -38]] },
 };
 export const inWorld = (id: string, k: 'eye' | 'look'): P3 => toWorld(VIEWS[id]![k]).map((v) => Math.round(v * 100) / 100) as P3;
