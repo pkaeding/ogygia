@@ -18,7 +18,9 @@ uniform vec3 uSunCol, uSkyCol, uSpot, uSpotCol, uAmb, uLampCol; uniform float uE
 ${AIR_GLSL}
 /** How much of the way from p to q is clear of the pillars. */
 float clearWay(vec3 p, vec3 q, float soft) { float k = 1.; for (int i = 0; i < 4; i++) { vec2 c = uPillars[i].xy, d = q.xz - p.xz, e = c - p.xz; float r = uPillars[i].z; if (dot(e, e) < r * r * 1.7) continue; float t = clamp(dot(e, d) / max(dot(d, d), 1e-4), 0., 1.); k *= smoothstep(r * (1. - soft), r * (1. + soft), length(e - d * t)); } return k; }
-float beam(vec3 p) { if (uSun.y < .02) return 0.; vec2 q = abs(p.xz - uSun.xz / uSun.y * p.y) - vec2(${f(MOUTH.x)}, ${f(MOUTH.z)}); return smoothstep(.12, -.12, max(q.x, q.y)); }
+/** The lip of the mouth, where the shaft meets the falling roof, stops a low Sun. */
+float lip(vec3 p) { float under = ${f(HALL.roof - 4 * HALL.dip)} + ${f(HALL.dip)} * p.z - p.y; if (under < 0.) return 1.; vec3 q = p + uSun * under / max(uSun.y - ${f(HALL.dip)} * uSun.z, .02); vec2 e = vec2(abs(q.x) - 2.6 - .22 * max(-q.y - .9, 0.), max(-1.15 + .95 * min(q.y, 0.) - q.z, q.z - 2.4)); return smoothstep(.25, -.25, max(e.x, e.y)); }
+float beam(vec3 p) { if (uSun.y < .02) return 0.; vec2 q = abs(p.xz - uSun.xz / uSun.y * p.y) - vec2(${f(MOUTH.x)}, ${f(MOUTH.z)}); return smoothstep(.12, -.12, max(q.x, q.y)) * lip(p); }
 vec3 lightAt(vec3 p, vec3 n, float ao, float soak) {
   vec3 c = uAmb * (.55 + .45 * ao) * ao; float s = max(dot(n, uSun), 0.);
   if (s > 0. && p.y < .4) c += uSunCol * s * beam(p) * clearWay(p, p + uSun * (-p.y / max(uSun.y, .05)), .06);
@@ -30,18 +32,18 @@ vec3 lightAt(vec3 p, vec3 n, float ao, float soak) {
 }
 /** Dust in the sunbeam: how long the line of sight runs through it. */
 float inBeam(vec3 o, vec3 p) { if (uSun.y < .05) return 0.; vec3 d = p - o; float l = length(d); vec2 sh = uSun.xz / uSun.y, a = o.xz - sh * o.y, b = d.xz - sh * d.y, h = vec2(${f(MOUTH.x)}, ${f(MOUTH.z)}); b += vec2(lessThan(abs(b), vec2(1e-4))) * 1e-4; vec2 t0 = (-h - a) / b, t1 = (h - a) / b, lo = min(t0, t1), hi = max(t0, t1); float i = max(max(lo.x, lo.y), 0.), k = min(min(hi.x, hi.y), 1.);
-  float yo = o.y - .1; if (yo + d.y * i > 0. && d.y < 0.) i = max(i, -yo / d.y); if (d.y > 0.) k = min(k, -yo / d.y); if (k <= i) return 0.; vec3 m = o + d * mix(i, k, .5); float n = texture2D(uNoise, m.xz * .05 + m.y * .06 + uT * .003).r; return min((k - i) * l, 9.) * (.45 + 1.1 * n); }
+  float yo = o.y - .1; if (yo + d.y * i > 0. && d.y < 0.) i = max(i, -yo / d.y); if (d.y > 0.) k = min(k, -yo / d.y); if (k <= i) return 0.; vec3 m = o + d * mix(i, k, .5); float n = texture2D(uNoise, m.xz * .05 + m.y * .06 + uT * .003).r; return min((k - i) * l, 9.) * (.45 + 1.1 * n) * lip(m); }
 vec3 sight(vec3 c, vec3 p) { float l = length(p - cameraPosition); if (cameraPosition.y < .5) c = mix(c, uAmb * .22, 1. - exp(-l * .006)); return c + (uSunCol * .8 + .1) * uDust * inBeam(cameraPosition, p) * step(.001, dot(uSunCol, vec3(1.))); }
 /** The chisel: bands half a metre deep, each filled with slanting strokes. Gives colour in rgb and changes n. */
 vec3 chisel(vec3 p, inout vec3 n, float cut, float far, out float gloss) {
-  vec3 g = n; float up = abs(g.y); bool top = g.y < -.55, floor_ = g.y > .6; vec3 t = normalize(cross(vec3(0., 1., 0.), g) + vec3(1e-4, 0., 0.)), b = cross(g, t); vec2 q = top ? vec2(p.x, -p.z * 1.085) : vec2(dot(p, t), p.y);
-  float wob = (texture2D(uNoise, q * .021 + .3).r - .5) * 1.5 + (texture2D(uNoise, q * .11).r - .5) * .22; float v = (q.y + wob + (top ? q.x * .06 : q.x * .035)) / .55, k = floor(v), fr = fract(v), rnd = fract(sin(k * 91.7) * 437.5);
+  vec3 g = n; float up = abs(g.y); bool top = g.y < -.55, floor_ = g.y > .6; vec3 t = normalize(cross(vec3(0., 1., 0.), g) + vec3(1e-4, 0., 0.)), b = cross(g, t); vec2 q = top ? vec2(p.x, -p.z * 1.085) : floor_ ? p.xz : vec2(abs(g.x) > abs(g.z) ? p.z : p.x, p.y);
+  float wob = (texture2D(uNoise, q * .021 + .3).r - .5) * .5 + (texture2D(uNoise, q * .11).r - .5) * .16; float v = (q.y + wob + (top ? q.x * .06 : q.x * .035)) / .55, k = floor(v), fr = fract(v), rnd = fract(sin(k * 91.7) * 437.5);
   vec3 grain = texture2D(uNoise, q * .37).rgb, fine = texture2D(uNoise, q * 1.9 + .2).rgb; float broad = texture2D(uNoise, q * .035 + .6).r;
-  vec3 col = mix(vec3(.43, .275, .185), vec3(.56, .40, .27), broad) * (.72 + .5 * grain.r) * (.9 + .2 * rnd) * (.86 + .28 * fine.g);
+  vec3 col = mix(vec3(.47, .265, .175), vec3(.61, .395, .26), broad) * (.72 + .5 * grain.r) * (.9 + .2 * rnd) * (.86 + .28 * fine.g);
   gloss = 0.;
   if (!floor_ && cut > 0.) {
     // Strokes lean about sixty degrees to the band.
-    float lean = .55 + .1 * rnd, w = (q.x + q.y * lean + wob * .5 + (fine.r - .5) * .03) / .062, near = 1. - smoothstep(9., 30., far), s = fract(w), depth = (.45 + .9 * grain.g) * cut; float groove = smoothstep(0., .25, s) * smoothstep(1., .55, s);
+    float lean = .55 + .1 * rnd, w = (q.x + q.y * lean + wob * .12 + (fine.r - .5) * .02) / .062, near = 1. - smoothstep(9., 30., far), s = fract(w), depth = (.45 + .9 * grain.g) * cut; float groove = smoothstep(0., .25, s) * smoothstep(1., .55, s);
     col *= mix(1., .7 + .42 * groove, near * depth); float slope = (s < .3 ? 1. : -.42) * near * depth * .62; n = normalize(n + t * slope + b * slope * lean * .6);
     // Each band steps back under the one above, and dirt and shadow gather there.
     float lip = smoothstep(.80 - .1 * grain.b, .97, fr) * (1. - smoothstep(.985, 1., fr)), thin = 1. - smoothstep(25., 80., far) * .5; col *= 1. - .78 * lip * cut * thin; n = normalize(n - (top ? vec3(0., 0., -1.) : vec3(0., 1., 0.)) * (.16 - .5 * lip) * cut); col *= 1. + .16 * smoothstep(.12, .0, fr) * cut;
@@ -50,7 +52,7 @@ vec3 chisel(vec3 p, inout vec3 n, float cut, float far, out float gloss) {
   col = mix(col, vec3(.17, .16, .09), smoothstep(.52, .75, broad * .6 + grain.r * .5) * smoothstep(-6., -1., p.y) * .7);
   float wet = smoothstep(uWater.y + .1, uWater.y - .25, p.y + (grain.r - .5) * .5) * uWater.z, run = smoothstep(.6, .78, texture2D(uNoise, vec2(q.x * .5, q.y * .03)).r) * (floor_ ? 0. : 1.) * .5; wet = max(wet, run * .7); if (floor_) wet = max(wet, smoothstep(.5, .62, broad) * .9); col *= mix(1., .58, wet); gloss = wet;
   // Cracks across the roof: narrow, branching, more of them as the load grows.
-  if (top && uWater.w > 0.) { vec2 z = q + (vec2(grain.r, fine.r) - .5) * .9; float c1 = abs(texture2D(uNoise, z * .035 + .17).r - .5), c2 = abs(texture2D(uNoise, z * .06 + .71).r - .5); float w1 = smoothstep(.012 * uWater.w, .0, c1), w2 = smoothstep(.009 * max(uWater.w - .4, 0.), .0, c2); col = mix(col, vec3(.95, .82, .62) * .9, .75 * max(w1, w2)); }
+  if (top && uWater.w > 0.) { vec2 z = q + (vec2(grain.r, fine.r) - .5) * .9; float c1 = abs(texture2D(uNoise, z * .035 + .17).r - .5), c2 = abs(texture2D(uNoise, z * .06 + .71).r - .5); float w1 = smoothstep(.0065 * uWater.w, .0, c1), w2 = smoothstep(.005 * max(uWater.w - .4, 0.), .0, c2); col = mix(col, vec3(.95, .82, .62) * .9, .75 * max(w1, w2)); }
   return col;
 }
 vec3 wetGlint(vec3 p, vec3 n, float gloss) { if (gloss < .02) return vec3(0.); vec3 v = normalize(cameraPosition - p), c = vec3(0.); vec3 m = normalize(vec3(0., -1.5, -.8) - p), h = normalize(v + m); float r2 = dot(p, p); c += uSkyCol * pow(max(dot(n, h), 0.), 26.) * 1.3 * 30. / (r2 + 30.); h = normalize(v + normalize(uSpot - p)); c += uSpotCol * pow(max(dot(n, h), 0.), 30.) * .8 / (dot(uSpot - p, uSpot - p) + 4.);
@@ -73,7 +75,7 @@ const uniforms = (own: Record<string, THREE.IUniform> = {}) => { noise(); return
 /** Cut rock. */
 export function rock(): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({ vertexColors: true, uniforms: uniforms(), vertexShader: vert, fragmentShader: /* glsl */ `varying vec3 vP, vN, vC; varying float vAo; ${LIGHT}
-void main() { vec3 n = normalize(vN); float far = length(vP - cameraPosition), gloss; vec3 base = chisel(vP, n, vC.g, far, gloss); base *= vC.r; vec3 c = base * lightAt(vP, n, vAo, gloss) + wetGlint(vP, n, gloss); c = sight(c, vP); ${END} }` });
+void main() { if (vP.y > -.5) discard; vec3 n = normalize(vN); float far = length(vP - cameraPosition), gloss; vec3 base = chisel(vP, n, vC.g, far, gloss); base *= vC.r; vec3 c = base * lightAt(vP, n, vAo, gloss) + wetGlint(vP, n, gloss); c = sight(c, vP); ${END} }` });
 }
 /** People and things down there: plain colours, the same light. */
 export function thing(side: THREE.Side = THREE.FrontSide): THREE.ShaderMaterial {
