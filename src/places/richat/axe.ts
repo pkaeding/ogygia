@@ -27,16 +27,22 @@ export function handAxe(): THREE.Mesh {
   }
   const m = new THREE.Mesh(merge(parts), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; return m;
 }
+/** Ten kilometres from the middle, world coordinates are too coarse for sand grains: take the grain from the thing's own metres. */
+function close<M extends THREE.Material>(m: M): M {
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey(); m.customProgramCacheKey = () => `${key}close`;
+  m.onBeforeCompile = (s, r) => { before.call(m, s, r); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vNear;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvNear = position;\n#ifdef USE_INSTANCING\nvNear = mat3(instanceMatrix) * position;\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vNear;').replaceAll('grainAt(vWorld *', 'grainAt(vNear *'); };
+  return m;
+}
 /** Desert pavement: stones of every size, thickest close to the eye. `clear` keeps a spot free. */
 export function pavement(x: number, z: number, y: (x: number, z: number) => number, n: number, clear: (x: number, z: number) => boolean): THREE.Group {
   const r = rng('pavement'), g = new THREE.Group(), looks = ['#5a4030', '#7b5a42', '#8f7355', '#40322b'];
-  looks.forEach((colour, k) => { const at: Spot[] = []; for (let i = 0; i < n / 4; i++) { const d = 0.35 + 54 * r() ** 2, a = r() * 6.283, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, s = (0.022 + 0.2 * r() ** 4.2) * (1 + d * 0.06); if (clear(px, pz)) continue; at.push({ x: px, y: y(px, pz) - s * 0.12, z: pz, size: s, turn: r() * 360 }); } g.add(many(boulder(1, r, { detail: 1, flat: 0.55, rough: 1.1 }).translate(0, 0.12, 0), stone({ colour, contrast: 0.5, size: 0.12, bump: 0.003 }), at, { shade: 0.34, seed: k + 3 })); });
+  looks.forEach((colour, k) => { const at: Spot[] = []; for (let i = 0; i < n / 4; i++) { const d = 0.35 + 54 * r() ** 2, a = r() * 6.283, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, s = (0.022 + 0.2 * r() ** 4.2) * (1 + d * 0.06); if (clear(px, pz) || (d < 4 && s > 0.035 + d * 0.022)) continue; at.push({ x: px, y: y(px, pz) - s * 0.12, z: pz, size: s, turn: r() * 360 }); } g.add(many(boulder(1, r, { detail: 1, flat: 0.55, rough: 1.1 }).translate(0, 0.12, 0), close(stone({ colour, contrast: 0.7, size: 0.16, bump: 0.002 })), at, { shade: 0.34, seed: k + 3 })); });
   return g;
 }
 /** A finer piece of ground round the axe, closest where you kneel: sand with grit in it. */
 export function bareGround(x: number, z: number, y: (x: number, z: number) => number): THREE.Mesh {
-  const rings = 70, turns = 72, pos: number[] = [], col: number[] = [], idx: number[] = [], r = rng('sand');
-  for (let j = 0; j <= rings; j++) for (let i = 0; i < turns; i++) { const d = 60 * (j / rings) ** 2.2, a = (i / turns) * 6.28318, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, k = 0.9 + 0.2 * r(); pos.push(px, y(px, pz) + 0.05 * (1 - (j / rings) ** 6) - 0.25 * (j / rings) ** 6, pz); col.push(k, k, k); if (j < rings) { const p = j * turns + i, q = j * turns + ((i + 1) % turns); idx.push(p, q, p + turns, q, q + turns, p + turns); } }
+  const rings = 70, turns = 72, pos: number[] = [], col: number[] = [], idx: number[] = [], r = rng('sand'), base = y(x, z);
+  for (let j = 0; j <= rings; j++) for (let i = 0; i < turns; i++) { const d = 60 * (j / rings) ** 2.2, a = (i / turns) * 6.28318, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, k = 0.9 + 0.2 * r(); pos.push(px - x, y(px, pz) - base + 0.05 * (1 - (j / rings) ** 6) - 0.25 * (j / rings) ** 6, pz - z); col.push(k, k, k); if (j < rings) { const p = j * turns + i, q = j * turns + ((i + 1) % turns); idx.push(p, q, p + turns, q, q + turns, p + turns); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, stone({ colour: '#a87c55', contrast: 0.5, size: 0.35, bump: 0.0035 })); m.receiveShadow = true; return m;
+  const m = new THREE.Mesh(g, close(stone({ colour: '#b08259', contrast: 0.55, size: 0.5, bump: 0.0022 }))); m.position.set(x, base, z); m.receiveShadow = true; return m;
 }

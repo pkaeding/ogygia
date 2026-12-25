@@ -35,7 +35,7 @@ const ksour = { title: 'Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualat
 const ouadane = { title: 'Ouadane', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Ouadane' };
 
 const place: Place = {
-  id: 'richat', name: 'The Eye of the Sahara', where: 'Richat Structure, near Ouadane, Mauritania', lat: 21.124, lon: -11.402, people: 'Makers of hand axes, and much later the people of Ouadane', from: -498000, to: 1600,
+  id: 'richat', name: 'The Eye of the Sahara', where: 'Richat Structure, near Ouadane, Mauritania', lat: 21.124, lon: -11.402, people: 'Makers of hand axes, and much later the people of Ouadane', from: -499999, to: 1600,
   hook: 'From space, an eye is looking back at you. On the ground, nobody can see it.',
   question: 'What would you have to find here to believe that this was Atlantis?',
   when: { hour: 8.6, day: 300, year: 2024 }, threads: ['drowned-lands', 'floods'],
@@ -68,11 +68,11 @@ const place: Place = {
       claims: ['dome', 'age', 'meteorite'],
     },
     {
-      id: 'city', title: 'What Plato described', eye: [538, 104, 1415], look: [503, 76, 300], when: { hour: 16.4, year: -9600 },
+      id: 'city', title: 'What Plato described', eye: [538, 104, 1415], look: [503, 76, 300], when: { hour: 16.4, year: -9600 }, stay: true,
       text: [
         'Here is the city in Plato’s Critias, at its true size, set down in the middle of the Eye. "The island in which the palace was situated had a diameter of five stadia." Round it lie rings of water and land, one stade wide, then two and two, then three and three.',
         'The walls were clad in brass, in tin, and round the citadel in a metal that shone red, orichalcum. The stone they cut from the island itself: "One kind was white, another black, and a third red." There were two springs, one warm and one cold, and a great number of elephants.',
-        'The temple of Poseidon alone was a stade long: 185 metres. Look for its silver roof, and for two people on the quay.',
+        'The temple of Poseidon alone was a stade long: 185 metres. Look for its silver roof, and for two people on the gate tower.',
       ],
       claims: ['text', 'colours', 'myth'],
     },
@@ -113,7 +113,7 @@ const place: Place = {
       claims: ['paintings', 'swimmers', 'green', 'date'],
     },
     {
-      id: 'axe', title: 'Somebody put this down', eye: [-9600, 0.66, -9200], look: [-9597.6, 0.18, -9197.7], when: { hour: 7.35 }, stay: true,
+      id: 'axe', title: 'Somebody put this down', eye: [-9600, 0.56, -9200], look: [-9598.9, 0.1, -9200.86], when: { hour: 8 }, stay: true,
       text: [
         'Listen. There is nothing.',
         'The north-west side of the outer ring is scattered with hand axes. The makers were not quite us. They came here because the ridges are quartzite, which breaks with a good edge, and because there was water.',
@@ -122,7 +122,7 @@ const place: Place = {
       claims: ['axes', 'empty', 'axe-age'],
     },
     {
-      id: 'ouadane', title: 'The city that was really here', eye: [-22694, 2.6, 21580], look: [-22600, 9, 21440], when: { hour: 16.6 }, stay: true,
+      id: 'ouadane', title: 'The city that was really here', eye: [-22676, 2.2, 21549], look: [-22604, 8, 21470], when: { hour: 16.6 }, stay: true,
       text: [
         'There is a lost city at the Eye. It is called Ouadane, and it stands on the rim, 30 kilometres from the centre.',
         'Tradition says that three holy men founded it in 1141 or 1142. Camel trains stopped here with slabs of salt from the mines at Idjil. In 1487 the Portuguese set up a trading post, hoping for gold. Old families of these desert towns still keep libraries of handwritten books.',
